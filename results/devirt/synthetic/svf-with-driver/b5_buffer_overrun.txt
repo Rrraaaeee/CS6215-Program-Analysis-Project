@@ -1,0 +1,7 @@
+==================Function Pointer Targets==================
+
+NodeID: 52
+CallSite: CallICFGNode34 {fun: b5_use{ "ln": 12, "cl": 11, "fl": "experiments/devirt/resolvers/src/b5_buffer_overrun/b5_buffer_overrun.c" }}
+   %call = call i32 %2(i32 noundef 0), !dbg !45 CallICFGNode: { "ln": 12, "cl": 11, "fl": "experiments/devirt/resolvers/src/b5_buffer_overrun/b5_buffer_overrun.c" }	Location: CallICFGNode: { "ln": 12, "cl": 11, "fl": "experiments/devirt/resolvers/src/b5_buffer_overrun/b5_buffer_overrun.c" }	 with Targets: 
+	safe_index
+	wide_index

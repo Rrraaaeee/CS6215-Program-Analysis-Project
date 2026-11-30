@@ -1,0 +1,114 @@
+[
+ {
+  "file": "src/scene_manager/scene_manager.c",
+  "line": 719,
+  "col": 28,
+  "proposed": [
+   "load_xmt_run@src/scene_manager/loader_xmt.c"
+  ],
+  "applied": [
+   "load_xmt_run"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "load_xmt_run"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 258,
+  "col": 4,
+  "proposed": [
+   "xmt_node_end@src/scene_manager/loader_xmt.c"
+  ],
+  "applied": [
+   "xmt_node_end"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "xmt_node_end"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 261,
+  "col": 4,
+  "proposed": [
+   "xmt_node_end@src/scene_manager/loader_xmt.c"
+  ],
+  "applied": [
+   "xmt_node_end"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "xmt_node_end"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 301,
+  "col": 4,
+  "proposed": [
+   "xmt_node_start@src/scene_manager/loader_xmt.c"
+  ],
+  "applied": [
+   "xmt_node_start"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "xmt_node_start"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 304,
+  "col": 4,
+  "proposed": [
+   "xmt_node_start@src/scene_manager/loader_xmt.c"
+  ],
+  "applied": [
+   "xmt_node_start"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "xmt_node_start"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 559,
+  "col": 4,
+  "proposed": [
+   "xmt_text_content@src/scene_manager/loader_xmt.c"
+  ],
+  "applied": [
+   "xmt_text_content"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "xmt_text_content"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 563,
+  "col": 3,
+  "proposed": [
+   "xmt_text_content@src/scene_manager/loader_xmt.c"
+  ],
+  "applied": [
+   "xmt_text_content"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "xmt_text_content"
+  ]
+ }
+]

@@ -1,0 +1,39 @@
+--- src/KallGraph.cpp.orig	2026-11-27 00:34:36.105146696 +0000
++++ src/KallGraph.cpp	2026-11-27 00:36:01.972334514 +0000
+@@ -439,6 +439,28 @@
+   }
+ }
+ 
++// [cs6215 patch, output only] same call graph with column and the defining
++// module of internal (static) targets, so that statics and several calls on one
++// line can be told apart. The analysis is unchanged.
++void printCallGraphQualified(string filename) {
++  ofstream fout(filename);
++  for (auto icall : callgraph) {
++    auto dbginfo = icall.first->getDebugLoc();
++    string fname = dbginfo->getFilename().str();
++    if (!fname.empty() && fname[0] != '/')
++      fname = dbginfo->getDirectory().str() + "/" + fname;
++    string site = fname + "\t" +
++                  to_string(dbginfo->getLine()) + "\t" +
++                  to_string(dbginfo->getColumn());
++    for (auto func : icall.second) {
++      string name = func->getName().str();
++      if (func->hasLocalLinkage())
++        name += "@" + func->getParent()->getSourceFileName();
++      fout << site << "\t" << name << "\n";
++    }
++  }
++}
++
+ int main(int argc, char **argv) {
+   int arg_num = 0;
+   char **arg_value = new char *[argc];
+@@ -505,6 +527,7 @@
+     new_callgraph_size = getCallGraphSizeSum();
+     printCallGraph(OutputDir + "/callgraph" + to_string(i));
+   }
++  printCallGraphQualified(OutputDir + "/callgraph-qualified.tsv");
+   log_time("analysis done", fout);
+   fout.close();
+   return 0;

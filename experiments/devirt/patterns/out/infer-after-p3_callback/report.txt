@@ -1,0 +1,13 @@
+#0
+experiments/devirt/patterns/out/after/p3_callback.c:13: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `i` could be null (from the call to `on_open()` on line 12) and is dereferenced. 
+  11.   if (k < 0 || k >= nhandlers) return -1;
+  12.   struct img *i = (/*DEVIRT*/ (handlers[k].on_event) == mk ? mk(x) : (handlers[k].on_event) == on_close ? on_close(x) : (handlers[k].on_event) == on_open ? on_open(x) : (*handlers[k].on_event)(x));
+  13.   int n = i->n;
+                ^
+  14.   free(i);
+  15.   return n;
+
+Found 1 issue
+                    Issue Type(ISSUED_TYPE_ID): #
+  Null Dereference(NULLPTR_DEREFERENCE_LATENT): 1

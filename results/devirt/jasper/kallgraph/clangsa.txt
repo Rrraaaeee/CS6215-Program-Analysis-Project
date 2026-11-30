@@ -1,0 +1,2996 @@
+src/appl/dummy2.c:3:10: fatal error: 'jasper.h' file not found
+    3 | #include <jasper.h>
+      |          ^~~~~~~~~~
+1 error generated.
+src/appl/imginfo.c:137:2: warning: Value stored to 'verbose' is never read [deadcode.DeadStores]
+  137 |         verbose = 0;
+      |         ^         ~
+src/appl/imginfo.c:137:2: note: Value stored to 'verbose' is never read
+  137 |         verbose = 0;
+      |         ^         ~
+src/appl/imginfo.c:143:4: warning: Value stored to 'verbose' is never read [deadcode.DeadStores]
+  143 |                         verbose = 1;
+      |                         ^         ~
+src/appl/imginfo.c:143:4: note: Value stored to 'verbose' is never read
+  143 |                         verbose = 1;
+      |                         ^         ~
+2 warnings generated.
+src/appl/jiv.c:67:10: fatal error: 'GL/glut.h' file not found
+   67 | #include <GL/glut.h>
+      |          ^~~~~~~~~~~
+1 error generated.
+src/libjasper/base/jas_cm.c:376:2: warning: Value stored to 'optimize' is never read [deadcode.DeadStores]
+  376 |         optimize = 0;
+      |         ^          ~
+src/libjasper/base/jas_cm.c:376:2: note: Value stored to 'optimize' is never read
+  376 |         optimize = 0;
+      |         ^          ~
+src/libjasper/base/jas_cm.c:518:23: warning: Division by zero [core.DivideZero]
+  518 |         bufmax = APPLYBUFSIZ / maxchans;
+      |                  ~~~~~~~~~~~~^~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:6: note: Assuming field 'numinchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:6: note: Left side of '||' is false
+src/libjasper/base/jas_cm.c:488:42: note: Assuming field 'numoutchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:2: note: Taking false branch
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |         ^
+src/libjasper/base/jas_cm.c:494:14: note: Assuming 'i' is >= field 'numinchans'
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:494:2: note: Loop condition is false. Execution continues on line 500
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:500:14: note: Assuming 'i' is >= field 'numoutchans'
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:500:2: note: Loop condition is false. Execution continues on line 507
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:507:2: note: The value 0 is assigned to 'maxchans'
+  507 |         maxchans = 0;
+      |         ^~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:14: note: Assuming 'i' is >= field 'numpxforms'
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:2: note: Loop condition is false. Execution continues on line 518
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:518:23: note: Division by zero
+  518 |         bufmax = APPLYBUFSIZ / maxchans;
+      |                  ~~~~~~~~~~~~^~~~~~~~~~
+src/libjasper/base/jas_cm.c:798:7: warning: Assigned value is uninitialized [core.uninitialized.Assign]
+  798 |                         a0 = *src++;
+      |                            ^
+src/libjasper/base/jas_cm.c:488:6: note: Assuming field 'numinchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:6: note: Left side of '||' is false
+src/libjasper/base/jas_cm.c:488:42: note: Assuming field 'numoutchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:2: note: Taking false branch
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |         ^
+src/libjasper/base/jas_cm.c:494:14: note: Assuming 'i' is >= field 'numinchans'
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:494:2: note: Loop condition is false. Execution continues on line 500
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:500:14: note: Assuming 'i' is >= field 'numoutchans'
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:500:2: note: Loop condition is false. Execution continues on line 507
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:509:14: note: Assuming 'i' is < field 'numpxforms'
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:2: note: Loop condition is true.  Entering loop body
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:511:7: note: Assuming 'maxchans' is < field 'numinchans'
+  511 |                 if (pxform->numinchans > maxchans) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:511:3: note: Taking true branch
+  511 |                 if (pxform->numinchans > maxchans) {
+      |                 ^
+src/libjasper/base/jas_cm.c:514:7: note: Assuming 'maxchans' is >= field 'numoutchans'
+  514 |                 if (pxform->numoutchans > maxchans) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:514:3: note: Taking false branch
+  514 |                 if (pxform->numoutchans > maxchans) {
+      |                 ^
+src/libjasper/base/jas_cm.c:509:14: note: Assuming 'i' is >= field 'numpxforms'
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:2: note: Loop condition is false. Execution continues on line 518
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:519:9: note: Assuming 'bufmax' is > 0
+  519 |         assert(bufmax > 0);
+      |                ^~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/base/jas_cm.c:519:2: note: Taking true branch
+  519 |         assert(bufmax > 0);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_cm.c:523:9: note: Assuming 'n' is < 'total'
+  523 |         while (n < total) {
+      |                ^~~~~~~~~
+src/libjasper/base/jas_cm.c:523:2: note: Loop condition is true.  Entering loop body
+  523 |         while (n < total) {
+      |         ^
+src/libjasper/base/jas_cm.c:526:7: note: Assuming the condition is false
+  526 |                 m = JAS_MIN(total - n, bufmax);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_math.h:97:4: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |           ^~~~~~~~~
+src/libjasper/base/jas_cm.c:526:7: note: '?' condition is false
+src/libjasper/include/jasper/jas_math.h:97:3: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |          ^
+src/libjasper/base/jas_cm.c:528:15: note: Assuming 'i' is >= field 'numinchans'
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:528:3: note: Loop condition is false. Execution continues on line 542
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:544:3: note: Loop condition is true.  Entering loop body
+  544 |                 for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:546:16: note: Field 'numoutchans' is <= field 'numinchans'
+  546 |                         if (pxform->numoutchans > pxform->numinchans) {
+      |                                     ^
+src/libjasper/base/jas_cm.c:546:4: note: Taking false branch
+  546 |                         if (pxform->numoutchans > pxform->numinchans) {
+      |                         ^
+src/libjasper/base/jas_cm.c:551:20: note: Assuming field 'apply' is equal to jas_cmshapmat_apply
+  551 |                         if ((/*DEVIRT*/ (pxform->ops->apply) == jas_cmshapmat_apply ? jas_cmshapmat_apply(pxform, inbuf, outbuf, m) : (*pxform->ops->apply)(pxform, inbuf, outbuf, m)))
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:551:20: note: '?' condition is true
+src/libjasper/base/jas_cm.c:551:66: note: Calling 'jas_cmshapmat_apply'
+  551 |                         if ((/*DEVIRT*/ (pxform->ops->apply) == jas_cmshapmat_apply ? jas_cmshapmat_apply(pxform, inbuf, outbuf, m) : (*pxform->ops->apply)(pxform, inbuf, outbuf, m)))
+      |                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:796:6: note: Assuming field 'mono' is 0
+  796 |         if (!shapmat->mono) {
+      |             ^~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:796:2: note: Taking true branch
+  796 |         if (!shapmat->mono) {
+      |         ^
+src/libjasper/base/jas_cm.c:797:3: note: Loop condition is true.  Entering loop body
+  797 |                 while (--cnt >= 0) {
+      |                 ^
+src/libjasper/base/jas_cm.c:798:7: note: Assigned value is uninitialized
+  798 |                         a0 = *src++;
+      |                            ^ ~~~~~~
+src/libjasper/base/jas_cm.c:799:7: warning: Assigned value is uninitialized [core.uninitialized.Assign]
+  799 |                         a1 = *src++;
+      |                            ^
+src/libjasper/base/jas_cm.c:488:6: note: Assuming field 'numinchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:6: note: Left side of '||' is false
+src/libjasper/base/jas_cm.c:488:42: note: Assuming field 'numoutchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:2: note: Taking false branch
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |         ^
+src/libjasper/base/jas_cm.c:494:14: note: Assuming 'i' is >= field 'numinchans'
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:494:2: note: Loop condition is false. Execution continues on line 500
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:500:14: note: Assuming 'i' is >= field 'numoutchans'
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:500:2: note: Loop condition is false. Execution continues on line 507
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:509:14: note: Assuming 'i' is < field 'numpxforms'
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:2: note: Loop condition is true.  Entering loop body
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:511:7: note: Assuming 'maxchans' is >= field 'numinchans'
+  511 |                 if (pxform->numinchans > maxchans) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:511:3: note: Taking false branch
+  511 |                 if (pxform->numinchans > maxchans) {
+      |                 ^
+src/libjasper/base/jas_cm.c:514:7: note: Assuming 'maxchans' is < field 'numoutchans'
+  514 |                 if (pxform->numoutchans > maxchans) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:514:3: note: Taking true branch
+  514 |                 if (pxform->numoutchans > maxchans) {
+      |                 ^
+src/libjasper/base/jas_cm.c:509:14: note: Assuming 'i' is >= field 'numpxforms'
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:2: note: Loop condition is false. Execution continues on line 518
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:519:9: note: Assuming 'bufmax' is > 0
+  519 |         assert(bufmax > 0);
+      |                ^~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/base/jas_cm.c:519:2: note: Taking true branch
+  519 |         assert(bufmax > 0);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_cm.c:523:9: note: Assuming 'n' is < 'total'
+  523 |         while (n < total) {
+      |                ^~~~~~~~~
+src/libjasper/base/jas_cm.c:523:2: note: Loop condition is true.  Entering loop body
+  523 |         while (n < total) {
+      |         ^
+src/libjasper/base/jas_cm.c:526:7: note: Assuming the condition is false
+  526 |                 m = JAS_MIN(total - n, bufmax);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_math.h:97:4: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |           ^~~~~~~~~
+src/libjasper/base/jas_cm.c:526:7: note: '?' condition is false
+src/libjasper/include/jasper/jas_math.h:97:3: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |          ^
+src/libjasper/base/jas_cm.c:528:15: note: Assuming 'i' is < field 'numinchans'
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:528:3: note: Loop condition is true.  Entering loop body
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:530:22: note: Assuming right operand of bit shift is non-negative but less than 32
+  530 |                         scale = (double)((1 << fmt->prec) - 1);
+      |                                           ^~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:531:11: note: Assuming field 'sgnd' is 0
+  531 |                         bias = fmt->sgnd ? (1 << (fmt->prec - 1)) : 0;
+      |                                ^~~~~~~~~
+src/libjasper/base/jas_cm.c:531:11: note: '?' condition is false
+src/libjasper/base/jas_cm.c:534:16: note: 'j' is < 'm'
+  534 |                         for (j = 0; j < m; ++j) {
+      |                                     ^
+src/libjasper/base/jas_cm.c:534:4: note: Loop condition is true.  Entering loop body
+  534 |                         for (j = 0; j < m; ++j) {
+      |                         ^
+src/libjasper/base/jas_cm.c:535:5: note: Taking false branch
+  535 |                                 if (jas_cmgetint(&dataptr, fmt->sgnd, fmt->prec, &v))
+      |                                 ^
+src/libjasper/base/jas_cm.c:534:16: note: Assuming 'j' is >= 'm'
+  534 |                         for (j = 0; j < m; ++j) {
+      |                                     ^~~~~
+src/libjasper/base/jas_cm.c:534:4: note: Loop condition is false. Execution continues on line 528
+  534 |                         for (j = 0; j < m; ++j) {
+      |                         ^
+src/libjasper/base/jas_cm.c:528:3: note: Loop condition is false. Execution continues on line 542
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:544:3: note: Loop condition is true.  Entering loop body
+  544 |                 for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:546:8: note: Assuming field 'numoutchans' is <= field 'numinchans'
+  546 |                         if (pxform->numoutchans > pxform->numinchans) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:546:4: note: Taking false branch
+  546 |                         if (pxform->numoutchans > pxform->numinchans) {
+      |                         ^
+src/libjasper/base/jas_cm.c:551:20: note: Assuming field 'apply' is equal to jas_cmshapmat_apply
+  551 |                         if ((/*DEVIRT*/ (pxform->ops->apply) == jas_cmshapmat_apply ? jas_cmshapmat_apply(pxform, inbuf, outbuf, m) : (*pxform->ops->apply)(pxform, inbuf, outbuf, m)))
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:551:20: note: '?' condition is true
+src/libjasper/base/jas_cm.c:551:66: note: Calling 'jas_cmshapmat_apply'
+  551 |                         if ((/*DEVIRT*/ (pxform->ops->apply) == jas_cmshapmat_apply ? jas_cmshapmat_apply(pxform, inbuf, outbuf, m) : (*pxform->ops->apply)(pxform, inbuf, outbuf, m)))
+      |                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:796:6: note: Assuming field 'mono' is 0
+  796 |         if (!shapmat->mono) {
+      |             ^~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:796:2: note: Taking true branch
+  796 |         if (!shapmat->mono) {
+      |         ^
+src/libjasper/base/jas_cm.c:797:3: note: Loop condition is true.  Entering loop body
+  797 |                 while (--cnt >= 0) {
+      |                 ^
+src/libjasper/base/jas_cm.c:799:7: note: Assigned value is uninitialized
+  799 |                         a1 = *src++;
+      |                            ^ ~~~~~~
+src/libjasper/base/jas_cm.c:800:7: warning: Assigned value is uninitialized [core.uninitialized.Assign]
+  800 |                         a2 = *src++;
+      |                            ^
+src/libjasper/base/jas_cm.c:488:6: note: Assuming field 'numinchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:6: note: Left side of '||' is false
+src/libjasper/base/jas_cm.c:488:42: note: Assuming field 'numoutchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:2: note: Taking false branch
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |         ^
+src/libjasper/base/jas_cm.c:494:14: note: Assuming 'i' is >= field 'numinchans'
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:494:2: note: Loop condition is false. Execution continues on line 500
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:500:14: note: Assuming 'i' is >= field 'numoutchans'
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:500:2: note: Loop condition is false. Execution continues on line 507
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:509:14: note: Assuming 'i' is < field 'numpxforms'
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:2: note: Loop condition is true.  Entering loop body
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:511:7: note: Assuming 'maxchans' is >= field 'numinchans'
+  511 |                 if (pxform->numinchans > maxchans) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:511:3: note: Taking false branch
+  511 |                 if (pxform->numinchans > maxchans) {
+      |                 ^
+src/libjasper/base/jas_cm.c:514:7: note: Assuming 'maxchans' is < field 'numoutchans'
+  514 |                 if (pxform->numoutchans > maxchans) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:514:3: note: Taking true branch
+  514 |                 if (pxform->numoutchans > maxchans) {
+      |                 ^
+src/libjasper/base/jas_cm.c:509:14: note: Assuming 'i' is >= field 'numpxforms'
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:2: note: Loop condition is false. Execution continues on line 518
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:519:9: note: Assuming 'bufmax' is > 0
+  519 |         assert(bufmax > 0);
+      |                ^~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/base/jas_cm.c:519:2: note: Taking true branch
+  519 |         assert(bufmax > 0);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_cm.c:523:9: note: Assuming 'n' is < 'total'
+  523 |         while (n < total) {
+      |                ^~~~~~~~~
+src/libjasper/base/jas_cm.c:523:2: note: Loop condition is true.  Entering loop body
+  523 |         while (n < total) {
+      |         ^
+src/libjasper/base/jas_cm.c:526:7: note: Assuming the condition is false
+  526 |                 m = JAS_MIN(total - n, bufmax);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_math.h:97:4: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |           ^~~~~~~~~
+src/libjasper/base/jas_cm.c:526:7: note: '?' condition is false
+src/libjasper/include/jasper/jas_math.h:97:3: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |          ^
+src/libjasper/base/jas_cm.c:528:15: note: Assuming 'i' is < field 'numinchans'
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:528:3: note: Loop condition is true.  Entering loop body
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:530:22: note: Assuming right operand of bit shift is non-negative but less than 32
+  530 |                         scale = (double)((1 << fmt->prec) - 1);
+      |                                           ^~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:531:11: note: Assuming field 'sgnd' is 0
+  531 |                         bias = fmt->sgnd ? (1 << (fmt->prec - 1)) : 0;
+      |                                ^~~~~~~~~
+src/libjasper/base/jas_cm.c:531:11: note: '?' condition is false
+src/libjasper/base/jas_cm.c:534:16: note: 'j' is < 'm'
+  534 |                         for (j = 0; j < m; ++j) {
+      |                                     ^
+src/libjasper/base/jas_cm.c:534:4: note: Loop condition is true.  Entering loop body
+  534 |                         for (j = 0; j < m; ++j) {
+      |                         ^
+src/libjasper/base/jas_cm.c:535:5: note: Taking false branch
+  535 |                                 if (jas_cmgetint(&dataptr, fmt->sgnd, fmt->prec, &v))
+      |                                 ^
+src/libjasper/base/jas_cm.c:534:16: note: Assuming 'j' is < 'm'
+  534 |                         for (j = 0; j < m; ++j) {
+      |                                     ^~~~~
+src/libjasper/base/jas_cm.c:534:4: note: Loop condition is true.  Entering loop body
+  534 |                         for (j = 0; j < m; ++j) {
+      |                         ^
+src/libjasper/base/jas_cm.c:535:5: note: Taking false branch
+  535 |                                 if (jas_cmgetint(&dataptr, fmt->sgnd, fmt->prec, &v))
+      |                                 ^
+src/libjasper/base/jas_cm.c:534:16: note: Assuming 'j' is >= 'm'
+  534 |                         for (j = 0; j < m; ++j) {
+      |                                     ^~~~~
+src/libjasper/base/jas_cm.c:534:4: note: Loop condition is false. Execution continues on line 528
+  534 |                         for (j = 0; j < m; ++j) {
+      |                         ^
+src/libjasper/base/jas_cm.c:528:3: note: Loop condition is false. Execution continues on line 542
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:544:3: note: Loop condition is true.  Entering loop body
+  544 |                 for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:546:8: note: Assuming field 'numoutchans' is <= field 'numinchans'
+  546 |                         if (pxform->numoutchans > pxform->numinchans) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:546:4: note: Taking false branch
+  546 |                         if (pxform->numoutchans > pxform->numinchans) {
+      |                         ^
+src/libjasper/base/jas_cm.c:551:20: note: Assuming field 'apply' is equal to jas_cmshapmat_apply
+  551 |                         if ((/*DEVIRT*/ (pxform->ops->apply) == jas_cmshapmat_apply ? jas_cmshapmat_apply(pxform, inbuf, outbuf, m) : (*pxform->ops->apply)(pxform, inbuf, outbuf, m)))
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:551:20: note: '?' condition is true
+src/libjasper/base/jas_cm.c:551:66: note: Calling 'jas_cmshapmat_apply'
+  551 |                         if ((/*DEVIRT*/ (pxform->ops->apply) == jas_cmshapmat_apply ? jas_cmshapmat_apply(pxform, inbuf, outbuf, m) : (*pxform->ops->apply)(pxform, inbuf, outbuf, m)))
+      |                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:796:6: note: Assuming field 'mono' is 0
+  796 |         if (!shapmat->mono) {
+      |             ^~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:796:2: note: Taking true branch
+  796 |         if (!shapmat->mono) {
+      |         ^
+src/libjasper/base/jas_cm.c:797:3: note: Loop condition is true.  Entering loop body
+  797 |                 while (--cnt >= 0) {
+      |                 ^
+src/libjasper/base/jas_cm.c:800:7: note: Assigned value is uninitialized
+  800 |                         a2 = *src++;
+      |                            ^ ~~~~~~
+src/libjasper/base/jas_cm.c:835:8: warning: Assigned value is uninitialized [core.uninitialized.Assign]
+  835 |                                 a0 = *src++;
+      |                                    ^
+src/libjasper/base/jas_cm.c:488:6: note: Assuming field 'numinchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:6: note: Left side of '||' is false
+src/libjasper/base/jas_cm.c:488:42: note: Assuming field 'numoutchans' is <= field 'numcmpts'
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:488:2: note: Taking false branch
+  488 |         if (xform->numinchans > in->numcmpts || xform->numoutchans > out->numcmpts)
+      |         ^
+src/libjasper/base/jas_cm.c:494:14: note: Assuming 'i' is >= field 'numinchans'
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:494:2: note: Loop condition is false. Execution continues on line 500
+  494 |         for (i = 1; i < xform->numinchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:500:14: note: Assuming 'i' is >= field 'numoutchans'
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:500:2: note: Loop condition is false. Execution continues on line 507
+  500 |         for (i = 0; i < xform->numoutchans; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:509:14: note: Assuming 'i' is < field 'numpxforms'
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:2: note: Loop condition is true.  Entering loop body
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:511:7: note: Assuming 'maxchans' is < field 'numinchans'
+  511 |                 if (pxform->numinchans > maxchans) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:511:3: note: Taking true branch
+  511 |                 if (pxform->numinchans > maxchans) {
+      |                 ^
+src/libjasper/base/jas_cm.c:514:7: note: Assuming 'maxchans' is >= field 'numoutchans'
+  514 |                 if (pxform->numoutchans > maxchans) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:514:3: note: Taking false branch
+  514 |                 if (pxform->numoutchans > maxchans) {
+      |                 ^
+src/libjasper/base/jas_cm.c:509:14: note: Assuming 'i' is >= field 'numpxforms'
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:509:2: note: Loop condition is false. Execution continues on line 518
+  509 |         for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |         ^
+src/libjasper/base/jas_cm.c:519:9: note: Assuming 'bufmax' is > 0
+  519 |         assert(bufmax > 0);
+      |                ^~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/base/jas_cm.c:519:2: note: Taking true branch
+  519 |         assert(bufmax > 0);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_cm.c:523:9: note: Assuming 'n' is < 'total'
+  523 |         while (n < total) {
+      |                ^~~~~~~~~
+src/libjasper/base/jas_cm.c:523:2: note: Loop condition is true.  Entering loop body
+  523 |         while (n < total) {
+      |         ^
+src/libjasper/base/jas_cm.c:526:7: note: Assuming the condition is false
+  526 |                 m = JAS_MIN(total - n, bufmax);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_math.h:97:4: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |           ^~~~~~~~~
+src/libjasper/base/jas_cm.c:526:7: note: '?' condition is false
+src/libjasper/include/jasper/jas_math.h:97:3: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |          ^
+src/libjasper/base/jas_cm.c:528:15: note: Assuming 'i' is >= field 'numinchans'
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:528:3: note: Loop condition is false. Execution continues on line 542
+  528 |                 for (i = 0; i < xform->numinchans; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:544:3: note: Loop condition is true.  Entering loop body
+  544 |                 for (i = 0; i < pxformseq->numpxforms; ++i) {
+      |                 ^
+src/libjasper/base/jas_cm.c:546:16: note: Field 'numoutchans' is <= field 'numinchans'
+  546 |                         if (pxform->numoutchans > pxform->numinchans) {
+      |                                     ^
+src/libjasper/base/jas_cm.c:546:4: note: Taking false branch
+  546 |                         if (pxform->numoutchans > pxform->numinchans) {
+      |                         ^
+src/libjasper/base/jas_cm.c:551:20: note: Assuming field 'apply' is equal to jas_cmshapmat_apply
+  551 |                         if ((/*DEVIRT*/ (pxform->ops->apply) == jas_cmshapmat_apply ? jas_cmshapmat_apply(pxform, inbuf, outbuf, m) : (*pxform->ops->apply)(pxform, inbuf, outbuf, m)))
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:551:20: note: '?' condition is true
+src/libjasper/base/jas_cm.c:551:66: note: Calling 'jas_cmshapmat_apply'
+  551 |                         if ((/*DEVIRT*/ (pxform->ops->apply) == jas_cmshapmat_apply ? jas_cmshapmat_apply(pxform, inbuf, outbuf, m) : (*pxform->ops->apply)(pxform, inbuf, outbuf, m)))
+      |                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:796:6: note: Assuming field 'mono' is not equal to 0
+  796 |         if (!shapmat->mono) {
+      |             ^~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:796:2: note: Taking false branch
+  796 |         if (!shapmat->mono) {
+      |         ^
+src/libjasper/base/jas_cm.c:833:7: note: Assuming field 'order' is 0
+  833 |                 if (!shapmat->order) {
+      |                     ^~~~~~~~~~~~~~~
+src/libjasper/base/jas_cm.c:833:3: note: Taking true branch
+  833 |                 if (!shapmat->order) {
+      |                 ^
+src/libjasper/base/jas_cm.c:834:4: note: Loop condition is true.  Entering loop body
+  834 |                         while (--cnt >= 0) {
+      |                         ^
+src/libjasper/base/jas_cm.c:835:8: note: Assigned value is uninitialized
+  835 |                                 a0 = *src++;
+      |                                    ^ ~~~~~~
+src/libjasper/base/jas_cm.c:888:2: warning: Value stored to 'gamma' is never read [deadcode.DeadStores]
+  888 |         gamma = 0;
+      |         ^       ~
+src/libjasper/base/jas_cm.c:888:2: note: Value stored to 'gamma' is never read
+  888 |         gamma = 0;
+      |         ^       ~
+7 warnings generated.
+src/libjasper/base/jas_icc.c:616:2: warning: Value stored to 'info' is never read [deadcode.DeadStores]
+  616 |         info = jas_iccattrvalinfos;
+      |         ^      ~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_icc.c:616:2: note: Value stored to 'info' is never read
+  616 |         info = jas_iccattrvalinfos;
+      |         ^      ~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_icc.c:1078:20: warning: Value stored to 'txtdesc' during its initialization is never read [deadcode.DeadStores]
+ 1078 |         jas_icctxtdesc_t *txtdesc = &attrval->data.txtdesc;
+      |                           ^~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_icc.c:1078:20: note: Value stored to 'txtdesc' during its initialization is never read
+ 1078 |         jas_icctxtdesc_t *txtdesc = &attrval->data.txtdesc;
+      |                           ^~~~~~~   ~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_icc.c:1276:17: warning: Value stored to 'lut8' during its initialization is never read [deadcode.DeadStores]
+ 1276 |         jas_icclut8_t *lut8 = &attrval->data.lut8;
+      |                        ^~~~   ~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_icc.c:1276:17: note: Value stored to 'lut8' during its initialization is never read
+ 1276 |         jas_icclut8_t *lut8 = &attrval->data.lut8;
+      |                        ^~~~   ~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+src/libjasper/base/jas_image.c:1347:2: warning: Value stored to 'numinauxchans' is never read [deadcode.DeadStores]
+ 1347 |         numinauxchans = jas_image_numcmpts(inimage) - numinclrchans;
+      |         ^               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1347:2: note: Value stored to 'numinauxchans' is never read
+ 1347 |         numinauxchans = jas_image_numcmpts(inimage) - numinclrchans;
+      |         ^               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1350:2: warning: Value stored to 'numoutchans' is never read [deadcode.DeadStores]
+ 1350 |         numoutchans = numoutclrchans + numoutauxchans;
+      |         ^             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1350:2: note: Value stored to 'numoutchans' is never read
+ 1350 |         numoutchans = numoutclrchans + numoutauxchans;
+      |         ^             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1452:9: warning: Potential leak of memory pointed to by 'inpixmap.cmptfmts' [unix.Malloc]
+ 1452 |         return 0;
+      |                ^
+src/libjasper/base/jas_image.c:1314:8: note: Assuming 'inimage' is non-null
+ 1314 |         if (!(inimage = jas_image_copy(image)))
+      |               ^~~~~~~
+src/libjasper/base/jas_image.c:1314:2: note: Taking false branch
+ 1314 |         if (!(inimage = jas_image_copy(image)))
+      |         ^
+src/libjasper/base/jas_image.c:1318:2: note: Taking false branch
+ 1318 |         if (!jas_image_ishomosamp(inimage)) {
+      |         ^
+src/libjasper/base/jas_image.c:1345:9: note: 'inprof' is non-null
+ 1345 |         assert(inprof);
+      |                ^~~~~~
+src/libjasper/base/jas_image.c:1345:2: note: Taking true branch
+ 1345 |         assert(inprof);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_image.c:1353:8: note: Assuming 'outimage' is non-null
+ 1353 |         if (!(outimage = jas_image_create0()))
+      |               ^~~~~~~~
+src/libjasper/base/jas_image.c:1353:2: note: Taking false branch
+ 1353 |         if (!(outimage = jas_image_create0()))
+      |         ^
+src/libjasper/base/jas_image.c:1357:14: note: Assuming 'i' is >= 'numoutclrchans'
+ 1357 |         for (i = 0; i < numoutclrchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1357:2: note: Loop condition is false. Execution continues on line 1380
+ 1357 |         for (i = 0; i < numoutclrchans; ++i) {
+      |         ^
+src/libjasper/base/jas_image.c:1380:8: note: Assuming 'tmpprof' is non-null
+ 1380 |         if (!(tmpprof = jas_cmprof_copy(outprof)))
+      |               ^~~~~~~
+src/libjasper/base/jas_image.c:1380:2: note: Taking false branch
+ 1380 |         if (!(tmpprof = jas_cmprof_copy(outprof)))
+      |         ^
+src/libjasper/base/jas_image.c:1382:10: note: Field 'cmprof_' is null
+ 1382 |         assert(!jas_image_cmprof(outimage));
+      |                 ^
+src/libjasper/include/jasper/jas_image.h:483:43: note: expanded from macro 'jas_image_cmprof'
+  483 | #define jas_image_cmprof(image) ((image)->cmprof_)
+      |                                           ^
+src/libjasper/base/jas_image.c:1382:2: note: Taking true branch
+ 1382 |         assert(!jas_image_cmprof(outimage));
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_image.c:1387:8: note: Assuming 'xform' is non-null
+ 1387 |         if (!(xform = jas_cmxform_create(inprof, outprof, 0, JAS_CMXFORM_OP_FWD, intent, 0)))
+      |               ^~~~~
+src/libjasper/base/jas_image.c:1387:2: note: Taking false branch
+ 1387 |         if (!(xform = jas_cmxform_create(inprof, outprof, 0, JAS_CMXFORM_OP_FWD, intent, 0)))
+      |         ^
+src/libjasper/base/jas_image.c:1391:15: note: Memory is allocated
+ 1391 |         incmptfmts = malloc(numinclrchans * sizeof(jas_cmcmptfmt_t));
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1392:9: note: Assuming 'incmptfmts' is non-null
+ 1392 |         assert(incmptfmts);
+      |                ^~~~~~~~~~
+src/libjasper/base/jas_image.c:1392:2: note: Taking true branch
+ 1392 |         assert(incmptfmts);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_image.c:1394:14: note: Assuming 'i' is < 'numinclrchans'
+ 1394 |         for (i = 0; i < numinclrchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1394:2: note: Loop condition is true.  Entering loop body
+ 1394 |         for (i = 0; i < numinclrchans; ++i) {
+      |         ^
+src/libjasper/base/jas_image.c:1396:10: note: 'j' is >= 0
+ 1396 |                 assert(j >= 0);
+      |                        ^
+src/libjasper/base/jas_image.c:1396:3: note: Taking true branch
+ 1396 |                 assert(j >= 0);
+      |                 ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_image.c:1397:9: note: Assuming field 'buf' is null
+ 1397 |                 if (!(incmptfmts[i].buf = malloc(width * sizeof(long))))
+      |                       ^~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1397:3: note: Taking true branch
+ 1397 |                 if (!(incmptfmts[i].buf = malloc(width * sizeof(long))))
+      |                 ^
+src/libjasper/base/jas_image.c:1452:9: note: Potential leak of memory pointed to by 'inpixmap.cmptfmts'
+ 1452 |         return 0;
+      |                ^
+src/libjasper/base/jas_image.c:1452:9: warning: Potential leak of memory pointed to by 'outpixmap.cmptfmts' [unix.Malloc]
+ 1452 |         return 0;
+      |                ^
+src/libjasper/base/jas_image.c:1314:8: note: Assuming 'inimage' is non-null
+ 1314 |         if (!(inimage = jas_image_copy(image)))
+      |               ^~~~~~~
+src/libjasper/base/jas_image.c:1314:2: note: Taking false branch
+ 1314 |         if (!(inimage = jas_image_copy(image)))
+      |         ^
+src/libjasper/base/jas_image.c:1318:2: note: Taking false branch
+ 1318 |         if (!jas_image_ishomosamp(inimage)) {
+      |         ^
+src/libjasper/base/jas_image.c:1345:9: note: 'inprof' is non-null
+ 1345 |         assert(inprof);
+      |                ^~~~~~
+src/libjasper/base/jas_image.c:1345:2: note: Taking true branch
+ 1345 |         assert(inprof);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_image.c:1353:8: note: Assuming 'outimage' is non-null
+ 1353 |         if (!(outimage = jas_image_create0()))
+      |               ^~~~~~~~
+src/libjasper/base/jas_image.c:1353:2: note: Taking false branch
+ 1353 |         if (!(outimage = jas_image_create0()))
+      |         ^
+src/libjasper/base/jas_image.c:1357:14: note: Assuming 'i' is < 'numoutclrchans'
+ 1357 |         for (i = 0; i < numoutclrchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1357:2: note: Loop condition is true.  Entering loop body
+ 1357 |         for (i = 0; i < numoutclrchans; ++i) {
+      |         ^
+src/libjasper/base/jas_image.c:1366:3: note: Taking false branch
+ 1366 |                 if (jas_image_addcmpt(outimage, -1, &cmptparm))
+      |                 ^
+src/libjasper/base/jas_image.c:1357:14: note: Assuming 'i' is >= 'numoutclrchans'
+ 1357 |         for (i = 0; i < numoutclrchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1357:2: note: Loop condition is false. Execution continues on line 1380
+ 1357 |         for (i = 0; i < numoutclrchans; ++i) {
+      |         ^
+src/libjasper/base/jas_image.c:1380:8: note: Assuming 'tmpprof' is non-null
+ 1380 |         if (!(tmpprof = jas_cmprof_copy(outprof)))
+      |               ^~~~~~~
+src/libjasper/base/jas_image.c:1380:2: note: Taking false branch
+ 1380 |         if (!(tmpprof = jas_cmprof_copy(outprof)))
+      |         ^
+src/libjasper/base/jas_image.c:1382:9: note: Assuming field 'cmprof_' is null
+ 1382 |         assert(!jas_image_cmprof(outimage));
+      |         ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/base/jas_image.c:1382:2: note: Taking true branch
+ 1382 |         assert(!jas_image_cmprof(outimage));
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_image.c:1387:8: note: Assuming 'xform' is non-null
+ 1387 |         if (!(xform = jas_cmxform_create(inprof, outprof, 0, JAS_CMXFORM_OP_FWD, intent, 0)))
+      |               ^~~~~
+src/libjasper/base/jas_image.c:1387:2: note: Taking false branch
+ 1387 |         if (!(xform = jas_cmxform_create(inprof, outprof, 0, JAS_CMXFORM_OP_FWD, intent, 0)))
+      |         ^
+src/libjasper/base/jas_image.c:1392:9: note: Assuming 'incmptfmts' is non-null
+ 1392 |         assert(incmptfmts);
+      |                ^~~~~~~~~~
+src/libjasper/base/jas_image.c:1392:2: note: Taking true branch
+ 1392 |         assert(incmptfmts);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_image.c:1394:14: note: Assuming 'i' is >= 'numinclrchans'
+ 1394 |         for (i = 0; i < numinclrchans; ++i) {
+      |                     ^~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1394:2: note: Loop condition is false. Execution continues on line 1405
+ 1394 |         for (i = 0; i < numinclrchans; ++i) {
+      |         ^
+src/libjasper/base/jas_image.c:1406:16: note: Memory is allocated
+ 1406 |         outcmptfmts = malloc(numoutclrchans * sizeof(jas_cmcmptfmt_t));
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1407:9: note: Assuming 'outcmptfmts' is non-null
+ 1407 |         assert(outcmptfmts);
+      |                ^~~~~~~~~~~
+src/libjasper/base/jas_image.c:1407:2: note: Taking true branch
+ 1407 |         assert(outcmptfmts);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_image.c:1410:2: note: Loop condition is true.  Entering loop body
+ 1410 |         for (i = 0; i < numoutclrchans; ++i) {
+      |         ^
+src/libjasper/base/jas_image.c:1412:10: note: 'j' is >= 0
+ 1412 |                 assert(j >= 0);
+      |                        ^
+src/libjasper/base/jas_image.c:1412:3: note: Taking true branch
+ 1412 |                 assert(j >= 0);
+      |                 ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_image.c:1413:9: note: Assuming field 'buf' is null
+ 1413 |                 if (!(outcmptfmts[i].buf = malloc(width * sizeof(long))))
+      |                       ^~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_image.c:1413:3: note: Taking true branch
+ 1413 |                 if (!(outcmptfmts[i].buf = malloc(width * sizeof(long))))
+      |                 ^
+src/libjasper/base/jas_image.c:1452:9: note: Potential leak of memory pointed to by 'outpixmap.cmptfmts'
+ 1452 |         return 0;
+      |                ^
+4 warnings generated.
+src/libjasper/base/jas_seq.c:293:4: warning: Value stored to 'data' is never read [deadcode.DeadStores]
+  293 |                         data = rowstart;
+      |                         ^      ~~~~~~~~
+src/libjasper/base/jas_seq.c:293:4: note: Value stored to 'data' is never read
+  293 |                         data = rowstart;
+      |                         ^      ~~~~~~~~
+src/libjasper/base/jas_seq.c:424:4: warning: Array access results in a null pointer dereference [core.NullDereference]
+  424 |                         jas_matrix_set(matrix, i, j, JAS_CAST(jas_seqent_t, x));
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:163:25: note: expanded from macro 'jas_matrix_set'
+  163 |         ((matrix)->rows_[i][j] = (v))
+      |          ~~~~~~~~~~~~~~~~~~~~~~^~~~~
+src/libjasper/base/jas_seq.c:406:6: note: Assuming the condition is false
+  406 |         if (fscanf(in, "%d %d", &xoff, &yoff) != 2)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:406:2: note: Taking false branch
+  406 |         if (fscanf(in, "%d %d", &xoff, &yoff) != 2)
+      |         ^
+src/libjasper/base/jas_seq.c:408:6: note: Assuming the condition is false
+  408 |         if (fscanf(in, "%d %d", &numcols, &numrows) != 2)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:408:2: note: Taking false branch
+  408 |         if (fscanf(in, "%d %d", &numcols, &numrows) != 2)
+      |         ^
+src/libjasper/base/jas_seq.c:410:17: note: Calling 'jas_seq2d_create'
+  410 |         if (!(matrix = jas_seq2d_create(xoff, yoff, xoff + numcols, yoff + numrows)))
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:89:9: note: Assuming 'xstart' is <= 'xend'
+   89 |         assert(xstart <= xend && ystart <= yend);
+      |                ^~~~~~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/base/jas_seq.c:89:9: note: Left side of '&&' is true
+src/libjasper/base/jas_seq.c:89:27: note: Assuming 'ystart' is <= 'yend'
+   89 |         assert(xstart <= xend && ystart <= yend);
+      |                                  ^~~~~~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/base/jas_seq.c:89:2: note: Taking true branch
+   89 |         assert(xstart <= xend && ystart <= yend);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/base/jas_seq.c:90:17: note: Calling 'jas_matrix_create'
+   90 |         if (!(matrix = jas_matrix_create(yend - ystart, xend - xstart))) {
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:105:8: note: Assuming 'matrix' is non-null
+  105 |         if (!(matrix = jas_malloc(sizeof(jas_matrix_t)))) {
+      |               ^~~~~~
+src/libjasper/base/jas_seq.c:105:2: note: Taking false branch
+  105 |         if (!(matrix = jas_malloc(sizeof(jas_matrix_t)))) {
+      |         ^
+src/libjasper/base/jas_seq.c:113:2: note: Null pointer value stored to field 'data_'
+  113 |         matrix->data_ = 0;
+      |         ^~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:116:6: note: Assuming field 'maxrows_' is > 0
+  116 |         if (matrix->maxrows_ > 0) {
+      |             ^~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:116:2: note: Taking true branch
+  116 |         if (matrix->maxrows_ > 0) {
+      |         ^
+src/libjasper/base/jas_seq.c:117:9: note: Assuming field 'rows_' is non-null
+  117 |                 if (!(matrix->rows_ = jas_alloc2(matrix->maxrows_,
+      |                       ^~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:117:3: note: Taking false branch
+  117 |                 if (!(matrix->rows_ = jas_alloc2(matrix->maxrows_,
+      |                 ^
+src/libjasper/base/jas_seq.c:124:6: note: Assuming field 'datasize_' is <= 0
+  124 |         if (matrix->datasize_ > 0) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:124:2: note: Taking false branch
+  124 |         if (matrix->datasize_ > 0) {
+      |         ^
+src/libjasper/base/jas_seq.c:132:14: note: 'i' is < 'numrows'
+  132 |         for (i = 0; i < numrows; ++i) {
+      |                     ^
+src/libjasper/base/jas_seq.c:132:2: note: Loop condition is true.  Entering loop body
+  132 |         for (i = 0; i < numrows; ++i) {
+      |         ^
+src/libjasper/base/jas_seq.c:133:3: note: Storing null pointer value
+  133 |                 matrix->rows_[i] = &matrix->data_[i * matrix->numcols_];
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:132:14: note: Assuming 'i' is < 'numrows'
+  132 |         for (i = 0; i < numrows; ++i) {
+      |                     ^~~~~~~~~~~
+src/libjasper/base/jas_seq.c:132:2: note: Loop condition is true.  Entering loop body
+  132 |         for (i = 0; i < numrows; ++i) {
+      |         ^
+src/libjasper/base/jas_seq.c:132:14: note: Assuming 'i' is >= 'numrows'
+  132 |         for (i = 0; i < numrows; ++i) {
+      |                     ^~~~~~~~~~~
+src/libjasper/base/jas_seq.c:132:2: note: Loop condition is false. Execution continues on line 136
+  132 |         for (i = 0; i < numrows; ++i) {
+      |         ^
+src/libjasper/base/jas_seq.c:136:14: note: 'i' is >= field 'datasize_'
+  136 |         for (i = 0; i < matrix->datasize_; ++i) {
+      |                     ^
+src/libjasper/base/jas_seq.c:136:2: note: Loop condition is false. Execution continues on line 140
+  136 |         for (i = 0; i < matrix->datasize_; ++i) {
+      |         ^
+src/libjasper/base/jas_seq.c:90:17: note: Returning from 'jas_matrix_create'
+   90 |         if (!(matrix = jas_matrix_create(yend - ystart, xend - xstart))) {
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:90:8: note: Assuming 'matrix' is non-null
+   90 |         if (!(matrix = jas_matrix_create(yend - ystart, xend - xstart))) {
+      |               ^~~~~~
+src/libjasper/base/jas_seq.c:90:2: note: Taking false branch
+   90 |         if (!(matrix = jas_matrix_create(yend - ystart, xend - xstart))) {
+      |         ^
+src/libjasper/base/jas_seq.c:410:17: note: Returning from 'jas_seq2d_create'
+  410 |         if (!(matrix = jas_seq2d_create(xoff, yoff, xoff + numcols, yoff + numrows)))
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:410:8: note: Assuming 'matrix' is non-null
+  410 |         if (!(matrix = jas_seq2d_create(xoff, yoff, xoff + numcols, yoff + numrows)))
+      |               ^~~~~~
+src/libjasper/base/jas_seq.c:410:2: note: Taking false branch
+  410 |         if (!(matrix = jas_seq2d_create(xoff, yoff, xoff + numcols, yoff + numrows)))
+      |         ^
+src/libjasper/base/jas_seq.c:413:6: note: Assuming 'numrows' is equal to field 'numrows_'
+  413 |         if (jas_matrix_numrows(matrix) != numrows || jas_matrix_numcols(matrix) != numcols) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:151:2: note: expanded from macro 'jas_matrix_numrows'
+  151 |         ((matrix)->numrows_)
+      |         ^
+src/libjasper/base/jas_seq.c:413:6: note: Left side of '||' is false
+src/libjasper/include/jasper/jas_seq.h:151:2: note: expanded from macro 'jas_matrix_numrows'
+  151 |         ((matrix)->numrows_)
+      |         ^
+src/libjasper/base/jas_seq.c:413:47: note: Assuming 'numcols' is equal to field 'numcols_'
+  413 |         if (jas_matrix_numrows(matrix) != numrows || jas_matrix_numcols(matrix) != numcols) {
+      |                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:155:2: note: expanded from macro 'jas_matrix_numcols'
+  155 |         ((matrix)->numcols_)
+      |         ^
+src/libjasper/base/jas_seq.c:413:2: note: Taking false branch
+  413 |         if (jas_matrix_numrows(matrix) != numrows || jas_matrix_numcols(matrix) != numcols) {
+      |         ^
+src/libjasper/base/jas_seq.c:418:7: note: The value 0 is assigned to 'i'
+  418 |         for (i = 0; i < jas_matrix_numrows(matrix); i++) {
+      |              ^~~~~
+src/libjasper/base/jas_seq.c:418:2: note: Loop condition is true.  Entering loop body
+  418 |         for (i = 0; i < jas_matrix_numrows(matrix); i++) {
+      |         ^
+src/libjasper/base/jas_seq.c:419:15: note: Assuming 'j' is < field 'numcols_'
+  419 |                 for (j = 0; j < jas_matrix_numcols(matrix); j++) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:419:3: note: Loop condition is true.  Entering loop body
+  419 |                 for (j = 0; j < jas_matrix_numcols(matrix); j++) {
+      |                 ^
+src/libjasper/base/jas_seq.c:420:8: note: Assuming the condition is false
+  420 |                         if (fscanf(in, "%ld", &x) != 1) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_seq.c:420:4: note: Taking false branch
+  420 |                         if (fscanf(in, "%ld", &x) != 1) {
+      |                         ^
+src/libjasper/base/jas_seq.c:424:4: note: Array access results in a null pointer dereference
+  424 |                         jas_matrix_set(matrix, i, j, JAS_CAST(jas_seqent_t, x));
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:163:25: note: expanded from macro 'jas_matrix_set'
+  163 |         ((matrix)->rows_[i][j] = (v))
+      |          ~~~~~~~~~~~~~~~~~~~~~~^~~~~
+2 warnings generated.
+src/libjasper/base/jas_stream.c:330:3: warning: Value stored to 'openflags' is never read [deadcode.DeadStores]
+  330 |                 openflags |= O_CREAT | O_TRUNC;
+      |                 ^            ~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_stream.c:330:3: note: Value stored to 'openflags' is never read
+  330 |                 openflags |= O_CREAT | O_TRUNC;
+      |                 ^            ~~~~~~~~~~~~~~~~~
+src/libjasper/base/jas_stream.c:597:2: warning: Value stored to 'm' is never read [deadcode.DeadStores]
+  597 |         m = n;
+      |         ^   ~
+src/libjasper/base/jas_stream.c:597:2: note: Value stored to 'm' is never read
+  597 |         m = n;
+      |         ^   ~
+src/libjasper/base/jas_stream.c:609:2: warning: Value stored to 'm' is never read [deadcode.DeadStores]
+  609 |         m = n;
+      |         ^   ~
+src/libjasper/base/jas_stream.c:609:2: note: Value stored to 'm' is never read
+  609 |         m = n;
+      |         ^   ~
+3 warnings generated.
+src/libjasper/bmp/bmp_cod.c:131:3: warning: Value stored to 'numcmpts' is never read [deadcode.DeadStores]
+  131 |                 numcmpts = 0;
+      |                 ^          ~
+src/libjasper/bmp/bmp_cod.c:131:3: note: Value stored to 'numcmpts' is never read
+  131 |                 numcmpts = 0;
+      |                 ^          ~
+1 warning generated.
+src/libjasper/bmp/bmp_dec.c:387:5: warning: Access to field 'numrows_' results in a dereference of an undefined pointer value [core.NullDereference]
+  387 |                                 jas_matrix_setv(cmpts[0], j, red);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:172:4: note: expanded from macro 'jas_matrix_setv'
+  172 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i] = (v)) : \
+      |           ^~~~~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:327:9: note: Assuming field 'depth' is equal to 8
+  327 |         assert(info->depth == 8 || info->depth == 24);
+      |                ^~~~~~~~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/bmp/bmp_dec.c:327:26: note: Left side of '||' is true
+  327 |         assert(info->depth == 8 || info->depth == 24);
+      |                                 ^
+src/libjasper/bmp/bmp_dec.c:328:9: note: Assuming field 'enctype' is equal to 0
+  328 |         assert(info->enctype == BMP_ENC_RGB);
+      |         ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/bmp/bmp_dec.c:328:2: note: Taking true branch
+  328 |         assert(info->enctype == BMP_ENC_RGB);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/bmp/bmp_dec.c:331:11: note: Assuming field 'depth' is equal to 8
+  331 |         haspal = bmp_haspal(info);
+      |                  ^~~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_cod.h:200:3: note: expanded from macro 'bmp_haspal'
+  200 |         ((info)->depth == 8)
+      |          ^~~~~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:334:14: note: Assuming 'i' is >= 'numcmpts'
+  334 |         for (i = 0; i < numcmpts; ++i) {
+      |                     ^~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:334:2: note: Loop condition is false. Execution continues on line 339
+  334 |         for (i = 0; i < numcmpts; ++i) {
+      |         ^
+src/libjasper/bmp/bmp_dec.c:339:14: note: 'i' is >= 'numcmpts'
+  339 |         for (i = 0; i < numcmpts; ++i) {
+      |                     ^
+src/libjasper/bmp/bmp_dec.c:339:2: note: Loop condition is false. Execution continues on line 347
+  339 |         for (i = 0; i < numcmpts; ++i) {
+      |         ^
+src/libjasper/bmp/bmp_dec.c:348:6: note: Assuming 'numpad' is 0
+  348 |         if (numpad) {
+      |             ^~~~~~
+src/libjasper/bmp/bmp_dec.c:348:2: note: Taking false branch
+  348 |         if (numpad) {
+      |         ^
+src/libjasper/bmp/bmp_dec.c:353:14: note: Assuming 'i' is < field 'height'
+  353 |         for (i = 0; i < info->height; ++i) {
+      |                     ^~~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:353:2: note: Loop condition is true.  Entering loop body
+  353 |         for (i = 0; i < info->height; ++i) {
+      |         ^
+src/libjasper/bmp/bmp_dec.c:354:15: note: Assuming 'j' is < field 'width'
+  354 |                 for (j = 0; j < info->width; ++j) {
+      |                             ^~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:354:3: note: Loop condition is true.  Entering loop body
+  354 |                 for (j = 0; j < info->width; ++j) {
+      |                 ^
+src/libjasper/bmp/bmp_dec.c:355:8: note: 'haspal' is 1
+  355 |                         if (haspal) {
+      |                             ^~~~~~
+src/libjasper/bmp/bmp_dec.c:355:4: note: Taking true branch
+  355 |                         if (haspal) {
+      |                         ^
+src/libjasper/bmp/bmp_dec.c:356:16: note: Assuming the condition is true
+  356 |                                 if ((ind = jas_stream_getc(in)) == EOF) {
+      |                                            ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:432:4: note: expanded from macro 'jas_stream_getc_macro'
+  432 |         ((!((stream)->flags_ & (JAS_STREAM_ERR | JAS_STREAM_EOF | \
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  433 |           JAS_STREAM_RWLIMIT))) ? \
+      |           ~~~~~~~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:356:16: note: '?' condition is true
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:432:3: note: expanded from macro 'jas_stream_getc_macro'
+  432 |         ((!((stream)->flags_ & (JAS_STREAM_ERR | JAS_STREAM_EOF | \
+      |          ^
+src/libjasper/bmp/bmp_dec.c:356:16: note: Assuming field 'rwlimit_' is < 0
+  356 |                                 if ((ind = jas_stream_getc(in)) == EOF) {
+      |                                            ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:434:6: note: expanded from macro 'jas_stream_getc_macro'
+  434 |           (((stream)->rwlimit_ >= 0 && (stream)->rwcnt_ >= (stream)->rwlimit_) ? \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:356:16: note: Left side of '&&' is false
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:434:30: note: expanded from macro 'jas_stream_getc_macro'
+  434 |           (((stream)->rwlimit_ >= 0 && (stream)->rwcnt_ >= (stream)->rwlimit_) ? \
+      |                                     ^
+src/libjasper/bmp/bmp_dec.c:356:16: note: Assuming the condition is true
+  356 |                                 if ((ind = jas_stream_getc(in)) == EOF) {
+      |                                            ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:436:4: note: expanded from macro 'jas_stream_getc_macro'
+  436 |           jas_stream_getc2(stream)) : EOF)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:438:4: note: expanded from macro 'jas_stream_getc2'
+  438 |         ((--(stream)->cnt_ < 0) ? jas_stream_fillbuf(stream, 1) : \
+      |           ^~~~~~~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:356:16: note: '?' condition is true
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:436:4: note: expanded from macro 'jas_stream_getc_macro'
+  436 |           jas_stream_getc2(stream)) : EOF)
+      |           ^
+src/libjasper/include/jasper/jas_stream.h:438:3: note: expanded from macro 'jas_stream_getc2'
+  438 |         ((--(stream)->cnt_ < 0) ? jas_stream_fillbuf(stream, 1) : \
+      |          ^
+src/libjasper/bmp/bmp_dec.c:356:9: note: Assuming the condition is false
+  356 |                                 if ((ind = jas_stream_getc(in)) == EOF) {
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:356:5: note: Taking false branch
+  356 |                                 if ((ind = jas_stream_getc(in)) == EOF) {
+      |                                 ^
+src/libjasper/bmp/bmp_dec.c:360:9: note: Assuming 'ind' is <= 'mxind'
+  360 |                                 if (ind > mxind) {
+      |                                     ^~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:360:5: note: Taking false branch
+  360 |                                 if (ind > mxind) {
+      |                                 ^
+src/libjasper/bmp/bmp_dec.c:364:9: note: Assuming 'ind' is >= field 'numcolors'
+  364 |                                 if (ind < info->numcolors) {
+      |                                     ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/bmp/bmp_dec.c:364:5: note: Taking false branch
+  364 |                                 if (ind < info->numcolors) {
+      |                                 ^
+src/libjasper/bmp/bmp_dec.c:382:8: note: 'numcmpts' is not equal to 3
+  382 |                         if (numcmpts == 3) {
+      |                             ^~~~~~~~
+src/libjasper/bmp/bmp_dec.c:382:4: note: Taking false branch
+  382 |                         if (numcmpts == 3) {
+      |                         ^
+src/libjasper/bmp/bmp_dec.c:387:5: note: Access to field 'numrows_' results in a dereference of an undefined pointer value
+  387 |                                 jas_matrix_setv(cmpts[0], j, red);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:172:4: note: expanded from macro 'jas_matrix_setv'
+  172 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i] = (v)) : \
+      |           ^~~~~~~~~~~~~~~~~~
+1 warning generated.
+src/libjasper/jp2/jp2_dec.c:354:3: warning: Value stored to 'cdefd' is never read [deadcode.DeadStores]
+  354 |                 cdefd = &dec->cdef->data.cdef;
+      |                 ^       ~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jp2/jp2_dec.c:354:3: note: Value stored to 'cdefd' is never read
+  354 |                 cdefd = &dec->cdef->data.cdef;
+      |                 ^       ~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+src/libjasper/jpc/jpc_bs.c:203:12: warning: Right shift overflows the capacity of 'uint_fast16_t' [core.BitwiseShift]
+  203 |                 if ((u = jpc_bitstream_getbit(bitstream)) < 0) {
+      |                          ^
+src/libjasper/jpc/jpc_bs.h:151:2: note: expanded from macro 'jpc_bitstream_getbit'
+  151 |         jpc_bitstream_getbit_macro(bitstream)
+      |         ^
+src/libjasper/jpc/jpc_bs.h:217:30: note: expanded from macro 'jpc_bitstream_getbit_macro'
+  217 |           ((int)(((bitstream)->buf_ >> (bitstream)->cnt_) & 1)) : \
+      |                                     ^
+src/libjasper/jpc/jpc_bs.c:132:6: note: Calling 'jpc_bitstream_align'
+  132 |         if (jpc_bitstream_align(bitstream)) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:331:6: note: Assuming the condition is true
+  331 |         if (bitstream->openmode_ & JPC_BITSTREAM_READ) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:331:2: note: Taking true branch
+  331 |         if (bitstream->openmode_ & JPC_BITSTREAM_READ) {
+      |         ^
+src/libjasper/jpc/jpc_bs.c:332:9: note: Calling 'jpc_bitstream_inalign'
+  332 |                 ret = jpc_bitstream_inalign(bitstream, 0, 0);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:354:6: note: Assuming field 'cnt_' is <= 0
+  354 |         if (bitstream->cnt_ > 0) {
+      |             ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:354:2: note: Taking false branch
+  354 |         if (bitstream->cnt_ > 0) {
+      |         ^
+src/libjasper/jpc/jpc_bs.c:356:13: note: Assuming field 'cnt_' is not equal to 0
+  356 |         } else if (!bitstream->cnt_) {
+      |                    ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:356:9: note: Taking false branch
+  356 |         } else if (!bitstream->cnt_) {
+      |                ^
+src/libjasper/jpc/jpc_bs.c:361:6: note: 'n' is <= 0
+  361 |         if (n > 0) {
+      |             ^
+src/libjasper/jpc/jpc_bs.c:361:2: note: Taking false branch
+  361 |         if (n > 0) {
+      |         ^
+src/libjasper/jpc/jpc_bs.c:368:6: note: Assuming the condition is true
+  368 |         if ((bitstream->buf_ & 0xff) == 0xff) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:368:2: note: Taking true branch
+  368 |         if ((bitstream->buf_ & 0xff) == 0xff) {
+      |         ^
+src/libjasper/jpc/jpc_bs.c:369:12: note: Calling 'jpc_bitstream_getbits'
+  369 |                 if ((u = jpc_bitstream_getbits(bitstream, 7)) < 0) {
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:198:9: note: 'n' is >= 0
+  198 |         assert(n >= 0 && n < 32);
+      |                ^
+src/libjasper/jpc/jpc_bs.c:198:9: note: Left side of '&&' is true
+src/libjasper/jpc/jpc_bs.c:198:19: note: 'n' is < 32
+  198 |         assert(n >= 0 && n < 32);
+      |                          ^
+src/libjasper/jpc/jpc_bs.c:198:2: note: Taking true branch
+  198 |         assert(n >= 0 && n < 32);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/jpc/jpc_bs.c:202:2: note: Loop condition is true.  Entering loop body
+  202 |         while (--n >= 0) {
+      |         ^
+src/libjasper/jpc/jpc_bs.c:203:12: note: Taking true branch
+  203 |                 if ((u = jpc_bitstream_getbit(bitstream)) < 0) {
+      |                          ^
+src/libjasper/jpc/jpc_bs.h:151:2: note: expanded from macro 'jpc_bitstream_getbit'
+  151 |         jpc_bitstream_getbit_macro(bitstream)
+      |         ^
+src/libjasper/jpc/jpc_bs.h:215:3: note: expanded from macro 'jpc_bitstream_getbit_macro'
+  215 |         (assert((bitstream)->openmode_ & JPC_BITSTREAM_READ), \
+      |          ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/jpc/jpc_bs.c:203:12: note: Value assigned to field 'cnt_'
+  203 |                 if ((u = jpc_bitstream_getbit(bitstream)) < 0) {
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.h:151:2: note: expanded from macro 'jpc_bitstream_getbit'
+  151 |         jpc_bitstream_getbit_macro(bitstream)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.h:216:5: note: expanded from macro 'jpc_bitstream_getbit_macro'
+  216 |           (--(bitstream)->cnt_ >= 0) ? \
+      |            ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:203:12: note: Assuming the condition is true
+  203 |                 if ((u = jpc_bitstream_getbit(bitstream)) < 0) {
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.h:151:2: note: expanded from macro 'jpc_bitstream_getbit'
+  151 |         jpc_bitstream_getbit_macro(bitstream)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.h:216:5: note: expanded from macro 'jpc_bitstream_getbit_macro'
+  216 |           (--(bitstream)->cnt_ >= 0) ? \
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:203:12: note: '?' condition is true
+src/libjasper/jpc/jpc_bs.h:151:2: note: expanded from macro 'jpc_bitstream_getbit'
+  151 |         jpc_bitstream_getbit_macro(bitstream)
+      |         ^
+src/libjasper/jpc/jpc_bs.h:216:4: note: expanded from macro 'jpc_bitstream_getbit_macro'
+  216 |           (--(bitstream)->cnt_ >= 0) ? \
+      |           ^
+src/libjasper/jpc/jpc_bs.c:203:12: note: The result of right shift is undefined because the right operand is >= 2147483647, not smaller than 64, the capacity of 'uint_fast16_t'
+  203 |                 if ((u = jpc_bitstream_getbit(bitstream)) < 0) {
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.h:151:2: note: expanded from macro 'jpc_bitstream_getbit'
+  151 |         jpc_bitstream_getbit_macro(bitstream)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.h:217:30: note: expanded from macro 'jpc_bitstream_getbit_macro'
+  217 |           ((int)(((bitstream)->buf_ >> (bitstream)->cnt_) & 1)) : \
+      |                   ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_bs.c:416:3: warning: Value stored to 'n' is never read [deadcode.DeadStores]
+  416 |                 n = 0;
+      |                 ^   ~
+src/libjasper/jpc/jpc_bs.c:416:3: note: Value stored to 'n' is never read
+  416 |                 n = 0;
+      |                 ^   ~
+src/libjasper/jpc/jpc_bs.c:417:3: warning: Value stored to 'v' is never read [deadcode.DeadStores]
+  417 |                 v = 0;
+      |                 ^   ~
+src/libjasper/jpc/jpc_bs.c:417:3: note: Value stored to 'v' is never read
+  417 |                 v = 0;
+      |                 ^   ~
+3 warnings generated.
+src/libjasper/jpc/jpc_dec.c:416:2: warning: Value stored to 'crg' is never read [deadcode.DeadStores]
+  416 |         crg = &ms->parms.crg;
+      |         ^     ~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:416:2: note: Value stored to 'crg' is never read
+  416 |         crg = &ms->parms.crg;
+      |         ^     ~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:750:5: warning: Value stored to 'brcbgyend' is never read [deadcode.DeadStores]
+  750 |                                 brcbgyend = brprcyend;
+      |                                 ^           ~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:750:5: note: Value stored to 'brcbgyend' is never read
+  750 |                                 brcbgyend = brprcyend;
+      |                                 ^           ~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:757:5: warning: Value stored to 'brcbgyend' is never read [deadcode.DeadStores]
+  757 |                                 brcbgyend = JPC_CEILDIVPOW2(brprcyend, 1);
+      |                                 ^           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:757:5: note: Value stored to 'brcbgyend' is never read
+  757 |                                 brcbgyend = JPC_CEILDIVPOW2(brprcyend, 1);
+      |                                 ^           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:1064:3: warning: Value stored to 'ccp' is never read [deadcode.DeadStores]
+ 1064 |                 ccp = &tile->cp->ccps[compno];
+      |                 ^     ~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:1064:3: note: Value stored to 'ccp' is never read
+ 1064 |                 ccp = &tile->cp->ccps[compno];
+      |                 ^     ~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:1436:7: warning: Access to field 'pptstab' results in a dereference of a null pointer (loaded from variable 'tile') [core.NullDereference]
+ 1436 |         if (!tile->pptstab) {
+      |              ^
+src/libjasper/jpc/jpc_dec.c:243:2: note: Taking false branch
+  243 |         if (jpc_dec_parseopts(optstr, &opts)) {
+      |         ^
+src/libjasper/jpc/jpc_dec.c:249:14: note: Calling 'jpc_dec_create'
+  249 |         if (!(dec = jpc_dec_create(&opts, in))) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:1847:8: note: Assuming 'dec' is non-null
+ 1847 |         if (!(dec = jas_malloc(sizeof(jpc_dec_t)))) {
+      |               ^~~
+src/libjasper/jpc/jpc_dec.c:1847:2: note: Taking false branch
+ 1847 |         if (!(dec = jas_malloc(sizeof(jpc_dec_t)))) {
+      |         ^
+src/libjasper/jpc/jpc_dec.c:1864:2: note: Null pointer value stored to field 'curtile'
+ 1864 |         dec->curtile = 0;
+      |         ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:249:14: note: Returning from 'jpc_dec_create'
+  249 |         if (!(dec = jpc_dec_create(&opts, in))) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:249:8: note: Assuming 'dec' is non-null
+  249 |         if (!(dec = jpc_dec_create(&opts, in))) {
+      |               ^~~
+src/libjasper/jpc/jpc_dec.c:249:2: note: Taking false branch
+  249 |         if (!(dec = jpc_dec_create(&opts, in))) {
+      |         ^
+src/libjasper/jpc/jpc_dec.c:254:6: note: Calling 'jpc_dec_decode'
+  254 |         if (jpc_dec_decode(dec)) {
+      |             ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:361:8: note: Assuming 'cstate' is non-null
+  361 |         if (!(cstate = jpc_cstate_create())) {
+      |               ^~~~~~
+src/libjasper/jpc/jpc_dec.c:361:2: note: Taking false branch
+  361 |         if (!(cstate = jpc_cstate_create())) {
+      |         ^
+src/libjasper/jpc/jpc_dec.c:369:2: note: Loop condition is true.  Entering loop body
+  369 |         for (;;) {
+      |         ^
+src/libjasper/jpc/jpc_dec.c:372:9: note: Assuming 'ms' is non-null
+  372 |                 if (!(ms = jpc_getms(dec->in, cstate))) {
+      |                       ^~
+src/libjasper/jpc/jpc_dec.c:372:3: note: Taking false branch
+  372 |                 if (!(ms = jpc_getms(dec->in, cstate))) {
+      |                 ^
+src/libjasper/jpc/jpc_dec.c:378:10: note: 'mstabent' is non-null
+  378 |                 assert(mstabent);
+      |                        ^~~~~~~~
+src/libjasper/jpc/jpc_dec.c:378:3: note: Taking true branch
+  378 |                 assert(mstabent);
+      |                 ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/jpc/jpc_dec.c:382:7: note: Assuming the condition is false
+  382 |                 if (!(dec->state & mstabent->validstates)) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:382:3: note: Taking false branch
+  382 |                 if (!(dec->state & mstabent->validstates)) {
+      |                 ^
+src/libjasper/jpc/jpc_dec.c:389:7: note: Assuming field 'action' is non-null
+  389 |                 if (mstabent->action) {
+      |                     ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:389:3: note: Taking true branch
+  389 |                 if (mstabent->action) {
+      |                 ^
+src/libjasper/jpc/jpc_dec.c:390:22: note: Assuming field 'action' is not equal to jpc_dec_process_coc
+  390 |                         ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:390:22: note: '?' condition is false
+src/libjasper/jpc/jpc_dec.c:390:97: note: Assuming field 'action' is not equal to jpc_dec_process_cod
+  390 |                         ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+      |                                                                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:390:97: note: '?' condition is false
+src/libjasper/jpc/jpc_dec.c:390:172: note: Assuming field 'action' is not equal to jpc_dec_process_com
+  390 |                         ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+      |                                                                                                                                                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:390:172: note: '?' condition is false
+src/libjasper/jpc/jpc_dec.c:390:247: note: Assuming field 'action' is not equal to jpc_dec_process_crg
+  390 |                         ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+      |                                                                                                                                                                                                                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:390:247: note: '?' condition is false
+src/libjasper/jpc/jpc_dec.c:390:322: note: Assuming field 'action' is not equal to jpc_dec_process_eoc
+  390 |                         ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+      |                                                                                                                                                                                                                                                                                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:390:322: note: '?' condition is false
+src/libjasper/jpc/jpc_dec.c:390:397: note: Assuming field 'action' is not equal to jpc_dec_process_poc
+  390 |                         ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:390:397: note: '?' condition is false
+src/libjasper/jpc/jpc_dec.c:390:472: note: Assuming field 'action' is not equal to jpc_dec_process_ppm
+  390 |                         ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:390:472: note: '?' condition is false
+src/libjasper/jpc/jpc_dec.c:390:547: note: Assuming field 'action' is equal to jpc_dec_process_ppt
+  390 |                         ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:390:547: note: '?' condition is true
+src/libjasper/jpc/jpc_dec.c:390:591: note: Calling 'jpc_dec_process_ppt'
+  390 |                         ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:1435:2: note: Null pointer value stored to 'tile'
+ 1435 |         tile = dec->curtile;
+      |         ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_dec.c:1436:7: note: Access to field 'pptstab' results in a dereference of a null pointer (loaded from variable 'tile')
+ 1436 |         if (!tile->pptstab) {
+      |              ^~~~
+5 warnings generated.
+src/libjasper/jpc/jpc_enc.c:444:11: warning: Although the value stored to 'ret' is used in the enclosing expression, the value is never actually read from 'ret' [deadcode.DeadStores]
+  444 |         while (!(ret = jas_tvparser_next(tvp))) {
+      |                  ^     ~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:444:11: note: Although the value stored to 'ret' is used in the enclosing expression, the value is never actually read from 'ret'
+  444 |         while (!(ret = jas_tvparser_next(tvp))) {
+      |                  ^     ~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:873:2: warning: Value stored to 'e' is never read [deadcode.DeadStores]
+  873 |         e = n - JPC_FIX_FRACBITS;
+      |         ^   ~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:873:2: note: Value stored to 'e' is never read
+  873 |         e = n - JPC_FIX_FRACBITS;
+      |         ^   ~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:995:3: warning: Value stored to 'mctsynweight' is never read [deadcode.DeadStores]
+  995 |                 mctsynweight = jpc_mct_getsynweight(tcp->mctid, cmptno);
+      |                 ^              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:995:3: note: Value stored to 'mctsynweight' is never read
+  995 |                 mctsynweight = jpc_mct_getsynweight(tcp->mctid, cmptno);
+      |                 ^              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:1137:2: warning: Value stored to 'numbytes' is never read [deadcode.DeadStores]
+ 1137 |         numbytes = 0;
+      |         ^          ~
+src/libjasper/jpc/jpc_enc.c:1137:2: note: Value stored to 'numbytes' is never read
+ 1137 |         numbytes = 0;
+      |         ^          ~
+src/libjasper/jpc/jpc_enc.c:1140:3: warning: Value stored to 'tilex' is never read [deadcode.DeadStores]
+ 1140 |                 tilex = tileno % cp->numhtiles;
+      |                 ^       ~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:1140:3: note: Value stored to 'tilex' is never read
+ 1140 |                 tilex = tileno % cp->numhtiles;
+      |                 ^       ~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:1141:3: warning: Value stored to 'tiley' is never read [deadcode.DeadStores]
+ 1141 |                 tiley = tileno / cp->numhtiles;
+      |                 ^       ~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:1141:3: note: Value stored to 'tiley' is never read
+ 1141 |                 tiley = tileno / cp->numhtiles;
+      |                 ^       ~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:1153:3: warning: Value stored to 'endcomps' is never read [deadcode.DeadStores]
+ 1153 |                 endcomps = &tile->tcmpts[tile->numtcmpts];
+      |                 ^          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:1153:3: note: Value stored to 'endcomps' is never read
+ 1153 |                 endcomps = &tile->tcmpts[tile->numtcmpts];
+      |                 ^          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_enc.c:1214:6: warning: Value stored to 'actualnumbps' is never read [deadcode.DeadStores]
+ 1214 |                                         actualnumbps = 0;
+      |                                         ^              ~
+src/libjasper/jpc/jpc_enc.c:1214:6: note: Value stored to 'actualnumbps' is never read
+ 1214 |                                         actualnumbps = 0;
+      |                                         ^              ~
+8 warnings generated.
+src/libjasper/jpc/jpc_mqenc.c:257:28: warning: Access to field 'ind' results in a dereference of a null pointer (loaded from variable 'ctxs') [core.NullDereference]
+  257 |                 *ctx = &jpc_mqstates[2 * ctxs->ind + ctxs->mps];
+      |                                          ^
+src/libjasper/jpc/jpc_mqenc.c:193:8: note: Assuming 'mqenc' is non-null
+  193 |         if (!(mqenc = jas_malloc(sizeof(jpc_mqenc_t)))) {
+      |               ^~~~~
+src/libjasper/jpc/jpc_mqenc.c:193:2: note: Taking false branch
+  193 |         if (!(mqenc = jas_malloc(sizeof(jpc_mqenc_t)))) {
+      |         ^
+src/libjasper/jpc/jpc_mqenc.c:200:8: note: Assuming field 'ctxs' is non-null
+  200 |         if (!(mqenc->ctxs = jas_alloc2(mqenc->maxctxs, sizeof(jpc_mqstate_t *)))) {
+      |               ^~~~~~~~~~~
+src/libjasper/jpc/jpc_mqenc.c:200:2: note: Taking false branch
+  200 |         if (!(mqenc->ctxs = jas_alloc2(mqenc->maxctxs, sizeof(jpc_mqstate_t *)))) {
+      |         ^
+src/libjasper/jpc/jpc_mqenc.c:210:30: note: Passing null pointer value via 3rd parameter 'ctxs'
+  210 |         jpc_mqenc_setctxs(mqenc, 0, 0);
+      |                                     ^
+src/libjasper/jpc/jpc_mqenc.c:210:2: note: Calling 'jpc_mqenc_setctxs'
+  210 |         jpc_mqenc_setctxs(mqenc, 0, 0);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_mqenc.c:255:6: note: Assuming 'numctxs' is > field 'maxctxs'
+  255 |         n = JAS_MIN(mqenc->maxctxs, numctxs);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_math.h:97:4: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |           ^~~~~~~~~
+src/libjasper/jpc/jpc_mqenc.c:255:6: note: '?' condition is true
+src/libjasper/include/jasper/jas_math.h:97:3: note: expanded from macro 'JAS_MIN'
+   97 |         (((x) < (y)) ? (x) : (y))
+      |          ^
+src/libjasper/jpc/jpc_mqenc.c:256:9: note: Assuming the condition is true
+  256 |         while (--n >= 0) {
+      |                ^~~~~~~~
+src/libjasper/jpc/jpc_mqenc.c:256:2: note: Loop condition is true.  Entering loop body
+  256 |         while (--n >= 0) {
+      |         ^
+src/libjasper/jpc/jpc_mqenc.c:257:28: note: Access to field 'ind' results in a dereference of a null pointer (loaded from variable 'ctxs')
+  257 |                 *ctx = &jpc_mqstates[2 * ctxs->ind + ctxs->mps];
+      |                                          ^~~~
+1 warning generated.
+src/libjasper/jpc/jpc_t1cod.c:129:3: warning: Value stored to 'passtype' is never read [deadcode.DeadStores]
+  129 |                 passtype = -1;
+      |                 ^          ~~
+src/libjasper/jpc/jpc_t1cod.c:129:3: note: Value stored to 'passtype' is never read
+  129 |                 passtype = -1;
+      |                 ^          ~~
+src/libjasper/jpc/jpc_t1cod.c:139:2: warning: Value stored to 'numlvls' is never read [deadcode.DeadStores]
+  139 |         numlvls = 0;
+      |         ^         ~
+src/libjasper/jpc/jpc_t1cod.c:139:2: note: Value stored to 'numlvls' is never read
+  139 |         numlvls = 0;
+      |         ^         ~
+src/libjasper/jpc/jpc_t1cod.c:205:5: warning: Value stored to 'ret' is never read [deadcode.DeadStores]
+  205 |                                 ret = -1;
+      |                                 ^     ~~
+src/libjasper/jpc/jpc_t1cod.c:205:5: note: Value stored to 'ret' is never read
+  205 |                                 ret = -1;
+      |                                 ^     ~~
+3 warnings generated.
+src/libjasper/jpc/jpc_t1dec.c:594:2: warning: Value stored to 'vcausalflag' is never read [deadcode.DeadStores]
+  594 |         vcausalflag = 0;
+      |         ^             ~
+src/libjasper/jpc/jpc_t1dec.c:594:2: note: Value stored to 'vcausalflag' is never read
+  594 |         vcausalflag = 0;
+      |         ^             ~
+src/libjasper/jpc/jpc_t1dec.c:692:2: warning: Value stored to 'vcausalflag' is never read [deadcode.DeadStores]
+  692 |         vcausalflag = 0;
+      |         ^             ~
+src/libjasper/jpc/jpc_t1dec.c:692:2: note: Value stored to 'vcausalflag' is never read
+  692 |         vcausalflag = 0;
+      |         ^             ~
+2 warnings generated.
+src/libjasper/jpc/jpc_t1enc.c:212:2: warning: Value stored to 'rlvl' is never read [deadcode.DeadStores]
+  212 |         rlvl = band->rlvl;
+      |         ^      ~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:212:2: note: Value stored to 'rlvl' is never read
+  212 |         rlvl = band->rlvl;
+      |         ^      ~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:250:7: warning: Access to field 'type' results in a dereference of a null pointer (loaded from variable 'pass') [core.NullDereference]
+  250 |                 if (pass->type == JPC_SEG_MQ) {
+      |                     ^~~~
+src/libjasper/jpc/jpc_t1enc.c:215:9: note: Assuming field 'stream' is non-null
+  215 |         assert(cblk->stream);
+      |                ^~~~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/jpc/jpc_t1enc.c:215:2: note: Taking true branch
+  215 |         assert(cblk->stream);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/jpc/jpc_t1enc.c:217:9: note: Assuming field 'mqenc' is non-null
+  217 |         assert(cblk->mqenc);
+      |                ^~~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/jpc/jpc_t1enc.c:217:2: note: Taking true branch
+  217 |         assert(cblk->mqenc);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/jpc/jpc_t1enc.c:220:21: note: Assuming field 'numbps' is > 0
+  220 |         cblk->numpasses = (cblk->numbps > 0) ? (3 * cblk->numbps - 2) : 0;
+      |                            ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:220:20: note: '?' condition is true
+  220 |         cblk->numpasses = (cblk->numbps > 0) ? (3 * cblk->numbps - 2) : 0;
+      |                           ^
+src/libjasper/jpc/jpc_t1enc.c:221:6: note: Assuming field 'numpasses' is <= 0
+  221 |         if (cblk->numpasses > 0) {
+      |             ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:221:2: note: Taking false branch
+  221 |         if (cblk->numpasses > 0) {
+      |         ^
+src/libjasper/jpc/jpc_t1enc.c:225:3: note: Null pointer value stored to field 'passes'
+  225 |                 cblk->passes = 0;
+      |                 ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:227:21: note: Field 'passes' is null
+  227 |         endpasses = (cblk->passes) ? &cblk->passes[cblk->numpasses] : 0;
+      |                            ^
+src/libjasper/jpc/jpc_t1enc.c:227:14: note: '?' condition is false
+  227 |         endpasses = (cblk->passes) ? &cblk->passes[cblk->numpasses] : 0;
+      |                     ^
+src/libjasper/jpc/jpc_t1enc.c:228:2: note: Loop condition is false. Execution continues on line 240
+  228 |         for (pass = cblk->passes; pass != endpasses; ++pass) {
+      |         ^
+src/libjasper/jpc/jpc_t1enc.c:242:9: note: Assuming field 'flags' is non-null
+  242 |         assert(cblk->flags);
+      |                ^~~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/jpc/jpc_t1enc.c:242:2: note: Taking true branch
+  242 |         assert(cblk->flags);
+      |         ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/jpc/jpc_t1enc.c:246:2: note: Null pointer value stored to 'pass'
+  246 |         pass = cblk->passes;
+      |         ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:248:9: note: Assuming the condition is true
+  248 |         while (--n >= 0) {
+      |                ^~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:248:2: note: Loop condition is true.  Entering loop body
+  248 |         while (--n >= 0) {
+      |         ^
+src/libjasper/jpc/jpc_t1enc.c:250:7: note: Access to field 'type' results in a dereference of a null pointer (loaded from variable 'pass')
+  250 |                 if (pass->type == JPC_SEG_MQ) {
+      |                     ^~~~
+src/libjasper/jpc/jpc_t1enc.c:280:4: warning: Value stored to 'ret' is never read [deadcode.DeadStores]
+  280 |                         ret = (pass->type == JPC_SEG_MQ) ? jpc_encsigpass(cblk->mqenc,
+      |                         ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  281 |                           bitpos, band->orient, vcausal, cblk->flags,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  282 |                           cblk->data, termmode, &pass->nmsedec) :
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  283 |                           jpc_encrawsigpass(bout, bitpos, vcausal, cblk->flags,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  284 |                           cblk->data, termmode, &pass->nmsedec);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:280:4: note: Value stored to 'ret' is never read
+  280 |                         ret = (pass->type == JPC_SEG_MQ) ? jpc_encsigpass(cblk->mqenc,
+      |                         ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  281 |                           bitpos, band->orient, vcausal, cblk->flags,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  282 |                           cblk->data, termmode, &pass->nmsedec) :
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  283 |                           jpc_encrawsigpass(bout, bitpos, vcausal, cblk->flags,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  284 |                           cblk->data, termmode, &pass->nmsedec);
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:287:4: warning: Value stored to 'ret' is never read [deadcode.DeadStores]
+  287 |                         ret = (pass->type == JPC_SEG_MQ) ? jpc_encrefpass(cblk->mqenc,
+      |                         ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  288 |                           bitpos, vcausal, cblk->flags, cblk->data, termmode,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  289 |                           &pass->nmsedec) : jpc_encrawrefpass(bout, bitpos,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  290 |                           vcausal, cblk->flags, cblk->data, termmode,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  291 |                           &pass->nmsedec);
+      |                           ~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:287:4: note: Value stored to 'ret' is never read
+  287 |                         ret = (pass->type == JPC_SEG_MQ) ? jpc_encrefpass(cblk->mqenc,
+      |                         ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  288 |                           bitpos, vcausal, cblk->flags, cblk->data, termmode,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  289 |                           &pass->nmsedec) : jpc_encrawrefpass(bout, bitpos,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  290 |                           vcausal, cblk->flags, cblk->data, termmode,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  291 |                           &pass->nmsedec);
+      |                           ~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:295:4: warning: Value stored to 'ret' is never read [deadcode.DeadStores]
+  295 |                         ret = jpc_encclnpass(cblk->mqenc, bitpos, band->orient,
+      |                         ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  296 |                           vcausal, segsym, cblk->flags, cblk->data, termmode,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  297 |                           &pass->nmsedec);
+      |                           ~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:295:4: note: Value stored to 'ret' is never read
+  295 |                         ret = jpc_encclnpass(cblk->mqenc, bitpos, band->orient,
+      |                         ^     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  296 |                           vcausal, segsym, cblk->flags, cblk->data, termmode,
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  297 |                           &pass->nmsedec);
+      |                           ~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:600:4: warning: Value stored to 'fp' is never read [deadcode.DeadStores]
+  600 |                         fp += frowstep;
+      |                         ^     ~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:600:4: note: Value stored to 'fp' is never read
+  600 |                         fp += frowstep;
+      |                         ^     ~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:601:4: warning: Value stored to 'dp' is never read [deadcode.DeadStores]
+  601 |                         dp += drowstep;
+      |                         ^     ~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:601:4: note: Value stored to 'dp' is never read
+  601 |                         dp += drowstep;
+      |                         ^     ~~~~~~~~
+src/libjasper/jpc/jpc_t1enc.c:914:5: warning: Value stored to 'runlen' is never read [deadcode.DeadStores]
+  914 |                                 runlen = 0;
+      |                                 ^        ~
+src/libjasper/jpc/jpc_t1enc.c:914:5: note: Value stored to 'runlen' is never read
+  914 |                                 runlen = 0;
+      |                                 ^        ~
+8 warnings generated.
+src/libjasper/jpc/jpc_t2cod.c:266:24: warning: Division by zero [core.DivideZero]
+  266 |                   pi->ystep - (pi->y % pi->ystep)) {
+      |                                      ^
+src/libjasper/jpc/jpc_t2cod.c:90:2: note: Loop condition is true.  Entering loop body
+   90 |         for (;;) {
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:94:7: note: Assuming field 'pchg' is non-null
+   94 |                 if (!pi->pchg) {
+      |                     ^~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:94:3: note: Taking false branch
+   94 |                 if (!pi->pchg) {
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:111:3: note: Control jumps to 'case 2:'  at line 118
+  111 |                 switch (pchg->prgord) {
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:119:10: note: Calling 'jpc_pi_nextrpcl'
+  119 |                         ret = jpc_pi_nextrpcl(pi);
+      |                               ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:243:6: note: Assuming field 'prgvolfirst' is true
+  243 |         if (!pi->prgvolfirst) {
+      |             ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:243:2: note: Taking false branch
+  243 |         if (!pi->prgvolfirst) {
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:247:3: note: The value 0 is assigned to field 'ystep'
+  247 |                 pi->ystep = 0;
+      |                 ^~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:248:42: note: Assuming 'compno' is >= field 'numcomps'
+  248 |                 for (compno = 0, picomp = pi->picomps; compno < pi->numcomps;
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:248:3: note: Loop condition is false. Execution continues on line 260
+  248 |                 for (compno = 0, picomp = pi->picomps; compno < pi->numcomps;
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:263:39: note: Assuming field 'rlvlno' is < field 'rlvlnoend'
+  263 |         for (pi->rlvlno = pchg->rlvlnostart; pi->rlvlno < pchg->rlvlnoend &&
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:263:39: note: Left side of '&&' is true
+src/libjasper/jpc/jpc_t2cod.c:264:4: note: Assuming field 'rlvlno' is < field 'maxrlvls'
+  264 |           pi->rlvlno < pi->maxrlvls; ++pi->rlvlno) {
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:263:2: note: Loop condition is true.  Entering loop body
+  263 |         for (pi->rlvlno = pchg->rlvlnostart; pi->rlvlno < pchg->rlvlnoend &&
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:265:28: note: Assuming field 'y' is < field 'yend'
+  265 |                 for (pi->y = pi->ystart; pi->y < pi->yend; pi->y +=
+      |                                          ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:265:3: note: Loop condition is true.  Entering loop body
+  265 |                 for (pi->y = pi->ystart; pi->y < pi->yend; pi->y +=
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:267:29: note: Assuming field 'x' is >= field 'xend'
+  267 |                         for (pi->x = pi->xstart; pi->x < pi->xend; pi->x +=
+      |                                                  ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:267:4: note: Loop condition is false. Execution continues on line 265
+  267 |                         for (pi->x = pi->xstart; pi->x < pi->xend; pi->x +=
+      |                         ^
+src/libjasper/jpc/jpc_t2cod.c:266:24: note: Division by zero
+  266 |                   pi->ystep - (pi->y % pi->ystep)) {
+      |                                ~~~~~~^~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:268:25: warning: Division by zero [core.DivideZero]
+  268 |                           pi->xstep - (pi->x % pi->xstep)) {
+      |                                              ^
+src/libjasper/jpc/jpc_t2cod.c:90:2: note: Loop condition is true.  Entering loop body
+   90 |         for (;;) {
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:94:7: note: Assuming field 'pchg' is non-null
+   94 |                 if (!pi->pchg) {
+      |                     ^~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:94:3: note: Taking false branch
+   94 |                 if (!pi->pchg) {
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:111:3: note: Control jumps to 'case 2:'  at line 118
+  111 |                 switch (pchg->prgord) {
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:119:10: note: Calling 'jpc_pi_nextrpcl'
+  119 |                         ret = jpc_pi_nextrpcl(pi);
+      |                               ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:243:6: note: Assuming field 'prgvolfirst' is true
+  243 |         if (!pi->prgvolfirst) {
+      |             ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:243:2: note: Taking false branch
+  243 |         if (!pi->prgvolfirst) {
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:246:3: note: The value 0 is assigned to field 'xstep'
+  246 |                 pi->xstep = 0;
+      |                 ^~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:248:42: note: Assuming 'compno' is >= field 'numcomps'
+  248 |                 for (compno = 0, picomp = pi->picomps; compno < pi->numcomps;
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:248:3: note: Loop condition is false. Execution continues on line 260
+  248 |                 for (compno = 0, picomp = pi->picomps; compno < pi->numcomps;
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:263:39: note: Assuming field 'rlvlno' is < field 'rlvlnoend'
+  263 |         for (pi->rlvlno = pchg->rlvlnostart; pi->rlvlno < pchg->rlvlnoend &&
+      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:263:39: note: Left side of '&&' is true
+src/libjasper/jpc/jpc_t2cod.c:264:4: note: Assuming field 'rlvlno' is < field 'maxrlvls'
+  264 |           pi->rlvlno < pi->maxrlvls; ++pi->rlvlno) {
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:263:2: note: Loop condition is true.  Entering loop body
+  263 |         for (pi->rlvlno = pchg->rlvlnostart; pi->rlvlno < pchg->rlvlnoend &&
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:265:28: note: Assuming field 'y' is < field 'yend'
+  265 |                 for (pi->y = pi->ystart; pi->y < pi->yend; pi->y +=
+      |                                          ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:265:3: note: Loop condition is true.  Entering loop body
+  265 |                 for (pi->y = pi->ystart; pi->y < pi->yend; pi->y +=
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:267:29: note: Assuming field 'x' is < field 'xend'
+  267 |                         for (pi->x = pi->xstart; pi->x < pi->xend; pi->x +=
+      |                                                  ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:267:4: note: Loop condition is true.  Entering loop body
+  267 |                         for (pi->x = pi->xstart; pi->x < pi->xend; pi->x +=
+      |                         ^
+src/libjasper/jpc/jpc_t2cod.c:271:7: note: Assuming field 'compno' is >= field 'compnoend'
+  271 |                                   pi->compno < JAS_CAST(int, pchg->compnoend) && pi->compno <
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:271:51: note: Left side of '&&' is false
+  271 |                                   pi->compno < JAS_CAST(int, pchg->compnoend) && pi->compno <
+      |                                                                               ^
+src/libjasper/jpc/jpc_t2cod.c:268:25: note: Division by zero
+  268 |                           pi->xstep - (pi->x % pi->xstep)) {
+      |                                        ~~~~~~^~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:360:11: warning: Division by zero [core.DivideZero]
+  360 |           (pi->y % pi->ystep)) {
+      |                  ^
+src/libjasper/jpc/jpc_t2cod.c:90:2: note: Loop condition is true.  Entering loop body
+   90 |         for (;;) {
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:94:7: note: Assuming field 'pchg' is non-null
+   94 |                 if (!pi->pchg) {
+      |                     ^~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:94:3: note: Taking false branch
+   94 |                 if (!pi->pchg) {
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:111:3: note: Control jumps to 'case 3:'  at line 121
+  111 |                 switch (pchg->prgord) {
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:122:10: note: Calling 'jpc_pi_nextpcrl'
+  122 |                         ret = jpc_pi_nextpcrl(pi);
+      |                               ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:335:6: note: Assuming field 'prgvolfirst' is true
+  335 |         if (!pi->prgvolfirst) {
+      |             ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:335:2: note: Taking false branch
+  335 |         if (!pi->prgvolfirst) {
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:339:3: note: The value 0 is assigned to field 'ystep'
+  339 |                 pi->ystep = 0;
+      |                 ^~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:340:42: note: Assuming 'compno' is >= field 'numcomps'
+  340 |                 for (compno = 0, picomp = pi->picomps; compno < pi->numcomps;
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:340:3: note: Loop condition is false. Execution continues on line 356
+  340 |                 for (compno = 0, picomp = pi->picomps; compno < pi->numcomps;
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:359:27: note: Assuming field 'y' is < field 'yend'
+  359 |         for (pi->y = pi->ystart; pi->y < pi->yend; pi->y += pi->ystep -
+      |                                  ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:359:2: note: Loop condition is true.  Entering loop body
+  359 |         for (pi->y = pi->ystart; pi->y < pi->yend; pi->y += pi->ystep -
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:361:28: note: Assuming field 'x' is >= field 'xend'
+  361 |                 for (pi->x = pi->xstart; pi->x < pi->xend; pi->x += pi->xstep -
+      |                                          ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:361:3: note: Loop condition is false. Execution continues on line 359
+  361 |                 for (pi->x = pi->xstart; pi->x < pi->xend; pi->x += pi->xstep -
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:360:11: note: Division by zero
+  360 |           (pi->y % pi->ystep)) {
+      |            ~~~~~~^~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:362:12: warning: Division by zero [core.DivideZero]
+  362 |                   (pi->x % pi->xstep)) {
+      |                          ^
+src/libjasper/jpc/jpc_t2cod.c:90:2: note: Loop condition is true.  Entering loop body
+   90 |         for (;;) {
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:94:7: note: Assuming field 'pchg' is non-null
+   94 |                 if (!pi->pchg) {
+      |                     ^~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:94:3: note: Taking false branch
+   94 |                 if (!pi->pchg) {
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:111:3: note: Control jumps to 'case 3:'  at line 121
+  111 |                 switch (pchg->prgord) {
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:122:10: note: Calling 'jpc_pi_nextpcrl'
+  122 |                         ret = jpc_pi_nextpcrl(pi);
+      |                               ^~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:335:6: note: Assuming field 'prgvolfirst' is true
+  335 |         if (!pi->prgvolfirst) {
+      |             ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:335:2: note: Taking false branch
+  335 |         if (!pi->prgvolfirst) {
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:338:3: note: The value 0 is assigned to field 'xstep'
+  338 |                 pi->xstep = 0;
+      |                 ^~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:340:42: note: Assuming 'compno' is >= field 'numcomps'
+  340 |                 for (compno = 0, picomp = pi->picomps; compno < pi->numcomps;
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:340:3: note: Loop condition is false. Execution continues on line 356
+  340 |                 for (compno = 0, picomp = pi->picomps; compno < pi->numcomps;
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:359:27: note: Assuming field 'y' is < field 'yend'
+  359 |         for (pi->y = pi->ystart; pi->y < pi->yend; pi->y += pi->ystep -
+      |                                  ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:359:2: note: Loop condition is true.  Entering loop body
+  359 |         for (pi->y = pi->ystart; pi->y < pi->yend; pi->y += pi->ystep -
+      |         ^
+src/libjasper/jpc/jpc_t2cod.c:361:28: note: Assuming field 'x' is < field 'xend'
+  361 |                 for (pi->x = pi->xstart; pi->x < pi->xend; pi->x += pi->xstep -
+      |                                          ^~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:361:3: note: Loop condition is true.  Entering loop body
+  361 |                 for (pi->x = pi->xstart; pi->x < pi->xend; pi->x += pi->xstep -
+      |                 ^
+src/libjasper/jpc/jpc_t2cod.c:364:32: note: Assuming field 'compno' is >= field 'numcomps'
+  364 |                           &pi->picomps[pi->compno]; pi->compno < pi->numcomps
+      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_t2cod.c:365:6: note: Left side of '&&' is false
+  365 |                           && pi->compno < JAS_CAST(int, pchg->compnoend); ++pi->compno,
+      |                           ^
+src/libjasper/jpc/jpc_t2cod.c:362:12: note: Division by zero
+  362 |                   (pi->x % pi->xstep)) {
+      |                    ~~~~~~^~~~~~~~~~~
+4 warnings generated.
+src/libjasper/jpc/jpc_util.c:102:7: warning: Although the value stored to 'cp' is used in the enclosing expression, the value is never actually read from 'cp' [deadcode.DeadStores]
+  102 |         if ((cp = strtok(buf, delim))) {
+      |              ^    ~~~~~~~~~~~~~~~~~~
+src/libjasper/jpc/jpc_util.c:102:7: note: Although the value stored to 'cp' is used in the enclosing expression, the value is never actually read from 'cp'
+  102 |         if ((cp = strtok(buf, delim))) {
+      |              ^    ~~~~~~~~~~~~~~~~~~
+1 warning generated.
+In file included from src/libjasper/jpg/jpg_dec.c:75:
+src/libjasper/jpg/jpg_jpeglib.h:74:10: fatal error: 'jpeglib.h' file not found
+   74 | #include <jpeglib.h>
+      |          ^~~~~~~~~~~
+1 error generated.
+In file included from src/libjasper/jpg/jpg_enc.c:75:
+src/libjasper/jpg/jpg_jpeglib.h:74:10: fatal error: 'jpeglib.h' file not found
+   74 | #include <jpeglib.h>
+      |          ^~~~~~~~~~~
+1 error generated.
+src/libjasper/mif/mif_cod.c:542:11: warning: Although the value stored to 'id' is used in the enclosing expression, the value is never actually read from 'id' [deadcode.DeadStores]
+  542 |         while (!(id = jas_tvparser_next(tvp))) {
+      |                  ^    ~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/mif/mif_cod.c:542:11: note: Although the value stored to 'id' is used in the enclosing expression, the value is never actually read from 'id'
+  542 |         while (!(id = jas_tvparser_next(tvp))) {
+      |                  ^    ~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+src/libjasper/pnm/pnm_enc.c:391:4: warning: Value stored to 'linelen' is never read [deadcode.DeadStores]
+  391 |                         linelen = 0;
+      |                         ^         ~
+src/libjasper/pnm/pnm_enc.c:391:4: note: Value stored to 'linelen' is never read
+  391 |                         linelen = 0;
+      |                         ^         ~
+1 warning generated.
+src/libjasper/ras/ras_dec.c:291:5: warning: Access to field 'numrows_' results in a dereference of an undefined pointer value [core.NullDereference]
+  291 |                                 jas_matrix_setv(data[0], x, (v));
+      |                                 ^
+src/libjasper/include/jasper/jas_seq.h:172:4: note: expanded from macro 'jas_matrix_setv'
+  172 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i] = (v)) : \
+      |           ^
+src/libjasper/ras/ras_dec.c:111:6: note: Assuming 'optstr' is null
+  111 |         if (optstr) {
+      |             ^~~~~~
+src/libjasper/ras/ras_dec.c:111:2: note: Taking false branch
+  111 |         if (optstr) {
+      |         ^
+src/libjasper/ras/ras_dec.c:116:2: note: Taking false branch
+  116 |         if (ras_gethdr(in, &hdr)) {
+      |         ^
+src/libjasper/ras/ras_dec.c:121:10: note: Field 'magic' is equal to RAS_MAGIC
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |                 ^
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:121:32: note: Assuming field 'width' is > 0
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |                                       ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:121:50: note: Assuming field 'height' is > 0
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |                                                         ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:122:4: note: Assuming field 'depth' is > 0
+  122 |           hdr.depth <= 0 || hdr.depth > 32) {
+      |           ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:122:22: note: Assuming field 'depth' is <= 32
+  122 |           hdr.depth <= 0 || hdr.depth > 32) {
+      |                             ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:2: note: Taking false branch
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |         ^
+src/libjasper/ras/ras_dec.c:128:6: note: Assuming field 'type' is not equal to RAS_TYPE_OLD
+  128 |         if (hdr.type == RAS_TYPE_OLD) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:128:2: note: Taking false branch
+  128 |         if (hdr.type == RAS_TYPE_OLD) {
+      |         ^
+src/libjasper/ras/ras_dec.c:134:6: note: Assuming field 'depth' is not equal to 24
+  134 |         if (RAS_ISRGB(&hdr)) {
+      |             ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:134:6: note: Left side of '||' is false
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^
+src/libjasper/ras/ras_dec.c:134:6: note: Assuming field 'depth' is not equal to 32
+  134 |         if (RAS_ISRGB(&hdr)) {
+      |             ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_cod.h:159:25: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                                ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:134:2: note: Taking false branch
+  134 |         if (RAS_ISRGB(&hdr)) {
+      |         ^
+src/libjasper/ras/ras_dec.c:141:2: note: Loop condition is true.  Entering loop body
+  141 |         for (i = 0, cmptparm = cmptparms; i < numcmpts; ++i, ++cmptparm) {
+      |         ^
+src/libjasper/ras/ras_dec.c:148:20: note: Field 'depth' is not equal to 24
+  148 |                 cmptparm->prec = RAS_ISRGB(&hdr) ? 8 : hdr.depth;
+      |                                  ^
+src/libjasper/ras/ras_cod.h:159:10: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                 ^
+src/libjasper/ras/ras_dec.c:148:20: note: Left side of '||' is false
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^
+src/libjasper/ras/ras_dec.c:148:20: note: Field 'depth' is not equal to 32
+src/libjasper/ras/ras_cod.h:159:32: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                                       ^
+src/libjasper/ras/ras_dec.c:148:20: note: '?' condition is false
+src/libjasper/ras/ras_cod.h:159:2: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |         ^
+src/libjasper/ras/ras_dec.c:141:2: note: Loop condition is false. Execution continues on line 152
+  141 |         for (i = 0, cmptparm = cmptparms; i < numcmpts; ++i, ++cmptparm) {
+      |         ^
+src/libjasper/ras/ras_dec.c:152:8: note: Assuming 'image' is non-null
+  152 |         if (!(image = jas_image_create(numcmpts, cmptparms, JAS_CLRSPC_UNKNOWN))) {
+      |               ^~~~~
+src/libjasper/ras/ras_dec.c:152:2: note: Taking false branch
+  152 |         if (!(image = jas_image_create(numcmpts, cmptparms, JAS_CLRSPC_UNKNOWN))) {
+      |         ^
+src/libjasper/ras/ras_dec.c:157:2: note: Taking false branch
+  157 |         if (ras_getcmap(in, &hdr, &cmap)) {
+      |         ^
+src/libjasper/ras/ras_dec.c:163:6: note: Calling 'ras_getdata'
+  163 |         if (ras_getdata(in, &hdr, &cmap, image)) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:229:2: note: Control jumps to 'case 1:'  at line 231
+  229 |         switch (hdr->type) {
+      |         ^
+src/libjasper/ras/ras_dec.c:232:9: note: Calling 'ras_getdatastd'
+  232 |                 ret = ras_getdatastd(in, hdr, cmap, image);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:263:14: note: Assuming 'i' is >= field 'numcmpts_'
+  263 |         for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:263:2: note: Loop condition is false. Execution continues on line 268
+  263 |         for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |         ^
+src/libjasper/ras/ras_dec.c:270:14: note: 'y' is < field 'height'
+  270 |         for (y = 0; y < hdr->height; y++) {
+      |                     ^
+src/libjasper/ras/ras_dec.c:270:2: note: Loop condition is true.  Entering loop body
+  270 |         for (y = 0; y < hdr->height; y++) {
+      |         ^
+src/libjasper/ras/ras_dec.c:273:15: note: 'x' is < field 'width'
+  273 |                 for (x = 0; x < hdr->width; x++) {
+      |                             ^
+src/libjasper/ras/ras_dec.c:273:3: note: Loop condition is true.  Entering loop body
+  273 |                 for (x = 0; x < hdr->width; x++) {
+      |                 ^
+src/libjasper/ras/ras_dec.c:274:11: note: 'nz' is < field 'depth'
+  274 |                         while (nz < hdr->depth) {
+      |                                ^~
+src/libjasper/ras/ras_dec.c:274:4: note: Loop condition is true.  Entering loop body
+  274 |                         while (nz < hdr->depth) {
+      |                         ^
+src/libjasper/ras/ras_dec.c:275:14: note: Assuming the condition is true
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                          ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:432:4: note: expanded from macro 'jas_stream_getc_macro'
+  432 |         ((!((stream)->flags_ & (JAS_STREAM_ERR | JAS_STREAM_EOF | \
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  433 |           JAS_STREAM_RWLIMIT))) ? \
+      |           ~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:275:14: note: '?' condition is true
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:432:3: note: expanded from macro 'jas_stream_getc_macro'
+  432 |         ((!((stream)->flags_ & (JAS_STREAM_ERR | JAS_STREAM_EOF | \
+      |          ^
+src/libjasper/ras/ras_dec.c:275:14: note: Assuming field 'rwlimit_' is < 0
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                          ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:434:6: note: expanded from macro 'jas_stream_getc_macro'
+  434 |           (((stream)->rwlimit_ >= 0 && (stream)->rwcnt_ >= (stream)->rwlimit_) ? \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:275:14: note: Left side of '&&' is false
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:434:30: note: expanded from macro 'jas_stream_getc_macro'
+  434 |           (((stream)->rwlimit_ >= 0 && (stream)->rwcnt_ >= (stream)->rwlimit_) ? \
+      |                                     ^
+src/libjasper/ras/ras_dec.c:275:14: note: Assuming the condition is true
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                          ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:436:4: note: expanded from macro 'jas_stream_getc_macro'
+  436 |           jas_stream_getc2(stream)) : EOF)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:438:4: note: expanded from macro 'jas_stream_getc2'
+  438 |         ((--(stream)->cnt_ < 0) ? jas_stream_fillbuf(stream, 1) : \
+      |           ^~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:275:14: note: '?' condition is true
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:436:4: note: expanded from macro 'jas_stream_getc_macro'
+  436 |           jas_stream_getc2(stream)) : EOF)
+      |           ^
+src/libjasper/include/jasper/jas_stream.h:438:3: note: expanded from macro 'jas_stream_getc2'
+  438 |         ((--(stream)->cnt_ < 0) ? jas_stream_fillbuf(stream, 1) : \
+      |          ^
+src/libjasper/ras/ras_dec.c:275:9: note: Assuming the condition is false
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:275:5: note: Taking false branch
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                 ^
+src/libjasper/ras/ras_dec.c:274:11: note: Assuming 'nz' is >= field 'depth'
+  274 |                         while (nz < hdr->depth) {
+      |                                ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:274:4: note: Loop condition is false. Execution continues on line 282
+  274 |                         while (nz < hdr->depth) {
+      |                         ^
+src/libjasper/ras/ras_dec.c:282:9: note: Assuming right operand of bit shift is non-negative but less than 32
+  282 |                         v = (z >> (nz - hdr->depth)) & RAS_ONES(hdr->depth);
+      |                              ^~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:282:49: note: Field 'depth' is not equal to 32
+  282 |                         v = (z >> (nz - hdr->depth)) & RAS_ONES(hdr->depth);
+      |                                                                      ^
+src/libjasper/ras/ras_dec.c:282:35: note: '?' condition is false
+  282 |                         v = (z >> (nz - hdr->depth)) & RAS_ONES(hdr->depth);
+      |                                                        ^
+src/libjasper/ras/ras_cod.h:162:3: note: expanded from macro 'RAS_ONES'
+  162 |         (((n) == 32) ? 0xffffffffUL : ((1UL << (n)) - 1))
+      |          ^
+src/libjasper/ras/ras_dec.c:283:9: note: '?' condition is false
+  283 |                         z &= RAS_ONES(nz - hdr->depth);
+      |                              ^
+src/libjasper/ras/ras_cod.h:162:3: note: expanded from macro 'RAS_ONES'
+  162 |         (((n) == 32) ? 0xffffffffUL : ((1UL << (n)) - 1))
+      |          ^
+src/libjasper/ras/ras_dec.c:286:8: note: Field 'numcmpts_' is not equal to 3
+  286 |                         if (jas_image_numcmpts(image) == 3) {
+      |                             ^
+src/libjasper/include/jasper/jas_image.h:343:12: note: expanded from macro 'jas_image_numcmpts'
+  343 |         ((image)->numcmpts_)
+      |                   ^
+src/libjasper/ras/ras_dec.c:286:4: note: Taking false branch
+  286 |                         if (jas_image_numcmpts(image) == 3) {
+      |                         ^
+src/libjasper/ras/ras_dec.c:291:5: note: Access to field 'numrows_' results in a dereference of an undefined pointer value
+  291 |                                 jas_matrix_setv(data[0], x, (v));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:172:4: note: expanded from macro 'jas_matrix_setv'
+  172 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i] = (v)) : \
+      |           ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:295:9: warning: Although the value stored to 'c' is used in the enclosing expression, the value is never actually read from 'c' [deadcode.DeadStores]
+  295 |                         if ((c = jas_stream_getc(in)) == EOF) {
+      |                              ^   ~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:295:9: note: Although the value stored to 'c' is used in the enclosing expression, the value is never actually read from 'c'
+  295 |                         if ((c = jas_stream_getc(in)) == EOF) {
+      |                              ^   ~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:300:8: warning: 7th function call argument is an uninitialized value [core.CallAndMessage]
+  300 |                         if (jas_image_writecmpt(image, i, 0, y, hdr->width, 1,
+      |                             ^
+src/libjasper/ras/ras_dec.c:111:6: note: Assuming 'optstr' is null
+  111 |         if (optstr) {
+      |             ^~~~~~
+src/libjasper/ras/ras_dec.c:111:2: note: Taking false branch
+  111 |         if (optstr) {
+      |         ^
+src/libjasper/ras/ras_dec.c:116:2: note: Taking false branch
+  116 |         if (ras_gethdr(in, &hdr)) {
+      |         ^
+src/libjasper/ras/ras_dec.c:121:10: note: Field 'magic' is equal to RAS_MAGIC
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |                 ^
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:121:32: note: Assuming field 'width' is > 0
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |                                       ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:121:50: note: Assuming field 'height' is > 0
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |                                                         ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:122:4: note: Assuming field 'depth' is > 0
+  122 |           hdr.depth <= 0 || hdr.depth > 32) {
+      |           ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:122:22: note: Assuming field 'depth' is <= 32
+  122 |           hdr.depth <= 0 || hdr.depth > 32) {
+      |                             ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:2: note: Taking false branch
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |         ^
+src/libjasper/ras/ras_dec.c:128:6: note: Assuming field 'type' is not equal to RAS_TYPE_OLD
+  128 |         if (hdr.type == RAS_TYPE_OLD) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:128:2: note: Taking false branch
+  128 |         if (hdr.type == RAS_TYPE_OLD) {
+      |         ^
+src/libjasper/ras/ras_dec.c:134:6: note: Assuming field 'depth' is not equal to 24
+  134 |         if (RAS_ISRGB(&hdr)) {
+      |             ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:134:6: note: Left side of '||' is false
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^
+src/libjasper/ras/ras_dec.c:134:6: note: Assuming field 'depth' is not equal to 32
+  134 |         if (RAS_ISRGB(&hdr)) {
+      |             ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_cod.h:159:25: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                                ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:134:2: note: Taking false branch
+  134 |         if (RAS_ISRGB(&hdr)) {
+      |         ^
+src/libjasper/ras/ras_dec.c:141:2: note: Loop condition is true.  Entering loop body
+  141 |         for (i = 0, cmptparm = cmptparms; i < numcmpts; ++i, ++cmptparm) {
+      |         ^
+src/libjasper/ras/ras_dec.c:148:20: note: Field 'depth' is not equal to 24
+  148 |                 cmptparm->prec = RAS_ISRGB(&hdr) ? 8 : hdr.depth;
+      |                                  ^
+src/libjasper/ras/ras_cod.h:159:10: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                 ^
+src/libjasper/ras/ras_dec.c:148:20: note: Left side of '||' is false
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^
+src/libjasper/ras/ras_dec.c:148:20: note: Field 'depth' is not equal to 32
+src/libjasper/ras/ras_cod.h:159:32: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                                       ^
+src/libjasper/ras/ras_dec.c:148:20: note: '?' condition is false
+src/libjasper/ras/ras_cod.h:159:2: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |         ^
+src/libjasper/ras/ras_dec.c:141:2: note: Loop condition is false. Execution continues on line 152
+  141 |         for (i = 0, cmptparm = cmptparms; i < numcmpts; ++i, ++cmptparm) {
+      |         ^
+src/libjasper/ras/ras_dec.c:152:8: note: Assuming 'image' is non-null
+  152 |         if (!(image = jas_image_create(numcmpts, cmptparms, JAS_CLRSPC_UNKNOWN))) {
+      |               ^~~~~
+src/libjasper/ras/ras_dec.c:152:2: note: Taking false branch
+  152 |         if (!(image = jas_image_create(numcmpts, cmptparms, JAS_CLRSPC_UNKNOWN))) {
+      |         ^
+src/libjasper/ras/ras_dec.c:157:2: note: Taking false branch
+  157 |         if (ras_getcmap(in, &hdr, &cmap)) {
+      |         ^
+src/libjasper/ras/ras_dec.c:163:6: note: Calling 'ras_getdata'
+  163 |         if (ras_getdata(in, &hdr, &cmap, image)) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:229:2: note: Control jumps to 'case 1:'  at line 231
+  229 |         switch (hdr->type) {
+      |         ^
+src/libjasper/ras/ras_dec.c:232:9: note: Calling 'ras_getdatastd'
+  232 |                 ret = ras_getdatastd(in, hdr, cmap, image);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:263:14: note: Assuming 'i' is < field 'numcmpts_'
+  263 |         for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:263:2: note: Loop condition is true.  Entering loop body
+  263 |         for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |         ^
+src/libjasper/ras/ras_dec.c:265:10: note: Assuming the condition is true
+  265 |                 assert(data[i]);
+      |                        ^~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/ras/ras_dec.c:265:3: note: Taking true branch
+  265 |                 assert(data[i]);
+      |                 ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/ras/ras_dec.c:263:14: note: Assuming 'i' is >= field 'numcmpts_'
+  263 |         for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:263:2: note: Loop condition is false. Execution continues on line 268
+  263 |         for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |         ^
+src/libjasper/ras/ras_dec.c:270:14: note: 'y' is < field 'height'
+  270 |         for (y = 0; y < hdr->height; y++) {
+      |                     ^
+src/libjasper/ras/ras_dec.c:270:2: note: Loop condition is true.  Entering loop body
+  270 |         for (y = 0; y < hdr->height; y++) {
+      |         ^
+src/libjasper/ras/ras_dec.c:273:15: note: 'x' is < field 'width'
+  273 |                 for (x = 0; x < hdr->width; x++) {
+      |                             ^
+src/libjasper/ras/ras_dec.c:273:3: note: Loop condition is true.  Entering loop body
+  273 |                 for (x = 0; x < hdr->width; x++) {
+      |                 ^
+src/libjasper/ras/ras_dec.c:274:11: note: 'nz' is < field 'depth'
+  274 |                         while (nz < hdr->depth) {
+      |                                ^~
+src/libjasper/ras/ras_dec.c:274:4: note: Loop condition is true.  Entering loop body
+  274 |                         while (nz < hdr->depth) {
+      |                         ^
+src/libjasper/ras/ras_dec.c:275:14: note: Assuming the condition is true
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                          ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:432:4: note: expanded from macro 'jas_stream_getc_macro'
+  432 |         ((!((stream)->flags_ & (JAS_STREAM_ERR | JAS_STREAM_EOF | \
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  433 |           JAS_STREAM_RWLIMIT))) ? \
+      |           ~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:275:14: note: '?' condition is true
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:432:3: note: expanded from macro 'jas_stream_getc_macro'
+  432 |         ((!((stream)->flags_ & (JAS_STREAM_ERR | JAS_STREAM_EOF | \
+      |          ^
+src/libjasper/ras/ras_dec.c:275:14: note: Assuming field 'rwlimit_' is < 0
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                          ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:434:6: note: expanded from macro 'jas_stream_getc_macro'
+  434 |           (((stream)->rwlimit_ >= 0 && (stream)->rwcnt_ >= (stream)->rwlimit_) ? \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:275:14: note: Left side of '&&' is false
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:434:30: note: expanded from macro 'jas_stream_getc_macro'
+  434 |           (((stream)->rwlimit_ >= 0 && (stream)->rwcnt_ >= (stream)->rwlimit_) ? \
+      |                                     ^
+src/libjasper/ras/ras_dec.c:275:14: note: Assuming the condition is true
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                          ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:436:4: note: expanded from macro 'jas_stream_getc_macro'
+  436 |           jas_stream_getc2(stream)) : EOF)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:438:4: note: expanded from macro 'jas_stream_getc2'
+  438 |         ((--(stream)->cnt_ < 0) ? jas_stream_fillbuf(stream, 1) : \
+      |           ^~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:275:14: note: '?' condition is true
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:436:4: note: expanded from macro 'jas_stream_getc_macro'
+  436 |           jas_stream_getc2(stream)) : EOF)
+      |           ^
+src/libjasper/include/jasper/jas_stream.h:438:3: note: expanded from macro 'jas_stream_getc2'
+  438 |         ((--(stream)->cnt_ < 0) ? jas_stream_fillbuf(stream, 1) : \
+      |          ^
+src/libjasper/ras/ras_dec.c:275:9: note: Assuming the condition is false
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:275:5: note: Taking false branch
+  275 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                 ^
+src/libjasper/ras/ras_dec.c:274:11: note: Assuming 'nz' is >= field 'depth'
+  274 |                         while (nz < hdr->depth) {
+      |                                ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:274:4: note: Loop condition is false. Execution continues on line 282
+  274 |                         while (nz < hdr->depth) {
+      |                         ^
+src/libjasper/ras/ras_dec.c:282:9: note: Assuming right operand of bit shift is non-negative but less than 32
+  282 |                         v = (z >> (nz - hdr->depth)) & RAS_ONES(hdr->depth);
+      |                              ^~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:282:49: note: Field 'depth' is not equal to 32
+  282 |                         v = (z >> (nz - hdr->depth)) & RAS_ONES(hdr->depth);
+      |                                                                      ^
+src/libjasper/ras/ras_dec.c:282:35: note: '?' condition is false
+  282 |                         v = (z >> (nz - hdr->depth)) & RAS_ONES(hdr->depth);
+      |                                                        ^
+src/libjasper/ras/ras_cod.h:162:3: note: expanded from macro 'RAS_ONES'
+  162 |         (((n) == 32) ? 0xffffffffUL : ((1UL << (n)) - 1))
+      |          ^
+src/libjasper/ras/ras_dec.c:283:9: note: '?' condition is false
+  283 |                         z &= RAS_ONES(nz - hdr->depth);
+      |                              ^
+src/libjasper/ras/ras_cod.h:162:3: note: expanded from macro 'RAS_ONES'
+  162 |         (((n) == 32) ? 0xffffffffUL : ((1UL << (n)) - 1))
+      |          ^
+src/libjasper/ras/ras_dec.c:286:8: note: Field 'numcmpts_' is not equal to 3
+  286 |                         if (jas_image_numcmpts(image) == 3) {
+      |                             ^
+src/libjasper/include/jasper/jas_image.h:343:12: note: expanded from macro 'jas_image_numcmpts'
+  343 |         ((image)->numcmpts_)
+      |                   ^
+src/libjasper/ras/ras_dec.c:286:4: note: Taking false branch
+  286 |                         if (jas_image_numcmpts(image) == 3) {
+      |                         ^
+src/libjasper/ras/ras_dec.c:291:5: note: Assuming field 'numrows_' is not equal to 1
+  291 |                                 jas_matrix_setv(data[0], x, (v));
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:172:4: note: expanded from macro 'jas_matrix_setv'
+  172 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i] = (v)) : \
+      |           ^~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:291:5: note: '?' condition is false
+src/libjasper/include/jasper/jas_seq.h:172:3: note: expanded from macro 'jas_matrix_setv'
+  172 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i] = (v)) : \
+      |          ^
+src/libjasper/ras/ras_dec.c:273:15: note: Assuming 'x' is >= field 'width'
+  273 |                 for (x = 0; x < hdr->width; x++) {
+      |                             ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:273:3: note: Loop condition is false. Execution continues on line 294
+  273 |                 for (x = 0; x < hdr->width; x++) {
+      |                 ^
+src/libjasper/ras/ras_dec.c:294:7: note: Assuming 'pad' is 0
+  294 |                 if (pad) {
+      |                     ^~~
+src/libjasper/ras/ras_dec.c:294:3: note: Taking false branch
+  294 |                 if (pad) {
+      |                 ^
+src/libjasper/ras/ras_dec.c:299:3: note: Loop condition is true.  Entering loop body
+  299 |                 for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |                 ^
+src/libjasper/ras/ras_dec.c:300:8: note: Assuming the condition is false
+  300 |                         if (jas_image_writecmpt(image, i, 0, y, hdr->width, 1,
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  301 |                           data[i])) {
+      |                           ~~~~~~~~
+src/libjasper/ras/ras_dec.c:300:4: note: Taking false branch
+  300 |                         if (jas_image_writecmpt(image, i, 0, y, hdr->width, 1,
+      |                         ^
+src/libjasper/ras/ras_dec.c:299:46: note: The value 1 is assigned to 'i'
+  299 |                 for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |                                                            ^~~
+src/libjasper/ras/ras_dec.c:299:15: note: Assuming 'i' is < field 'numcmpts_'
+  299 |                 for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:299:3: note: Loop condition is true.  Entering loop body
+  299 |                 for (i = 0; i < jas_image_numcmpts(image); ++i) {
+      |                 ^
+src/libjasper/ras/ras_dec.c:300:8: note: 7th function call argument is an uninitialized value
+  300 |                         if (jas_image_writecmpt(image, i, 0, y, hdr->width, 1,
+      |                             ^
+  301 |                           data[i])) {
+      |                           ~~~~~~~
+src/libjasper/ras/ras_dec.c:356:19: warning: The left expression of the compound assignment uses uninitialized memory [core.uninitialized.Assign]
+  356 |                                 cmap->data[j] |= x;
+      |                                               ^
+src/libjasper/ras/ras_dec.c:111:6: note: Assuming 'optstr' is null
+  111 |         if (optstr) {
+      |             ^~~~~~
+src/libjasper/ras/ras_dec.c:111:2: note: Taking false branch
+  111 |         if (optstr) {
+      |         ^
+src/libjasper/ras/ras_dec.c:116:6: note: Calling 'ras_gethdr'
+  116 |         if (ras_gethdr(in, &hdr)) {
+      |             ^~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:371:6: note: Assuming the condition is false
+  371 |         if (ras_getint(in, &hdr->magic) || ras_getint(in, &hdr->width) ||
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:371:6: note: Left side of '||' is false
+src/libjasper/ras/ras_dec.c:371:37: note: Assuming the condition is false
+  371 |         if (ras_getint(in, &hdr->magic) || ras_getint(in, &hdr->width) ||
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:371:6: note: Left side of '||' is false
+  371 |         if (ras_getint(in, &hdr->magic) || ras_getint(in, &hdr->width) ||
+      |             ^
+src/libjasper/ras/ras_dec.c:372:4: note: Assuming the condition is false
+  372 |           ras_getint(in, &hdr->height) || ras_getint(in, &hdr->depth) ||
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:371:6: note: Left side of '||' is false
+  371 |         if (ras_getint(in, &hdr->magic) || ras_getint(in, &hdr->width) ||
+      |             ^
+src/libjasper/ras/ras_dec.c:372:36: note: Assuming the condition is false
+  372 |           ras_getint(in, &hdr->height) || ras_getint(in, &hdr->depth) ||
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:371:6: note: Left side of '||' is false
+  371 |         if (ras_getint(in, &hdr->magic) || ras_getint(in, &hdr->width) ||
+      |             ^
+src/libjasper/ras/ras_dec.c:373:4: note: Assuming the condition is false
+  373 |           ras_getint(in, &hdr->length) || ras_getint(in, &hdr->type) ||
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:371:6: note: Left side of '||' is false
+  371 |         if (ras_getint(in, &hdr->magic) || ras_getint(in, &hdr->width) ||
+      |             ^
+src/libjasper/ras/ras_dec.c:373:36: note: Assuming the condition is false
+  373 |           ras_getint(in, &hdr->length) || ras_getint(in, &hdr->type) ||
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:371:6: note: Left side of '||' is false
+  371 |         if (ras_getint(in, &hdr->magic) || ras_getint(in, &hdr->width) ||
+      |             ^
+src/libjasper/ras/ras_dec.c:374:4: note: Assuming the condition is false
+  374 |           ras_getint(in, &hdr->maptype) || ras_getint(in, &hdr->maplength)) {
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:371:6: note: Left side of '||' is false
+  371 |         if (ras_getint(in, &hdr->magic) || ras_getint(in, &hdr->width) ||
+      |             ^
+src/libjasper/ras/ras_dec.c:374:37: note: Assuming the condition is false
+  374 |           ras_getint(in, &hdr->maptype) || ras_getint(in, &hdr->maplength)) {
+      |                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:371:2: note: Taking false branch
+  371 |         if (ras_getint(in, &hdr->magic) || ras_getint(in, &hdr->width) ||
+      |         ^
+src/libjasper/ras/ras_dec.c:378:6: note: Assuming field 'magic' is equal to RAS_MAGIC
+  378 |         if (hdr->magic != RAS_MAGIC) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:378:2: note: Taking false branch
+  378 |         if (hdr->magic != RAS_MAGIC) {
+      |         ^
+src/libjasper/ras/ras_dec.c:116:6: note: Returning from 'ras_gethdr'
+  116 |         if (ras_gethdr(in, &hdr)) {
+      |             ^~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:116:2: note: Taking false branch
+  116 |         if (ras_gethdr(in, &hdr)) {
+      |         ^
+src/libjasper/ras/ras_dec.c:121:10: note: Field 'magic' is equal to RAS_MAGIC
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |                 ^
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:121:32: note: Assuming field 'width' is > 0
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |                                       ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:121:50: note: Assuming field 'height' is > 0
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |                                                         ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:122:4: note: Assuming field 'depth' is > 0
+  122 |           hdr.depth <= 0 || hdr.depth > 32) {
+      |           ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:6: note: Left side of '||' is false
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |             ^
+src/libjasper/ras/ras_dec.c:122:22: note: Assuming field 'depth' is <= 32
+  122 |           hdr.depth <= 0 || hdr.depth > 32) {
+      |                             ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:121:2: note: Taking false branch
+  121 |         if (hdr.magic != RAS_MAGIC || hdr.width <= 0 || hdr.height <= 0 ||
+      |         ^
+src/libjasper/ras/ras_dec.c:128:6: note: Assuming field 'type' is not equal to RAS_TYPE_OLD
+  128 |         if (hdr.type == RAS_TYPE_OLD) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:128:2: note: Taking false branch
+  128 |         if (hdr.type == RAS_TYPE_OLD) {
+      |         ^
+src/libjasper/ras/ras_dec.c:134:6: note: Assuming field 'depth' is not equal to 24
+  134 |         if (RAS_ISRGB(&hdr)) {
+      |             ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:134:6: note: Left side of '||' is false
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^
+src/libjasper/ras/ras_dec.c:134:6: note: Assuming field 'depth' is not equal to 32
+  134 |         if (RAS_ISRGB(&hdr)) {
+      |             ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_cod.h:159:25: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                                ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:134:2: note: Taking false branch
+  134 |         if (RAS_ISRGB(&hdr)) {
+      |         ^
+src/libjasper/ras/ras_dec.c:141:2: note: Loop condition is true.  Entering loop body
+  141 |         for (i = 0, cmptparm = cmptparms; i < numcmpts; ++i, ++cmptparm) {
+      |         ^
+src/libjasper/ras/ras_dec.c:148:20: note: Field 'depth' is not equal to 24
+  148 |                 cmptparm->prec = RAS_ISRGB(&hdr) ? 8 : hdr.depth;
+      |                                  ^
+src/libjasper/ras/ras_cod.h:159:10: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                 ^
+src/libjasper/ras/ras_dec.c:148:20: note: Left side of '||' is false
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^
+src/libjasper/ras/ras_dec.c:148:20: note: Field 'depth' is not equal to 32
+src/libjasper/ras/ras_cod.h:159:32: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                                       ^
+src/libjasper/ras/ras_dec.c:148:20: note: '?' condition is false
+src/libjasper/ras/ras_cod.h:159:2: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |         ^
+src/libjasper/ras/ras_dec.c:141:2: note: Loop condition is false. Execution continues on line 152
+  141 |         for (i = 0, cmptparm = cmptparms; i < numcmpts; ++i, ++cmptparm) {
+      |         ^
+src/libjasper/ras/ras_dec.c:152:8: note: Assuming 'image' is non-null
+  152 |         if (!(image = jas_image_create(numcmpts, cmptparms, JAS_CLRSPC_UNKNOWN))) {
+      |               ^~~~~
+src/libjasper/ras/ras_dec.c:152:2: note: Taking false branch
+  152 |         if (!(image = jas_image_create(numcmpts, cmptparms, JAS_CLRSPC_UNKNOWN))) {
+      |         ^
+src/libjasper/ras/ras_dec.c:157:6: note: Calling 'ras_getcmap'
+  157 |         if (ras_getcmap(in, &hdr, &cmap)) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:323:2: note: Control jumps to 'case 1:'  at line 326
+  323 |         switch (hdr->maptype) {
+      |         ^
+src/libjasper/ras/ras_dec.c:330:10: note: Assuming 'numcolors' is <= 256
+  330 |                 assert(numcolors <= RAS_CMAP_MAXSIZ);
+      |                 ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/ras/ras_dec.c:330:3: note: Taking true branch
+  330 |                 assert(numcolors <= RAS_CMAP_MAXSIZ);
+      |                 ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/ras/ras_dec.c:332:15: note: Assuming 'i' is >= 'numcolors'
+  332 |                 for (i = 0; i < numcolors; i++) {
+      |                             ^~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:332:3: note: Loop condition is false. Execution continues on line 335
+  332 |                 for (i = 0; i < numcolors; i++) {
+      |                 ^
+src/libjasper/ras/ras_dec.c:335:8: note: Assuming the condition is false
+  335 |                 if ((hdr->maplength % 3) || hdr->maplength < 0 ||
+      |                      ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:335:7: note: Left side of '||' is false
+  335 |                 if ((hdr->maplength % 3) || hdr->maplength < 0 ||
+      |                     ^
+src/libjasper/ras/ras_dec.c:335:31: note: Assuming field 'maplength' is >= 0
+  335 |                 if ((hdr->maplength % 3) || hdr->maplength < 0 ||
+      |                                             ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:335:7: note: Left side of '||' is false
+  335 |                 if ((hdr->maplength % 3) || hdr->maplength < 0 ||
+      |                     ^
+src/libjasper/ras/ras_dec.c:336:5: note: Assuming the condition is false
+  336 |                   hdr->maplength > 3 * numcolors) {
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:335:3: note: Taking false branch
+  335 |                 if ((hdr->maplength % 3) || hdr->maplength < 0 ||
+      |                 ^
+src/libjasper/ras/ras_dec.c:339:3: note: Loop condition is true.  Entering loop body
+  339 |                 for (i = 0; i < 3; i++) {
+      |                 ^
+src/libjasper/ras/ras_dec.c:340:9: note: The value 0 is assigned to 'j'
+  340 |                         for (j = 0; j < actualnumcolors; j++) {
+      |                              ^~~~~
+src/libjasper/ras/ras_dec.c:340:16: note: Assuming 'j' is < 'actualnumcolors'
+  340 |                         for (j = 0; j < actualnumcolors; j++) {
+      |                                     ^~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:340:4: note: Loop condition is true.  Entering loop body
+  340 |                         for (j = 0; j < actualnumcolors; j++) {
+      |                         ^
+src/libjasper/ras/ras_dec.c:341:14: note: Assuming the condition is true
+  341 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                          ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:432:4: note: expanded from macro 'jas_stream_getc_macro'
+  432 |         ((!((stream)->flags_ & (JAS_STREAM_ERR | JAS_STREAM_EOF | \
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  433 |           JAS_STREAM_RWLIMIT))) ? \
+      |           ~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:341:14: note: '?' condition is true
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:432:3: note: expanded from macro 'jas_stream_getc_macro'
+  432 |         ((!((stream)->flags_ & (JAS_STREAM_ERR | JAS_STREAM_EOF | \
+      |          ^
+src/libjasper/ras/ras_dec.c:341:14: note: Assuming field 'rwlimit_' is < 0
+  341 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                          ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:434:6: note: expanded from macro 'jas_stream_getc_macro'
+  434 |           (((stream)->rwlimit_ >= 0 && (stream)->rwcnt_ >= (stream)->rwlimit_) ? \
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:341:14: note: Left side of '&&' is false
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:434:30: note: expanded from macro 'jas_stream_getc_macro'
+  434 |           (((stream)->rwlimit_ >= 0 && (stream)->rwcnt_ >= (stream)->rwlimit_) ? \
+      |                                     ^
+src/libjasper/ras/ras_dec.c:341:14: note: Assuming the condition is true
+  341 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                          ^~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:436:4: note: expanded from macro 'jas_stream_getc_macro'
+  436 |           jas_stream_getc2(stream)) : EOF)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_stream.h:438:4: note: expanded from macro 'jas_stream_getc2'
+  438 |         ((--(stream)->cnt_ < 0) ? jas_stream_fillbuf(stream, 1) : \
+      |           ^~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:341:14: note: '?' condition is true
+src/libjasper/include/jasper/jas_stream.h:346:33: note: expanded from macro 'jas_stream_getc'
+  346 | #define jas_stream_getc(stream) jas_stream_getc_macro(stream)
+      |                                 ^
+src/libjasper/include/jasper/jas_stream.h:436:4: note: expanded from macro 'jas_stream_getc_macro'
+  436 |           jas_stream_getc2(stream)) : EOF)
+      |           ^
+src/libjasper/include/jasper/jas_stream.h:438:3: note: expanded from macro 'jas_stream_getc2'
+  438 |         ((--(stream)->cnt_ < 0) ? jas_stream_fillbuf(stream, 1) : \
+      |          ^
+src/libjasper/ras/ras_dec.c:341:9: note: Assuming the condition is false
+  341 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_dec.c:341:5: note: Taking false branch
+  341 |                                 if ((c = jas_stream_getc(in)) == EOF) {
+      |                                 ^
+src/libjasper/ras/ras_dec.c:345:5: note: Control jumps to 'case 0:'  at line 346
+  345 |                                 switch (i) {
+      |                                 ^
+src/libjasper/ras/ras_dec.c:348:6: note:  Execution continues on line 356
+  348 |                                         break;
+      |                                         ^
+src/libjasper/ras/ras_dec.c:356:19: note: The left expression of the compound assignment uses uninitialized memory
+  356 |                                 cmap->data[j] |= x;
+      |                                 ~~~~~~~~~~~~~ ^
+4 warnings generated.
+src/libjasper/ras/ras_enc.c:256:18: warning: Access to field 'numrows_' results in a dereference of an undefined pointer value [core.NullDereference]
+  256 |                                   RAS_GREEN((jas_matrix_getv(data[1], x))) |
+      |                                              ^
+src/libjasper/include/jasper/jas_seq.h:167:4: note: expanded from macro 'jas_matrix_getv'
+  167 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i]) : \
+      |           ^
+src/libjasper/ras/ras_enc.c:113:6: note: Assuming 'optstr' is null
+  113 |         if (optstr) {
+      |             ^~~~~~
+src/libjasper/ras/ras_enc.c:113:2: note: Taking false branch
+  113 |         if (optstr) {
+      |         ^
+src/libjasper/ras/ras_enc.c:117:2: note: Control jumps to 'case 3:'  at line 132
+  117 |         switch (jas_clrspc_fam(jas_image_clrspc(image))) {
+      |         ^
+src/libjasper/ras/ras_enc.c:133:7: note: Assuming the condition is false
+  133 |                 if (jas_image_clrspc(image) != JAS_CLRSPC_SGRAY)
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_image.h:347:2: note: expanded from macro 'jas_image_clrspc'
+  347 |         ((image)->clrspc_)
+      |         ^
+src/libjasper/ras/ras_enc.c:133:3: note: Taking false branch
+  133 |                 if (jas_image_clrspc(image) != JAS_CLRSPC_SGRAY)
+      |                 ^
+src/libjasper/ras/ras_enc.c:136:7: note: Assuming the condition is false
+  136 |                 if ((enc->cmpts[0] = jas_image_getcmptbytype(image,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  137 |                   JAS_IMAGE_CT_COLOR(JAS_CLRSPC_CHANIND_GRAY_Y))) < 0) {
+      |                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_enc.c:136:3: note: Taking false branch
+  136 |                 if ((enc->cmpts[0] = jas_image_getcmptbytype(image,
+      |                 ^
+src/libjasper/ras/ras_enc.c:141:3: note:  Execution continues on line 148
+  141 |                 break;
+      |                 ^
+src/libjasper/ras/ras_enc.c:152:2: note: Loop condition is true.  Entering loop body
+  152 |         for (cmptno = 0; cmptno < enc->numcmpts; ++cmptno) {
+      |         ^
+src/libjasper/ras/ras_enc.c:153:7: note: Assuming 'width' is equal to field 'width_'
+  153 |                 if (jas_image_cmptwidth(image, enc->cmpts[cmptno]) != width ||
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_image.h:360:2: note: expanded from macro 'jas_image_cmptwidth'
+  360 |         ((image)->cmpts_[cmptno]->width_)
+      |         ^
+src/libjasper/ras/ras_enc.c:153:7: note: Left side of '||' is false
+src/libjasper/include/jasper/jas_image.h:360:2: note: expanded from macro 'jas_image_cmptwidth'
+  360 |         ((image)->cmpts_[cmptno]->width_)
+      |         ^
+src/libjasper/ras/ras_enc.c:154:5: note: Assuming 'height' is equal to field 'height_'
+  154 |                   jas_image_cmptheight(image, enc->cmpts[cmptno]) != height ||
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_image.h:364:2: note: expanded from macro 'jas_image_cmptheight'
+  364 |         ((image)->cmpts_[cmptno]->height_)
+      |         ^
+src/libjasper/ras/ras_enc.c:153:7: note: Left side of '||' is false
+  153 |                 if (jas_image_cmptwidth(image, enc->cmpts[cmptno]) != width ||
+      |                     ^
+src/libjasper/include/jasper/jas_image.h:360:2: note: expanded from macro 'jas_image_cmptwidth'
+  360 |         ((image)->cmpts_[cmptno]->width_)
+      |         ^
+src/libjasper/ras/ras_enc.c:155:5: note: Assuming 'depth' is equal to field 'prec_'
+  155 |                   jas_image_cmptprec(image, enc->cmpts[cmptno]) != depth ||
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_image.h:372:2: note: expanded from macro 'jas_image_cmptprec'
+  372 |         ((image)->cmpts_[cmptno]->prec_)
+      |         ^
+src/libjasper/ras/ras_enc.c:153:7: note: Left side of '||' is false
+  153 |                 if (jas_image_cmptwidth(image, enc->cmpts[cmptno]) != width ||
+      |                     ^
+src/libjasper/include/jasper/jas_image.h:360:2: note: expanded from macro 'jas_image_cmptwidth'
+  360 |         ((image)->cmpts_[cmptno]->width_)
+      |         ^
+src/libjasper/ras/ras_enc.c:156:5: note: Assuming field 'sgnd_' is equal to false
+  156 |                   jas_image_cmptsgnd(image, enc->cmpts[cmptno]) != false ||
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_image.h:368:2: note: expanded from macro 'jas_image_cmptsgnd'
+  368 |         ((image)->cmpts_[cmptno]->sgnd_)
+      |         ^
+src/libjasper/ras/ras_enc.c:153:7: note: Left side of '||' is false
+  153 |                 if (jas_image_cmptwidth(image, enc->cmpts[cmptno]) != width ||
+      |                     ^
+src/libjasper/include/jasper/jas_image.h:360:2: note: expanded from macro 'jas_image_cmptwidth'
+  360 |         ((image)->cmpts_[cmptno]->width_)
+      |         ^
+src/libjasper/ras/ras_enc.c:157:5: note: Assuming field 'tlx_' is equal to 0
+  157 |                   jas_image_cmpttlx(image, enc->cmpts[cmptno]) != 0 ||
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_image.h:384:2: note: expanded from macro 'jas_image_cmpttlx'
+  384 |         ((image)->cmpts_[cmptno]->tlx_)
+      |         ^
+src/libjasper/ras/ras_enc.c:153:7: note: Left side of '||' is false
+  153 |                 if (jas_image_cmptwidth(image, enc->cmpts[cmptno]) != width ||
+      |                     ^
+src/libjasper/include/jasper/jas_image.h:360:2: note: expanded from macro 'jas_image_cmptwidth'
+  360 |         ((image)->cmpts_[cmptno]->width_)
+      |         ^
+src/libjasper/ras/ras_enc.c:158:5: note: Assuming field 'tly_' is equal to 0
+  158 |                   jas_image_cmpttly(image, enc->cmpts[cmptno]) != 0) {
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_image.h:388:2: note: expanded from macro 'jas_image_cmpttly'
+  388 |         ((image)->cmpts_[cmptno]->tly_)
+      |         ^
+src/libjasper/ras/ras_enc.c:153:3: note: Taking false branch
+  153 |                 if (jas_image_cmptwidth(image, enc->cmpts[cmptno]) != width ||
+      |                 ^
+src/libjasper/ras/ras_enc.c:152:2: note: Loop condition is false. Execution continues on line 165
+  152 |         for (cmptno = 0; cmptno < enc->numcmpts; ++cmptno) {
+      |         ^
+src/libjasper/ras/ras_enc.c:165:11: note: Field 'numcmpts' is not equal to 3
+  165 |         if (enc->numcmpts == 3) {
+      |                  ^
+src/libjasper/ras/ras_enc.c:165:2: note: Taking false branch
+  165 |         if (enc->numcmpts == 3) {
+      |         ^
+src/libjasper/ras/ras_enc.c:176:18: note: Field 'numcmpts' is equal to 1
+  176 |         } else if (enc->numcmpts == 1) {
+      |                         ^
+src/libjasper/ras/ras_enc.c:176:9: note: Taking true branch
+  176 |         } else if (enc->numcmpts == 1) {
+      |                ^
+src/libjasper/ras/ras_enc.c:185:20: note: Field 'numcmpts' is not equal to 3
+  185 |         hdr.depth = (enc->numcmpts == 3) ? 24 : depth;
+      |                           ^
+src/libjasper/ras/ras_enc.c:185:14: note: '?' condition is false
+  185 |         hdr.depth = (enc->numcmpts == 3) ? 24 : depth;
+      |                     ^
+src/libjasper/ras/ras_enc.c:194:2: note: Taking false branch
+  194 |         if (ras_puthdr(out, &hdr)) {
+      |         ^
+src/libjasper/ras/ras_enc.c:198:6: note: Calling 'ras_putdata'
+  198 |         if (ras_putdata(out, &hdr, image, enc->numcmpts, enc->cmpts)) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_enc.c:209:2: note: Control jumps to 'case 1:'  at line 210
+  209 |         switch (hdr->type) {
+      |         ^
+src/libjasper/ras/ras_enc.c:211:9: note: Calling 'ras_putdatastd'
+  211 |                 ret = ras_putdatastd(out, hdr, image, numcmpts, cmpts);
+      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_enc.c:233:2: note: Loop condition is true.  Entering loop body
+  233 |         for (i = 0; i < numcmpts; ++i) {
+      |         ^
+src/libjasper/ras/ras_enc.c:235:10: note: Assuming the condition is true
+  235 |                 assert(data[i]);
+      |                        ^~~~~~~
+/usr/include/assert.h:171:11: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |           ^~~~
+src/libjasper/ras/ras_enc.c:235:3: note: Taking true branch
+  235 |                 assert(data[i]);
+      |                 ^
+/usr/include/assert.h:171:7: note: expanded from macro 'assert'
+  171 |       if (expr)                                                         \
+      |       ^
+src/libjasper/ras/ras_enc.c:233:2: note: Loop condition is false. Execution continues on line 238
+  233 |         for (i = 0; i < numcmpts; ++i) {
+      |         ^
+src/libjasper/ras/ras_enc.c:243:14: note: Assuming 'y' is < field 'height'
+  243 |         for (y = 0; y < hdr->height; y++) {
+      |                     ^~~~~~~~~~~~~~~
+src/libjasper/ras/ras_enc.c:243:2: note: Loop condition is true.  Entering loop body
+  243 |         for (y = 0; y < hdr->height; y++) {
+      |         ^
+src/libjasper/ras/ras_enc.c:244:3: note: Loop condition is true.  Entering loop body
+  244 |                 for (i = 0; i < numcmpts; ++i) {
+      |                 ^
+src/libjasper/ras/ras_enc.c:245:8: note: Assuming the condition is false
+  245 |                         if (jas_image_readcmpt(image, cmpts[i], 0, y,
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  246 |                                         jas_image_width(image), 1, data[i])) {
+      |                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_enc.c:245:4: note: Taking false branch
+  245 |                         if (jas_image_readcmpt(image, cmpts[i], 0, y,
+      |                         ^
+src/libjasper/ras/ras_enc.c:244:3: note: Loop condition is false. Execution continues on line 250
+  244 |                 for (i = 0; i < numcmpts; ++i) {
+      |                 ^
+src/libjasper/ras/ras_enc.c:252:15: note: Assuming 'x' is < field 'width'
+  252 |                 for (x = 0; x < hdr->width; x++) {
+      |                             ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_enc.c:252:3: note: Loop condition is true.  Entering loop body
+  252 |                 for (x = 0; x < hdr->width; x++) {
+      |                 ^
+src/libjasper/ras/ras_enc.c:254:8: note: Assuming field 'depth' is equal to 24
+  254 |                         if (RAS_ISRGB(hdr)) {
+      |                             ^~~~~~~~~~~~~~
+src/libjasper/ras/ras_cod.h:159:3: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |          ^~~~~~~~~~~~~~~~~~
+src/libjasper/ras/ras_enc.c:254:8: note: Left side of '||' is true
+src/libjasper/ras/ras_cod.h:159:22: note: expanded from macro 'RAS_ISRGB'
+  159 |         ((hdr)->depth == 24 || (hdr)->depth == 32)
+      |                             ^
+src/libjasper/ras/ras_enc.c:255:18: note: Assuming field 'numrows_' is not equal to 1
+  255 |                                 v = RAS_RED((jas_matrix_getv(data[0], x))) |
+      |                                     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:167:4: note: expanded from macro 'jas_matrix_getv'
+  167 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i]) : \
+      |           ^
+src/libjasper/ras/ras_cod.h:154:22: note: expanded from macro 'RAS_RED'
+  154 | #define RAS_RED(x)      ((x) & 0xff)
+      |                           ^
+src/libjasper/ras/ras_enc.c:255:18: note: '?' condition is false
+src/libjasper/include/jasper/jas_seq.h:167:3: note: expanded from macro 'jas_matrix_getv'
+  167 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i]) : \
+      |          ^
+src/libjasper/ras/ras_enc.c:256:18: note: Access to field 'numrows_' results in a dereference of an undefined pointer value
+  256 |                                   RAS_GREEN((jas_matrix_getv(data[1], x))) |
+      |                                   ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+src/libjasper/include/jasper/jas_seq.h:167:4: note: expanded from macro 'jas_matrix_getv'
+  167 |         (((matrix)->numrows_ == 1) ? ((matrix)->rows_[0][i]) : \
+      |           ^
+src/libjasper/ras/ras_cod.h:153:25: note: expanded from macro 'RAS_GREEN'
+  153 | #define RAS_GREEN(x)    (((x) & 0xff) << 8)
+      |                            ^
+1 warning generated.

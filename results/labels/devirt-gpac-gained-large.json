@@ -1,0 +1,201 @@
+[
+  {
+    "id": 1,
+    "file": "src/quickjs/libbf.c",
+    "line": 4142,
+    "procedure": "bf_const_pi_internal",
+    "label": "FALSE",
+    "trigger": "n/a",
+    "involves_promoted_call": true,
+    "target_feasible": false,
+    "bug_key": "libbf-bf_op2-tmp-tab-null-wrong-callee",
+    "evidence": [
+      "src/quickjs/libbf.c:2218-2222 (bf_div passes __bf_div to bf_op2)",
+      "src/quickjs/libbf.c:2198 (func(&tmp,...))",
+      "src/quickjs/libbf.c:2212-2216 (__bf_sub only passed by bf_sub)",
+      "src/quickjs/libbf.c:194-206 (bf_resize)",
+      "src/quickjs/libbf.c:285-296 (bf_set)",
+      "src/quickjs/libbf.c:904"
+    ],
+    "rationale": "The trace enters __bf_sub through func at bf_op2:2198 while coming from bf_div, but bf_div always passes __bf_div; __bf_sub is only passed by bf_sub, so the path pairs the call context with a callee the pointer cannot hold there. Independently, at the sink bf_set first calls bf_resize(r, a->len), which either installs a non-NULL tab, returns an error (bf_set returns before the memcpy), or leaves tab NULL only when a->len == 0, in which case the memcpy copies zero bytes. So tmp.tab is not dereferenced while NULL."
+  },
+  {
+    "id": 2,
+    "file": "src/quickjs/libbf.c",
+    "line": 4203,
+    "procedure": "bf_const_pi",
+    "label": "FALSE",
+    "trigger": "n/a",
+    "involves_promoted_call": true,
+    "target_feasible": false,
+    "bug_key": "libbf-const-cache-val-tab-null-wrong-callee",
+    "evidence": [
+      "src/quickjs/libbf.c:4197 (pi path passes bf_const_pi_internal)",
+      "src/quickjs/libbf.c:4190 (bf_const_log2_internal only passed by bf_const_log2)",
+      "src/quickjs/libbf.c:4164, 4169",
+      "src/quickjs/libbf.c:4054, 2221 (bf_div -> __bf_div, not __bf_sub)",
+      "src/quickjs/libbf.c:194-206, 263-268, 285-296"
+    ],
+    "rationale": "On the bf_const_pi -> bf_const_pi_signed -> bf_const_get path, func is bf_const_pi_internal; the trace instead enters bf_const_log2_internal, which is only passed from bf_const_log2, and inside it again enters __bf_sub from bf_div, which only passes __bf_div. Both promoted targets are infeasible in the reported context. Moreover c->val.tab is NULL only together with len == 0 (bf_resize keeps tab/len consistent, error paths go through bf_set_nan -> bf_resize(r,0)), so the memcpy at bf_set:295 reads zero bytes from it."
+  },
+  {
+    "id": 3,
+    "file": "src/scenegraph/vrml_js.c",
+    "line": 1219,
+    "procedure": "Script_FieldChanged",
+    "label": "FALSE",
+    "trigger": "n/a",
+    "involves_promoted_call": true,
+    "target_feasible": false,
+    "bug_key": "vrml_js-Script_FieldChanged-on_event_in-null-route-wrong-callee",
+    "evidence": [
+      "src/scenegraph/vrml_js.c:1219 (field->on_event_in(parent, NULL))",
+      "src/scenegraph/vrml_js.c:997 (only assignment of on_route_to_object: r->ToField of a GF_RouteToScript)",
+      "src/scenegraph/vrml_js.c:843-857 (r->FromNode deref)",
+      "src/scenegraph/vrml_js.c:1202-1205 (field = &parent_owner->field)",
+      "src/scenegraph/vrml_js.c:647-655, 3683-3693 (GF_JSField.field zeroed or filled by gf_node_get_field)",
+      "src/scenegraph/vrml_script.c:156 (script fields: on_event_in = NULL)",
+      "src/scenegraph/vrml_proto.c:325, 1345-1357",
+      "src/scenegraph/vrml_route.c:379-380 (route handler invoked with the route itself)"
+    ],
+    "rationale": "The null path requires field->on_event_in at vrml_js.c:1219 to be on_route_to_object, which is static and stored only in the ToField of a GF_RouteToScript (line 997). The field reaching line 1219 is either a GF_JSField's field (zero-initialised or filled by gf_node_get_field on the owner node) or a GF_FieldInfo obtained from gf_node_get_field by the callers; gf_node_get_field yields the node's own eventIn handler, NULL for script fields, or a proto handler, never a route's ToField. Route ToField handlers are only invoked from vrml_route.c with the non-NULL route, so on_route_to_object is never called with _r == NULL. This item is the callee-level report shared by items 4-9."
+  },
+  {
+    "id": 4,
+    "file": "src/scenegraph/vrml_js.c",
+    "line": 1916,
+    "procedure": "vec2f_setProperty",
+    "label": "FALSE",
+    "trigger": "n/a",
+    "involves_promoted_call": true,
+    "target_feasible": false,
+    "bug_key": "vrml_js-Script_FieldChanged-on_event_in-null-route-wrong-callee",
+    "evidence": [
+      "src/scenegraph/vrml_js.c:1916 (Script_FieldChanged(c, NULL, ptr, NULL))",
+      "src/scenegraph/vrml_js.c:1219 (field->on_event_in(parent, NULL))",
+      "src/scenegraph/vrml_js.c:997 (only assignment of on_route_to_object: r->ToField of a GF_RouteToScript)",
+      "src/scenegraph/vrml_js.c:843-857 (r->FromNode deref)",
+      "src/scenegraph/vrml_js.c:1202-1205 (field = &parent_owner->field)",
+      "src/scenegraph/vrml_js.c:647-655, 3683-3693 (GF_JSField.field zeroed or filled by gf_node_get_field)",
+      "src/scenegraph/vrml_script.c:156 (script fields: on_event_in = NULL)",
+      "src/scenegraph/vrml_proto.c:325, 1345-1357",
+      "src/scenegraph/vrml_route.c:379-380 (route handler invoked with the route itself)"
+    ],
+    "rationale": "The null path requires field->on_event_in at vrml_js.c:1219 to be on_route_to_object, which is static and stored only in the ToField of a GF_RouteToScript (line 997). The field reaching line 1219 is either a GF_JSField's field (zero-initialised or filled by gf_node_get_field on the owner node) or a GF_FieldInfo obtained from gf_node_get_field by the callers; gf_node_get_field yields the node's own eventIn handler, NULL for script fields, or a proto handler, never a route's ToField. Route ToField handlers are only invoked from vrml_route.c with the non-NULL route, so on_route_to_object is never called with _r == NULL."
+  },
+  {
+    "id": 5,
+    "file": "src/scenegraph/vrml_js.c",
+    "line": 2089,
+    "procedure": "vec3f_setProperty",
+    "label": "FALSE",
+    "trigger": "n/a",
+    "involves_promoted_call": true,
+    "target_feasible": false,
+    "bug_key": "vrml_js-Script_FieldChanged-on_event_in-null-route-wrong-callee",
+    "evidence": [
+      "src/scenegraph/vrml_js.c:2089 (Script_FieldChanged(c, NULL, ptr, NULL))",
+      "src/scenegraph/vrml_js.c:1219 (field->on_event_in(parent, NULL))",
+      "src/scenegraph/vrml_js.c:997 (only assignment of on_route_to_object: r->ToField of a GF_RouteToScript)",
+      "src/scenegraph/vrml_js.c:843-857 (r->FromNode deref)",
+      "src/scenegraph/vrml_js.c:1202-1205 (field = &parent_owner->field)",
+      "src/scenegraph/vrml_js.c:647-655, 3683-3693 (GF_JSField.field zeroed or filled by gf_node_get_field)",
+      "src/scenegraph/vrml_script.c:156 (script fields: on_event_in = NULL)",
+      "src/scenegraph/vrml_proto.c:325, 1345-1357",
+      "src/scenegraph/vrml_route.c:379-380 (route handler invoked with the route itself)"
+    ],
+    "rationale": "The null path requires field->on_event_in at vrml_js.c:1219 to be on_route_to_object, which is static and stored only in the ToField of a GF_RouteToScript (line 997). The field reaching line 1219 is either a GF_JSField's field (zero-initialised or filled by gf_node_get_field on the owner node) or a GF_FieldInfo obtained from gf_node_get_field by the callers; gf_node_get_field yields the node's own eventIn handler, NULL for script fields, or a proto handler, never a route's ToField. Route ToField handlers are only invoked from vrml_route.c with the non-NULL route, so on_route_to_object is never called with _r == NULL."
+  },
+  {
+    "id": 6,
+    "file": "src/scenegraph/vrml_js.c",
+    "line": 2319,
+    "procedure": "rot_setProperty",
+    "label": "FALSE",
+    "trigger": "n/a",
+    "involves_promoted_call": true,
+    "target_feasible": false,
+    "bug_key": "vrml_js-Script_FieldChanged-on_event_in-null-route-wrong-callee",
+    "evidence": [
+      "src/scenegraph/vrml_js.c:2319 (Script_FieldChanged(c, NULL, ptr, NULL))",
+      "src/scenegraph/vrml_js.c:1219 (field->on_event_in(parent, NULL))",
+      "src/scenegraph/vrml_js.c:997 (only assignment of on_route_to_object: r->ToField of a GF_RouteToScript)",
+      "src/scenegraph/vrml_js.c:843-857 (r->FromNode deref)",
+      "src/scenegraph/vrml_js.c:1202-1205 (field = &parent_owner->field)",
+      "src/scenegraph/vrml_js.c:647-655, 3683-3693 (GF_JSField.field zeroed or filled by gf_node_get_field)",
+      "src/scenegraph/vrml_script.c:156 (script fields: on_event_in = NULL)",
+      "src/scenegraph/vrml_proto.c:325, 1345-1357",
+      "src/scenegraph/vrml_route.c:379-380 (route handler invoked with the route itself)"
+    ],
+    "rationale": "The null path requires field->on_event_in at vrml_js.c:1219 to be on_route_to_object, which is static and stored only in the ToField of a GF_RouteToScript (line 997). The field reaching line 1219 is either a GF_JSField's field (zero-initialised or filled by gf_node_get_field on the owner node) or a GF_FieldInfo obtained from gf_node_get_field by the callers; gf_node_get_field yields the node's own eventIn handler, NULL for script fields, or a proto handler, never a route's ToField. Route ToField handlers are only invoked from vrml_route.c with the non-NULL route, so on_route_to_object is never called with _r == NULL."
+  },
+  {
+    "id": 7,
+    "file": "src/scenegraph/vrml_js.c",
+    "line": 2413,
+    "procedure": "rot_setAxis",
+    "label": "FALSE",
+    "trigger": "n/a",
+    "involves_promoted_call": true,
+    "target_feasible": false,
+    "bug_key": "vrml_js-Script_FieldChanged-on_event_in-null-route-wrong-callee",
+    "evidence": [
+      "src/scenegraph/vrml_js.c:2413 (Script_FieldChanged(c, NULL, ptr, NULL))",
+      "src/scenegraph/vrml_js.c:1219 (field->on_event_in(parent, NULL))",
+      "src/scenegraph/vrml_js.c:997 (only assignment of on_route_to_object: r->ToField of a GF_RouteToScript)",
+      "src/scenegraph/vrml_js.c:843-857 (r->FromNode deref)",
+      "src/scenegraph/vrml_js.c:1202-1205 (field = &parent_owner->field)",
+      "src/scenegraph/vrml_js.c:647-655, 3683-3693 (GF_JSField.field zeroed or filled by gf_node_get_field)",
+      "src/scenegraph/vrml_script.c:156 (script fields: on_event_in = NULL)",
+      "src/scenegraph/vrml_proto.c:325, 1345-1357",
+      "src/scenegraph/vrml_route.c:379-380 (route handler invoked with the route itself)"
+    ],
+    "rationale": "The null path requires field->on_event_in at vrml_js.c:1219 to be on_route_to_object, which is static and stored only in the ToField of a GF_RouteToScript (line 997). The field reaching line 1219 is either a GF_JSField's field (zero-initialised or filled by gf_node_get_field on the owner node) or a GF_FieldInfo obtained from gf_node_get_field by the callers; gf_node_get_field yields the node's own eventIn handler, NULL for script fields, or a proto handler, never a route's ToField. Route ToField handlers are only invoked from vrml_route.c with the non-NULL route, so on_route_to_object is never called with _r == NULL."
+  },
+  {
+    "id": 8,
+    "file": "src/scenegraph/vrml_js.c",
+    "line": 2522,
+    "procedure": "color_setProperty",
+    "label": "FALSE",
+    "trigger": "n/a",
+    "involves_promoted_call": true,
+    "target_feasible": false,
+    "bug_key": "vrml_js-Script_FieldChanged-on_event_in-null-route-wrong-callee",
+    "evidence": [
+      "src/scenegraph/vrml_js.c:2522 (Script_FieldChanged(c, NULL, ptr, NULL))",
+      "src/scenegraph/vrml_js.c:1219 (field->on_event_in(parent, NULL))",
+      "src/scenegraph/vrml_js.c:997 (only assignment of on_route_to_object: r->ToField of a GF_RouteToScript)",
+      "src/scenegraph/vrml_js.c:843-857 (r->FromNode deref)",
+      "src/scenegraph/vrml_js.c:1202-1205 (field = &parent_owner->field)",
+      "src/scenegraph/vrml_js.c:647-655, 3683-3693 (GF_JSField.field zeroed or filled by gf_node_get_field)",
+      "src/scenegraph/vrml_script.c:156 (script fields: on_event_in = NULL)",
+      "src/scenegraph/vrml_proto.c:325, 1345-1357",
+      "src/scenegraph/vrml_route.c:379-380 (route handler invoked with the route itself)"
+    ],
+    "rationale": "The null path requires field->on_event_in at vrml_js.c:1219 to be on_route_to_object, which is static and stored only in the ToField of a GF_RouteToScript (line 997). The field reaching line 1219 is either a GF_JSField's field (zero-initialised or filled by gf_node_get_field on the owner node) or a GF_FieldInfo obtained from gf_node_get_field by the callers; gf_node_get_field yields the node's own eventIn handler, NULL for script fields, or a proto handler, never a route's ToField. Route ToField handlers are only invoked from vrml_route.c with the non-NULL route, so on_route_to_object is never called with _r == NULL."
+  },
+  {
+    "id": 9,
+    "file": "src/scenegraph/vrml_js.c",
+    "line": 2544,
+    "procedure": "color_setHSV",
+    "label": "FALSE",
+    "trigger": "n/a",
+    "involves_promoted_call": true,
+    "target_feasible": false,
+    "bug_key": "vrml_js-Script_FieldChanged-on_event_in-null-route-wrong-callee",
+    "evidence": [
+      "src/scenegraph/vrml_js.c:2544 (Script_FieldChanged(c, NULL, ptr, NULL))",
+      "src/scenegraph/vrml_js.c:1219 (field->on_event_in(parent, NULL))",
+      "src/scenegraph/vrml_js.c:997 (only assignment of on_route_to_object: r->ToField of a GF_RouteToScript)",
+      "src/scenegraph/vrml_js.c:843-857 (r->FromNode deref)",
+      "src/scenegraph/vrml_js.c:1202-1205 (field = &parent_owner->field)",
+      "src/scenegraph/vrml_js.c:647-655, 3683-3693 (GF_JSField.field zeroed or filled by gf_node_get_field)",
+      "src/scenegraph/vrml_script.c:156 (script fields: on_event_in = NULL)",
+      "src/scenegraph/vrml_proto.c:325, 1345-1357",
+      "src/scenegraph/vrml_route.c:379-380 (route handler invoked with the route itself)"
+    ],
+    "rationale": "The null path requires field->on_event_in at vrml_js.c:1219 to be on_route_to_object, which is static and stored only in the ToField of a GF_RouteToScript (line 997). The field reaching line 1219 is either a GF_JSField's field (zero-initialised or filled by gf_node_get_field on the owner node) or a GF_FieldInfo obtained from gf_node_get_field by the callers; gf_node_get_field yields the node's own eventIn handler, NULL for script fields, or a proto handler, never a route's ToField. Route ToField handlers are only invoked from vrml_route.c with the non-NULL route, so on_route_to_object is never called with _r == NULL."
+  }
+]

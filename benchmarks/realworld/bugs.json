@@ -1,0 +1,1276 @@
+[
+  {
+    "id": "gpac-CVE-2020-19488",
+    "project": "gpac",
+    "cve": "CVE-2020-19488",
+    "cwe": "CWE-476",
+    "published": "2021-07-21",
+    "fix_commit": "6170024568f4dda310e98ef7508477b425c58d09",
+    "vulnerable_commit": "4ea02810258c5f415462c76090098a97e6f038f8",
+    "fix_date": "2019-07-07",
+    "fix_subject": "fixed potential crash - cf #1263",
+    "patched_files": [
+      "src/isomedia/box_code_apple.c"
+    ],
+    "patched_functions": [
+      "ilst_item_box_read"
+    ],
+    "fix_size": "1 file changed, 2 insertions(+), 1 deletion(-)",
+    "description": "An issue was discovered in box_code_apple.c:119 in Gpac MP4Box 0.8.0, allows attackers to cause a Denial of Service due to an invalid read on function ilst_item_Read."
+  },
+  {
+    "id": "gpac-CVE-2020-25427",
+    "project": "gpac",
+    "cve": "CVE-2020-25427",
+    "cwe": "CWE-476",
+    "published": "2022-01-10",
+    "fix_commit": "8e585e623b1d666b4ef736ed609264639cb27701",
+    "vulnerable_commit": "e90526f3d2ec0dee4cddc5244eb115668f10341f",
+    "fix_date": "2020-06-11",
+    "fix_subject": "fixed potential crash - cf #1406",
+    "patched_files": [
+      "src/isomedia/box_funcs.c"
+    ],
+    "patched_functions": [],
+    "fix_size": "1 file changed, 5 insertions(+), 11 deletions(-)",
+    "description": "A Null pointer dereference vulnerability exits in MP4Box - GPAC version 0.8.0-rev177-g51a8ef874-master via the gf_isom_get_track_id function, which causes a denial of service."
+  },
+  {
+    "id": "gpac-CVE-2020-23930",
+    "project": "gpac",
+    "cve": "CVE-2020-23930",
+    "cwe": "CWE-476",
+    "published": "2021-04-21",
+    "fix_commit": "9eeac00b38348c664dfeae2525bba0cf1bc32349",
+    "vulnerable_commit": "093283e727f396130651280609e687cd4778e0d1",
+    "fix_date": "2020-09-01",
+    "fix_subject": "fixed #1565",
+    "patched_files": [
+      "applications/mp4box/main.c",
+      "src/filters/write_nhml.c"
+    ],
+    "patched_functions": [
+      "mp4boxMain",
+      "nhmldump_send_header"
+    ],
+    "fix_size": "2 files changed, 3 insertions(+), 2 deletions(-)",
+    "description": "An issue was discovered in gpac through 20200801. A NULL pointer dereference exists in the function nhmldump_send_header located in write_nhml.c. It allows an attacker to cause Denial of Service."
+  },
+  {
+    "id": "gpac-CVE-2020-23932",
+    "project": "gpac",
+    "cve": "CVE-2020-23932",
+    "cwe": "CWE-476",
+    "published": "2021-04-21",
+    "fix_commit": "ce01bd15f711d4575b7424b54b3a395ec64c1784",
+    "vulnerable_commit": "9eeac00b38348c664dfeae2525bba0cf1bc32349",
+    "fix_date": "2020-09-01",
+    "fix_subject": "fixed #1566",
+    "patched_files": [
+      "applications/mp4box/filedump.c"
+    ],
+    "patched_functions": [
+      "dump_isom_sdp"
+    ],
+    "fix_size": "1 file changed, 2 insertions(+), 1 deletion(-)",
+    "description": "An issue was discovered in gpac before 1.0.1. A NULL pointer dereference exists in the function dump_isom_sdp located in filedump.c. It allows an attacker to cause Denial of Service."
+  },
+  {
+    "id": "gpac-CVE-2020-35981",
+    "project": "gpac",
+    "cve": "CVE-2020-35981",
+    "cwe": "CWE-476",
+    "published": "2021-04-21",
+    "fix_commit": "dae9900580a8888969481cd72035408091edb11b",
+    "vulnerable_commit": "96170ab9e525ff3db6d28e5ea6c5e6377ed3b9cf",
+    "fix_date": "2021-01-04",
+    "fix_subject": "fixed #1659",
+    "patched_files": [
+      "src/isomedia/isom_store.c"
+    ],
+    "patched_functions": [
+      "SetupWriters"
+    ],
+    "fix_size": "1 file changed, 6 insertions(+)",
+    "description": "An issue was discovered in GPAC version 0.8.0 and 1.0.1. There is an invalid pointer dereference in the function SetupWriters() in isomedia/isom_store.c."
+  },
+  {
+    "id": "gpac-CVE-2020-35982",
+    "project": "gpac",
+    "cve": "CVE-2020-35982",
+    "cwe": "CWE-476",
+    "published": "2021-04-21",
+    "fix_commit": "a4eb327049132359cae54b59faec9e2f14c5a619",
+    "vulnerable_commit": "dae9900580a8888969481cd72035408091edb11b",
+    "fix_date": "2021-01-04",
+    "fix_subject": "fixed #1660",
+    "patched_files": [
+      "src/media_tools/isom_hinter.c"
+    ],
+    "patched_functions": [
+      "gf_hinter_track_finalize"
+    ],
+    "fix_size": "1 file changed, 2 insertions(+)",
+    "description": "An issue was discovered in GPAC version 0.8.0 and 1.0.1. There is an invalid pointer dereference in the function gf_hinter_track_finalize() in media_tools/isom_hinter.c."
+  },
+  {
+    "id": "gpac-CVE-2021-31258",
+    "project": "gpac",
+    "cve": "CVE-2021-31258",
+    "cwe": "CWE-476",
+    "published": "2021-04-19",
+    "fix_commit": "ebfa346eff05049718f7b80041093b4c5581c24e",
+    "vulnerable_commit": "2da2f68bffd51d89b1d272d22aa8cc023c1c066e",
+    "fix_date": "2021-03-12",
+    "fix_subject": "fixed #1706",
+    "patched_files": [
+      "src/isomedia/isom_read.c",
+      "src/isomedia/isom_write.c",
+      "src/media_tools/isom_hinter.c"
+    ],
+    "patched_functions": [
+      "gf_isom_guess_specification",
+      "gf_isom_set_extraction_slc",
+      "gf_hinter_track_new"
+    ],
+    "fix_size": "3 files changed, 16 insertions(+), 4 deletions(-)",
+    "description": "The gf_isom_set_extraction_slc function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-30015",
+    "project": "gpac",
+    "cve": "CVE-2021-30015",
+    "cwe": "CWE-476",
+    "published": "2021-04-19",
+    "fix_commit": "13dad7d5ef74ca2e6fe4010f5b03eb12e9bbe0ec",
+    "vulnerable_commit": "da69ad1f970a7e17c865eaec9af98cc84df10d5b",
+    "fix_date": "2021-03-29",
+    "fix_subject": "fixed #1719",
+    "patched_files": [
+      "src/filters/reframe_av1.c"
+    ],
+    "patched_functions": [
+      "av1dmx_parse_flush_sample"
+    ],
+    "fix_size": "1 file changed, 3 insertions(+)",
+    "description": "There is a Null Pointer Dereference in function filter_core/filter_pck.c:gf_filter_pck_new_alloc_internal in GPAC 1.0.1. The pid comes from function av1dmx_parse_flush_sample, the ctx.opid maybe NULL. The result is a crash in gf_filter_pck_new_alloc_internal."
+  },
+  {
+    "id": "gpac-CVE-2021-30199",
+    "project": "gpac",
+    "cve": "CVE-2021-30199",
+    "cwe": "CWE-476",
+    "published": "2021-04-19",
+    "fix_commit": "b2db2f99b4c30f96e17b9a14537c776da6cb5dca",
+    "vulnerable_commit": "24c0988016bfc3721f2775b1ca03af1bc2554e57",
+    "fix_date": "2021-04-08",
+    "fix_subject": "fixed #1728",
+    "patched_files": [
+      "src/filters/reframe_latm.c"
+    ],
+    "patched_functions": [
+      "latm_dmx_process"
+    ],
+    "fix_size": "1 file changed, 4 insertions(+), 4 deletions(-)",
+    "description": "In filters/reframe_latm.c in GPAC 1.0.1 there is a Null Pointer Dereference, when gf_filter_pck_get_data is called. The first arg pck may be null with a crafted mp4 file,which results in a crash."
+  },
+  {
+    "id": "gpac-CVE-2021-31257",
+    "project": "gpac",
+    "cve": "CVE-2021-31257",
+    "cwe": "CWE-476",
+    "published": "2021-04-19",
+    "fix_commit": "87afe070cd6866df7fe80f11b26ef75161de85e0",
+    "vulnerable_commit": "758135e91e623d7dfe7f6aaad7aeb3f791b7a4e5",
+    "fix_date": "2021-04-08",
+    "fix_subject": "fixed #1734",
+    "patched_files": [
+      "applications/mp4box/main.c"
+    ],
+    "patched_functions": [
+      "HintFile"
+    ],
+    "fix_size": "1 file changed, 1 insertion(+), 1 deletion(-)",
+    "description": "The HintFile function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-31259",
+    "project": "gpac",
+    "cve": "CVE-2021-31259",
+    "cwe": "CWE-476",
+    "published": "2021-04-19",
+    "fix_commit": "3b84ffcbacf144ce35650df958432f472b6483f8",
+    "vulnerable_commit": "87afe070cd6866df7fe80f11b26ef75161de85e0",
+    "fix_date": "2021-04-08",
+    "fix_subject": "fixed #1735",
+    "patched_files": [
+      "src/isomedia/drm_sample.c"
+    ],
+    "patched_functions": [
+      "gf_isom_cenc_get_default_info_internal"
+    ],
+    "fix_size": "1 file changed, 1 insertion(+), 1 deletion(-)",
+    "description": "The gf_isom_cenc_get_default_info_internal function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-31260",
+    "project": "gpac",
+    "cve": "CVE-2021-31260",
+    "cwe": "CWE-476",
+    "published": "2021-04-19",
+    "fix_commit": "df8fffd839fe5ae9acd82d26fd48280a397411d9",
+    "vulnerable_commit": "3b84ffcbacf144ce35650df958432f472b6483f8",
+    "fix_date": "2021-04-08",
+    "fix_subject": "fixed #1736",
+    "patched_files": [
+      "src/isomedia/track.c"
+    ],
+    "patched_functions": [
+      "MergeTrack"
+    ],
+    "fix_size": "1 file changed, 7 insertions(+), 3 deletions(-)",
+    "description": "The MergeTrack function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-31262",
+    "project": "gpac",
+    "cve": "CVE-2021-31262",
+    "cwe": "CWE-476",
+    "published": "2021-04-19",
+    "fix_commit": "b2eab95e07cb5819375a50358d4806a8813b6e50",
+    "vulnerable_commit": "cd3738dea038dbd12e603ad48cd7373ae0440f65",
+    "fix_date": "2021-04-09",
+    "fix_subject": "fixed #1738",
+    "patched_files": [
+      "src/isomedia/avc_ext.c"
+    ],
+    "patched_functions": [
+      "gf_isom_check_mvc",
+      "AV1_RewriteESDescriptorEx",
+      "gf_isom_av1_config_get"
+    ],
+    "fix_size": "1 file changed, 4 insertions(+), 3 deletions(-)",
+    "description": "The AV1_DuplicateConfig function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-32132",
+    "project": "gpac",
+    "cve": "CVE-2021-32132",
+    "cwe": "CWE-476",
+    "published": "2021-09-13",
+    "fix_commit": "e74be5976a6fee059c638050a237893f7e9a3b23",
+    "vulnerable_commit": "da59a5b8fed9e1c260b8e87ea0bfe7d8d5369fcd",
+    "fix_date": "2021-04-22",
+    "fix_subject": "fixed #1753",
+    "patched_files": [
+      "include/gpac/internal/isomedia_dev.h",
+      "src/isomedia/box_code_adobe.c"
+    ],
+    "patched_functions": [
+      "abst_box_read"
+    ],
+    "fix_size": "2 files changed, 59 insertions(+), 26 deletions(-)",
+    "description": "The abst_box_size function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-32134",
+    "project": "gpac",
+    "cve": "CVE-2021-32134",
+    "cwe": "CWE-476",
+    "published": "2021-09-13",
+    "fix_commit": "328c6d682698fdb9878dbb4f282963d42c538c01",
+    "vulnerable_commit": "23c9b337160091de8761c9d5ead01b9c992fc96c",
+    "fix_date": "2021-04-23",
+    "fix_subject": "fixed #1756",
+    "patched_files": [
+      "src/isomedia/box_code_base.c",
+      "src/isomedia/media.c",
+      "src/isomedia/sample_descs.c"
+    ],
+    "patched_functions": [
+      "mp4s_box_new",
+      "encs_box_new",
+      "Media_GetESD",
+      "gf_isom_sample_entry_init"
+    ],
+    "fix_size": "3 files changed, 36 insertions(+), 3 deletions(-)",
+    "description": "The gf_odf_desc_copy function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-32135",
+    "project": "gpac",
+    "cve": "CVE-2021-32135",
+    "cwe": "CWE-476",
+    "published": "2021-09-13",
+    "fix_commit": "b8f8b202d4fc23eb0ab4ce71ae96536ca6f5d3f8",
+    "vulnerable_commit": "328c6d682698fdb9878dbb4f282963d42c538c01",
+    "fix_date": "2021-04-23",
+    "fix_subject": "fixed #1757",
+    "patched_files": [
+      "src/isomedia/box_code_base.c"
+    ],
+    "patched_functions": [
+      "trak_box_size"
+    ],
+    "fix_size": "1 file changed, 2 insertions(+)",
+    "description": "The trak_box_size function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-32138",
+    "project": "gpac",
+    "cve": "CVE-2021-32138",
+    "cwe": "CWE-476",
+    "published": "2021-09-13",
+    "fix_commit": "289ffce3e0d224d314f5f92a744d5fe35999f20b",
+    "vulnerable_commit": "328def7d3b93847d64ecb6e9e0399684e57c3eca",
+    "fix_date": "2021-04-30",
+    "fix_subject": "fixed #1767 (fuzz)",
+    "patched_files": [
+      "applications/mp4box/filedump.c"
+    ],
+    "patched_functions": [
+      "DumpTrackInfo"
+    ],
+    "fix_size": "1 file changed, 18 insertions(+), 14 deletions(-)",
+    "description": "The DumpTrackInfo function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-32139",
+    "project": "gpac",
+    "cve": "CVE-2021-32139",
+    "cwe": "CWE-476",
+    "published": "2021-09-13",
+    "fix_commit": "d527325a9b72218612455a534a508f9e1753f76e",
+    "vulnerable_commit": "07fc79abcdcc03dcd8e7fdc35fd0bfbe0845e422",
+    "fix_date": "2021-04-30",
+    "fix_subject": "fixed #1768",
+    "patched_files": [
+      "src/isomedia/box_code_3gpp.c",
+      "src/isomedia/box_funcs.c",
+      "src/isomedia/tx3g.c"
+    ],
+    "patched_functions": [
+      "text_box_read",
+      "text_box_write",
+      "text_box_size",
+      "gf_isom_box_parse_ex",
+      "gf_isom_get_text_description",
+      "gf_isom_parse_text_sample_from_data",
+      "gf_isom_write_tx3g"
+    ],
+    "fix_size": "3 files changed, 84 insertions(+), 54 deletions(-)",
+    "description": "The gf_isom_vp_config_get function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-32437",
+    "project": "gpac",
+    "cve": "CVE-2021-32437",
+    "cwe": "CWE-476",
+    "published": "2021-08-11",
+    "fix_commit": "1653f31cf874eb6df964bea88d58d8e9b98b485e",
+    "vulnerable_commit": "00194f5fe462123f70b0bae7987317b52898b868",
+    "fix_date": "2021-04-30",
+    "fix_subject": "fixed #1770 (fuzz)",
+    "patched_files": [
+      "src/media_tools/isom_hinter.c"
+    ],
+    "patched_functions": [
+      "gf_hinter_finalize"
+    ],
+    "fix_size": "1 file changed, 1 insertion(+), 1 deletion(-)",
+    "description": "The gf_hinter_finalize function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-32438",
+    "project": "gpac",
+    "cve": "CVE-2021-32438",
+    "cwe": "CWE-476",
+    "published": "2021-08-11",
+    "fix_commit": "00194f5fe462123f70b0bae7987317b52898b868",
+    "vulnerable_commit": "289ffce3e0d224d314f5f92a744d5fe35999f20b",
+    "fix_date": "2021-04-30",
+    "fix_subject": "fixed #1769 (fuzz)",
+    "patched_files": [
+      "src/media_tools/media_export.c"
+    ],
+    "patched_functions": [
+      "gf_media_export_filters"
+    ],
+    "fix_size": "1 file changed, 1 insertion(+), 1 deletion(-)",
+    "description": "The gf_media_export_filters function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-32440",
+    "project": "gpac",
+    "cve": "CVE-2021-32440",
+    "cwe": "CWE-476",
+    "published": "2021-08-11",
+    "fix_commit": "f0ba83717b6e4d7a15a1676d1fe06152e199b011",
+    "vulnerable_commit": "185532656c97da3d7ed50a55871f5df42e0b89a9",
+    "fix_date": "2021-04-30",
+    "fix_subject": "fixed #1772 (fuzz)",
+    "patched_files": [
+      "src/isomedia/media_odf.c"
+    ],
+    "patched_functions": [
+      "Media_RewriteODFrame"
+    ],
+    "fix_size": "1 file changed, 4 insertions(+), 1 deletion(-)",
+    "description": "The Media_RewriteODFrame function in GPAC 1.0.1 allows attackers to cause a denial of service (NULL pointer dereference) via a crafted file in the MP4Box command."
+  },
+  {
+    "id": "gpac-CVE-2021-40563",
+    "project": "gpac",
+    "cve": "CVE-2021-40563",
+    "cwe": "CWE-476",
+    "published": "2022-01-12",
+    "fix_commit": "5ce0c906ed8599d218036b18b78e8126a496f137",
+    "vulnerable_commit": "b03c9f252526bb42fbd1b87b9f5e339c3cf2390a",
+    "fix_date": "2021-08-30",
+    "fix_subject": "fixed #1892",
+    "patched_files": [
+      "src/filters/reframe_nalu.c"
+    ],
+    "patched_functions": [
+      "naludmx_queue_param_set"
+    ],
+    "fix_size": "1 file changed, 4 insertions(+), 2 deletions(-)",
+    "description": "A Segmentation fault exists casued by null pointer dereference exists in Gpac through 1.0.1 via the naludmx_create_avc_decoder_config function in reframe_nalu.c when using mp4box, which causes a denial of service."
+  },
+  {
+    "id": "gpac-CVE-2021-40564",
+    "project": "gpac",
+    "cve": "CVE-2021-40564",
+    "cwe": "CWE-476",
+    "published": "2022-01-12",
+    "fix_commit": "cf6771c857eb9a290e2c19ddacfdd3ed98b27618",
+    "vulnerable_commit": "30ac5e5236b790accd1f25347eebf2dc8c6c1bcb",
+    "fix_date": "2021-08-30",
+    "fix_subject": "fixed #1898",
+    "patched_files": [
+      "src/media_tools/av_parsers.c"
+    ],
+    "patched_functions": [
+      "gf_bs_read_ue_log_idx3",
+      "avc_parse_slice"
+    ],
+    "fix_size": "1 file changed, 6 insertions(+), 2 deletions(-)",
+    "description": "A Segmentation fault caused by null pointer dereference vulnerability eists in Gpac through 1.0.2 via the avc_parse_slice function in av_parsers.c when using mp4box, which causes a denial of service."
+  },
+  {
+    "id": "gpac-CVE-2021-40565",
+    "project": "gpac",
+    "cve": "CVE-2021-40565",
+    "cwe": "CWE-476",
+    "published": "2022-01-12",
+    "fix_commit": "893fb99b606eebfae46cde151846a980e689039b",
+    "vulnerable_commit": "5dd71c7201a3e5cf40732d585bfb21c906c171d3",
+    "fix_date": "2021-08-30",
+    "fix_subject": "fixed #1902",
+    "patched_files": [
+      "src/media_tools/av_parsers.c"
+    ],
+    "patched_functions": [
+      "gf_avc_parse_nalu"
+    ],
+    "fix_size": "1 file changed, 2 insertions(+), 1 deletion(-)",
+    "description": "A Segmentation fault caused by a null pointer dereference vulnerability exists in Gpac through 1.0.1 via the gf_avc_parse_nalu function in av_parsers.c when using mp4box, which causes a denial of service."
+  },
+  {
+    "id": "gpac-CVE-2021-40575",
+    "project": "gpac",
+    "cve": "CVE-2021-40575",
+    "cwe": "CWE-476",
+    "published": "2022-01-13",
+    "fix_commit": "5f2c2a16d30229b6241f02fa28e3d6b810d64858",
+    "vulnerable_commit": "ad18ece95fa064efc0995c4ab2c985f77fb166ec",
+    "fix_date": "2021-09-01",
+    "fix_subject": "fixed #1905",
+    "patched_files": [
+      "src/filters/reframe_mpgvid.c"
+    ],
+    "patched_functions": [
+      "mpgviddmx_process"
+    ],
+    "fix_size": "1 file changed, 7 insertions(+), 1 deletion(-)",
+    "description": "The binary MP4Box in Gpac 1.0.1 has a null pointer dereference vulnerability in the mpgviddmx_process function in reframe_mpgvid.c, which allows attackers to cause a denial of service. This vulnerability is possibly due to an incomplete fix for CVE-2021-40566."
+  },
+  {
+    "id": "gpac-CVE-2021-40576",
+    "project": "gpac",
+    "cve": "CVE-2021-40576",
+    "cwe": "CWE-476",
+    "published": "2022-01-13",
+    "fix_commit": "ad18ece95fa064efc0995c4ab2c985f77fb166ec",
+    "vulnerable_commit": "b07a6ace2113f2dd22531151ba30215df4f449e9",
+    "fix_date": "2021-09-01",
+    "fix_subject": "fixed #1904",
+    "patched_files": [
+      "src/isomedia/hint_track.c"
+    ],
+    "patched_functions": [
+      "GetHintFormat"
+    ],
+    "fix_size": "1 file changed, 1 insertion(+), 1 deletion(-)",
+    "description": "The binary MP4Box in Gpac 1.0.1 has a null pointer dereference vulnerability in the gf_isom_get_payt_count function in hint_track.c, which allows attackers to cause a denial of service."
+  },
+  {
+    "id": "gpac-CVE-2022-29340",
+    "project": "gpac",
+    "cve": "CVE-2022-29340",
+    "cwe": "CWE-476",
+    "published": "2022-05-05",
+    "fix_commit": "37592ad86c6ca934d34740012213e467acc4a3b0",
+    "vulnerable_commit": "7caa2302c549ec755b1f15db77d98f4e28eb7fbe",
+    "fix_date": "2022-04-12",
+    "fix_subject": "fixed #2163",
+    "patched_files": [
+      "src/isomedia/box_funcs.c",
+      "src/isomedia/isom_intern.c"
+    ],
+    "patched_functions": [
+      "gf_isom_box_parse_ex",
+      "gf_isom_parse_movie_boxes_internal"
+    ],
+    "fix_size": "2 files changed, 5 insertions(+), 2 deletions(-)",
+    "description": "GPAC 2.1-DEV-rev87-g053aae8-master. has a Null Pointer Dereference vulnerability in gf_isom_parse_movie_boxes_internal due to improper return value handling of GF_SKIP_BOX, which causes a Denial of Service. This vulnerability was fixed in commit 37592ad."
+  },
+  {
+    "id": "gpac-CVE-2025-60469",
+    "project": "gpac",
+    "cve": "CVE-2025-60469",
+    "cwe": "CWE-476",
+    "published": "2026-10-21",
+    "fix_commit": "e02d1fd24cdc26acb1b236ab38b3832cffcae21b",
+    "vulnerable_commit": "fe88c3545aadd597b250ccf23271d5d3de50ccc8",
+    "fix_date": "2025-07-15",
+    "fix_subject": "fix several ac4 fuzzing issues:",
+    "patched_files": [
+      "src/media_tools/av_parsers.c",
+      "src/odf/descriptors.c"
+    ],
+    "patched_functions": [
+      "gf_ac4_substream_group_info",
+      "gf_ac4_presentation_v1_info",
+      "gf_ac4_get_presentation_by_substreamgroup",
+      "gf_ac4_presentation_ch_mode",
+      "gf_ac4_presentation_channel_mask_v1",
+      "gf_ac4_get_b_presentation_core_differs",
+      "gf_ac4_raw_frame",
+      "gf_ac4_parser_bs",
+      "gf_odf_ac4_cfg_alternative_info",
+      "gf_odf_ac4_cfg_substream_group_dsi",
+      "gf_odf_ac4_cfg_presentation_v1_dsi",
+      "gf_odf_ac4_cfg_dsi_v1",
+      "gf_odf_ac4_cfg_deep_copy",
+      "gf_odf_ac4_presentation_deep_copy",
+      "gf_odf_ac4_cfg_clean_list"
+    ],
+    "fix_size": "2 files changed, 117 insertions(+), 34 deletions(-)",
+    "description": "A NULL pointer dereference in the gf_ac4_presentation_ch_mode function (/media_tools/av_parsers.c) of GPAC Project/MP4Box before 2.5 allows attackers to cause a Denial of Service (DoS) via supplying a crafted AC4 file."
+  },
+  {
+    "id": "gpac-CVE-2025-60487",
+    "project": "gpac",
+    "cve": "CVE-2025-60487",
+    "cwe": "CWE-476",
+    "published": "2026-10-21",
+    "fix_commit": "e6d01820d7bf3967d931fedb379ee5f209bc133b",
+    "vulnerable_commit": "8e8eb7abfab13503c5ce8ca0c041125fa98d7d23",
+    "fix_date": "2025-08-06",
+    "fix_subject": "fix some memory issues",
+    "patched_files": [
+      "applications/mp4box/filedump.c",
+      "src/compositor/mpeg4_geometry_ifs2d.c",
+      "src/filters/dasher.c",
+      "src/isomedia/isom_read.c"
+    ],
+    "patched_functions": [
+      "dump_isom_saps",
+      "TraverseIFS2D",
+      "dasher_configure_pid",
+      "dasher_setup_set_defaults",
+      "dasher_process",
+      "gf_isom_get_esd"
+    ],
+    "fix_size": "4 files changed, 26 insertions(+), 9 deletions(-)",
+    "description": "A segmentation violation in the gf_isom_get_esd function (/isomedia/isom_read.c) of GPAC Project/MP4Box before 2.5 allows attackers to cause a Denial of Service (DoS) via supplying a crafted XML file."
+  },
+  {
+    "id": "gpac-CVE-2025-60479",
+    "project": "gpac",
+    "cve": "CVE-2025-60479",
+    "cwe": "CWE-476",
+    "published": "2026-10-21",
+    "fix_commit": "75786eb61b7cc838b57c3d4f8004b4f13b5b724c",
+    "vulnerable_commit": "16bd6fc4f2ce0423c21be2e43e9cd61c4670a515",
+    "fix_date": "2025-08-07",
+    "fix_subject": "fixes 20fbecd + fixes #3322",
+    "patched_files": [
+      "src/filters/ff_dmx.c",
+      "src/scene_manager/scene_stats.c"
+    ],
+    "patched_functions": [
+      "ffdmx_shared_pck_release",
+      "StatSVGPoint",
+      "StatSFVec2f",
+      "StatSFVec3f",
+      "gf_sm_stats_reset"
+    ],
+    "fix_size": "2 files changed, 3 insertions(+), 5 deletions(-)",
+    "description": "A NULL pointer dereference in the StatSFVec2f function (/scene_manager/scene_stats.c) of GPAC Project/MP4Box before 2.5 allows attackers to cause a Denial of Service (DoS) via supplying a crafted MPEG-4 file."
+  },
+  {
+    "id": "gpac-CVE-2025-60489",
+    "project": "gpac",
+    "cve": "CVE-2025-60489",
+    "cwe": "CWE-476",
+    "published": "2026-10-21",
+    "fix_commit": "4860a1a6f128ccc9ae37b4b738d22029f9672457",
+    "vulnerable_commit": "42b4d0dab662365fe8ef8634fb5d63fc6f082033",
+    "fix_date": "2025-08-19",
+    "fix_subject": "minor mem issues (fixes #3323, fixes #3325)",
+    "patched_files": [
+      "src/filters/dasher.c",
+      "src/filters/isoffin_load.c",
+      "src/isomedia/isom_write.c"
+    ],
+    "patched_functions": [
+      "dasher_insert_timeline_entry",
+      "isor_setup_channel",
+      "gf_isom_apple_set_tag_ex"
+    ],
+    "fix_size": "3 files changed, 6 insertions(+), 3 deletions(-)",
+    "description": "A NULL pointer dereference in the dasher_insert_timeline_entry function (/filters/dasher.c) of GPAC Project/MP4Box before 2.5 allows attackers to cause a Denial of Service (DoS) via supplying a crafted MP4 file."
+  },
+  {
+    "id": "gpac-CVE-2025-60493",
+    "project": "gpac",
+    "cve": "CVE-2025-60493",
+    "cwe": "CWE-476",
+    "published": "2026-10-21",
+    "fix_commit": "9afeea23f5c6584c02aefe1e1560c2844dfb8f7e",
+    "vulnerable_commit": "24c962f9630a1370c8fe4e15a89e76c78b5c0d8f",
+    "fix_date": "2025-09-09",
+    "fix_subject": "Fixed #3328",
+    "patched_files": [
+      "applications/mp4box/mp4box.c"
+    ],
+    "patched_functions": [
+      "check_media_profile"
+    ],
+    "fix_size": "1 file changed, 4 insertions(+)",
+    "description": "A segmentation violation in the check_media_profile function (/mp4box/mp4box.c) of GPAC Project/MP4Box before 2.5 allows attackers to cause a Denial of Service (DoS) via supplying a crafted MP4 file."
+  },
+  {
+    "id": "gpac-CVE-2025-60494",
+    "project": "gpac",
+    "cve": "CVE-2025-60494",
+    "cwe": "CWE-476",
+    "published": "2026-10-20",
+    "fix_commit": "fcb9083292befe61d3e2466b18edfedba49da098",
+    "vulnerable_commit": "9afeea23f5c6584c02aefe1e1560c2844dfb8f7e",
+    "fix_date": "2025-09-09",
+    "fix_subject": "Fixed #3329",
+    "patched_files": [
+      "src/filter_core/filter_pid.c"
+    ],
+    "patched_functions": [
+      "gf_filter_pid_set_args_internal"
+    ],
+    "fix_size": "1 file changed, 5 insertions(+)",
+    "description": "A segmentation violation in the gf_props_equal_internal function (/filter_core/filter_props.c) of GPAC Project/MP4Box before 2.5 allows attackers to cause a Denial of Service (DoS) via supplying a crafted data file."
+  },
+  {
+    "id": "gpac-CVE-2025-60497",
+    "project": "gpac",
+    "cve": "CVE-2025-60497",
+    "cwe": "CWE-476",
+    "published": "2026-10-21",
+    "fix_commit": "91083fcfce01aa596a13a6962768d13a60bfc8bb",
+    "vulnerable_commit": "9beed3c0a2f38505c745e5376234e7ed66e8e0b1",
+    "fix_date": "2025-09-09",
+    "fix_subject": "Fixed #3336",
+    "patched_files": [
+      "src/isomedia/track.c"
+    ],
+    "patched_functions": [
+      "GetESD"
+    ],
+    "fix_size": "1 file changed, 1 insertion(+), 1 deletion(-)",
+    "description": "A segmentation violation in the GetESD function (/isomedia/track.c) of GPAC Project/MP4Box before 2.5 allows attackers to cause a Denial of Service (DoS) via supplying a crafted MP4 file."
+  },
+  {
+    "id": "gpac-CVE-2026-1415",
+    "project": "gpac",
+    "cve": "CVE-2026-1415",
+    "cwe": "CWE-476",
+    "published": "2026-01-26",
+    "fix_commit": "af951b892dfbaaa38336ba2eba6d6a42c25810fd",
+    "vulnerable_commit": "d45c264c20addf0c1cc05124ede33f8ffa800e68",
+    "fix_date": "2026-01-12",
+    "fix_subject": "Fixed #3428",
+    "patched_files": [
+      "src/media_tools/media_export.c"
+    ],
+    "patched_functions": [
+      "gf_media_export_webvtt_metadata"
+    ],
+    "fix_size": "1 file changed, 9 insertions(+), 7 deletions(-)",
+    "description": "A vulnerability was identified in GPAC up to 2.4.0. Affected is the function gf_media_export_webvtt_metadata of the file src/media_tools/media_export.c. The manipulation of the argument Name leads to null pointer dereference. The attack must be carried out locally. The exploit is publicly available and might be used. The identifier of the patch is af951b892dfbaaa38336ba2eba6d6a42c25810fd. To fix this issue, it is recommended to deploy a patch."
+  },
+  {
+    "id": "gpac-CVE-2026-1416",
+    "project": "gpac",
+    "cve": "CVE-2026-1416",
+    "cwe": "CWE-476",
+    "published": "2026-01-26",
+    "fix_commit": "d45c264c20addf0c1cc05124ede33f8ffa800e68",
+    "vulnerable_commit": "f96bd57c3ccdcde4335a0be28cd3e8fe296993de",
+    "fix_date": "2026-01-12",
+    "fix_subject": "Fixed #3427",
+    "patched_files": [
+      "applications/mp4box/filedump.c"
+    ],
+    "patched_functions": [
+      "DumpMovieInfo"
+    ],
+    "fix_size": "1 file changed, 1 insertion(+), 1 deletion(-)",
+    "description": "A security flaw has been discovered in GPAC up to 2.4.0. Affected by this vulnerability is the function DumpMovieInfo of the file applications/mp4box/filedump.c. The manipulation results in null pointer dereference. The attack must be initiated from a local position. The exploit has been released to the public and may be used for attacks. The patch is identified as d45c264c20addf0c1cc05124ede33f8ffa800e68. It is advisable to implement a patch to correct this issue."
+  },
+  {
+    "id": "gpac-CVE-2026-1417",
+    "project": "gpac",
+    "cve": "CVE-2026-1417",
+    "cwe": "CWE-476",
+    "published": "2026-01-26",
+    "fix_commit": "f96bd57c3ccdcde4335a0be28cd3e8fe296993de",
+    "vulnerable_commit": "10c73b82cf0e367383d091db38566a0e4fe71772",
+    "fix_date": "2026-01-12",
+    "fix_subject": "Fixed #3426",
+    "patched_files": [
+      "applications/mp4box/filedump.c"
+    ],
+    "patched_functions": [
+      "dump_isom_rtp"
+    ],
+    "fix_size": "1 file changed, 2 insertions(+), 1 deletion(-)",
+    "description": "A weakness has been identified in GPAC up to 2.4.0. Affected by this issue is the function dump_isom_rtp of the file applications/mp4box/filedump.c. This manipulation causes null pointer dereference. The attack needs to be launched locally. The exploit has been made available to the public and could be used for attacks. Patch name: f96bd57c3ccdcde4335a0be28cd3e8fe296993de. Applying a patch is the recommended action to fix this issue."
+  },
+  {
+    "id": "gpac-CVE-2026-134661",
+    "project": "gpac",
+    "cve": "CVE-2026-134661",
+    "cwe": "CWE-476",
+    "published": "2026-11-22",
+    "fix_commit": "5e620eff3bea16972dd948b2a153e416ffb1c81d",
+    "vulnerable_commit": "12ee54c1260f079f257b1f5a29d7506c3d386fc0",
+    "fix_date": "2026-07-25",
+    "fix_subject": "fuzz: xmt and bt mem fixes:",
+    "patched_files": [
+      "include/gpac/internal/scenegraph_dev.h",
+      "include/gpac/scenegraph.h",
+      "src/compositor/mpeg4_inputsensor.c",
+      "src/compositor/mpeg4_sensors.c",
+      "src/filters/load_bt_xmt.c",
+      "src/odf/descriptors.c",
+      "src/scene_manager/loader_bt.c",
+      "src/scene_manager/loader_xmt.c",
+      "src/scenegraph/base_scenegraph.c",
+      "src/scenegraph/commands.c",
+      "src/scenegraph/vrml_tools.c",
+      "src/utils/xml_parser.c"
+    ],
+    "patched_functions": [
+      "gf_sg_command_field_new",
+      "gf_sg_init_from_xml_node",
+      "InputSensorModified",
+      "plane_sensor_get_handler",
+      "cylinder_sensor_get_handler",
+      "sphere_get_handler",
+      "envtest_evaluate",
+      "ctxload_process",
+      "gf_odf_encode_ui_config",
+      "bd_set_com_node",
+      "xmt_resolve_od_links",
+      "xmt_discard_node",
+      "xmt_discard_subtree",
+      "xmt_parse_command",
+      "xmt_node_start",
+      "gf_node_free",
+      "gf_sg_command_del",
+      "gf_sg_command_apply",
+      "gf_sg_sfcommand_del"
+    ],
+    "fix_size": "12 files changed, 185 insertions(+), 30 deletions(-)",
+    "description": "GPAC MP4Box through 26.07.0 contains a NULL pointer dereference vulnerability in gf_odf_encode_ui_config() in src/odf/descriptors.c that allows attackers to crash the process. Attackers can persuade users to process a crafted XMT file declaring an interaction stream without a UIConfig descriptor, causing a denial of service."
+  },
+  {
+    "id": "gpac-CVE-2026-134697",
+    "project": "gpac",
+    "cve": "CVE-2026-134697",
+    "cwe": "CWE-476",
+    "published": "2026-11-22",
+    "fix_commit": "5e620eff3bea16972dd948b2a153e416ffb1c81d",
+    "vulnerable_commit": "12ee54c1260f079f257b1f5a29d7506c3d386fc0",
+    "fix_date": "2026-07-25",
+    "fix_subject": "fuzz: xmt and bt mem fixes:",
+    "patched_files": [
+      "include/gpac/internal/scenegraph_dev.h",
+      "include/gpac/scenegraph.h",
+      "src/compositor/mpeg4_inputsensor.c",
+      "src/compositor/mpeg4_sensors.c",
+      "src/filters/load_bt_xmt.c",
+      "src/odf/descriptors.c",
+      "src/scene_manager/loader_bt.c",
+      "src/scene_manager/loader_xmt.c",
+      "src/scenegraph/base_scenegraph.c",
+      "src/scenegraph/commands.c",
+      "src/scenegraph/vrml_tools.c",
+      "src/utils/xml_parser.c"
+    ],
+    "patched_functions": [
+      "gf_sg_command_field_new",
+      "gf_sg_init_from_xml_node",
+      "InputSensorModified",
+      "plane_sensor_get_handler",
+      "cylinder_sensor_get_handler",
+      "sphere_get_handler",
+      "envtest_evaluate",
+      "ctxload_process",
+      "gf_odf_encode_ui_config",
+      "bd_set_com_node",
+      "xmt_resolve_od_links",
+      "xmt_discard_node",
+      "xmt_discard_subtree",
+      "xmt_parse_command",
+      "xmt_node_start",
+      "gf_node_free",
+      "gf_sg_command_del",
+      "gf_sg_command_apply",
+      "gf_sg_sfcommand_del"
+    ],
+    "fix_size": "12 files changed, 185 insertions(+), 30 deletions(-)",
+    "description": "GPAC MP4Box through 26.07.0 contains a NULL pointer dereference vulnerability in gf_sg_command_apply() that allows attackers to crash the application via indexed field-replace commands lacking a payload. Attackers can craft an XMT scene whose GF_SG_XREPLACE command on an MFNode field carries no value, causing a crash and denial of service when opened."
+  },
+  {
+    "id": "gpac-CVE-2026-134697-2",
+    "project": "gpac",
+    "cve": "CVE-2026-134697",
+    "cwe": "CWE-476",
+    "published": "2026-11-22",
+    "fix_commit": "24b13792c0119560ed4c52e19785008177227da4",
+    "vulnerable_commit": "a765354888d3e4abc9b2379dfd3cd2ac1ab50093",
+    "fix_date": "2026-09-06",
+    "fix_subject": "fix(scenegraph): reject NULL field payload in indexed Replace",
+    "patched_files": [
+      "src/scenegraph/commands.c"
+    ],
+    "patched_functions": [
+      "gf_sg_command_apply"
+    ],
+    "fix_size": "1 file changed, 4 insertions(+)",
+    "description": "GPAC MP4Box through 26.07.0 contains a NULL pointer dereference vulnerability in gf_sg_command_apply() that allows attackers to crash the application via indexed field-replace commands lacking a payload. Attackers can craft an XMT scene whose GF_SG_XREPLACE command on an MFNode field carries no value, causing a crash and denial of service when opened."
+  },
+  {
+    "id": "jasper-CVE-2016-8690",
+    "project": "jasper",
+    "cve": "CVE-2016-8690",
+    "cwe": "CWE-476",
+    "published": "2017-02-15",
+    "fix_commit": "8f62b4761711d036fd8964df256b938c809b7fca",
+    "vulnerable_commit": "4549e056f82d182a51e30ab93c30aa5f9ce72b2f",
+    "fix_date": "2016-10-15",
+    "fix_subject": "Fixed a sanitizer failure in the BMP codec. Also, added a --debug-level command line option to the imginfo command for debugging purposes.",
+    "patched_files": [
+      "src/appl/imginfo.c",
+      "src/libjasper/bmp/bmp_dec.c"
+    ],
+    "patched_functions": [
+      "main",
+      "bmp_decode",
+      "bmp_getint32"
+    ],
+    "fix_size": "2 files changed, 23 insertions(+), 2 deletions(-)",
+    "description": "The bmp_getdata function in libjasper/bmp/bmp_dec.c in JasPer before 1.900.5 allows remote attackers to cause a denial of service (NULL pointer dereference) via a crafted BMP image in an imginfo command."
+  },
+  {
+    "id": "jasper-CVE-2016-10248",
+    "project": "jasper",
+    "cve": "CVE-2016-10248",
+    "cwe": "CWE-476",
+    "published": "2017-03-15",
+    "fix_commit": "2e82fa00466ae525339754bb3ab0a0474a31d4bd",
+    "vulnerable_commit": "95e510c4c05ad76fbe485ec242b3ddf6e1a3141e",
+    "fix_date": "2016-10-19",
+    "fix_subject": "Fixed an integral type promotion problem by adding a JAS_CAST. Modified the jpc_tsfb_synthesize function so that it will be a noop for an empty sequence (in order to avoid dereferencing a null pointer).",
+    "patched_files": [
+      "src/libjasper/include/jasper/jas_math.h",
+      "src/libjasper/include/jasper/jas_seq.h",
+      "src/libjasper/jpc/jpc_dec.c",
+      "src/libjasper/jpc/jpc_tsfb.c"
+    ],
+    "patched_functions": [
+      "jas_seq2d_create",
+      "jpc_undo_roi",
+      "jpc_tsfb_synthesize"
+    ],
+    "fix_size": "4 files changed, 33 insertions(+), 2 deletions(-)",
+    "description": "The jpc_tsfb_synthesize function in jpc_tsfb.c in JasPer before 1.900.9 allows remote attackers to cause a denial of service (NULL pointer dereference) via vectors involving an empty sequence."
+  },
+  {
+    "id": "jasper-CVE-2016-8884",
+    "project": "jasper",
+    "cve": "CVE-2016-8884",
+    "cwe": "CWE-476",
+    "published": "2017-03-28",
+    "fix_commit": "5d66894d2313e3f3469f19066e149e08ff076698",
+    "vulnerable_commit": "cfa945c7246407cb8ceeb7f6cb205c60295c906f",
+    "fix_date": "2016-10-19",
+    "fix_subject": "Fixed a problem with a null pointer dereference in the BMP decoder.",
+    "patched_files": [
+      "src/libjasper/base/jas_seq.c",
+      "src/libjasper/bmp/bmp_dec.c"
+    ],
+    "patched_functions": [
+      "jas_matrix_create",
+      "bmp_decode"
+    ],
+    "fix_size": "2 files changed, 49 insertions(+), 17 deletions(-)",
+    "description": "The bmp_getdata function in libjasper/bmp/bmp_dec.c in JasPer 1.900.5 allows remote attackers to cause a denial of service (NULL pointer dereference) by calling the imginfo command with a crafted BMP image. NOTE: this vulnerability exists because of an incomplete fix for CVE-2016-8690."
+  },
+  {
+    "id": "jasper-CVE-2016-8887",
+    "project": "jasper",
+    "cve": "CVE-2016-8887",
+    "cwe": "CWE-476",
+    "published": "2017-03-23",
+    "fix_commit": "e24bdc716c3327b067c551bc6cfb97fd2370358d",
+    "vulnerable_commit": "dfc60c97090f7519bf06de2b01f59cd8874ed34c",
+    "fix_date": "2016-10-21",
+    "fix_subject": "Fixed a bug that resulted in the destruction of JP2 box data that had never been constructed in the first place.",
+    "patched_files": [
+      "src/libjasper/jp2/jp2_cod.c",
+      "src/libjasper/jp2/jp2_dec.c"
+    ],
+    "patched_functions": [
+      "jp2_box_get",
+      "jp2_decode"
+    ],
+    "fix_size": "2 files changed, 8 insertions(+), 1 deletion(-)",
+    "description": "The jp2_colr_destroy function in libjasper/jp2/jp2_cod.c in JasPer before 1.900.10 allows remote attackers to cause a denial of service (NULL pointer dereference)."
+  },
+  {
+    "id": "jasper-CVE-2016-10250",
+    "project": "jasper",
+    "cve": "CVE-2016-10250",
+    "cwe": "CWE-476",
+    "published": "2017-03-15",
+    "fix_commit": "bdfe95a6e81ffb4b2fad31a76b57943695beed20",
+    "vulnerable_commit": "d91198abd00fc435a397fe6bad906a4c1748e9cf",
+    "fix_date": "2016-10-23",
+    "fix_subject": "Fixed another problem with incorrect cleanup of JP2 box data upon error.",
+    "patched_files": [
+      "src/libjasper/jp2/jp2_cod.c"
+    ],
+    "patched_functions": [
+      "jp2_box_get",
+      "jp2_box_dump"
+    ],
+    "fix_size": "1 file changed, 10 insertions(+), 6 deletions(-)",
+    "description": "The jp2_colr_destroy function in jp2_cod.c in JasPer before 1.900.13 allows remote attackers to cause a denial of service (NULL pointer dereference) by leveraging incorrect cleanup of JP2 box data on error. NOTE: this vulnerability exists because of an incomplete fix for CVE-2016-8887."
+  },
+  {
+    "id": "jasper-CVE-2017-6850",
+    "project": "jasper",
+    "cve": "CVE-2017-6850",
+    "cwe": "CWE-476",
+    "published": "2017-03-15",
+    "fix_commit": "e96fc4fdd525fa0ede28074a7e2b1caf94b58b0d",
+    "vulnerable_commit": "7692d6d1a0bfbd9a1d3f905337e3457cec39bced",
+    "fix_date": "2017-03-04",
+    "fix_subject": "Fixed bugs due to uninitialized data in the JP2 decoder. Also, added some comments marking I/O stream interfaces that probably need to be changed (in the long term) to fix integer overflow problems.",
+    "patched_files": [
+      "src/libjasper/base/jas_stream.c",
+      "src/libjasper/jp2/jp2_cod.c"
+    ],
+    "patched_functions": [
+      "jas_stream_ungetc",
+      "jas_stream_read",
+      "jas_stream_puts",
+      "jas_stream_gets",
+      "jas_stream_gobble",
+      "jas_stream_tell",
+      "jas_strtoopenmode",
+      "jas_stream_copy",
+      "jas_stream_setrwcount",
+      "jas_stream_length",
+      "mem_resize",
+      "mem_write",
+      "mem_close",
+      "file_read",
+      "file_write",
+      "file_close",
+      "sfile_read",
+      "sfile_write",
+      "jp2_box_create",
+      "jp2_box_get",
+      "jp2_bpcc_getdata",
+      "jp2_cdef_getdata",
+      "jp2_box_put",
+      "jp2_cmap_getdata",
+      "jp2_pclr_getdata",
+      "jp2_pclr_putdata"
+    ],
+    "fix_size": "2 files changed, 48 insertions(+), 14 deletions(-)",
+    "description": "The jp2_cdef_destroy function in jp2_cod.c in JasPer before 2.0.13 allows remote attackers to cause a denial of service (NULL pointer dereference) via a crafted image."
+  },
+  {
+    "id": "jasper-CVE-2025-8835",
+    "project": "jasper",
+    "cve": "CVE-2025-8835",
+    "cwe": "CWE-476",
+    "published": "2025-08-11",
+    "fix_commit": "bb7d62bd0a2a8e0e1fdb4d603f3305f955158c52",
+    "vulnerable_commit": "6cb475b2f75b18d3587f60c58fc2f61d32af56c4",
+    "fix_date": "2025-07-29",
+    "fix_subject": "Fixes #400.",
+    "patched_files": [
+      "src/libjasper/base/jas_image.c"
+    ],
+    "patched_functions": [
+      "jas_image_fmtinfo_cleanup",
+      "jas_image_cmpt_destroy",
+      "jas_image_chclrspc"
+    ],
+    "fix_size": "2 files changed, 61 insertions(+), 11 deletions(-)",
+    "description": "A vulnerability was found in JasPer up to 4.2.5. Affected by this vulnerability is the function jas_image_chclrspc of the file src/libjasper/base/jas_image.c of the component Image Color Space Conversion Handler. The manipulation leads to null pointer dereference. It is possible to launch the attack on the local host. The exploit has been disclosed to the public and may be used. The identifier of the patch is bb7d62bd0a2a8e0e1fdb4d603f3305f955158c52. It is recommended to apply a patch to fix this issue."
+  },
+  {
+    "id": "radare2-CVE-2017-6197",
+    "project": "radare2",
+    "cve": "CVE-2017-6197",
+    "cwe": "CWE-476",
+    "published": "2017-02-24",
+    "fix_commit": "1ea23bd6040441a21fbcfba69dce9a01af03f989",
+    "vulnerable_commit": "0ae4a5c3e8da054e27c0917a8857ba979fa432e0",
+    "fix_date": "2017-02-20",
+    "fix_subject": "Fix #6816 - null deref in r_read_*",
+    "patched_files": [
+      "libr/bin/p/bin_dex.c",
+      "libr/include/r_endian.h"
+    ],
+    "patched_functions": [
+      "parse_class",
+      "r_read_ble8",
+      "r_read_le8",
+      "r_read_le16",
+      "r_read_at_le16",
+      "r_read_le32",
+      "r_read_at_le32",
+      "UT8_SUB"
+    ],
+    "fix_size": "3 files changed, 21 insertions(+), 2 deletions(-)",
+    "description": "The r_read_* functions in libr/include/r_endian.h in radare2 1.2.1 allow remote attackers to cause a denial of service (NULL pointer dereference and application crash) via a crafted binary file, as demonstrated by the r_read_le32 function."
+  },
+  {
+    "id": "radare2-CVE-2017-6415",
+    "project": "radare2",
+    "cve": "CVE-2017-6415",
+    "cwe": "CWE-476",
+    "published": "2017-03-02",
+    "fix_commit": "68338b71a563b24e62617bb629059adc0c94b230",
+    "vulnerable_commit": "5af263c821f8d8ba5aea7c542b965971f9c872ff",
+    "fix_date": "2017-03-01",
+    "fix_subject": "fix #6872",
+    "patched_files": [
+      "libr/bin/p/bin_dex.c"
+    ],
+    "patched_functions": [
+      "dex_parse_debug_item"
+    ],
+    "fix_size": "1 file changed, 3 insertions(+)",
+    "description": "The dex_parse_debug_item function in libr/bin/p/bin_dex.c in radare2 1.2.1 allows remote attackers to cause a denial of service (NULL pointer dereference and application crash) via a crafted DEX file."
+  },
+  {
+    "id": "radare2-CVE-2017-7274",
+    "project": "radare2",
+    "cve": "CVE-2017-7274",
+    "cwe": "CWE-476",
+    "published": "2017-03-27",
+    "fix_commit": "7ab66cca5bbdf6cb2d69339ef4f513d95e532dbf",
+    "vulnerable_commit": "6de49610ea69adc693920176948741d8926351f3",
+    "fix_date": "2017-03-27",
+    "fix_subject": "Fix #7152 - Null deref in cms",
+    "patched_files": [
+      "libr/util/r_pkcs7.c"
+    ],
+    "patched_functions": [
+      "r_pkcs7_parse_cms"
+    ],
+    "fix_size": "1 file changed, 3 insertions(+), 1 deletion(-)",
+    "description": "The r_pkcs7_parse_cms function in libr/util/r_pkcs7.c in radare2 1.3.0 allows remote attackers to cause a denial of service (NULL pointer dereference and application crash) via a crafted PE file."
+  },
+  {
+    "id": "radare2-CVE-2022-28070",
+    "project": "radare2",
+    "cve": "CVE-2022-28070",
+    "cwe": "CWE-476",
+    "published": "2023-08-22",
+    "fix_commit": "4aff1bb00224de4f5bc118f987dfd5d2fe3450d0",
+    "vulnerable_commit": "59a9dfb60acf8b5c0312061cffd9693fc9526053",
+    "fix_date": "2021-10-30",
+    "fix_subject": "Fix oobread crash in the analysis loop with corrupted ELFs (tests_64928) ##crash",
+    "patched_files": [
+      "libr/core/canal.c"
+    ],
+    "patched_functions": [
+      "__core_anal_fcn"
+    ],
+    "fix_size": "1 file changed, 1 insertion(+), 1 deletion(-)",
+    "description": "A null pointer deference in __core_anal_fcn function in radare2 5.4.2 and 5.4.0."
+  },
+  {
+    "id": "radare2-CVE-2022-1382",
+    "project": "radare2",
+    "cve": "CVE-2022-1382",
+    "cwe": "CWE-476",
+    "published": "2022-04-18",
+    "fix_commit": "48f0ea79f99174fb0a62cb2354e13496ce5b7c44",
+    "vulnerable_commit": "9540cb5279e601807c30cac3d22b69e7b23af110",
+    "fix_date": "2022-04-17",
+    "fix_subject": "Fix null deref in ne parser ##crash",
+    "patched_files": [
+      "libr/bin/format/ne/ne.c"
+    ],
+    "patched_functions": [
+      "r_bin_ne_get_segments"
+    ],
+    "fix_size": "1 file changed, 1 insertion(+), 1 deletion(-)",
+    "description": "NULL Pointer Dereference in GitHub repository radareorg/radare2 prior to 5.6.8. This vulnerability is capable of making the radare2 crash, thus affecting the availability of the system."
+  },
+  {
+    "id": "radare2-CVE-2023-27114",
+    "project": "radare2",
+    "cve": "CVE-2023-27114",
+    "cwe": "CWE-476",
+    "published": "2023-03-10",
+    "fix_commit": "a15067a8eaa836bcc24b0882712c14d1baa66509",
+    "vulnerable_commit": "c809882f38d0da1d0515cb0181a020045da22dea",
+    "fix_date": "2023-02-20",
+    "fix_subject": "Fix #21363 - null deref in the wasm disassembler ##crash",
+    "patched_files": [
+      "libr/arch/p/wasm/wasm.c"
+    ],
+    "patched_functions": [
+      "wasm_dis"
+    ],
+    "fix_size": "2 files changed, 47 insertions(+), 22 deletions(-)",
+    "description": "radare2 v5.8.3 was discovered to contain a segmentation fault via the component wasm_dis at p/wasm/wasm.c."
+  },
+  {
+    "id": "vim-CVE-2018-20786",
+    "project": "vim",
+    "cve": "CVE-2018-20786",
+    "cwe": "CWE-476",
+    "published": "2019-02-24",
+    "fix_commit": "cd929f7ba8cc5b6d6dcf35c8b34124e969fed6b8",
+    "vulnerable_commit": "7a2d9892b7158edf8dc48e9bcaaae70a40787b37",
+    "fix_date": "2018-12-24",
+    "fix_subject": "patch 8.1.0633: crash when out of memory while opening a terminal window",
+    "patched_files": [
+      "src/libvterm/src/state.c",
+      "src/libvterm/src/termscreen.c",
+      "src/libvterm/src/vterm.c",
+      "src/terminal.c",
+      "src/version.c"
+    ],
+    "patched_functions": [
+      "vterm_state_new",
+      "vterm_obtain_state",
+      "realloc_buffer",
+      "resize",
+      "screen_new",
+      "vterm_screen_free",
+      "vterm_new_with_allocator",
+      "vterm_allocator_malloc",
+      "vterm_allocator_free",
+      "set_vterm_palette",
+      "create_vterm",
+      "term_and_job_init",
+      "create_pty_only"
+    ],
+    "fix_size": "5 files changed, 70 insertions(+), 20 deletions(-)",
+    "description": "libvterm through 0+bzr726, as used in Vim and other products, mishandles certain out-of-memory conditions, leading to a denial of service (application crash), related to screen.c, state.c, and vterm.c."
+  },
+  {
+    "id": "vim-CVE-2022-0696",
+    "project": "vim",
+    "cve": "CVE-2022-0696",
+    "cwe": "CWE-476",
+    "published": "2022-02-21",
+    "fix_commit": "0f6e28f686dbb59ab3b562408ab9b2234797b9b1",
+    "vulnerable_commit": "944697ae19683441981539cd4d2469df89d6ec82",
+    "fix_date": "2022-02-20",
+    "fix_subject": "patch 8.2.4428: crash when switching tabpage while in the cmdline window",
+    "patched_files": [
+      "src/evalvars.c",
+      "src/usercmd.c",
+      "src/version.c",
+      "src/window.c"
+    ],
+    "patched_functions": [
+      "get_user_var_name",
+      "find_ucmd",
+      "get_user_commands",
+      "get_user_command_name",
+      "uc_list",
+      "log_frame_layout",
+      "win_new_tabpage",
+      "goto_tabpage",
+      "goto_tabpage_tp"
+    ],
+    "fix_size": "5 files changed, 35 insertions(+), 32 deletions(-)",
+    "description": "NULL Pointer Dereference in GitHub repository vim/vim prior to 8.2.4428."
+  },
+  {
+    "id": "vim-CVE-2022-47024",
+    "project": "vim",
+    "cve": "CVE-2022-47024",
+    "cwe": "CWE-476",
+    "published": "2023-01-20",
+    "fix_commit": "a63ad78ed31e36dbdf3a9cd28071dcdbefce7d19",
+    "vulnerable_commit": "9ba6194d4cba60fec4ed10c33d2d4fbe6e38c696",
+    "fix_date": "2022-08-31",
+    "fix_subject": "patch 9.0.0339: no check if the return value of XChangeGC() is NULL",
+    "patched_files": [
+      "src/gui_x11.c",
+      "src/version.c"
+    ],
+    "patched_functions": [
+      "gui_x11_create_blank_mouse"
+    ],
+    "fix_size": "2 files changed, 9 insertions(+), 3 deletions(-)",
+    "description": "A null pointer dereference issue was discovered in function gui_x11_create_blank_mouse in gui_x11.c in vim 8.1.2269 thru 9.0.0339 allows attackers to cause denial of service or other unspecified impacts."
+  },
+  {
+    "id": "vim-CVE-2023-2609",
+    "project": "vim",
+    "cve": "CVE-2023-2609",
+    "cwe": "CWE-476",
+    "published": "2023-05-09",
+    "fix_commit": "d1ae8366aff286d41e7f5bc513cc0a1af5130aad",
+    "vulnerable_commit": "aa6ba308a1498dc8da04d1d30ec0470018bf782a",
+    "fix_date": "2023-05-09",
+    "fix_subject": "patch 9.0.1531: crash when register contents ends up being invalid",
+    "patched_files": [
+      "src/register.c",
+      "src/version.c"
+    ],
+    "patched_functions": [
+      "get_register"
+    ],
+    "fix_size": "3 files changed, 20 insertions(+), 1 deletion(-)",
+    "description": "NULL Pointer Dereference in GitHub repository vim/vim prior to 9.0.1531."
+  }
+]

@@ -1,0 +1,12 @@
+#0
+experiments/devirt/bugtypes/out/after/b2_double_free.c:15: error: Use After Free(USE_AFTER_FREE)
+  accessing `b` that was invalidated by call to `free()` during the call to `own_release()` on line 14. 
+  13.   b->n = 1;
+  14.   (/*DEVIRT*/ (c->ops->release) == borrow_release ? borrow_release(b) : (c->ops->release) == own_release ? own_release(b) : (*c->ops->release)(b));
+  15.   free(b);
+        ^
+  16. }
+
+Found 1 issue
+      Issue Type(ISSUED_TYPE_ID): #
+  Use After Free(USE_AFTER_FREE): 1

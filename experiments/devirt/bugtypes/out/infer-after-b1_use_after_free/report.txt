@@ -1,0 +1,12 @@
+#0
+experiments/devirt/bugtypes/out/after/b1_use_after_free.c:15: error: Use After Free(USE_AFTER_FREE)
+  accessing `s->b` that was invalidated by call to `free()` during the call to `file_close()` on line 14. 
+  13. int b1_use(struct stream *s) {
+  14.   (/*DEVIRT*/ (s->ops->close) == file_close ? file_close(s) : (s->ops->close) == mem_close ? mem_close(s) : (*s->ops->close)(s));
+  15.   return s->b->n;
+               ^
+  16. }
+
+Found 1 issue
+      Issue Type(ISSUED_TYPE_ID): #
+  Use After Free(USE_AFTER_FREE): 1

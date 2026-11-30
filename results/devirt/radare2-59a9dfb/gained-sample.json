@@ -1,0 +1,2407 @@
+[
+ {
+  "id": 1,
+  "tool": "pulse",
+  "file": "libr/core/cmd_open.c",
+  "line": 1385,
+  "procedure": "r_core_file_reopen_debug",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`bin_abspath` could be null (from the call to `r_file_abspath()` on line 1384) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_open.c",
+    1384,
+    "in call to `r_file_abspath`"
+   ],
+   [
+    "libr/util/file.c",
+    279,
+    "in call to `r_file_abspath_rel`"
+   ],
+   [
+    "libr/util/file.c",
+    226,
+    "in call to `r_sys_getdir`"
+   ],
+   [
+    "libr/util/sys.c",
+    549,
+    "in call to `getcwd` (modelled)"
+   ],
+   [
+    "libr/util/sys.c",
+    549,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/util/sys.c",
+    549,
+    "returned"
+   ],
+   [
+    "libr/util/file.c",
+    226,
+    "return from call to `r_sys_getdir`"
+   ],
+   [
+    "libr/util/file.c",
+    226,
+    "returned"
+   ],
+   [
+    "libr/util/file.c",
+    279,
+    "return from call to `r_file_abspath_rel`"
+   ],
+   [
+    "libr/util/file.c",
+    279,
+    "assigned"
+   ],
+   [
+    "libr/util/file.c",
+    281,
+    "returned"
+   ],
+   [
+    "libr/core/cmd_open.c",
+    1384,
+    "return from call to `r_file_abspath`"
+   ],
+   [
+    "libr/core/cmd_open.c",
+    1384,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_open.c",
+    1385,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 2,
+  "tool": "pulse",
+  "file": "libr/core/cmd_open.c",
+  "line": 1092,
+  "procedure": "cmd_open_map",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`map` could be null (from the call to `r_io_map_get()` on line 1090) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_open.c",
+    816,
+    "parameter `core` of cmd_open_map"
+   ],
+   [
+    "libr/core/cmd_open.c",
+    1090,
+    "in call to `r_io_map_get`"
+   ],
+   [
+    "libr/io/io_map.c",
+    130,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    319,
+    "parameter `io` of r_io_map_get"
+   ],
+   [
+    "libr/io/io_map.c",
+    132,
+    "in call to `r_id_storage_get`"
+   ],
+   [
+    "libr/util/idpool.c",
+    160,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/util/idpool.c",
+    160,
+    "returned"
+   ],
+   [
+    "libr/io/io_map.c",
+    132,
+    "return from call to `r_id_storage_get`"
+   ],
+   [
+    "libr/io/io_map.c",
+    132,
+    "returned"
+   ],
+   [
+    "libr/core/cmd_open.c",
+    1090,
+    "return from call to `r_io_map_get`"
+   ],
+   [
+    "libr/core/cmd_open.c",
+    1090,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_open.c",
+    1092,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 3,
+  "tool": "pulse",
+  "file": "libr/debug/p/bfvm.c",
+  "line": 60,
+  "procedure": "bfvm_init",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`c->screen_buf` could be null (null value originating from line 59) and is dereferenced.",
+  "trace": [
+   [
+    "libr/debug/p/bfvm.c",
+    59,
+    "in call to `malloc (null case)` (modelled)"
+   ],
+   [
+    "libr/debug/p/bfvm.c",
+    59,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/debug/p/bfvm.c",
+    59,
+    "assigned"
+   ],
+   [
+    "libr/debug/p/bfvm.c",
+    60,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 4,
+  "tool": "pulse",
+  "file": "libr/core/cmd_search.c",
+  "line": 1142,
+  "procedure": "construct_rop_gadget",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`grep_str` could be null (null value originating from line 1141) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_search.c",
+    1141,
+    "in call to `calloc (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_search.c",
+    1141,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_search.c",
+    1141,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_search.c",
+    1142,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 5,
+  "tool": "pulse",
+  "file": "libr/core/cmd_eval.c",
+  "line": 561,
+  "procedure": "cmd_eval",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`p` could be null (null value originating from line 560) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_eval.c",
+    560,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_eval.c",
+    560,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_eval.c",
+    560,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_eval.c",
+    561,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 6,
+  "tool": "pulse",
+  "file": "libr/core/cmd_flag.c",
+  "line": 496,
+  "procedure": "cmd_flag_tags",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`arg` could be null (null value originating from line 493) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_flag.c",
+    493,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_flag.c",
+    493,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_flag.c",
+    493,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_flag.c",
+    494,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_flag.c",
+    496,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 7,
+  "tool": "pulse",
+  "file": "libr/core/cmd_anal.c",
+  "line": 2801,
+  "procedure": "anal_bb_edge",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_str_trim_head_ro()` could be null (from the call to `r_str_trim_head_ro()` on line 2801) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_anal.c",
+    2799,
+    "parameter `input` of anal_bb_edge"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2801,
+    "in call to `r_str_trim_head_ro`"
+   ],
+   [
+    "libr/util/str_trim.c",
+    86,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_util/r_assert.h",
+    100,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/util/str_trim.c",
+    86,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_util/r_assert.h",
+    100,
+    "returned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2801,
+    "return from call to `r_str_trim_head_ro`"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2801,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 8,
+  "tool": "pulse",
+  "file": "libr/core/cmd_anal.c",
+  "line": 3730,
+  "procedure": "r_core_af",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`fcn` could be null (from the call to `__setFunctionName()` on line 3730) and is dereferenced in the call to `__setFunctionName()`.",
+  "trace": [
+   [
+    "libr/util/str_trim.c",
+    87,
+    "assigned"
+   ],
+   [
+    "libr/util/str_trim.c",
+    90,
+    "returned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3114,
+    "return from call to `r_str_trim_head_ro`"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3114,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3115,
+    "in call to `getFunctionName`"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3054,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3054,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3054,
+    "returned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3115,
+    "return from call to `getFunctionName`"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3115,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3131,
+    "when calling `r_anal_function_rename` here"
+   ],
+   [
+    "libr/anal/function.c",
+    205,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    319,
+    "parameter `name` of r_anal_function_rename"
+   ],
+   [
+    "libr/anal/function.c",
+    215,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 9,
+  "tool": "pulse",
+  "file": "libr/core/cmd_debug.c",
+  "line": 3357,
+  "procedure": "add_breakpoint",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_str_trim_head_ro()` could be null (null value originating from line 3357) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_debug.c",
+    3352,
+    "parameter `input` of add_breakpoint"
+   ],
+   [
+    "libr/core/cmd_debug.c",
+    3357,
+    "is assigned to the constant 1"
+   ],
+   [
+    "libr/core/cmd_debug.c",
+    3357,
+    "in call to `r_str_trim_head_ro`"
+   ],
+   [
+    "libr/util/str_trim.c",
+    86,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_util/r_assert.h",
+    100,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/util/str_trim.c",
+    86,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_util/r_assert.h",
+    100,
+    "returned"
+   ],
+   [
+    "libr/core/cmd_debug.c",
+    3357,
+    "return from call to `r_str_trim_head_ro`"
+   ],
+   [
+    "libr/core/cmd_debug.c",
+    3357,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 10,
+  "tool": "pulse",
+  "file": "libr/core/cmd_print.c",
+  "line": 2599,
+  "procedure": "disasm_strings",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_config_set_b()` could be null (from the call to `r_core_cmd_strf()` on line 2599) and is dereferenced in the call to `r_core_cmd_strf()`.",
+  "trace": [
+   [
+    "libr/core/cmd.c",
+    5316,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/core/cmd.c",
+    5316,
+    "when calling `r_core_rtr_cmd` here"
+   ],
+   [
+    "libr/core/rtr.c",
+    1057,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/core/rtr.c",
+    1057,
+    "when calling `r_cons_println` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    223,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    223,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "when calling `r_cons_strcat` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1388,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1393,
+    "when calling `r_cons_write` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1351,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1360,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 11,
+  "tool": "pulse",
+  "file": "libr/asm/p/asm_dcpu16.c",
+  "line": 25,
+  "procedure": "assemble",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_strbuf_get()` could be null (from the call to `r_strbuf_get()` on line 25) and is dereferenced in the call to `dcpu16_assemble()`.",
+  "trace": [
+   [
+    "libr/asm/p/asm_dcpu16.c",
+    24,
+    "parameter `op` of assemble"
+   ],
+   [
+    "libr/asm/p/asm_dcpu16.c",
+    25,
+    "in call to `r_strbuf_get`"
+   ],
+   [
+    "libr/util/strbuf.c",
+    310,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_util/r_assert.h",
+    100,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/util/strbuf.c",
+    310,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_util/r_assert.h",
+    100,
+    "returned"
+   ],
+   [
+    "libr/asm/p/asm_dcpu16.c",
+    25,
+    "return from call to `r_strbuf_get`"
+   ],
+   [
+    "libr/asm/p/asm_dcpu16.c",
+    25,
+    "when calling `dcpu16_assemble` here"
+   ],
+   [
+    "libr/asm/arch/dcpu16/asm.c",
+    206,
+    "parameter `out` of dcpu16_assemble"
+   ],
+   [
+    "libr/asm/arch/dcpu16/asm.c",
+    285,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 12,
+  "tool": "pulse",
+  "file": "libr/core/cmd_type.c",
+  "line": 267,
+  "procedure": "cmd_tcc",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `cmd_afck()` on line 267) is dereferenced in the call to `cmd_afck()`.",
+  "trace": [
+   [
+    "shlr/sdb/src/query.c",
+    322,
+    "when calling `sdb_foreach_list` here"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    679,
+    "in call to `ls_newf`"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    17,
+    "in call to `ls_new`"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    27,
+    "is assigned to the null pointer"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    27,
+    "returned"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    17,
+    "return from call to `ls_new`"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    17,
+    "assigned"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    21,
+    "returned"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    679,
+    "return from call to `ls_newf`"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    679,
+    "assigned"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    682,
+    "when calling `ls_sort` here"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    134,
+    "macro expanded here"
+   ],
+   [
+    "shlr/sdb/src/types.h",
+    27,
+    "parameter `list` of ls_sort"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    135,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 13,
+  "tool": "pulse",
+  "file": "libr/core/vmenus.c",
+  "line": 2931,
+  "procedure": "variable_rename",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`addr` could be null (from the call to `r_core_cmd_strf()` on line 2931) and is dereferenced in the call to `r_core_cmd_strf()`.",
+  "trace": [
+   [
+    "libr/core/cmd.c",
+    5316,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/core/cmd.c",
+    5316,
+    "when calling `r_core_rtr_cmd` here"
+   ],
+   [
+    "libr/core/rtr.c",
+    1057,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/core/rtr.c",
+    1057,
+    "when calling `r_cons_println` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    223,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    223,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "when calling `r_cons_strcat` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1388,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1393,
+    "when calling `r_cons_write` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1351,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1360,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 14,
+  "tool": "pulse",
+  "file": "libr/core/cmd_print.c",
+  "line": 4328,
+  "procedure": "disasm_ropchain",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`p` could be null (null value originating from line 4321) and is dereferenced in the call to `r_read_ble64()`.",
+  "trace": [
+   [
+    "libr/core/cmd_print.c",
+    4321,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_print.c",
+    4321,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_print.c",
+    4323,
+    "in call to `calloc (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_print.c",
+    4323,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_print.c",
+    4323,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types_base.h",
+    19,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_print.c",
+    4328,
+    "when calling `r_read_ble64` here"
+   ],
+   [
+    "libr/include/r_endian.h",
+    321,
+    "parameter `src` of r_read_ble64"
+   ],
+   [
+    "libr/include/r_endian.h",
+    322,
+    "when calling `r_read_be64` here"
+   ],
+   [
+    "libr/include/r_endian.h",
+    96,
+    "parameter `src` of r_read_be64"
+   ],
+   [
+    "libr/include/r_endian.h",
+    97,
+    "when calling `r_read_be32` here"
+   ],
+   [
+    "libr/include/r_endian.h",
+    68,
+    "parameter `src` of r_read_be32"
+   ],
+   [
+    "libr/include/r_endian.h",
+    69,
+    "assigned"
+   ],
+   [
+    "libr/include/r_endian.h",
+    70,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 15,
+  "tool": "pulse",
+  "file": "libr/core/cmd_write.c",
+  "line": 1982,
+  "procedure": "wd_handler_old",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`inp` could be null (null value originating from line 1981) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_write.c",
+    1981,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_write.c",
+    1981,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_write.c",
+    1981,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_write.c",
+    1982,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 16,
+  "tool": "pulse",
+  "file": "libr/parse/c/tccgen.c",
+  "line": 2950,
+  "procedure": "decl_initializer_alloc",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`sym` could be null (from the call to `sym_push()` on line 2949) and is dereferenced.",
+  "trace": [
+   [
+    "libr/parse/c/tccgen.c",
+    2949,
+    "global variable `local_stack` accessed here"
+   ],
+   [
+    "libr/parse/c/tccgen.c",
+    2949,
+    "in call to `sym_push`"
+   ],
+   [
+    "libr/parse/c/tccgen.c",
+    300,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/parse/c/tccgen.c",
+    300,
+    "returned"
+   ],
+   [
+    "libr/parse/c/tccgen.c",
+    2949,
+    "return from call to `sym_push`"
+   ],
+   [
+    "libr/parse/c/tccgen.c",
+    2949,
+    "assigned"
+   ],
+   [
+    "libr/parse/c/tccgen.c",
+    2950,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 17,
+  "tool": "pulse",
+  "file": "libr/core/cmd_flag.c",
+  "line": 838,
+  "procedure": "cmd_flag",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`str` could be null (null value originating from line 837) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_flag.c",
+    837,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_flag.c",
+    837,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_flag.c",
+    837,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_flag.c",
+    838,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 18,
+  "tool": "pulse",
+  "file": "libr/core/cmd_write.c",
+  "line": 1092,
+  "procedure": "we_handler_old",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`input` could be null (null value originating from line 1091) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_write.c",
+    990,
+    "parameter `input` of we_handler_old"
+   ],
+   [
+    "libr/core/cmd_write.c",
+    1091,
+    "is assigned to the constant 2"
+   ],
+   [
+    "libr/core/cmd_write.c",
+    1091,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_write.c",
+    1092,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 19,
+  "tool": "pulse",
+  "file": "libr/core/cmd_meta.c",
+  "line": 258,
+  "procedure": "print_addrinfo",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`subst` could be null (null value originating from line 257) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_meta.c",
+    257,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_meta.c",
+    257,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_meta.c",
+    257,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_meta.c",
+    258,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 20,
+  "tool": "pulse",
+  "file": "libr/asm/arch/riscv/riscv.c",
+  "line": 306,
+  "procedure": "riscv_disassemble",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_asm_op_get_asm()` could be null (from the call to `r_asm_op_get_asm()` on line 306) and is dereferenced in the call to `get_insn_args()`.",
+  "trace": [
+   [
+    "libr/asm/arch/riscv/riscv.c",
+    288,
+    "parameter `rop` of riscv_disassemble"
+   ],
+   [
+    "libr/asm/arch/riscv/riscv.c",
+    306,
+    "in call to `r_asm_op_get_asm`"
+   ],
+   [
+    "libr/asm/aop.c",
+    40,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_util/r_assert.h",
+    100,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/asm/aop.c",
+    40,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_util/r_assert.h",
+    100,
+    "returned"
+   ],
+   [
+    "libr/asm/arch/riscv/riscv.c",
+    306,
+    "return from call to `r_asm_op_get_asm`"
+   ],
+   [
+    "libr/asm/arch/riscv/riscv.c",
+    306,
+    "when calling `get_insn_args` here"
+   ],
+   [
+    "libr/asm/arch/riscv/riscv.c",
+    46,
+    "parameter `buf` of get_insn_args"
+   ],
+   [
+    "libr/asm/arch/riscv/riscv.c",
+    52,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 21,
+  "tool": "pulse",
+  "file": "libr/debug/p/native/bt/generic_x64.c",
+  "line": 21,
+  "procedure": "backtrace_x86_64",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`list` could be null (from the call to `r_list_new()` on line 20) and is dereferenced.",
+  "trace": [
+   [
+    "libr/debug/p/native/bt/generic_x64.c",
+    20,
+    "in call to `r_list_new`"
+   ],
+   [
+    "libr/util/list.c",
+    188,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/util/list.c",
+    188,
+    "returned"
+   ],
+   [
+    "libr/debug/p/native/bt/generic_x64.c",
+    20,
+    "return from call to `r_list_new`"
+   ],
+   [
+    "libr/debug/p/native/bt/generic_x64.c",
+    20,
+    "assigned"
+   ],
+   [
+    "libr/debug/p/native/bt/generic_x64.c",
+    21,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 22,
+  "tool": "pulse",
+  "file": "libr/core/cmd_anal.c",
+  "line": 10419,
+  "procedure": "cmd_anal_all",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 10419) is dereferenced in the call to `r_cons_any_key()`.",
+  "trace": [
+   [
+    "libr/cons/input.c",
+    401,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/input.c",
+    401,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "when calling `r_cons_strcat` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1388,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1393,
+    "when calling `r_cons_write` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1351,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1359,
+    "when calling `palloc` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    677,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    19,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    677,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    19,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 23,
+  "tool": "pulse",
+  "file": "libr/core/cmd_anal.c",
+  "line": 7697,
+  "procedure": "cmd_anal_calls",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`m` could be null (null value originating from line 7696) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_anal.c",
+    7696,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    338,
+    "in call to `calloc (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    7696,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    338,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    7696,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    7697,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 24,
+  "tool": "pulse",
+  "file": "libr/core/cmd_info.c",
+  "line": 133,
+  "procedure": "demangle",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `demangle_internal()` on line 133) is dereferenced in the call to `demangle_internal()`.",
+  "trace": [
+   [
+    "libr/core/cmd_info.c",
+    133,
+    "global variable `enabled` accessed here"
+   ],
+   [
+    "libr/core/cmd_info.c",
+    133,
+    "when calling `demangle_internal` here"
+   ],
+   [
+    "libr/core/cmd_info.c",
+    103,
+    "global variable `enabled` accessed here"
+   ],
+   [
+    "libr/core/cmd_info.c",
+    103,
+    "when calling `r_bin_demangle_msvc` here"
+   ],
+   [
+    "libr/bin/mangling/msvc.c",
+    14,
+    "in call to `init_demangler`"
+   ],
+   [
+    "libr/bin/mangling/demangler.c",
+    92,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/bin/mangling/demangler.c",
+    92,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/bin/mangling/demangler.c",
+    92,
+    "assigned"
+   ],
+   [
+    "libr/bin/mangling/msvc.c",
+    14,
+    "return from call to `init_demangler`"
+   ],
+   [
+    "libr/bin/mangling/msvc.c",
+    15,
+    "when calling `microsoft_demangle` here"
+   ],
+   [
+    "libr/bin/mangling/microsoft_demangle.c",
+    1980,
+    "parameter `demangler` of microsoft_demangle"
+   ],
+   [
+    "libr/bin/mangling/microsoft_demangle.c",
+    1994,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 25,
+  "tool": "pulse",
+  "file": "libr/core/linux_heap_glibc.c",
+  "line": 232,
+  "procedure": "get_brks_32",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`map` could be null (from the call to `r_io_map_get()` on line 231) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/linux_heap_glibc.c",
+    209,
+    "parameter `core` of get_brks_32"
+   ],
+   [
+    "libr/core/linux_heap_glibc.c",
+    231,
+    "in call to `r_io_map_get`"
+   ],
+   [
+    "libr/io/io_map.c",
+    130,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    319,
+    "parameter `io` of r_io_map_get"
+   ],
+   [
+    "libr/io/io_map.c",
+    132,
+    "in call to `r_id_storage_get`"
+   ],
+   [
+    "libr/util/idpool.c",
+    160,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/util/idpool.c",
+    160,
+    "returned"
+   ],
+   [
+    "libr/io/io_map.c",
+    132,
+    "return from call to `r_id_storage_get`"
+   ],
+   [
+    "libr/io/io_map.c",
+    132,
+    "returned"
+   ],
+   [
+    "libr/core/linux_heap_glibc.c",
+    231,
+    "return from call to `r_io_map_get`"
+   ],
+   [
+    "libr/core/linux_heap_glibc.c",
+    231,
+    "assigned"
+   ],
+   [
+    "libr/core/linux_heap_glibc.c",
+    232,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 26,
+  "tool": "pulse",
+  "file": "libr/core/cmd_type.c",
+  "line": 537,
+  "procedure": "print_enum_in_c_format",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `sdb_foreach_list()` on line 537) is dereferenced in the call to `sdb_foreach_list()`.",
+  "trace": [
+   [
+    "libr/core/cmd_type.c",
+    537,
+    "when calling `sdb_foreach_list` here"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    679,
+    "in call to `ls_newf`"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    17,
+    "in call to `ls_new`"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    27,
+    "is assigned to the null pointer"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    27,
+    "returned"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    17,
+    "return from call to `ls_new`"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    17,
+    "assigned"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    21,
+    "returned"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    679,
+    "return from call to `ls_newf`"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    679,
+    "assigned"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    682,
+    "when calling `ls_sort` here"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    134,
+    "macro expanded here"
+   ],
+   [
+    "shlr/sdb/src/types.h",
+    27,
+    "parameter `list` of ls_sort"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    135,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 27,
+  "tool": "pulse",
+  "file": "libr/core/cmd_zign.c",
+  "line": 199,
+  "procedure": "za_add",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "The call to `addBytesZign` may trigger the following issue: `lst->tail` could be null (from the call to `addBytesZign()` on line 199) and is dereferenced in the call to `addBytesZign()`.",
+  "trace": [
+   [
+    "libr/core/cmd_zign.c",
+    198,
+    "in call to function `r_str_split_list` with no summary"
+   ],
+   [
+    "libr/core/cmd_zign.c",
+    198,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_zign.c",
+    199,
+    "when calling `addBytesZign` here"
+   ],
+   [
+    "libr/core/cmd_zign.c",
+    119,
+    "parameter `args` of addBytesZign"
+   ],
+   [
+    "libr/core/cmd_zign.c",
+    129,
+    "in call to `r_list_get_top`"
+   ],
+   [
+    "libr/util/list.c",
+    351,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/util/list.c",
+    351,
+    "returned"
+   ],
+   [
+    "libr/core/cmd_zign.c",
+    129,
+    "return from call to `r_list_get_top`"
+   ],
+   [
+    "libr/core/cmd_zign.c",
+    129,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_zign.c",
+    130,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 28,
+  "tool": "pulse",
+  "file": "shlr/spp/p/spp.h",
+  "line": 365,
+  "procedure": "spp_endpipe",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`len` could be null (null value originating from line 359) and is dereferenced.",
+  "trace": [
+   [
+    "shlr/spp/p/spp.h",
+    359,
+    "is assigned to the null pointer"
+   ],
+   [
+    "shlr/spp/p/spp.h",
+    359,
+    "assigned"
+   ],
+   [
+    "shlr/spp/p/spp.h",
+    359,
+    "is assigned to the null pointer"
+   ],
+   [
+    "shlr/spp/p/spp.h",
+    359,
+    "assigned"
+   ],
+   [
+    "shlr/spp/p/spp.h",
+    361,
+    "in call to `malloc (null case)` (modelled)"
+   ],
+   [
+    "shlr/spp/p/spp.h",
+    361,
+    "is assigned to the null pointer"
+   ],
+   [
+    "shlr/spp/p/spp.h",
+    361,
+    "assigned"
+   ],
+   [
+    "shlr/spp/p/spp.h",
+    364,
+    "assigned"
+   ],
+   [
+    "shlr/spp/p/spp.h",
+    365,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 29,
+  "tool": "pulse",
+  "file": "libr/core/cmd_debug.c",
+  "line": 3138,
+  "procedure": "asciiart_backtrace",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`map` could be null (null value originating from line 3137) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/cmd_debug.c",
+    3137,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    338,
+    "in call to `calloc (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_debug.c",
+    3137,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    338,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_debug.c",
+    3137,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_debug.c",
+    3138,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 30,
+  "tool": "pulse",
+  "file": "libr/core/linux_heap_glibc.c",
+  "line": 433,
+  "procedure": "r_resolve_main_arena_32",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`map` could be null (from the call to `r_io_map_get()` on line 432) and is dereferenced.",
+  "trace": [
+   [
+    "libr/core/linux_heap_glibc.c",
+    394,
+    "parameter `core` of r_resolve_main_arena_32"
+   ],
+   [
+    "libr/core/linux_heap_glibc.c",
+    432,
+    "in call to `r_io_map_get`"
+   ],
+   [
+    "libr/io/io_map.c",
+    130,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    319,
+    "parameter `io` of r_io_map_get"
+   ],
+   [
+    "libr/io/io_map.c",
+    132,
+    "in call to `r_id_storage_get`"
+   ],
+   [
+    "libr/util/idpool.c",
+    160,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/util/idpool.c",
+    160,
+    "returned"
+   ],
+   [
+    "libr/io/io_map.c",
+    132,
+    "return from call to `r_id_storage_get`"
+   ],
+   [
+    "libr/io/io_map.c",
+    132,
+    "returned"
+   ],
+   [
+    "libr/core/linux_heap_glibc.c",
+    432,
+    "return from call to `r_io_map_get`"
+   ],
+   [
+    "libr/core/linux_heap_glibc.c",
+    432,
+    "assigned"
+   ],
+   [
+    "libr/core/linux_heap_glibc.c",
+    433,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 31,
+  "tool": "pulse",
+  "file": "libr/core/cmd_print.c",
+  "line": 4055,
+  "procedure": "__printPattern",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`input` could be null (null value originating from line 4054) and is dereferenced in the call to `r_str_nextword()`.",
+  "trace": [
+   [
+    "libr/core/cmd_print.c",
+    4054,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_print.c",
+    4054,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_print.c",
+    4054,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_print.c",
+    4055,
+    "when calling `r_str_nextword` here"
+   ],
+   [
+    "libr/util/str.c",
+    3806,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    319,
+    "parameter `s` of r_str_nextword"
+   ],
+   [
+    "libr/util/str.c",
+    3807,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 32,
+  "tool": "pulse",
+  "file": "libr/core/cmd_anal.c",
+  "line": 3131,
+  "procedure": "__setFunctionName",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`name` could be null (from the call to `r_str_trim_head_ro()` on line 3114) and is dereferenced in the call to `r_anal_function_rename()`.",
+  "trace": [
+   [
+    "libr/util/str_trim.c",
+    87,
+    "assigned"
+   ],
+   [
+    "libr/util/str_trim.c",
+    90,
+    "returned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3114,
+    "return from call to `r_str_trim_head_ro`"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3114,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3115,
+    "in call to `getFunctionName`"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3054,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3054,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3054,
+    "returned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3115,
+    "return from call to `getFunctionName`"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3115,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    3131,
+    "when calling `r_anal_function_rename` here"
+   ],
+   [
+    "libr/anal/function.c",
+    205,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    319,
+    "parameter `name` of r_anal_function_rename"
+   ],
+   [
+    "libr/anal/function.c",
+    215,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 33,
+  "tool": "pulse",
+  "file": "libr/core/cmd_anal.c",
+  "line": 2431,
+  "procedure": "anal_bb_list",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`block->anal` could be null (null value originating from line 2429) and is dereferenced in the call to `get_calls()`.",
+  "trace": [
+   [
+    "libr/core/cmd_anal.c",
+    2404,
+    "struct field address `path` created"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2429,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_types.h",
+    710,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2429,
+    "macro expanded here"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2429,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2429,
+    "macro expanded here"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2429,
+    "assigned"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2431,
+    "when calling `get_calls` here"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2376,
+    "parameter `block` of get_calls"
+   ],
+   [
+    "libr/core/cmd_anal.c",
+    2381,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 34,
+  "tool": "pulse",
+  "file": "libr/bin/p/bin_pe.inc",
+  "line": 174,
+  "procedure": "sections",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`ptr->name` could be null (null value originating from line 138) and is dereferenced.",
+  "trace": [
+   [
+    "libr/bin/p/bin_pe.inc",
+    138,
+    "in call to `strdup (null case)` (modelled)"
+   ],
+   [
+    "libr/bin/p/bin_pe.inc",
+    138,
+    "is assigned to the null pointer"
+   ],
+   [
+    "libr/bin/p/bin_pe.inc",
+    138,
+    "assigned"
+   ],
+   [
+    "libr/bin/p/bin_pe.inc",
+    174,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 35,
+  "tool": "pulse",
+  "file": "libr/core/cmd_log.c",
+  "line": 230,
+  "procedure": "cmd_log",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `r_cons_less_str()` on line 230) is dereferenced in the call to `r_cons_less_str()`.",
+  "trace": [
+   [
+    "libr/cons/cons.c",
+    19,
+    "assigned"
+   ],
+   [
+    "libr/cons/less.c",
+    59,
+    "return from call to `r_cons_reset`"
+   ],
+   [
+    "libr/cons/less.c",
+    70,
+    "when calling `pager_printpage` here"
+   ],
+   [
+    "libr/cons/pager.c",
+    51,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/pager.c",
+    51,
+    "when calling `r_cons_clear00` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    764,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    765,
+    "when calling `r_cons_gotoxy` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    715,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    715,
+    "when calling `r_cons_printf` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1280,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1280,
+    "when calling `r_cons_printf_list` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1248,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1257,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 36,
+  "tool": "pulse",
+  "file": "libr/core/cmd_zign.c",
+  "line": 869,
+  "procedure": "bestmatch_fcn",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `item_frm_signame()` on line 869) is dereferenced in the call to `item_frm_signame()`.",
+  "trace": [
+   [
+    "shlr/sdb/src/query.c",
+    322,
+    "when calling `sdb_foreach_list` here"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    679,
+    "in call to `ls_newf`"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    17,
+    "in call to `ls_new`"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    27,
+    "is assigned to the null pointer"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    27,
+    "returned"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    17,
+    "return from call to `ls_new`"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    17,
+    "assigned"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    21,
+    "returned"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    679,
+    "return from call to `ls_newf`"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    679,
+    "assigned"
+   ],
+   [
+    "shlr/sdb/src/sdb.c",
+    682,
+    "when calling `ls_sort` here"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    134,
+    "macro expanded here"
+   ],
+   [
+    "shlr/sdb/src/types.h",
+    27,
+    "parameter `list` of ls_sort"
+   ],
+   [
+    "shlr/sdb/src/ls.c",
+    135,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 37,
+  "tool": "pulse",
+  "file": "libr/core/rtr_shell.c",
+  "line": 238,
+  "procedure": "__rtr_shell",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 238) is dereferenced in the call to `rtr_visual()`.",
+  "trace": [
+   [
+    "libr/core/rtr_shell.c",
+    33,
+    "global variable `enabled` accessed here"
+   ],
+   [
+    "libr/core/rtr_shell.c",
+    33,
+    "when calling `r_cons_flush` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    986,
+    "global variable `r_cons_context_default` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    986,
+    "in call to `r_cons_context_reset`"
+   ],
+   [
+    "libr/cons/cons.c",
+    875,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    19,
+    "global variable `r_cons_context_default` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    875,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    19,
+    "assigned"
+   ],
+   [
+    "libr/cons/cons.c",
+    986,
+    "return from call to `r_cons_context_reset`"
+   ],
+   [
+    "libr/cons/cons.c",
+    1011,
+    "when calling `optimize` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    940,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    19,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    940,
+    "assigned"
+   ],
+   [
+    "libr/cons/cons.c",
+    970,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 38,
+  "tool": "pulse",
+  "file": "libr/core/vmenus.c",
+  "line": 3285,
+  "procedure": "r_core_visual_debugtraces_help",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (null value originating from line 3285) and is dereferenced in the call to `r_cons_any_key()`.",
+  "trace": [
+   [
+    "libr/cons/input.c",
+    401,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/input.c",
+    401,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "when calling `r_cons_strcat` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1388,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1393,
+    "when calling `r_cons_write` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1351,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1359,
+    "when calling `palloc` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    677,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    19,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    677,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    19,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 39,
+  "tool": "pulse",
+  "file": "libr/core/canal.c",
+  "line": 1427,
+  "procedure": "core_anal_graph_label",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `r_core_cmd_str()` on line 1427) is dereferenced in the call to `r_core_cmd_str()`.",
+  "trace": [
+   [
+    "libr/core/cmd.c",
+    5316,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/core/cmd.c",
+    5316,
+    "when calling `r_core_rtr_cmd` here"
+   ],
+   [
+    "libr/core/rtr.c",
+    1057,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/core/rtr.c",
+    1057,
+    "when calling `r_cons_println` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    223,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    223,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "when calling `r_cons_strcat` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1388,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1393,
+    "when calling `r_cons_write` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1351,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1360,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 40,
+  "tool": "pulse",
+  "file": "libr/core/disasm.c",
+  "line": 1728,
+  "procedure": "ds_show_functions_argvar",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (from the call to `r_core_cmd_strf()` on line 1728) and is dereferenced in the call to `r_core_cmd_strf()`.",
+  "trace": [
+   [
+    "libr/core/cmd.c",
+    5316,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/core/cmd.c",
+    5316,
+    "when calling `r_core_rtr_cmd` here"
+   ],
+   [
+    "libr/core/rtr.c",
+    1057,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/core/rtr.c",
+    1057,
+    "when calling `r_cons_println` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    223,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    223,
+    "macro expanded here"
+   ],
+   [
+    "libr/include/r_cons.h",
+    874,
+    "when calling `r_cons_strcat` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1388,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1393,
+    "when calling `r_cons_write` here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1351,
+    "macro expanded here"
+   ],
+   [
+    "libr/cons/cons.c",
+    18,
+    "global variable `r_cons_instance` accessed here"
+   ],
+   [
+    "libr/cons/cons.c",
+    1360,
+    "invalid access occurs here"
+   ]
+  ]
+ }
+]

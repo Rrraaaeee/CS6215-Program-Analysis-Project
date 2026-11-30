@@ -1,0 +1,3563 @@
+{
+ "key_pulse": "(file relative to tree, procedure without trailing __dv<N>, bug_type)",
+ "key_csa": "(file relative to tree, checker, warning message without line/column)",
+ "cells": "[gained, lost] against 'none' of the same group",
+ "groups": {
+  "scoped/radare2-59a9dfb": {
+   "none": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 171,
+      "PULSE_UNINITIALIZED_VALUE": 14,
+      "USE_AFTER_FREE": 9,
+      "MEMORY_LEAK_C": 50,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 2
+     },
+     "distinct_keys_by_type": {
+      "USE_AFTER_FREE": 7,
+      "null": 109,
+      "MEMORY_LEAK_C": 37,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 1,
+      "PULSE_UNINITIALIZED_VALUE": 9
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 136,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "unix.Malloc": 33,
+      "null": 12,
+      "core.uninitialized.Assign": 1,
+      "deadcode.DeadStores": 6,
+      "core.BitwiseShift": 1,
+      "core.UndefinedBinaryOperatorResult": 2,
+      "core.CallAndMessage": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "none-rerun": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 171,
+      "PULSE_UNINITIALIZED_VALUE": 14,
+      "USE_AFTER_FREE": 9,
+      "MEMORY_LEAK_C": 50,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 2
+     },
+     "distinct_keys_by_type": {
+      "USE_AFTER_FREE": 7,
+      "null": 109,
+      "MEMORY_LEAK_C": 37,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 1,
+      "PULSE_UNINITIALIZED_VALUE": 9
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 136,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "unix.Malloc": 33,
+      "null": 12,
+      "core.uninitialized.Assign": 1,
+      "deadcode.DeadStores": 6,
+      "core.BitwiseShift": 1,
+      "core.UndefinedBinaryOperatorResult": 2,
+      "core.CallAndMessage": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "field8": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 183,
+      "PULSE_UNINITIALIZED_VALUE": 14,
+      "USE_AFTER_FREE": 9,
+      "MEMORY_LEAK_C": 65,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 2
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 44,
+      "USE_AFTER_FREE": 7,
+      "null": 115,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 1,
+      "PULSE_UNINITIALIZED_VALUE": 9
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       8,
+       1
+      ],
+      "null": [
+       6,
+       0
+      ]
+     },
+     "lost_non_null": [
+      [
+       "libr/bin/format/wasm/wasm.c",
+       "r_bin_wasm_get_sections",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_array_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_bitfield_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_enum_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_member_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_modifier_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_nesttype_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_onemethod_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_pointer_print_type",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 136,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "unix.Malloc": 34,
+      "null": 13,
+      "core.uninitialized.Assign": 1,
+      "deadcode.DeadStores": 6,
+      "core.BitwiseShift": 1,
+      "core.UndefinedBinaryOperatorResult": 2,
+      "core.CallAndMessage": 1
+     },
+     "gained_lost_by_checker": {
+      "null": [
+       1,
+       0
+      ],
+      "unix.Malloc": [
+       2,
+       1
+      ]
+     },
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'stype'"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 't'"
+      ]
+     ],
+     "lost_non_null": [
+      [
+       "libr/bin/dwarf.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'hdr.std_opcode_lengths'"
+      ]
+     ]
+    }
+   },
+   "kg8": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 182,
+      "PULSE_UNINITIALIZED_VALUE": 14,
+      "USE_AFTER_FREE": 9,
+      "MEMORY_LEAK_C": 65,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 2
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 44,
+      "USE_AFTER_FREE": 7,
+      "null": 114,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 1,
+      "PULSE_UNINITIALIZED_VALUE": 9
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       8,
+       1
+      ],
+      "null": [
+       5,
+       0
+      ]
+     },
+     "lost_non_null": [
+      [
+       "libr/bin/format/wasm/wasm.c",
+       "r_bin_wasm_get_sections",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_array_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_bitfield_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_enum_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_member_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_modifier_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_nesttype_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_onemethod_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_pointer_print_type",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 136,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "unix.Malloc": 36,
+      "null": 13,
+      "core.uninitialized.Assign": 1,
+      "deadcode.DeadStores": 6,
+      "core.BitwiseShift": 1,
+      "core.UndefinedBinaryOperatorResult": 2,
+      "core.CallAndMessage": 1
+     },
+     "gained_lost_by_checker": {
+      "null": [
+       1,
+       0
+      ],
+      "unix.Malloc": [
+       3,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "libr/bin/dwarf.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'hdr.file_names'"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'stype'"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 't'"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "llm8": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 177,
+      "PULSE_UNINITIALIZED_VALUE": 14,
+      "USE_AFTER_FREE": 9,
+      "MEMORY_LEAK_C": 57,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 2
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 44,
+      "USE_AFTER_FREE": 7,
+      "null": 115,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 1,
+      "PULSE_UNINITIALIZED_VALUE": 9
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       8,
+       1
+      ],
+      "null": [
+       6,
+       0
+      ]
+     },
+     "lost_non_null": [
+      [
+       "libr/bin/format/wasm/wasm.c",
+       "r_bin_wasm_get_sections",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_array_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_bitfield_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_enum_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_member_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_modifier_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_nesttype_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_onemethod_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_pointer_print_type",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 136,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "unix.Malloc": 34,
+      "null": 13,
+      "core.uninitialized.Assign": 1,
+      "deadcode.DeadStores": 6,
+      "core.BitwiseShift": 1,
+      "core.UndefinedBinaryOperatorResult": 2,
+      "core.CallAndMessage": 1
+     },
+     "gained_lost_by_checker": {
+      "null": [
+       1,
+       0
+      ],
+      "unix.Malloc": [
+       2,
+       1
+      ]
+     },
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'stype'"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 't'"
+      ]
+     ],
+     "lost_non_null": [
+      [
+       "libr/bin/dwarf.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'hdr.std_opcode_lengths'"
+      ]
+     ]
+    }
+   },
+   "field8x": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 186,
+      "PULSE_UNINITIALIZED_VALUE": 14,
+      "USE_AFTER_FREE": 9,
+      "MEMORY_LEAK_C": 67,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 2
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 45,
+      "USE_AFTER_FREE": 7,
+      "null": 117,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 1,
+      "PULSE_UNINITIALIZED_VALUE": 9
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       9,
+       1
+      ],
+      "null": [
+       8,
+       0
+      ]
+     },
+     "lost_non_null": [
+      [
+       "libr/bin/format/wasm/wasm.c",
+       "r_bin_wasm_get_sections",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/pdb.c",
+       "get_enum_base_type_name",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_array_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_bitfield_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_enum_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_member_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_modifier_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_nesttype_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_onemethod_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_pointer_print_type",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 136,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "unix.Malloc": 34,
+      "null": 13,
+      "core.uninitialized.Assign": 1,
+      "deadcode.DeadStores": 6,
+      "core.BitwiseShift": 1,
+      "core.UndefinedBinaryOperatorResult": 2,
+      "core.CallAndMessage": 1
+     },
+     "gained_lost_by_checker": {
+      "null": [
+       1,
+       0
+      ],
+      "unix.Malloc": [
+       2,
+       1
+      ]
+     },
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'stype'"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 't'"
+      ]
+     ],
+     "lost_non_null": [
+      [
+       "libr/bin/dwarf.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'hdr.std_opcode_lengths'"
+      ]
+     ]
+    }
+   },
+   "kg8x": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 186,
+      "PULSE_UNINITIALIZED_VALUE": 14,
+      "USE_AFTER_FREE": 9,
+      "MEMORY_LEAK_C": 67,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 2
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 45,
+      "USE_AFTER_FREE": 7,
+      "null": 116,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 1,
+      "PULSE_UNINITIALIZED_VALUE": 9
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       9,
+       1
+      ],
+      "null": [
+       7,
+       0
+      ]
+     },
+     "lost_non_null": [
+      [
+       "libr/bin/format/wasm/wasm.c",
+       "r_bin_wasm_get_sections",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/pdb.c",
+       "get_enum_base_type_name",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_array_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_bitfield_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_enum_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_member_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_modifier_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_nesttype_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_onemethod_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_pointer_print_type",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 136,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "unix.Malloc": 36,
+      "null": 13,
+      "core.uninitialized.Assign": 1,
+      "deadcode.DeadStores": 6,
+      "core.BitwiseShift": 1,
+      "core.UndefinedBinaryOperatorResult": 2,
+      "core.CallAndMessage": 1
+     },
+     "gained_lost_by_checker": {
+      "null": [
+       1,
+       0
+      ],
+      "unix.Malloc": [
+       3,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "libr/bin/dwarf.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'hdr.file_names'"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'stype'"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 't'"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "llm8x": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 180,
+      "PULSE_UNINITIALIZED_VALUE": 14,
+      "USE_AFTER_FREE": 9,
+      "MEMORY_LEAK_C": 51,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 2
+     },
+     "distinct_keys_by_type": {
+      "USE_AFTER_FREE": 7,
+      "null": 114,
+      "MEMORY_LEAK_C": 38,
+      "STACK_VARIABLE_ADDRESS_ESCAPE": 1,
+      "PULSE_UNINITIALIZED_VALUE": 9
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       2,
+       1
+      ],
+      "null": [
+       5,
+       0
+      ]
+     },
+     "lost_non_null": [
+      [
+       "libr/bin/format/wasm/wasm.c",
+       "r_bin_wasm_get_sections",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/pdb.c",
+       "build_member_format",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/pdb.c",
+       "get_enum_base_type_name",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 136,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "unix.Malloc": 32,
+      "null": 12,
+      "core.uninitialized.Assign": 1,
+      "deadcode.DeadStores": 6,
+      "core.BitwiseShift": 1,
+      "core.UndefinedBinaryOperatorResult": 2,
+      "core.CallAndMessage": 1
+     },
+     "gained_lost_by_checker": {
+      "unix.Malloc": [
+       0,
+       1
+      ]
+     },
+     "gained_non_null": [],
+     "lost_non_null": [
+      [
+       "libr/bin/dwarf.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'hdr.std_opcode_lengths'"
+      ]
+     ]
+    }
+   }
+  },
+  "scoped/gpac-24c0988": {
+   "none": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_UNINITIALIZED_VALUE": 139,
+      "null": 932,
+      "MEMORY_LEAK_C": 173,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "distinct_keys_by_type": {
+      "null": 457,
+      "MEMORY_LEAK_C": 114,
+      "PULSE_UNINITIALIZED_VALUE": 46,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 90,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 6,
+      "null": 10,
+      "core.DivideZero": 1,
+      "unix.StdCLibraryFunctions": 2
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "none-rerun": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_UNINITIALIZED_VALUE": 139,
+      "null": 932,
+      "MEMORY_LEAK_C": 173,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "distinct_keys_by_type": {
+      "null": 457,
+      "MEMORY_LEAK_C": 114,
+      "PULSE_UNINITIALIZED_VALUE": 46,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 90,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 6,
+      "null": 10,
+      "core.DivideZero": 1,
+      "unix.StdCLibraryFunctions": 2
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "field8": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 912,
+      "MEMORY_LEAK_C": 165,
+      "PULSE_UNINITIALIZED_VALUE": 133,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "distinct_keys_by_type": {
+      "null": 440,
+      "MEMORY_LEAK_C": 107,
+      "PULSE_UNINITIALIZED_VALUE": 43,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       1,
+       8
+      ],
+      "PULSE_UNINITIALIZED_VALUE": [
+       1,
+       4
+      ],
+      "null": [
+       20,
+       37
+      ]
+     },
+     "lost_non_null": [
+      [
+       "src/isomedia/avc_ext.c",
+       "HEVC_DuplicateConfig",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "avcc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_linf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_oinf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "process_extractor",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/box_code_adobe.c",
+       "afra_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/box_code_meta.c",
+       "iloc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_rtp_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_sample_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/isom_read.c",
+       "gf_isom_is_identical_sgpd",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/av_parsers.c",
+       "gf_avc_change_vui",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/odf/descriptors.c",
+       "gf_odf_vvc_cfg_read_bs",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "src/isomedia/isom_write.c",
+       "gf_isom_apply_box_patch",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/dash_client.c",
+       "gf_dash_update_manifest",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 90,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 6,
+      "null": 10,
+      "core.CallAndMessage": 1,
+      "unix.StdCLibraryFunctions": 2
+     },
+     "gained_lost_by_checker": {
+      "core.CallAndMessage": [
+       1,
+       0
+      ],
+      "core.DivideZero": [
+       0,
+       1
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/media_tools/mpegts.c",
+       "core.CallAndMessage",
+       "Called function pointer is null (null dereference)"
+      ]
+     ],
+     "lost_non_null": [
+      [
+       "src/media_tools/dash_client.c",
+       "core.DivideZero",
+       "Division by zero"
+      ]
+     ]
+    }
+   },
+   "kg8": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 916,
+      "MEMORY_LEAK_C": 165,
+      "PULSE_UNINITIALIZED_VALUE": 135,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "distinct_keys_by_type": {
+      "null": 441,
+      "MEMORY_LEAK_C": 107,
+      "PULSE_UNINITIALIZED_VALUE": 45,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       1,
+       8
+      ],
+      "PULSE_UNINITIALIZED_VALUE": [
+       3,
+       4
+      ],
+      "null": [
+       23,
+       39
+      ]
+     },
+     "lost_non_null": [
+      [
+       "src/isomedia/avc_ext.c",
+       "HEVC_DuplicateConfig",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "avcc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_linf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_oinf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "process_extractor",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/box_code_adobe.c",
+       "afra_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/box_code_meta.c",
+       "iloc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_rtp_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_sample_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/isom_read.c",
+       "gf_isom_is_identical_sgpd",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/av_parsers.c",
+       "gf_avc_change_vui",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/odf/descriptors.c",
+       "gf_odf_vvc_cfg_read_bs",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "src/isomedia/isom_write.c",
+       "gf_isom_apply_box_patch",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/dash_client.c",
+       "gf_dash_update_manifest",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/utils/os_file.c",
+       "gf_fclose",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/utils/os_file.c",
+       "gf_fileio_factory",
+       "PULSE_UNINITIALIZED_VALUE"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 90,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 6,
+      "null": 10,
+      "core.CallAndMessage": 1,
+      "core.UndefinedBinaryOperatorResult": 1,
+      "unix.StdCLibraryFunctions": 2,
+      "core.uninitialized.Branch": 1
+     },
+     "gained_lost_by_checker": {
+      "core.CallAndMessage": [
+       1,
+       0
+      ],
+      "core.DivideZero": [
+       0,
+       1
+      ],
+      "core.UndefinedBinaryOperatorResult": [
+       1,
+       0
+      ],
+      "core.uninitialized.Branch": [
+       1,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/media_tools/mpegts.c",
+       "core.CallAndMessage",
+       "Called function pointer is null (null dereference)"
+      ],
+      [
+       "src/utils/os_file.c",
+       "core.UndefinedBinaryOperatorResult",
+       "The left operand of '==' is a garbage value"
+      ],
+      [
+       "src/utils/os_file.c",
+       "core.uninitialized.Branch",
+       "Branch condition evaluates to a garbage value"
+      ]
+     ],
+     "lost_non_null": [
+      [
+       "src/media_tools/dash_client.c",
+       "core.DivideZero",
+       "Division by zero"
+      ]
+     ]
+    }
+   },
+   "llm8": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 916,
+      "MEMORY_LEAK_C": 165,
+      "PULSE_UNINITIALIZED_VALUE": 135,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "distinct_keys_by_type": {
+      "null": 441,
+      "MEMORY_LEAK_C": 107,
+      "PULSE_UNINITIALIZED_VALUE": 45,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       1,
+       8
+      ],
+      "PULSE_UNINITIALIZED_VALUE": [
+       3,
+       4
+      ],
+      "null": [
+       23,
+       39
+      ]
+     },
+     "lost_non_null": [
+      [
+       "src/isomedia/avc_ext.c",
+       "HEVC_DuplicateConfig",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "avcc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_linf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_oinf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "process_extractor",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/box_code_adobe.c",
+       "afra_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/box_code_meta.c",
+       "iloc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_rtp_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_sample_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/isom_read.c",
+       "gf_isom_is_identical_sgpd",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/av_parsers.c",
+       "gf_avc_change_vui",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/odf/descriptors.c",
+       "gf_odf_vvc_cfg_read_bs",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "src/isomedia/isom_write.c",
+       "gf_isom_apply_box_patch",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/dash_client.c",
+       "gf_dash_update_manifest",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/utils/os_file.c",
+       "gf_fclose",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/utils/os_file.c",
+       "gf_fileio_factory",
+       "PULSE_UNINITIALIZED_VALUE"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 90,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 6,
+      "null": 10,
+      "core.CallAndMessage": 1,
+      "core.UndefinedBinaryOperatorResult": 1,
+      "unix.StdCLibraryFunctions": 2,
+      "core.uninitialized.Branch": 1
+     },
+     "gained_lost_by_checker": {
+      "core.CallAndMessage": [
+       1,
+       0
+      ],
+      "core.DivideZero": [
+       0,
+       1
+      ],
+      "core.UndefinedBinaryOperatorResult": [
+       1,
+       0
+      ],
+      "core.uninitialized.Branch": [
+       1,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/media_tools/mpegts.c",
+       "core.CallAndMessage",
+       "Called function pointer is null (null dereference)"
+      ],
+      [
+       "src/utils/os_file.c",
+       "core.UndefinedBinaryOperatorResult",
+       "The left operand of '==' is a garbage value"
+      ],
+      [
+       "src/utils/os_file.c",
+       "core.uninitialized.Branch",
+       "Branch condition evaluates to a garbage value"
+      ]
+     ],
+     "lost_non_null": [
+      [
+       "src/media_tools/dash_client.c",
+       "core.DivideZero",
+       "Division by zero"
+      ]
+     ]
+    }
+   },
+   "field8x": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 913,
+      "MEMORY_LEAK_C": 165,
+      "PULSE_UNINITIALIZED_VALUE": 133,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "distinct_keys_by_type": {
+      "null": 441,
+      "MEMORY_LEAK_C": 107,
+      "PULSE_UNINITIALIZED_VALUE": 43,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       1,
+       8
+      ],
+      "PULSE_UNINITIALIZED_VALUE": [
+       1,
+       4
+      ],
+      "null": [
+       20,
+       36
+      ]
+     },
+     "lost_non_null": [
+      [
+       "src/isomedia/avc_ext.c",
+       "HEVC_DuplicateConfig",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "avcc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_linf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_oinf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "process_extractor",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/box_code_adobe.c",
+       "afra_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/box_code_meta.c",
+       "iloc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_rtp_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_sample_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/isom_read.c",
+       "gf_isom_is_identical_sgpd",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/av_parsers.c",
+       "gf_avc_change_vui",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/odf/descriptors.c",
+       "gf_odf_vvc_cfg_read_bs",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "src/isomedia/isom_write.c",
+       "gf_isom_apply_box_patch",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/dash_client.c",
+       "gf_dash_update_manifest",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 90,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 6,
+      "null": 10,
+      "core.DivideZero": 1,
+      "unix.StdCLibraryFunctions": 2
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "kg8x": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 909,
+      "MEMORY_LEAK_C": 165,
+      "PULSE_UNINITIALIZED_VALUE": 135,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "distinct_keys_by_type": {
+      "null": 441,
+      "MEMORY_LEAK_C": 107,
+      "PULSE_UNINITIALIZED_VALUE": 45,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       1,
+       8
+      ],
+      "PULSE_UNINITIALIZED_VALUE": [
+       3,
+       4
+      ],
+      "null": [
+       23,
+       39
+      ]
+     },
+     "lost_non_null": [
+      [
+       "src/isomedia/avc_ext.c",
+       "HEVC_DuplicateConfig",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "avcc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_linf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_oinf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "process_extractor",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/box_code_adobe.c",
+       "afra_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/box_code_meta.c",
+       "iloc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_rtp_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_sample_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/isom_read.c",
+       "gf_isom_is_identical_sgpd",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/av_parsers.c",
+       "gf_avc_change_vui",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/odf/descriptors.c",
+       "gf_odf_vvc_cfg_read_bs",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "src/isomedia/isom_write.c",
+       "gf_isom_apply_box_patch",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/dash_client.c",
+       "gf_dash_update_manifest",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/utils/os_file.c",
+       "gf_fclose",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/utils/os_file.c",
+       "gf_fileio_factory",
+       "PULSE_UNINITIALIZED_VALUE"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 90,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 6,
+      "null": 10,
+      "core.DivideZero": 1,
+      "core.UndefinedBinaryOperatorResult": 1,
+      "unix.StdCLibraryFunctions": 2,
+      "core.uninitialized.Branch": 1
+     },
+     "gained_lost_by_checker": {
+      "core.UndefinedBinaryOperatorResult": [
+       1,
+       0
+      ],
+      "core.uninitialized.Branch": [
+       1,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/utils/os_file.c",
+       "core.UndefinedBinaryOperatorResult",
+       "The left operand of '==' is a garbage value"
+      ],
+      [
+       "src/utils/os_file.c",
+       "core.uninitialized.Branch",
+       "Branch condition evaluates to a garbage value"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "llm8x": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 913,
+      "MEMORY_LEAK_C": 165,
+      "PULSE_UNINITIALIZED_VALUE": 135,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "distinct_keys_by_type": {
+      "null": 443,
+      "MEMORY_LEAK_C": 107,
+      "PULSE_UNINITIALIZED_VALUE": 45,
+      "USE_AFTER_LIFETIME": 1
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       1,
+       8
+      ],
+      "PULSE_UNINITIALIZED_VALUE": [
+       3,
+       4
+      ],
+      "null": [
+       25,
+       39
+      ]
+     },
+     "lost_non_null": [
+      [
+       "src/isomedia/avc_ext.c",
+       "HEVC_DuplicateConfig",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "avcc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_linf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_oinf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "process_extractor",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/box_code_adobe.c",
+       "afra_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/box_code_meta.c",
+       "iloc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_rtp_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_sample_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/isom_read.c",
+       "gf_isom_is_identical_sgpd",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/av_parsers.c",
+       "gf_avc_change_vui",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/odf/descriptors.c",
+       "gf_odf_vvc_cfg_read_bs",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "src/isomedia/isom_write.c",
+       "gf_isom_apply_box_patch",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/dash_client.c",
+       "gf_dash_update_manifest",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/utils/os_file.c",
+       "gf_fclose",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/utils/os_file.c",
+       "gf_fileio_factory",
+       "PULSE_UNINITIALIZED_VALUE"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 90,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 6,
+      "null": 10,
+      "core.DivideZero": 1,
+      "core.UndefinedBinaryOperatorResult": 1,
+      "unix.StdCLibraryFunctions": 2,
+      "core.uninitialized.Branch": 1
+     },
+     "gained_lost_by_checker": {
+      "core.UndefinedBinaryOperatorResult": [
+       1,
+       0
+      ],
+      "core.uninitialized.Branch": [
+       1,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/utils/os_file.c",
+       "core.UndefinedBinaryOperatorResult",
+       "The left operand of '==' is a garbage value"
+      ],
+      [
+       "src/utils/os_file.c",
+       "core.uninitialized.Branch",
+       "Branch condition evaluates to a garbage value"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   }
+  },
+  "jasper (whole project)": {
+   "none": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "null": 21,
+      "MEMORY_LEAK_C": 43
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 15,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "unix.Malloc": 2,
+      "null": 6,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "none-rerun": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "null": 21,
+      "MEMORY_LEAK_C": 43
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 15,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "unix.Malloc": 2,
+      "null": 6,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "field": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "MEMORY_LEAK_C": 42,
+      "null": 33
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 14,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       1
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "null": 7,
+      "unix.Malloc": 2,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       1,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "flta": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 3,
+      "MEMORY_LEAK_C": 42,
+      "null": 77
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 15,
+      "PULSE_RESOURCE_LEAK": 2
+     },
+     "gained_lost_by_type": {
+      "PULSE_RESOURCE_LEAK": [
+       1,
+       0
+      ],
+      "null": [
+       1,
+       1
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_image.c",
+       "jas_image_decode",
+       "PULSE_RESOURCE_LEAK"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "null": 7,
+      "unix.Malloc": 2,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       1,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "kallgraph": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "MEMORY_LEAK_C": 42,
+      "null": 18
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 13,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       2
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "null": 7,
+      "unix.Malloc": 2,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       1,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "llm": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "MEMORY_LEAK_C": 42,
+      "null": 35
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 14,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       1
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "null": 8,
+      "unix.Malloc": 2,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       2,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "llm-dispatch": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "MEMORY_LEAK_C": 42,
+      "null": 19
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 14,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       1
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "unix.Malloc": 2,
+      "null": 6,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "llm-k3": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "null": 19,
+      "MEMORY_LEAK_C": 43
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 13,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       2
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "unix.Malloc": 2,
+      "null": 6,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "llm-nostream": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "MEMORY_LEAK_C": 42,
+      "null": 37
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 14,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       1
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "null": 8,
+      "unix.Malloc": 2,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       2,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "llm-streamonly": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "null": 19,
+      "MEMORY_LEAK_C": 43
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 13,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       2
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "unix.Malloc": 2,
+      "null": 6,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "spec-file": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "MEMORY_LEAK_C": 46,
+      "null": 42
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 28,
+      "null": 14,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       1,
+       0
+      ],
+      "null": [
+       0,
+       1
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": [
+      [
+       "src/libjasper/jpc/jpc_cs.c",
+       "jpc_putms",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "null": 8,
+      "unix.Malloc": 2,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       2,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "spec-mem": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "MEMORY_LEAK_C": 46,
+      "null": 36
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 14,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       1
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "null": 8,
+      "unix.Malloc": 2,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       2,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "spec-sfile": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "MEMORY_LEAK_C": 45,
+      "null": 41
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 14,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       1
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "null": 8,
+      "unix.Malloc": 2,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       2,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   },
+   "specstream-file": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "null": 22,
+      "MEMORY_LEAK_C": 46
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 15,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "unix.Malloc": 2,
+      "null": 6,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "specstream-mem": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "null": 22,
+      "MEMORY_LEAK_C": 45
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 26,
+      "null": 15,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       0,
+       1
+      ]
+     },
+     "lost_non_null": [
+      [
+       "src/appl/imgcmp.c",
+       "main",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "unix.Malloc": 2,
+      "null": 6,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "specstream-sfile": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "null": 21,
+      "MEMORY_LEAK_C": 46
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 15,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "unix.Malloc": 2,
+      "null": 6,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "svf": {
+    "pulse": {
+     "reports_by_type": {
+      "PULSE_RESOURCE_LEAK": 2,
+      "MEMORY_LEAK_C": 42,
+      "null": 27
+     },
+     "distinct_keys_by_type": {
+      "MEMORY_LEAK_C": 27,
+      "null": 17,
+      "PULSE_RESOURCE_LEAK": 1
+     },
+     "gained_lost_by_type": {
+      "null": [
+       4,
+       2
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 0,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 39,
+      "unix.StdCLibraryFunctions": 2,
+      "unix.Malloc": 2,
+      "null": 8,
+      "core.BitwiseShift": 1,
+      "core.CallAndMessage": 1,
+      "core.DivideZero": 2,
+      "core.uninitialized.Assign": 2
+     },
+     "gained_lost_by_checker": {
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       2,
+       0
+      ],
+      "unix.StdCLibraryFunctions": [
+       2,
+       0
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/libjasper/base/jas_cm.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ],
+      [
+       "src/libjasper/base/jas_stream.c",
+       "unix.StdCLibraryFunctions",
+       "The 1st argument to 'fread' is NULL but should not be NULL"
+      ],
+      [
+       "src/libjasper/base/jas_stream.c",
+       "unix.StdCLibraryFunctions",
+       "The 1st argument to 'fwrite' is NULL but should not be NULL"
+      ]
+     ],
+     "lost_non_null": []
+    }
+   }
+  },
+  "whole/radare2-59a9dfb": {
+   "none": {
+    "pulse": {
+     "reports_by_type": {
+      "MEMORY_LEAK_C": 918,
+      "null": 2079,
+      "USE_AFTER_FREE": 107,
+      "PULSE_UNINITIALIZED_VALUE": 409,
+      "PULSE_RESOURCE_LEAK": 9
+     },
+     "distinct_keys_by_type": {
+      "USE_AFTER_FREE": 71,
+      "PULSE_UNINITIALIZED_VALUE": 185,
+      "null": 1286,
+      "MEMORY_LEAK_C": 641,
+      "PULSE_RESOURCE_LEAK": 7
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 1009,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 155,
+      "unix.Malloc": 96,
+      "core.BitwiseShift": 15,
+      "unix.MallocSizeof": 6,
+      "core.UndefinedBinaryOperatorResult": 10,
+      "null": 57,
+      "core.CallAndMessage": 7,
+      "unix.Errno": 1,
+      "core.uninitialized.Branch": 4,
+      "core.uninitialized.Assign": 2,
+      "core.StackAddressEscape": 1,
+      "core.uninitialized.UndefReturn": 1,
+      "unix.Stream": 1,
+      "unix.StdCLibraryFunctions": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "none-rerun": {
+    "pulse": {
+     "reports_by_type": {
+      "MEMORY_LEAK_C": 919,
+      "null": 2115,
+      "USE_AFTER_FREE": 107,
+      "PULSE_UNINITIALIZED_VALUE": 409,
+      "PULSE_RESOURCE_LEAK": 9
+     },
+     "distinct_keys_by_type": {
+      "USE_AFTER_FREE": 71,
+      "PULSE_UNINITIALIZED_VALUE": 185,
+      "null": 1292,
+      "MEMORY_LEAK_C": 642,
+      "PULSE_RESOURCE_LEAK": 7
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       1,
+       0
+      ],
+      "null": [
+       6,
+       0
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": [
+      [
+       "libr/core/agraph.c",
+       "agraph_print",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    }
+   },
+   "field8": {
+    "pulse": {
+     "reports_by_type": {
+      "MEMORY_LEAK_C": 907,
+      "null": 2182,
+      "USE_AFTER_FREE": 102,
+      "PULSE_UNINITIALIZED_VALUE": 409,
+      "PULSE_RESOURCE_LEAK": 8
+     },
+     "distinct_keys_by_type": {
+      "USE_AFTER_FREE": 66,
+      "PULSE_UNINITIALIZED_VALUE": 182,
+      "null": 1314,
+      "MEMORY_LEAK_C": 637,
+      "PULSE_RESOURCE_LEAK": 6
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       23,
+       27
+      ],
+      "PULSE_RESOURCE_LEAK": [
+       0,
+       1
+      ],
+      "PULSE_UNINITIALIZED_VALUE": [
+       3,
+       6
+      ],
+      "USE_AFTER_FREE": [
+       0,
+       5
+      ],
+      "null": [
+       45,
+       17
+      ]
+     },
+     "lost_non_null": [
+      [
+       "libr/anal/p/anal_wasm.c",
+       "advance_till_scope_end",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/anal/rtti_itanium.c",
+       "r_anal_rtti_itanium_recover_all",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/format/le/le.c",
+       "r_bin_le_get_imports",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/format/mach0/mach0.c",
+       "parse_relocation_info",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/format/ne/ne.c",
+       "__ne_get_resources",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "libr/bin/format/objc/mach0_classes.c",
+       "parse_classes",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/format/pe/pe.c",
+       "Pe_r_bin_pe_parse_string",
+       "USE_AFTER_FREE"
+      ],
+      [
+       "libr/bin/format/pe/pe.c",
+       "Pe_r_bin_pe_parse_string_file_info",
+       "USE_AFTER_FREE"
+      ],
+      [
+       "libr/bin/format/pe/pe.c",
+       "Pe_r_bin_pe_parse_string_table",
+       "USE_AFTER_FREE"
+      ],
+      [
+       "libr/bin/format/pe/pe.c",
+       "Pe_r_bin_pe_parse_var_file_info",
+       "USE_AFTER_FREE"
+      ],
+      [
+       "libr/bin/format/pe/pemixed.c",
+       "r_bin_pemixed_from_bytes_new",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/format/wasm/wasm.c",
+       "parse_custom_name_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/format/wasm/wasm.c",
+       "parse_namemap",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/p/bin_bflt.c",
+       "relocs",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "libr/bin/p/bin_dex.c",
+       "parse_class",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "libr/bin/p/bin_msx.c",
+       "entries",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/p/bin_nes.c",
+       "sections",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/p/bin_omf.c",
+       "check_buffer",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "libr/bin/p/bin_xbe.c",
+       "symbols",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/p/bin_xtr_fatmach0.c",
+       "oneshotall_buffer",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/p/bin_xtr_sep64.c",
+       "oneshotall_buffer",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/core/patch.c",
+       "__core_patch_bracket",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/core/patch.c",
+       "__core_patch_bracket",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "libr/egg/egg.c",
+       "r_egg_patch",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_default.c",
+       "r_io_def_mmap_create_new_file",
+       "PULSE_RESOURCE_LEAK"
+      ],
+      [
+       "libr/io/p/io_gprobe.c",
+       "gprobe_debugoff",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_gprobe.c",
+       "gprobe_debugon",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_gprobe.c",
+       "gprobe_getdeviceid",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_gprobe.c",
+       "gprobe_getinformation",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_gprobe.c",
+       "gprobe_getinformation",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "libr/io/p/io_gprobe.c",
+       "gprobe_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_gprobe.c",
+       "gprobe_reset",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_gprobe.c",
+       "gprobe_runcode",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_gprobe.c",
+       "gprobe_write",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_rbuf.c",
+       "__open",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/p/io_sparse.c",
+       "__open",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/io/undo.c",
+       "r_io_sundo_list",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/util/buf.c",
+       "r_buf_get_string",
+       "USE_AFTER_FREE"
+      ],
+      [
+       "libr/util/buf.c",
+       "r_buf_new_empty",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "libr/anal/fcn.c",
+       "skip_hp",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/anal/jmptbl.c",
+       "apply_case",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/anal/jmptbl.c",
+       "apply_switch",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/anal/p/anal_8051.c",
+       "set_cpu_model",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "libr/anal/rtti_msvc.c",
+       "rtti_msvc_print_complete_object_locator_recurse",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/format/le/le.c",
+       "__create_iter_sections",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/format/wasm/wasm.c",
+       "consume_r",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "libr/bin/format/xnu/r_cf_dict.c",
+       "r_cf_value_dict_parse",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/p/bin_xtr_fatmach0.c",
+       "extract",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/p/bin_xtr_fatmach0.c",
+       "oneshot_buffer",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_array_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_bitfield_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_enum_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_member_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_modifier_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_nesttype_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_onemethod_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "get_pointer_print_type",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/core/agraph.c",
+       "agraph_print",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/core/cmd_search.c",
+       "do_ref_search",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/core/visual.c",
+       "fix_cursor",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/core/yank.c",
+       "r_core_yank_cat",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/core/yank.c",
+       "r_core_yank_cat_string",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/core/yank.c",
+       "r_core_yank_hexdump",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "libr/debug/arg.c",
+       "r_debug_arg_get",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "libr/egg/egg.c",
+       "r_egg_shellcode",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 1009,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "deadcode.DeadStores": 155,
+      "null": 63,
+      "unix.Malloc": 96,
+      "core.BitwiseShift": 15,
+      "unix.MallocSizeof": 6,
+      "core.UndefinedBinaryOperatorResult": 11,
+      "core.CallAndMessage": 8,
+      "unix.Errno": 1,
+      "core.uninitialized.Assign": 3,
+      "core.uninitialized.Branch": 4,
+      "core.StackAddressEscape": 1,
+      "core.uninitialized.UndefReturn": 1,
+      "unix.Stream": 1,
+      "unix.StdCLibraryFunctions": 1
+     },
+     "gained_lost_by_checker": {
+      "core.CallAndMessage": [
+       1,
+       0
+      ],
+      "core.UndefinedBinaryOperatorResult": [
+       1,
+       0
+      ],
+      "core.uninitialized.Assign": [
+       1,
+       0
+      ],
+      "null": [
+       6,
+       0
+      ],
+      "unix.Malloc": [
+       2,
+       2
+      ]
+     },
+     "gained_non_null": [
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'stype'"
+      ],
+      [
+       "libr/bin/pdb/tpi.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 't'"
+      ],
+      [
+       "libr/util/buf_bytes.c",
+       "core.uninitialized.Assign",
+       "Assigned value is uninitialized"
+      ],
+      [
+       "libr/util/buf_file.c",
+       "core.CallAndMessage",
+       "3rd function call argument is an uninitialized value"
+      ],
+      [
+       "libr/util/buf_ref.c",
+       "core.UndefinedBinaryOperatorResult",
+       "The right operand of '>' is a garbage value"
+      ]
+     ],
+     "lost_non_null": [
+      [
+       "libr/bin/dwarf.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'hdr.std_opcode_lengths'"
+      ],
+      [
+       "libr/util/buf.c",
+       "unix.Malloc",
+       "Potential leak of memory pointed to by 'u.data_steal'"
+      ]
+     ]
+    }
+   }
+  },
+  "whole/gpac-24c0988": {
+   "none": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 4068,
+      "PULSE_UNINITIALIZED_VALUE": 2559,
+      "MEMORY_LEAK_C": 555,
+      "USE_AFTER_FREE": 3,
+      "PULSE_RESOURCE_LEAK": 6,
+      "USE_AFTER_LIFETIME": 3
+     },
+     "distinct_keys_by_type": {
+      "null": 1758,
+      "PULSE_UNINITIALIZED_VALUE": 696,
+      "MEMORY_LEAK_C": 330,
+      "PULSE_RESOURCE_LEAK": 1,
+      "USE_AFTER_FREE": 3,
+      "USE_AFTER_LIFETIME": 3
+     },
+     "gained_lost_by_type": {},
+     "lost_non_null": [],
+     "gained_non_null": []
+    },
+    "csa": {
+     "translation_units": 382,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "core.uninitialized.Assign": 2,
+      "deadcode.DeadStores": 41,
+      "null": 40,
+      "core.UndefinedBinaryOperatorResult": 4,
+      "core.DivideZero": 2,
+      "unix.Malloc": 1,
+      "core.CallAndMessage": 3,
+      "unix.StdCLibraryFunctions": 2,
+      "core.uninitialized.ArraySubscript": 1,
+      "core.BitwiseShift": 1,
+      "core.uninitialized.Branch": 1
+     },
+     "gained_lost_by_checker": {},
+     "gained_non_null": [],
+     "lost_non_null": []
+    }
+   },
+   "none-rerun": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 4056,
+      "PULSE_UNINITIALIZED_VALUE": 2558,
+      "MEMORY_LEAK_C": 555,
+      "USE_AFTER_FREE": 3,
+      "PULSE_RESOURCE_LEAK": 6,
+      "USE_AFTER_LIFETIME": 3
+     },
+     "distinct_keys_by_type": {
+      "null": 1757,
+      "PULSE_UNINITIALIZED_VALUE": 696,
+      "MEMORY_LEAK_C": 330,
+      "PULSE_RESOURCE_LEAK": 1,
+      "USE_AFTER_FREE": 3,
+      "USE_AFTER_LIFETIME": 3
+     },
+     "gained_lost_by_type": {
+      "null": [
+       0,
+       1
+      ]
+     },
+     "lost_non_null": [],
+     "gained_non_null": []
+    }
+   },
+   "field8": {
+    "pulse": {
+     "reports_by_type": {
+      "null": 3859,
+      "PULSE_UNINITIALIZED_VALUE": 2462,
+      "MEMORY_LEAK_C": 541,
+      "USE_AFTER_FREE": 3,
+      "PULSE_RESOURCE_LEAK": 6,
+      "USE_AFTER_LIFETIME": 3
+     },
+     "distinct_keys_by_type": {
+      "null": 1742,
+      "PULSE_UNINITIALIZED_VALUE": 698,
+      "MEMORY_LEAK_C": 316,
+      "PULSE_RESOURCE_LEAK": 1,
+      "USE_AFTER_FREE": 3,
+      "USE_AFTER_LIFETIME": 3
+     },
+     "gained_lost_by_type": {
+      "MEMORY_LEAK_C": [
+       6,
+       20
+      ],
+      "PULSE_UNINITIALIZED_VALUE": [
+       22,
+       20
+      ],
+      "null": [
+       63,
+       79
+      ]
+     },
+     "lost_non_null": [
+      [
+       "applications/mp4box/main.c",
+       "do_dash",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/bifs/com_dec.c",
+       "gf_bifs_dec_proto_list",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/bifs/memory_decoder.c",
+       "BM_ParseExtendedUpdates",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/bifs/memory_decoder.c",
+       "BM_ParseMultipleIndexedReplace",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/bifs/script_dec.c",
+       "ParseScriptField",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/bifs/script_enc.c",
+       "EncScriptFields",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/compositor/mpeg4_inputsensor.c",
+       "gf_input_sensor_setup_object",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/compositor/svg_media.c",
+       "SVG_Update_video",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/dec_ttml.c",
+       "ttmldec_process_event",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/filters/dec_webvtt.c",
+       "vttd_process_event",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/filters/decrypt_cenc_isma.c",
+       "cenc_dec_configure_pid",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/filters/dmx_nhnt.c",
+       "nhntdmx_process",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/dmx_saf.c",
+       "safdmx_demux",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/hevcmerge.c",
+       "hevcmerge_rewrite_pps",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/hevcsplit.c",
+       "hevcsplit_rewrite_pps_no_grid",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/jsfilter.c",
+       "jsf_pid_query_caps",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/reframe_adts.c",
+       "adts_dmx_process",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/reframer.c",
+       "reframer_configure_pid",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "HEVC_DuplicateConfig",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "avcc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_linf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "gf_isom_oinf_read_entry",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/avc_ext.c",
+       "process_extractor",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/isomedia/box_code_adobe.c",
+       "afra_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/box_code_meta.c",
+       "iloc_box_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_rtp_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/hinting.c",
+       "gf_isom_hint_sample_read",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/isom_read.c",
+       "gf_isom_is_identical_sgpd",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/jsmods/evg.c",
+       "js_evg_load_module",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_add_replace_insert",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_listener",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_rare_full",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_smil_time",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_transform_behavior",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/av_parsers.c",
+       "gf_avc_change_vui",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/odf/descriptors.c",
+       "gf_odf_vvc_cfg_read_bs",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/scenegraph/svg_js.c",
+       "svg_js_load_script",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/scenegraph/vrml_js.c",
+       "qjs_module_loader",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/scenegraph/vrml_js.c",
+       "vrml_js_load_script",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/terminal/terminal.c",
+       "gf_sc_connect_from_time_ex",
+       "MEMORY_LEAK_C"
+      ]
+     ],
+     "gained_non_null": [
+      [
+       "applications/mp4box/filedump.c",
+       "dump_isom_obu",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/compositor/compositor.c",
+       "gf_sc_traverse_subscene_ex",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/filters/hevcsplit.c",
+       "hevcsplit_process",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/load_text.c",
+       "gf_text_process_ttml",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/filters/reframe_nalu.c",
+       "naludmx_check_dur",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/reframe_nalu.c",
+       "naludmx_parse_nal_hevc",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/reframe_nalu.c",
+       "naludmx_parse_nal_vvc",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/filters/rewrite_mhas.c",
+       "mhasmx_process",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/isomedia/isom_write.c",
+       "gf_isom_apply_box_patch",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_a",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_accumulate",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_add_replace_insert",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_additive",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_anim_repeatCount",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_clip_time",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_gradient_units",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_rectClip",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_repeat_duration",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_rotate_type",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_script_type",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_selector",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_simpleLayout",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_text",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/laser/lsr_dec.c",
+       "lsr_read_use",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/media_tools/dash_client.c",
+       "gf_dash_update_manifest",
+       "MEMORY_LEAK_C"
+      ],
+      [
+       "src/quickjs/quickjs.c",
+       "JS_AddIntrinsicMapSet",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/quickjs/quickjs.c",
+       "js_parse_destructuring_element",
+       "PULSE_UNINITIALIZED_VALUE"
+      ],
+      [
+       "src/scene_manager/loader_xmt.c",
+       "xmt_node_end",
+       "MEMORY_LEAK_C"
+      ]
+     ]
+    },
+    "csa": {
+     "translation_units": 382,
+     "units_with_nonzero_rc": 0,
+     "warnings_by_checker": {
+      "core.uninitialized.Assign": 2,
+      "deadcode.DeadStores": 41,
+      "null": 40,
+      "core.UndefinedBinaryOperatorResult": 4,
+      "core.DivideZero": 1,
+      "unix.Malloc": 1,
+      "core.CallAndMessage": 5,
+      "unix.StdCLibraryFunctions": 2,
+      "core.uninitialized.ArraySubscript": 1,
+      "core.BitwiseShift": 1,
+      "core.uninitialized.Branch": 1
+     },
+     "gained_lost_by_checker": {
+      "core.CallAndMessage": [
+       2,
+       0
+      ],
+      "core.DivideZero": [
+       0,
+       1
+      ],
+      "null": [
+       1,
+       1
+      ]
+     },
+     "gained_non_null": [
+      [
+       "src/evg/stencil.c",
+       "core.CallAndMessage",
+       "Called function pointer is null (null dereference)"
+      ],
+      [
+       "src/media_tools/mpegts.c",
+       "core.CallAndMessage",
+       "Called function pointer is null (null dereference)"
+      ]
+     ],
+     "lost_non_null": [
+      [
+       "src/media_tools/dash_client.c",
+       "core.DivideZero",
+       "Division by zero"
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

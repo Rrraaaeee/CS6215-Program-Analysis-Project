@@ -1,0 +1,90 @@
+configure-plugins: Loading ./plugins.cfg ..
+configure-plugins: Generating libr/config.h
+configure-plugins: Generating libr/asm/d/config.inc
+configure-plugins: Generating libr/config.mk
+SHARED: io.shm
+STATIC: anal.6502 anal.6502_cs anal.8051 anal.amd29k anal.arc anal.arm_cs anal.arm_gnu anal.arm_v35 anal.avr anal.bf anal.chip8 anal.cr16 anal.cris anal.dalvik anal.ebc anal.gb anal.h8300 anal.hexagon anal.i4004 anal.i8080 anal.java anal.m680x_cs anal.m68k_cs anal.malbolge anal.mcore anal.mips_cs anal.mips_gnu anal.msp430 anal.nios2 anal.null anal.or1k anal.pic anal.ppc_cs anal.ppc_gnu anal.pyc anal.riscv anal.riscv_cs anal.rsp anal.s390_cs anal.sh anal.snes anal.sparc_cs anal.sparc_gnu anal.tms320 anal.tricore anal.v810 anal.v850 anal.vax anal.wasm anal.ws anal.x86_cs anal.xap anal.xcore_cs anal.xtensa anal.z80 asm.6502 asm.6502_cs asm.8051 asm.alpha asm.amd29k asm.arc asm.arm_as asm.arm_cs asm.arm_gnu asm.arm_v35 asm.arm_winedbg asm.avr asm.bf asm.chip8 asm.cr16 asm.cris_gnu asm.dalvik asm.dcpu16 asm.ebc asm.gb asm.h8300 asm.hexagon asm.hppa_gnu asm.i4004 asm.i8080 asm.java asm.lanai_gnu asm.lh5801 asm.lm32 asm.m680x_cs asm.m68k_cs asm.m68k_gnu asm.malbolge asm.mcore asm.mcs96 asm.mips_cs asm.mips_gnu asm.msp430 asm.nios2 asm.null asm.or1k asm.pdp11_gnu asm.pic asm.ppc_as asm.ppc_cs asm.ppc_gnu asm.propeller asm.pyc asm.riscv asm.riscv_cs asm.rsp asm.s390_cs asm.s390_gnu asm.sh asm.snes asm.sparc_cs asm.sparc_gnu asm.tms320 asm.tricore asm.v810 asm.v850 asm.v850_gnu asm.vasm asm.vax asm.wasm asm.ws asm.x86_as asm.x86_cs asm.x86_nasm asm.x86_nz asm.xap asm.xcore_cs asm.xtensa asm.z80 bin.any bin.art bin.avr bin.bf bin.bflt bin.bios bin.bootimg bin.cgc bin.coff bin.dex bin.dmp64 bin.dol bin.dyldcache bin.elf bin.elf64 bin.fs bin.hunk bin.java bin.le bin.mach0 bin.mach064 bin.mbn bin.mdmp bin.menuet bin.msx bin.mz bin.ne bin.nes bin.nin3ds bin.ninds bin.ningb bin.ningba bin.nro bin.nso bin.off bin.omf bin.p9 bin.pe bin.pe64 bin.pebble bin.prg bin.psxexe bin.pyc bin.qnx bin.sfc bin.smd bin.sms bin.symbols bin.te bin.tic bin.vsf bin.wad bin.wasm bin.xbe bin.xnu_kernelcache bin.z64 bin.zimg bin_ldr.ldr_linux bin_xtr.xtr_dyldcache bin_xtr.xtr_fatmach0 bin_xtr.xtr_pemixed bin_xtr.xtr_sep64 bp.arm bp.bf bp.mips bp.ppc bp.x86 core.a2f core.java core.sixref crypto.aes crypto.aes_cbc crypto.aes_wrap crypto.base64 crypto.base91 crypto.blowfish crypto.cps2 crypto.des crypto.punycode crypto.rc2 crypto.rc4 crypto.rc6 crypto.rol crypto.ror crypto.rot crypto.serpent crypto.xor debug.bf debug.bochs debug.esil debug.gdb debug.io debug.native debug.null debug.qnx debug.rap debug.winkd egg.exec egg.xor esil.dummy fs.ext2 fs.fat fs.fb fs.hfs fs.hfsplus fs.io fs.iso9660 fs.jfs fs.minix fs.ntfs fs.posix fs.r2 fs.reiserfs fs.sfs fs.tar fs.udf fs.ufs fs.xfs io.ar io.bfdbg io.bochs io.debug io.default io.fd io.gdb io.gprobe io.gzip io.http io.ihex io.isotp io.mach io.malloc io.mmap io.null io.procpid io.ptrace io.qnx io.r2k io.r2pipe io.r2web io.rap io.rbuf io.self io.shm io.socket io.sparse io.tcpslurp io.w32 io.w32dbg io.winedbg io.winkd io.zip lang.c lang.cpipe lang.pipe lang.rust lang.spp lang.v lang.vala lang.zig parse.6502_pseudo parse.arm_pseudo parse.att2intel parse.avr_pseudo parse.chip8_pseudo parse.dalvik_pseudo parse.m68k_pseudo parse.mips_pseudo parse.ppc_pseudo parse.riscv_pseudo parse.sh_pseudo parse.tms320_pseudo parse.v850_pseudo parse.wasm_pseudo parse.x86_pseudo parse.z80_pseudo
+cp: './plugins.cfg' and 'plugins.cfg' are the same file
+checking build system type... x86_64-unknown-linux
+checking host system type... x86_64-unknown-linux
+checking target system type... x86_64-unknown-linux
+checking for working directories... current
+using prefix '/usr'
+checking for c compiler... /home/qingxuan/proj_cs6215/results/infer/radare2-59a9dfb/cc-log.py
+checking for dynamic library... required
+checking for pkg-config... /usr/bin/pkg-config
+checking for patch... /usr/bin/patch
+checking for git... /usr/bin/git
+checking for gperf... no
+checking for libmagic ... no
+checking for libz ... yes
+checking for libzip ... no
+checking for libxxhash ... yes
+checking declaration of ADDR_NO_RANDOMIZE in sys/personality.h... yes
+checking declaration of __GLIBC__ in features.h... yes
+checking function arc4random_uniform() in c... yes
+checking function explicit_bzero() in c... yes
+checking function explicit_memset() in c... no
+checking function clock_nanosleep() in c... yes
+checking function sigaction() in c... yes
+checking function clock_gettime() in c... yes
+checking cflags  -std=gnu99... yes
+checking for libssl ... no
+checking pkg-config flags for openssl... no
+checking version of library libuv >= 1.0.0... no
+creating ./config-user.mk
+creating libr/include/r_userconf.h
+creating pkgcfg/r_io.pc
+creating pkgcfg/r_magic.pc
+creating pkgcfg/r_asm.pc
+creating pkgcfg/r_bin.pc
+creating pkgcfg/r_anal.pc
+creating pkgcfg/r_hash.pc
+creating pkgcfg/r_cons.pc
+creating pkgcfg/r_core.pc
+creating pkgcfg/r_lang.pc
+creating pkgcfg/r_socket.pc
+creating pkgcfg/r_debug.pc
+creating pkgcfg/r_reg.pc
+creating pkgcfg/r_config.pc
+creating pkgcfg/r_flag.pc
+creating pkgcfg/r_syscall.pc
+creating pkgcfg/r_util.pc
+creating pkgcfg/r_search.pc
+creating pkgcfg/r_bp.pc
+creating pkgcfg/r_parse.pc
+creating pkgcfg/r_fs.pc
+creating pkgcfg/r_egg.pc
+creating pkgcfg/r_crypto.pc
+cleaning temporally files... done
+
+Final report:
+ - R_CHECKS_LEVEL = 2
+ - PREFIX = /usr
+ - HAVE_LIB_GMP = 0
+ - HAVE_OPENSSL = 0
+ - HAVE_LIBUV = 0
+ - USE_CAPSTONE = 0
+ - HAVE_PTRACE = 1
+ - USE_PTRACE_WRAP = 0
+ - HAVE_FORK = 1
+ - VERSION = 5.4.3
+ - USE_LIB_ZIP = 0
+ - USE_LIB_MAGIC = 0
+ - USE_LIB_XXHASH = 0
+ - DEBUGGER = 1
+ - CC = /home/qingxuan/proj_cs6215/results/infer/radare2-59a9dfb/cc-log.py
+ - USERCC = gcc
+ - HAVE_ARC4RANDOM_UNIFORM = 1
+ - PKGCONFIG = /usr/bin/pkg-config
+ - HAVE_GPERF = 0
+ - HAVE_EXPLICIT_BZERO = 1
+ - HAVE_EXPLICIT_MEMSET = 0
+ - WANT_DYLINK = 0
+ - USEROSTYPE = gnulinux
+ - LIBVERSION = 5.4.3
+ - BUILD = x86_64-unknown-linux
+ - HOST = x86_64-unknown-linux
+ - TARGET = x86_64-unknown-linux
+ - CFLAGS = -g -O0 -Wno-error=implicit-function-declaration -Wno-error=int-conversion -Wno-error=incompatible-pointer-types
+ - LDFLAGS = (null)

@@ -1,0 +1,772 @@
+{
+ "sites": 9,
+ "true_targets": 19,
+ "totals": {
+  "Signature": {
+   "found": 19,
+   "returned": 19,
+   "false": 0,
+   "exact_sites": 9
+  },
+  "Struct field": {
+   "found": 19,
+   "returned": 19,
+   "false": 0,
+   "exact_sites": 9
+  },
+  "SVF (program only)": {
+   "found": 2,
+   "returned": 2,
+   "false": 0,
+   "exact_sites": 1
+  },
+  "SVF (with driver)": {
+   "found": 14,
+   "returned": 14,
+   "false": 0,
+   "exact_sites": 7
+  },
+  "KallGraph": {
+   "found": 19,
+   "returned": 19,
+   "false": 0,
+   "exact_sites": 9
+  },
+  "LLM (raw)": {
+   "found": 19,
+   "returned": 19,
+   "false": 0,
+   "exact_sites": 9
+  },
+  "LLM (after check)": {
+   "found": 19,
+   "returned": 19,
+   "false": 0,
+   "exact_sites": 9
+  },
+  "Signature (before fix)": {
+   "found": 19,
+   "returned": 21,
+   "false": 2,
+   "exact_sites": 7
+  },
+  "Struct field (before fix)": {
+   "found": 19,
+   "returned": 21,
+   "false": 2,
+   "exact_sites": 7
+  }
+ },
+ "rows": [
+  {
+   "program": "b1_use_after_free",
+   "line": 14,
+   "truth": [
+    "file_close",
+    "mem_close"
+   ],
+   "Signature": {
+    "returned": [
+     "file_close",
+     "mem_close"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field": {
+    "returned": [
+     "file_close",
+     "mem_close"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "SVF (program only)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "SVF (with driver)": {
+    "returned": [
+     "file_close",
+     "mem_close"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "KallGraph": {
+    "returned": [
+     "file_close",
+     "mem_close"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (raw)": {
+    "returned": [
+     "file_close",
+     "mem_close"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (after check)": {
+    "returned": [
+     "file_close",
+     "mem_close"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Signature (before fix)": {
+    "returned": [
+     "file_close",
+     "mem_close"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field (before fix)": {
+    "returned": [
+     "file_close",
+     "mem_close"
+    ],
+    "found": 2,
+    "false": []
+   }
+  },
+  {
+   "program": "b2_double_free",
+   "line": 14,
+   "truth": [
+    "borrow_release",
+    "own_release"
+   ],
+   "Signature": {
+    "returned": [
+     "borrow_release",
+     "own_release"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field": {
+    "returned": [
+     "borrow_release",
+     "own_release"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "SVF (program only)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "SVF (with driver)": {
+    "returned": [
+     "borrow_release",
+     "own_release"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "KallGraph": {
+    "returned": [
+     "borrow_release",
+     "own_release"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (raw)": {
+    "returned": [
+     "borrow_release",
+     "own_release"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (after check)": {
+    "returned": [
+     "borrow_release",
+     "own_release"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Signature (before fix)": {
+    "returned": [
+     "borrow_release",
+     "own_release"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field (before fix)": {
+    "returned": [
+     "borrow_release",
+     "own_release"
+    ],
+    "found": 2,
+    "false": []
+   }
+  },
+  {
+   "program": "b3_memory_leak",
+   "line": 12,
+   "truth": [
+    "cached_get",
+    "simple_get"
+   ],
+   "Signature": {
+    "returned": [
+     "cached_get",
+     "simple_get"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field": {
+    "returned": [
+     "cached_get",
+     "simple_get"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "SVF (program only)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "SVF (with driver)": {
+    "returned": [
+     "cached_get",
+     "simple_get"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "KallGraph": {
+    "returned": [
+     "cached_get",
+     "simple_get"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (raw)": {
+    "returned": [
+     "cached_get",
+     "simple_get"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (after check)": {
+    "returned": [
+     "cached_get",
+     "simple_get"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Signature (before fix)": {
+    "returned": [
+     "cached_get",
+     "simple_get"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field (before fix)": {
+    "returned": [
+     "cached_get",
+     "simple_get"
+    ],
+    "found": 2,
+    "false": []
+   }
+  },
+  {
+   "program": "b4_uninitialised",
+   "line": 13,
+   "truth": [
+    "blob_open",
+    "disk_open"
+   ],
+   "Signature": {
+    "returned": [
+     "blob_open",
+     "disk_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field": {
+    "returned": [
+     "blob_open",
+     "disk_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "SVF (program only)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "SVF (with driver)": {
+    "returned": [
+     "blob_open",
+     "disk_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "KallGraph": {
+    "returned": [
+     "blob_open",
+     "disk_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (raw)": {
+    "returned": [
+     "blob_open",
+     "disk_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (after check)": {
+    "returned": [
+     "blob_open",
+     "disk_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Signature (before fix)": {
+    "returned": [
+     "blob_open",
+     "disk_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field (before fix)": {
+    "returned": [
+     "blob_open",
+     "disk_open"
+    ],
+    "found": 2,
+    "false": []
+   }
+  },
+  {
+   "program": "b5_buffer_overrun",
+   "line": 12,
+   "truth": [
+    "safe_index",
+    "wide_index"
+   ],
+   "Signature": {
+    "returned": [
+     "safe_index",
+     "wide_index"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field": {
+    "returned": [
+     "safe_index",
+     "wide_index"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "SVF (program only)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "SVF (with driver)": {
+    "returned": [
+     "safe_index",
+     "wide_index"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "KallGraph": {
+    "returned": [
+     "safe_index",
+     "wide_index"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (raw)": {
+    "returned": [
+     "safe_index",
+     "wide_index"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (after check)": {
+    "returned": [
+     "safe_index",
+     "wide_index"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Signature (before fix)": {
+    "returned": [
+     "safe_index",
+     "wide_index"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field (before fix)": {
+    "returned": [
+     "safe_index",
+     "wide_index"
+    ],
+    "found": 2,
+    "false": []
+   }
+  },
+  {
+   "program": "p1_table",
+   "line": 9,
+   "truth": [
+    "bmp_decode",
+    "jpg_decode"
+   ],
+   "Signature": {
+    "returned": [
+     "bmp_decode",
+     "jpg_decode"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field": {
+    "returned": [
+     "bmp_decode",
+     "jpg_decode"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "SVF (program only)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "SVF (with driver)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "KallGraph": {
+    "returned": [
+     "bmp_decode",
+     "jpg_decode"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (raw)": {
+    "returned": [
+     "bmp_decode",
+     "jpg_decode"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (after check)": {
+    "returned": [
+     "bmp_decode",
+     "jpg_decode"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Signature (before fix)": {
+    "returned": [
+     "bmp_decode",
+     "jpg_decode",
+     "mk"
+    ],
+    "found": 2,
+    "false": [
+     "mk"
+    ]
+   },
+   "Struct field (before fix)": {
+    "returned": [
+     "bmp_decode",
+     "jpg_decode",
+     "mk"
+    ],
+    "found": 2,
+    "false": [
+     "mk"
+    ]
+   }
+  },
+  {
+   "program": "p2_record",
+   "line": 14,
+   "truth": [
+    "file_read",
+    "mem_read"
+   ],
+   "Signature": {
+    "returned": [
+     "file_read",
+     "mem_read"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field": {
+    "returned": [
+     "file_read",
+     "mem_read"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "SVF (program only)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "SVF (with driver)": {
+    "returned": [
+     "file_read",
+     "mem_read"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "KallGraph": {
+    "returned": [
+     "file_read",
+     "mem_read"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (raw)": {
+    "returned": [
+     "file_read",
+     "mem_read"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (after check)": {
+    "returned": [
+     "file_read",
+     "mem_read"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Signature (before fix)": {
+    "returned": [
+     "file_read",
+     "mem_read"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field (before fix)": {
+    "returned": [
+     "file_read",
+     "mem_read"
+    ],
+    "found": 2,
+    "false": []
+   }
+  },
+  {
+   "program": "p3_callback",
+   "line": 12,
+   "truth": [
+    "on_close",
+    "on_open"
+   ],
+   "Signature": {
+    "returned": [
+     "on_close",
+     "on_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Struct field": {
+    "returned": [
+     "on_close",
+     "on_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "SVF (program only)": {
+    "returned": [
+     "on_close",
+     "on_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "SVF (with driver)": {
+    "returned": [
+     "on_close",
+     "on_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "KallGraph": {
+    "returned": [
+     "on_close",
+     "on_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (raw)": {
+    "returned": [
+     "on_close",
+     "on_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "LLM (after check)": {
+    "returned": [
+     "on_close",
+     "on_open"
+    ],
+    "found": 2,
+    "false": []
+   },
+   "Signature (before fix)": {
+    "returned": [
+     "mk",
+     "on_close",
+     "on_open"
+    ],
+    "found": 2,
+    "false": [
+     "mk"
+    ]
+   },
+   "Struct field (before fix)": {
+    "returned": [
+     "mk",
+     "on_close",
+     "on_open"
+    ],
+    "found": 2,
+    "false": [
+     "mk"
+    ]
+   }
+  },
+  {
+   "program": "p4_interp",
+   "line": 12,
+   "truth": [
+    "op_dup",
+    "op_find",
+    "op_load"
+   ],
+   "Signature": {
+    "returned": [
+     "op_dup",
+     "op_find",
+     "op_load"
+    ],
+    "found": 3,
+    "false": []
+   },
+   "Struct field": {
+    "returned": [
+     "op_dup",
+     "op_find",
+     "op_load"
+    ],
+    "found": 3,
+    "false": []
+   },
+   "SVF (program only)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "SVF (with driver)": {
+    "returned": [],
+    "found": 0,
+    "false": []
+   },
+   "KallGraph": {
+    "returned": [
+     "op_dup",
+     "op_find",
+     "op_load"
+    ],
+    "found": 3,
+    "false": []
+   },
+   "LLM (raw)": {
+    "returned": [
+     "op_dup",
+     "op_find",
+     "op_load"
+    ],
+    "found": 3,
+    "false": []
+   },
+   "LLM (after check)": {
+    "returned": [
+     "op_dup",
+     "op_find",
+     "op_load"
+    ],
+    "found": 3,
+    "false": []
+   },
+   "Signature (before fix)": {
+    "returned": [
+     "op_dup",
+     "op_find",
+     "op_load"
+    ],
+    "found": 3,
+    "false": []
+   },
+   "Struct field (before fix)": {
+    "returned": [
+     "op_dup",
+     "op_find",
+     "op_load"
+    ],
+    "found": 3,
+    "false": []
+   }
+  }
+ ]
+}

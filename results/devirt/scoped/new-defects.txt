@@ -1,0 +1,7 @@
+kg8x: functions +2/-0, gained reports 3, new dereference sites 0 []
+llm8x: functions +4/-0, gained reports 8, new dereference sites 2 [('libr/bin/dwarf.c', 1326), ('libr/bin/pdb/pdb.c', 834)]
+kg8x: functions +19/-32, gained reports 32, new dereference sites 1 [('src/media_tools/mpeg2_ps.c', 513)]
+llm8x: functions +21/-32, gained reports 36, new dereference sites 1 [('src/media_tools/mpeg2_ps.c', 513)]
+llm8xn: functions +21/-32, gained reports 36, new dereference sites 1 [('src/media_tools/mpeg2_ps.c', 513)]
+kallgraph: functions +1/-1, gained reports 1, new dereference sites 0 []
+llm: functions +1/-1, gained reports 1, new dereference sites 0 []

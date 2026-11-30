@@ -1,0 +1,95 @@
+[
+ {
+  "file": "p1_table.c",
+  "line": 9,
+  "col": 19,
+  "proposed": [
+   "bmp_decode@p1_table.c",
+   "jpg_decode@p1_table.c",
+   "mk@p1_table.c",
+   "mk@p2_record.c",
+   "mk@p3_callback.c",
+   "mk@p4_interp.c",
+   "on_close@p3_callback.c",
+   "on_open@p3_callback.c"
+  ],
+  "applied": [
+   "bmp_decode",
+   "jpg_decode",
+   "mk"
+  ],
+  "dropped": {
+   "mk@p2_record.c": "static in another file",
+   "mk@p3_callback.c": "static in another file",
+   "mk@p4_interp.c": "static in another file",
+   "on_close@p3_callback.c": "static in another file",
+   "on_open@p3_callback.c": "static in another file"
+  },
+  "status": "rewritten"
+ },
+ {
+  "file": "p2_record.c",
+  "line": 14,
+  "col": 19,
+  "proposed": [
+   "file_read@p2_record.c",
+   "mem_read@p2_record.c"
+  ],
+  "applied": [
+   "file_read",
+   "mem_read"
+  ],
+  "dropped": {},
+  "status": "rewritten"
+ },
+ {
+  "file": "p3_callback.c",
+  "line": 12,
+  "col": 19,
+  "proposed": [
+   "bmp_decode@p1_table.c",
+   "jpg_decode@p1_table.c",
+   "mk@p1_table.c",
+   "mk@p2_record.c",
+   "mk@p3_callback.c",
+   "mk@p4_interp.c",
+   "on_close@p3_callback.c",
+   "on_open@p3_callback.c"
+  ],
+  "applied": [
+   "mk",
+   "on_close",
+   "on_open"
+  ],
+  "dropped": {
+   "bmp_decode@p1_table.c": "static in another file",
+   "jpg_decode@p1_table.c": "static in another file",
+   "mk@p1_table.c": "static in another file",
+   "mk@p2_record.c": "static in another file",
+   "mk@p4_interp.c": "static in another file"
+  },
+  "status": "rewritten"
+ },
+ {
+  "file": "p4_interp.c",
+  "line": 12,
+  "col": 21,
+  "proposed": [
+   "file_read@p2_record.c",
+   "mem_read@p2_record.c",
+   "op_dup@p4_interp.c",
+   "op_find@p4_interp.c",
+   "op_load@p4_interp.c"
+  ],
+  "applied": [
+   "op_dup",
+   "op_find",
+   "op_load"
+  ],
+  "dropped": {
+   "file_read@p2_record.c": "static in another file",
+   "mem_read@p2_record.c": "static in another file"
+  },
+  "status": "rewritten"
+ }
+]

@@ -1,0 +1,11 @@
+[
+ {
+  "file": "p3_callback.c",
+  "line": 12,
+  "col": 19,
+  "targets": [
+   "on_close@p3_callback.c",
+   "on_open@p3_callback.c"
+  ]
+ }
+]

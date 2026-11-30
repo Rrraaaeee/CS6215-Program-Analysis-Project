@@ -1,0 +1,587 @@
+[
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 427,
+  "col": 11,
+  "candidates": [
+   "r_anal_function_get_var_fields"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 346,
+  "col": 3,
+  "candidates": [
+   "r_cons_printf",
+   "printf"
+  ]
+ },
+ {
+  "file": "libr/io/p/io_r2k_linux.c",
+  "line": 653,
+  "col": 5,
+  "candidates": [
+   "r_cons_printf",
+   "printf"
+  ]
+ },
+ {
+  "file": "libr/anal/flirt.c",
+  "line": 677,
+  "col": 8,
+  "candidates": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 586,
+  "col": 4,
+  "candidates": [
+   "nullprinter@libr/util/print.c",
+   "r_cons_printf",
+   "libc_printf@libr/util/print.c",
+   "libc_printf",
+   "nullprinter"
+  ]
+ },
+ {
+  "file": "libr/core/panels.c",
+  "line": 6750,
+  "col": 6,
+  "candidates": [
+   "__direction_graph_cb",
+   "__direction_panels_cursor_cb@libr/core/panels.c",
+   "__direction_disassembly_cb",
+   "__direction_panels_cursor_cb",
+   "__direction_graph_cb@libr/core/panels.c",
+   "__direction_stack_cb",
+   "__direction_register_cb@libr/core/panels.c",
+   "__direction_default_cb",
+   "__direction_stack_cb@libr/core/panels.c",
+   "__direction_default_cb@libr/core/panels.c",
+   "__direction_disassembly_cb@libr/core/panels.c",
+   "__direction_hexdump_cb",
+   "__direction_register_cb",
+   "__direction_hexdump_cb@libr/core/panels.c"
+  ]
+ },
+ {
+  "file": "libr/debug/dmap.c",
+  "line": 36,
+  "col": 3,
+  "candidates": [
+   "printf",
+   "r_cons_printf"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 339,
+  "col": 13,
+  "candidates": [
+   "__getoffset@libr/bin/bin.c",
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 390,
+  "col": 5,
+  "candidates": [
+   "r_cons_printf",
+   "printf"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 183,
+  "col": 2,
+  "candidates": [
+   "printf",
+   "r_cons_printf"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 2280,
+  "col": 6,
+  "candidates": [
+   "libc_printf@libr/util/print.c",
+   "nullprinter",
+   "nullprinter@libr/util/print.c",
+   "r_cons_printf",
+   "libc_printf"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 331,
+  "col": 7,
+  "candidates": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 920,
+  "col": 4,
+  "candidates": [
+   "nullprinter",
+   "libc_printf",
+   "r_cons_printf",
+   "libc_printf@libr/util/print.c",
+   "nullprinter@libr/util/print.c"
+  ]
+ },
+ {
+  "file": "libr/core/visual.c",
+  "line": 267,
+  "col": 10,
+  "candidates": [
+   "r_cons_get_size"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 2107,
+  "col": 5,
+  "candidates": [
+   "libc_printf",
+   "nullprinter",
+   "nullprinter@libr/util/print.c",
+   "libc_printf@libr/util/print.c",
+   "r_cons_printf"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 788,
+  "col": 5,
+  "candidates": [
+   "nullprinter",
+   "libc_printf",
+   "nullprinter@libr/util/print.c",
+   "libc_printf@libr/util/print.c",
+   "r_cons_printf"
+  ]
+ },
+ {
+  "file": "libr/debug/debug.c",
+  "line": 1076,
+  "col": 4,
+  "candidates": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 857,
+  "col": 5,
+  "candidates": [
+   "nullprinter",
+   "libc_printf",
+   "r_cons_printf",
+   "nullprinter@libr/util/print.c",
+   "libc_printf@libr/util/print.c"
+  ]
+ },
+ {
+  "file": "libr/io/p/io_gdb.c",
+  "line": 373,
+  "col": 3,
+  "candidates": [
+   "printf",
+   "r_cons_printf"
+  ]
+ },
+ {
+  "file": "shlr/zip/zlib/inflate.c",
+  "line": 1482,
+  "col": 18,
+  "candidates": [
+   "zcalloc"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 291,
+  "col": 16,
+  "candidates": [
+   "boffset@libr/bin/p/bin_ninds.c",
+   "boffset@libr/bin/p/bin_elf.inc",
+   "boffset@libr/bin/p/bin_z64.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 302,
+  "col": 19,
+  "candidates": [
+   "binsym@libr/bin/p/bin_coff.c",
+   "binsym@libr/bin/p/bin_mach0.c",
+   "binsym@libr/bin/p/bin_nro.c",
+   "binsym@libr/bin/p/bin_xbe.c",
+   "binsym@libr/bin/p/bin_p9.c",
+   "binsym@libr/bin/p/bin_nso.c",
+   "binsym@libr/bin/p/bin_wasm.c",
+   "binsym@libr/bin/p/bin_ningb.c",
+   "binsym@libr/bin/p/bin_mz.c",
+   "binsym@libr/bin/p/bin_elf.inc",
+   "binsym@libr/bin/p/bin_mach064.c",
+   "binsym@libr/bin/p/bin_te.c",
+   "binsym@libr/bin/p/bin_pe.inc",
+   "binsym@libr/bin/p/bin_java.c"
+  ]
+ },
+ {
+  "file": "libr/egg/egg_lang.c",
+  "line": 1167,
+  "col": 40,
+  "candidates": [
+   "emit_regs@libr/egg/emit_arm.c",
+   "emit_regs@libr/egg/emit_trace.c",
+   "emit_regs@libr/egg/emit_x86.c"
+  ]
+ },
+ {
+  "file": "shlr/grub/kern/env.c",
+  "line": 157,
+  "col": 12,
+  "candidates": []
+ },
+ {
+  "file": "shlr/winkd/winkd.c",
+  "line": 190,
+  "col": 2,
+  "candidates": [
+   "iob_pipe_close",
+   "iob_net_close"
+  ]
+ },
+ {
+  "file": "libr/debug/debug.c",
+  "line": 591,
+  "col": 9,
+  "candidates": [
+   "__esil_detach",
+   "r_debug_native_detach",
+   "r_debug_bf_detach@libr/debug/p/debug_bf.c",
+   "r_io_use_fd",
+   "__rap_attach@libr/debug/p/debug_rap.c",
+   "r_io_fd_close",
+   "r_debug_gdb_detach@libr/debug/p/debug_gdb.c",
+   "r_debug_bf_detach",
+   "__esil_attach@libr/debug/p/debug_esil.c",
+   "r_io_fd_is_dbg",
+   "r_debug_qnx_detach@libr/debug/p/debug_qnx.c",
+   "__rap_detach@libr/debug/p/debug_rap.c",
+   "r_debug_bf_attach@libr/debug/p/debug_bf.c",
+   "r_debug_native_detach@libr/debug/p/debug_native.c",
+   "r_debug_winkd_detach",
+   "__io_attach@libr/debug/p/debug_io.c",
+   "r_debug_gdb_attach@libr/debug/p/debug_gdb.c",
+   "__esil_detach@libr/debug/p/debug_esil.c",
+   "r_debug_qnx_attach@libr/debug/p/debug_qnx.c",
+   "r_debug_native_attach@libr/debug/p/debug_native.c",
+   "r_debug_bochs_attach@libr/debug/p/debug_bochs.c",
+   "__rap_detach",
+   "r_debug_qnx_detach",
+   "r_debug_bochs_detach@libr/debug/p/debug_bochs.c",
+   "r_debug_bochs_detach",
+   "r_debug_winkd_detach@libr/debug/p/debug_winkd.c",
+   "r_debug_winkd_attach@libr/debug/p/debug_winkd.c",
+   "chmodr@libr/util/chmod.c",
+   "r_debug_gdb_detach"
+  ]
+ },
+ {
+  "file": "libr/io/p/io_winkd.c",
+  "line": 51,
+  "col": 17,
+  "candidates": [
+   "iob_pipe_open",
+   "iob_net_open"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 971,
+  "col": 26,
+  "candidates": [
+   "compute_hashes"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 431,
+  "col": 3,
+  "candidates": []
+ },
+ {
+  "file": "libr/anal/rtti_msvc.c",
+  "line": 994,
+  "col": 8,
+  "candidates": [
+   "vtable_read_addr_be64",
+   "__desc_cache_commit_cb@libr/io/p_cache.c",
+   "vtable_read_addr_be32",
+   "serialize_memory_cb@libr/debug/dsession.c",
+   "noreturn_get_blocks_cb@libr/anal/block.c",
+   "__desc_cache_list_cb@libr/io/p_cache.c",
+   "vtable_read_addr_be64@libr/anal/vtable.c",
+   "u_foreach_cb@shlr/sdb/src/set.c",
+   "count_cb@libr/anal/xrefs.c",
+   "__rebase_refs@libr/core/cmd.c",
+   "vtable_read_addr_le16@libr/anal/vtable.c",
+   "attribute_delete_cb@libr/cons/canvas.c",
+   "_restore_memory_cb@libr/debug/dsession.c",
+   "addr_hint_range_delete_cb@libr/anal/hint.c",
+   "vtable_read_addr_be16",
+   "foreach_offset_annotation@libr/anal/codemeta.c",
+   "addr_hint_foreach_cb@libr/anal/hint.c",
+   "vtable_read_addr_be8@libr/anal/vtable.c",
+   "__rebase_refs_i@libr/core/cmd.c",
+   "noreturn_remove_unreachable_cb@libr/anal/block.c",
+   "vtable_read_addr_le64",
+   "vtable_read_addr_le64@libr/anal/vtable.c",
+   "restore_memory_cb@libr/anal/esil_trace.c",
+   "print_function_labels_cb@libr/core/cmd.c",
+   "serialize_register_cb@libr/debug/dsession.c",
+   "appendRef@libr/anal/xrefs.c",
+   "vtable_read_addr_le32@libr/anal/vtable.c",
+   "del_hook@libr/util/event.c",
+   "regcb@libr/core/cmd.c",
+   "vtable_read_addr_be32@libr/anal/vtable.c",
+   "vtable_read_addr_be8",
+   "sort_loclists@libr/bin/dwarf.c",
+   "vtable_read_addr_le8@libr/anal/vtable.c",
+   "vtable_read_addr_be16@libr/anal/vtable.c",
+   "vtable_read_addr_le8",
+   "vtable_read_addr_le32",
+   "exists_var@libr/core/core.c",
+   "__desc_cache_cleanup_cb@libr/io/p_cache.c",
+   "mylistrefs_cb@libr/anal/xrefs.c",
+   "vtable_read_addr_le16"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1014,
+  "col": 6,
+  "candidates": [
+   "r_cons_printf",
+   "printf",
+   "libc_printf@libr/util/print.c",
+   "libc_printf",
+   "libc_eprintf@libr/util/print.c",
+   "nullprinter@libr/util/print.c",
+   "nullprinter"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/arm/gnu/arm-dis.c",
+  "line": 5824,
+  "col": 7,
+  "candidates": [
+   "generic_fprintf_func@libr/asm/p/asm_cris_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c",
+   "r_core_cmdf",
+   "generic_fprintf_func@libr/asm/p/asm_s390_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_v850_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_lanai_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_nios2.c",
+   "generic_fprintf_func@libr/asm/p/asm_m68k_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_sparc_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_ppc_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_alpha.c",
+   "generic_fprintf_func@libr/asm/p/asm_pdp11_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_sh.c",
+   "dummy_printer@libr/asm/arch/m68k/gnu/m68k-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_mips_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_arc.c",
+   "generic_fprintf_func@libr/asm/p/asm_hppa_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_xtensa.c",
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/socket/run.c",
+  "line": 657,
+  "col": 2,
+  "candidates": []
+ },
+ {
+  "file": "libr/asm/arch/arm/gnu/arm-dis.c",
+  "line": 6030,
+  "col": 8,
+  "candidates": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c",
+   "generic_fprintf_func@libr/asm/p/asm_s390_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_alpha.c",
+   "generic_fprintf_func@libr/asm/p/asm_xtensa.c",
+   "dummy_printer@libr/asm/arch/m68k/gnu/m68k-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_lanai_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c",
+   "generic_fprintf_func@libr/asm/p/asm_m68k_gnu.c",
+   "r_core_cmdf",
+   "generic_fprintf_func@libr/asm/p/asm_sparc_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_pdp11_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_vax.c",
+   "generic_fprintf_func@libr/asm/p/asm_mips_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_cris_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_v850_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_hppa_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_arc.c",
+   "generic_fprintf_func@libr/asm/p/asm_nios2.c",
+   "generic_fprintf_func@libr/asm/p/asm_ppc_gnu.c"
+  ]
+ },
+ {
+  "file": "shlr/gdb/src/gdbserver/core.c",
+  "line": 303,
+  "col": 6,
+  "candidates": [
+   "r_core_rtr_gdb_cb",
+   "r_core_rtr_gdb_cb@libr/core/rtr.c"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 5512,
+  "col": 2,
+  "candidates": [
+   "nullprinter@libr/util/print.c",
+   "libc_eprintf@libr/util/print.c",
+   "r_cons_printf",
+   "libc_printf@libr/util/print.c",
+   "printf"
+  ]
+ },
+ {
+  "file": "shlr/grub/partmap/sun.c",
+  "line": 143,
+  "col": 8,
+  "candidates": [
+   "grub_parhook"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 275,
+  "col": 10,
+  "candidates": [
+   "generic_fprintf_func@libr/asm/p/asm_hppa_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_nios2.c",
+   "generic_fprintf_func@libr/asm/p/asm_pdp11_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_sparc_gnu.c",
+   "r_core_cmdf",
+   "generic_fprintf_func@libr/asm/p/asm_alpha.c",
+   "generic_fprintf_func@libr/asm/p/asm_cris_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_s390_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_m68k_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_ppc_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_xtensa.c",
+   "generic_fprintf_func@libr/asm/p/asm_arc.c",
+   "generic_fprintf_func@libr/asm/p/asm_vax.c",
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c",
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c",
+   "dummy_printer@libr/asm/arch/m68k/gnu/m68k-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_sh.c",
+   "generic_fprintf_func@libr/asm/p/asm_lanai_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_v850_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_mips_gnu.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/arm/gnu/arm-dis.c",
+  "line": 3967,
+  "col": 10,
+  "candidates": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c",
+   "generic_fprintf_func@libr/asm/p/asm_nios2.c",
+   "generic_fprintf_func@libr/asm/p/asm_hppa_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_sparc_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_m68k_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_lanai_gnu.c",
+   "r_core_cmdf",
+   "generic_fprintf_func@libr/asm/p/asm_mips_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c",
+   "generic_fprintf_func@libr/asm/p/asm_v850_gnu.c",
+   "dummy_printer@libr/asm/arch/m68k/gnu/m68k-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_arc.c",
+   "generic_fprintf_func@libr/asm/p/asm_cris_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_ppc_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_alpha.c",
+   "generic_fprintf_func@libr/asm/p/asm_sh.c",
+   "generic_fprintf_func@libr/asm/p/asm_pdp11_gnu.c",
+   "generic_fprintf_func@libr/asm/p/asm_xtensa.c",
+   "generic_fprintf_func@libr/asm/p/asm_s390_gnu.c"
+  ]
+ },
+ {
+  "file": "shlr/mpc/mpc.c",
+  "line": 545,
+  "col": 10,
+  "candidates": [
+   "mpc_boundary_newline_anchor@shlr/mpc/mpc.c",
+   "mpc_boundary_newline_anchor",
+   "mpc_boundary_anchor",
+   "mpc_boundary_anchor@shlr/mpc/mpc.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 343,
+  "col": 18,
+  "candidates": [
+   "sections@libr/bin/p/bin_coff.c",
+   "sections@libr/bin/p/bin_art.c",
+   "sections@libr/bin/p/bin_dyldcache.c",
+   "sections@libr/bin/p/bin_dol.c",
+   "sections@libr/bin/p/bin_ningba.c",
+   "sections@libr/bin/p/bin_java.c",
+   "sections@libr/bin/p/bin_nin3ds.c",
+   "sections@libr/bin/p/bin_mbn.c",
+   "sections@libr/bin/p/bin_wasm.c",
+   "sections@libr/bin/p/bin_prg.c",
+   "sections@libr/bin/p/bin_z64.c",
+   "sections@libr/bin/p/bin_msx.c",
+   "sections@libr/bin/p/bin_sfc.c",
+   "sections@libr/bin/p/bin_tic.c",
+   "sections@libr/bin/p/bin_psxexe.c",
+   "sections@libr/bin/p/bin_dex.c",
+   "sections@libr/bin/p/bin_omf.c",
+   "sections@libr/bin/p/bin_xbe.c",
+   "sections@libr/bin/p/bin_nso.c",
+   "sections@libr/bin/p/bin_nes.c",
+   "sections@libr/bin/p/bin_vsf.c",
+   "sections",
+   "sections@libr/bin/p/bin_pe.inc",
+   "sections@libr/bin/p/bin_menuet.c",
+   "sections@libr/bin/p/bin_elf.inc",
+   "sections@libr/bin/p/bin_smd.c",
+   "sections@libr/bin/p/bin_ninds.c",
+   "sections@libr/bin/p/bin_bootimg.c",
+   "sections@libr/bin/p/bin_mdmp.c",
+   "sections@libr/bin/p/bin_qnx.c",
+   "sections@libr/bin/p/bin_mz.c",
+   "sections@libr/bin/p/bin_p9.c",
+   "sections@libr/bin/p/bin_xnu_kernelcache.c",
+   "sections@libr/bin/p/bin_dmp64.c",
+   "sections@libr/bin/p/bin_ningb.c",
+   "sections@libr/bin/p/bin_le.c",
+   "sections@libr/bin/p/bin_nro.c",
+   "sections@libr/bin/p/bin_bios.c",
+   "sections@libr/bin/p/bin_pyc.c",
+   "sections@libr/bin/p/bin_hunk.c",
+   "sections@libr/bin/p/bin_pebble.c",
+   "sections@libr/bin/p/bin_symbols.c",
+   "sections@libr/bin/p/bin_mach0.c",
+   "sections@libr/bin/p/bin_te.c"
+  ]
+ }
+]

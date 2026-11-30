@@ -1,0 +1,44 @@
+{
+ "compile_seconds": 5.4,
+ "compiled_units": 1009,
+ "compile_failed": [],
+ "extra_cflags": [
+  "-g",
+  "-O0",
+  "-Xclang",
+  "-disable-O0-optnone",
+  "-fno-discard-value-names",
+  "-w"
+ ],
+ "jobs": 24,
+ "link_seconds": 21.6,
+ "module_units": 994,
+ "dropped_units": [
+  "shlr/sdb/src/main.c"
+ ],
+ "not_in_module": [
+  "binr/r2agent/r2agent.c",
+  "binr/r2r/load.c",
+  "binr/r2r/r2r.c",
+  "binr/r2r/run.c",
+  "binr/rabin2/rabin2.c",
+  "binr/radiff2/radiff2.c",
+  "binr/rafind2/rafind2.c",
+  "binr/ragg2/ragg2.c",
+  "binr/rahash2/rahash2.c",
+  "binr/rarun2/rarun2.c",
+  "binr/rasign2/rasign2.c",
+  "binr/rasm2/rasm2.c",
+  "binr/ravc2/ravc2.c",
+  "binr/rax2/rax2.c"
+ ],
+ "module_bytes": 105798996,
+ "wpa": {
+  "command": "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -ander -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf-radare2/work/radare2.bc",
+  "status": "killed: wall-time limit",
+  "exit_code": 137,
+  "wall_seconds": 5412.1,
+  "peak_rss_kb": 64289128,
+  "peak_rss_source": "/usr/bin/time -v"
+ }
+}

@@ -1,0 +1,1050 @@
+[
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 427,
+  "col": 11,
+  "targets": [
+   "r_anal_function_get_var_fields"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "r_anal_function_get_var_fields": "libr/core/core.c:2897 (core->parser->varlist = r_anal_function_get_var_fields)"
+  },
+  "certain": true,
+  "notes": "RParse.varlist; single store in the tree; site is guarded by if (!p->varlist) return."
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 346,
+  "col": 3,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "printf": "stored into RBin.cb_printf at libr/bin/bin.c:852 and libr/main/rabin2.c:547, but always overwritten with r_cons_printf (core.c:2903 / rabin2.c:1135) before plg->header (cbin.c:4150) can run; the RBin objects that keep printf (ragg2.c:138, rabin2 -L path) never reach header()"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2903 (core->bin->cb_printf = r_cons_printf; also libr/main/rabin2.c:1135)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is rbin->cb_printf (RBin.cb_printf) inside the plugin's static header(); header is only invoked through plg->header at libr/core/cbin.c:4150 on core->bin. r_bin_new stores printf (libr/bin/bin.c:852) but r_core_init overwrites it at core.c:2903 right after r_bin_new (core.c:2900) before any command runs; rabin2 -L stores printf (rabin2.c:547) but then returns at rabin2.c:877-878 without printing headers, and the normal rabin2 path stores r_cons_printf at rabin2.c:1135 before r_core_bin_info. ragg2's private RBin (ragg2.c:138, printf) never calls header. A flow-insensitive analysis would also report printf (see overapprox_only).",
+  "overapprox_only": [
+   "printf"
+  ]
+ },
+ {
+  "file": "libr/io/p/io_r2k_linux.c",
+  "line": 653,
+  "col": 5,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "printf": "stored at libr/io/io.c:17 (r_io_new) but overwritten at core.c:2959 for the only RIO whose plugin->system is ever invoked (core->io); RIOs created by rahash2/rasign2/rafind2 keep printf but never call r_io_system"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2959 (core->io->cb_printf = r_cons_printf)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is io->cb_printf (RIO.cb_printf) in run_old_command (reached only from run_ioctl_command <- __system at libr/io/p/io_r2k.c:98). RIOPlugin.system is only reached via r_io_system (libr/io/io.c:366), whose callers all pass core->io or dbg->iob.io (== core->io, bound at core.c:2949). r_io_new stores printf (libr/io/io.c:17) but r_core_init overwrites it at core.c:2959 before any command; the standalone RIOs (rahash2.c:705, rasign2.c:140, rafind2.c:218) keep printf but never call r_io_system. A flow-insensitive analysis would also report printf. Line 653 is inside #if __x86_64__, built on the default linux/x86_64 configuration; io.r2k is in the default plugin list.",
+  "overapprox_only": [
+   "printf"
+  ]
+ },
+ {
+  "file": "libr/anal/flirt.c",
+  "line": 677,
+  "col": 8,
+  "targets": [
+   "r_io_read_at"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "r_io_read_at": "libr/io/io.c:486 (r_io_bind: bnd->read_at = r_io_read_at), bound to anal->iob at libr/core/core.c:2929 and cfile.c:193"
+  },
+  "certain": true,
+  "notes": "RAnal.iob.read_at (RIOBind); r_io_bind is the only writer of RIOBind.read_at (core.c:2886 writes the different field RAnal.read_at)."
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 586,
+  "col": 4,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "nullprinter@libr/util/print.c": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "libc_printf@libr/util/print.c": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site",
+   "libc_printf": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site",
+   "nullprinter": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2802 (core->print->cb_printf = r_cons_printf)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is p->cb_printf (RPrint.cb_printf) in r_print_format or one of its static helpers in libr/util/format.c. Every caller of r_print_format passes core->print (libr/core/cbin.c:250, cmd_meta.c:875, cmd_print.c:1588/1591/1595/1631, disasm.c:3279; internal recursion format.c:1904 passes p through). core->print is created at core.c:2795 with cb_printf = libc_printf (libr/util/print.c:310) and overwritten at core.c:2802, seven lines later, before any formatting. nullprinter is stored only inside r_print_mute (print.c:155-167), which has no caller anywhere in the tree (p->oprintf, initialised to nullprinter at print.c:312, is copied into cb_printf only there). The RPrints that keep libc_printf (print.c:1605 staticp, print.c:2374 myp, rax2.c:416, ragg2.c:664, rafind2.c:478, io_r2k_linux.c:441) are never passed to r_print_format. A flow-insensitive analysis would also report libc_printf (and nullprinter if uncalled API functions are treated as reachable).",
+  "overapprox_only": [
+   "libc_printf@libr/util/print.c",
+   "nullprinter@libr/util/print.c"
+  ]
+ },
+ {
+  "file": "libr/core/panels.c",
+  "line": 6750,
+  "col": 6,
+  "targets": [
+   "__direction_graph_cb",
+   "__direction_panels_cursor_cb@libr/core/panels.c",
+   "__direction_disassembly_cb",
+   "__direction_panels_cursor_cb",
+   "__direction_graph_cb@libr/core/panels.c",
+   "__direction_stack_cb",
+   "__direction_register_cb@libr/core/panels.c",
+   "__direction_default_cb",
+   "__direction_stack_cb@libr/core/panels.c",
+   "__direction_default_cb@libr/core/panels.c",
+   "__direction_disassembly_cb@libr/core/panels.c",
+   "__direction_hexdump_cb",
+   "__direction_register_cb",
+   "__direction_hexdump_cb@libr/core/panels.c"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "__direction_graph_cb": "libr/core/panels.c:4307 (__set_dcb: p->model->directionCb = __direction_graph_cb) (candidate is the unqualified spelling of static __direction_graph_cb@libr/core/panels.c)",
+   "__direction_panels_cursor_cb@libr/core/panels.c": "libr/core/panels.c:4296 (__set_dcb: p->model->directionCb = __direction_panels_cursor_cb)",
+   "__direction_disassembly_cb": "libr/core/panels.c:4313 (__set_dcb: p->model->directionCb = __direction_disassembly_cb) (candidate is the unqualified spelling of static __direction_disassembly_cb@libr/core/panels.c)",
+   "__direction_panels_cursor_cb": "libr/core/panels.c:4296 (__set_dcb: p->model->directionCb = __direction_panels_cursor_cb) (candidate is the unqualified spelling of static __direction_panels_cursor_cb@libr/core/panels.c)",
+   "__direction_graph_cb@libr/core/panels.c": "libr/core/panels.c:4307 (__set_dcb: p->model->directionCb = __direction_graph_cb)",
+   "__direction_stack_cb": "libr/core/panels.c:4311 (__set_dcb: p->model->directionCb = __direction_stack_cb) (candidate is the unqualified spelling of static __direction_stack_cb@libr/core/panels.c)",
+   "__direction_register_cb@libr/core/panels.c": "libr/core/panels.c:4315 (__set_dcb: p->model->directionCb = __direction_register_cb)",
+   "__direction_default_cb": "libr/core/panels.c:4300 and 4319 (__set_dcb: p->model->directionCb = __direction_default_cb) (candidate is the unqualified spelling of static __direction_default_cb@libr/core/panels.c)",
+   "__direction_stack_cb@libr/core/panels.c": "libr/core/panels.c:4311 (__set_dcb: p->model->directionCb = __direction_stack_cb)",
+   "__direction_default_cb@libr/core/panels.c": "libr/core/panels.c:4300 and 4319 (__set_dcb: p->model->directionCb = __direction_default_cb)",
+   "__direction_disassembly_cb@libr/core/panels.c": "libr/core/panels.c:4313 (__set_dcb: p->model->directionCb = __direction_disassembly_cb)",
+   "__direction_hexdump_cb": "libr/core/panels.c:4317 (__set_dcb: p->model->directionCb = __direction_hexdump_cb) (candidate is the unqualified spelling of static __direction_hexdump_cb@libr/core/panels.c)",
+   "__direction_register_cb": "libr/core/panels.c:4315 (__set_dcb: p->model->directionCb = __direction_register_cb) (candidate is the unqualified spelling of static __direction_register_cb@libr/core/panels.c)",
+   "__direction_hexdump_cb@libr/core/panels.c": "libr/core/panels.c:4317 (__set_dcb: p->model->directionCb = __direction_hexdump_cb)"
+  },
+  "certain": true,
+  "notes": "RPanelModel.directionCb; all stores are in __set_dcb (panels.c:4293-4321), 7 distinct static functions. The candidate list contains each function twice (unqualified and @libr/core/panels.c); both spellings are accepted and denote the same 7 functions."
+ },
+ {
+  "file": "libr/debug/dmap.c",
+  "line": 36,
+  "col": 3,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "printf": "stored at libr/debug/debug.c:380 (r_debug_new) but the only RDebug ever created (core.c:2947) has it overwritten with r_cons_printf at core.c:2960 before r_debug_map_list can run"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2960 (core->dbg->cb_printf = r_cons_printf)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is dbg->cb_printf in static print_debug_map_line, reached only from r_debug_map_list (callers libr/core/cmd_debug.c:1482,1847 with core->dbg). r_debug_new is only called at core.c:2947; its printf default (libr/debug/debug.c:380) is overwritten at core.c:2960 before any command. A flow-insensitive analysis would also report printf.",
+  "overapprox_only": [
+   "printf"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 339,
+  "col": 13,
+  "targets": [
+   "__getoffset@libr/bin/bin.c",
+   "__getoffset"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "__getoffset@libr/bin/bin.c": "libr/bin/bin.c:1159 (r_bin_bind: b->get_offset = __getoffset), bound to core->rasm->binb at libr/core/core.c:2923",
+   "__getoffset": "libr/bin/bin.c:1159 (r_bin_bind: b->get_offset = __getoffset), bound to core->rasm->binb at libr/core/core.c:2923 (candidate is the unqualified spelling of static __getoffset@libr/bin/bin.c)"
+  },
+  "certain": true,
+  "notes": "R_ASM_GET_OFFSET expands to a->binb.get_offset (libr/include/r_asm.h:38-40). RBinBind.get_offset is only written by r_bin_bind. The .get_offset initialisers in bin_dex.c:2188 / bin_wasm.c:368 are RBinPlugin.get_offset (called from inside __getoffset), a different field."
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 390,
+  "col": 5,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "printf": "stored into RBin.cb_printf at libr/bin/bin.c:852 and libr/main/rabin2.c:547, but always overwritten with r_cons_printf (core.c:2903 / rabin2.c:1135) before plg->header (cbin.c:4150) can run; the RBin objects that keep printf (ragg2.c:138, rabin2 -L path) never reach header()"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2903 (core->bin->cb_printf = r_cons_printf; also libr/main/rabin2.c:1135)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is rbin->cb_printf (RBin.cb_printf) inside the plugin's static header(); header is only invoked through plg->header at libr/core/cbin.c:4150 on core->bin. r_bin_new stores printf (libr/bin/bin.c:852) but r_core_init overwrites it at core.c:2903 right after r_bin_new (core.c:2900) before any command runs; rabin2 -L stores printf (rabin2.c:547) but then returns at rabin2.c:877-878 without printing headers, and the normal rabin2 path stores r_cons_printf at rabin2.c:1135 before r_core_bin_info. ragg2's private RBin (ragg2.c:138, printf) never calls header. A flow-insensitive analysis would also report printf (see overapprox_only).",
+  "overapprox_only": [
+   "printf"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 183,
+  "col": 2,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "printf": "stored into RBin.cb_printf at libr/bin/bin.c:852 and libr/main/rabin2.c:547, but always overwritten with r_cons_printf (core.c:2903 / rabin2.c:1135) before plg->header (cbin.c:4150) can run; the RBin objects that keep printf (ragg2.c:138, rabin2 -L path) never reach header()"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2903 (core->bin->cb_printf = r_cons_printf; also libr/main/rabin2.c:1135)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is rbin->cb_printf (RBin.cb_printf) inside the plugin's static header(); header is only invoked through plg->header at libr/core/cbin.c:4150 on core->bin. r_bin_new stores printf (libr/bin/bin.c:852) but r_core_init overwrites it at core.c:2903 right after r_bin_new (core.c:2900) before any command runs; rabin2 -L stores printf (rabin2.c:547) but then returns at rabin2.c:877-878 without printing headers, and the normal rabin2 path stores r_cons_printf at rabin2.c:1135 before r_core_bin_info. ragg2's private RBin (ragg2.c:138, printf) never calls header. A flow-insensitive analysis would also report printf (see overapprox_only).",
+  "overapprox_only": [
+   "printf"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 2280,
+  "col": 6,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "libc_printf@libr/util/print.c": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site",
+   "nullprinter": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "nullprinter@libr/util/print.c": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "libc_printf": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2802 (core->print->cb_printf = r_cons_printf)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is p->cb_printf (RPrint.cb_printf) in r_print_format or one of its static helpers in libr/util/format.c. Every caller of r_print_format passes core->print (libr/core/cbin.c:250, cmd_meta.c:875, cmd_print.c:1588/1591/1595/1631, disasm.c:3279; internal recursion format.c:1904 passes p through). core->print is created at core.c:2795 with cb_printf = libc_printf (libr/util/print.c:310) and overwritten at core.c:2802, seven lines later, before any formatting. nullprinter is stored only inside r_print_mute (print.c:155-167), which has no caller anywhere in the tree (p->oprintf, initialised to nullprinter at print.c:312, is copied into cb_printf only there). The RPrints that keep libc_printf (print.c:1605 staticp, print.c:2374 myp, rax2.c:416, ragg2.c:664, rafind2.c:478, io_r2k_linux.c:441) are never passed to r_print_format. A flow-insensitive analysis would also report libc_printf (and nullprinter if uncalled API functions are treated as reachable).",
+  "overapprox_only": [
+   "libc_printf@libr/util/print.c",
+   "nullprinter@libr/util/print.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 331,
+  "col": 7,
+  "targets": [
+   "r_io_is_valid_offset"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "r_io_is_valid_offset": "libr/io/io.c:502 (r_io_bind: bnd->is_valid_offset = r_io_is_valid_offset), bound to anal->iob at libr/core/core.c:2929"
+  },
+  "certain": true,
+  "notes": "RIOBind.is_valid_offset; single store."
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 920,
+  "col": 4,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "nullprinter": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "libc_printf": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site",
+   "libc_printf@libr/util/print.c": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site",
+   "nullprinter@libr/util/print.c": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2802 (core->print->cb_printf = r_cons_printf)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is p->cb_printf (RPrint.cb_printf) in r_print_format or one of its static helpers in libr/util/format.c. Every caller of r_print_format passes core->print (libr/core/cbin.c:250, cmd_meta.c:875, cmd_print.c:1588/1591/1595/1631, disasm.c:3279; internal recursion format.c:1904 passes p through). core->print is created at core.c:2795 with cb_printf = libc_printf (libr/util/print.c:310) and overwritten at core.c:2802, seven lines later, before any formatting. nullprinter is stored only inside r_print_mute (print.c:155-167), which has no caller anywhere in the tree (p->oprintf, initialised to nullprinter at print.c:312, is copied into cb_printf only there). The RPrints that keep libc_printf (print.c:1605 staticp, print.c:2374 myp, rax2.c:416, ragg2.c:664, rafind2.c:478, io_r2k_linux.c:441) are never passed to r_print_format. A flow-insensitive analysis would also report libc_printf (and nullprinter if uncalled API functions are treated as reachable).",
+  "overapprox_only": [
+   "libc_printf@libr/util/print.c",
+   "nullprinter@libr/util/print.c"
+  ]
+ },
+ {
+  "file": "libr/core/visual.c",
+  "line": 267,
+  "col": 10,
+  "targets": [
+   "r_cons_get_size"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "r_cons_get_size": "libr/cons/cons.c:2047 (r_cons_bind: bind->get_size = r_cons_get_size), bound to core->print->consbind at libr/core/core.c:2866"
+  },
+  "certain": true,
+  "notes": "p is core->print (visual.c:262); RConsBind.get_size has a single store. The .get_size initialisers in libr/util/buf_*.c belong to RBufferMethods, a different struct."
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 2107,
+  "col": 5,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "libc_printf": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site",
+   "nullprinter": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "nullprinter@libr/util/print.c": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "libc_printf@libr/util/print.c": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2802 (core->print->cb_printf = r_cons_printf)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is p->cb_printf (RPrint.cb_printf) in r_print_format or one of its static helpers in libr/util/format.c. Every caller of r_print_format passes core->print (libr/core/cbin.c:250, cmd_meta.c:875, cmd_print.c:1588/1591/1595/1631, disasm.c:3279; internal recursion format.c:1904 passes p through). core->print is created at core.c:2795 with cb_printf = libc_printf (libr/util/print.c:310) and overwritten at core.c:2802, seven lines later, before any formatting. nullprinter is stored only inside r_print_mute (print.c:155-167), which has no caller anywhere in the tree (p->oprintf, initialised to nullprinter at print.c:312, is copied into cb_printf only there). The RPrints that keep libc_printf (print.c:1605 staticp, print.c:2374 myp, rax2.c:416, ragg2.c:664, rafind2.c:478, io_r2k_linux.c:441) are never passed to r_print_format. A flow-insensitive analysis would also report libc_printf (and nullprinter if uncalled API functions are treated as reachable).",
+  "overapprox_only": [
+   "libc_printf@libr/util/print.c",
+   "nullprinter@libr/util/print.c"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 788,
+  "col": 5,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "nullprinter": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "libc_printf": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site",
+   "nullprinter@libr/util/print.c": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "libc_printf@libr/util/print.c": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2802 (core->print->cb_printf = r_cons_printf)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is p->cb_printf (RPrint.cb_printf) in r_print_format or one of its static helpers in libr/util/format.c. Every caller of r_print_format passes core->print (libr/core/cbin.c:250, cmd_meta.c:875, cmd_print.c:1588/1591/1595/1631, disasm.c:3279; internal recursion format.c:1904 passes p through). core->print is created at core.c:2795 with cb_printf = libc_printf (libr/util/print.c:310) and overwritten at core.c:2802, seven lines later, before any formatting. nullprinter is stored only inside r_print_mute (print.c:155-167), which has no caller anywhere in the tree (p->oprintf, initialised to nullprinter at print.c:312, is copied into cb_printf only there). The RPrints that keep libc_printf (print.c:1605 staticp, print.c:2374 myp, rax2.c:416, ragg2.c:664, rafind2.c:478, io_r2k_linux.c:441) are never passed to r_print_format. A flow-insensitive analysis would also report libc_printf (and nullprinter if uncalled API functions are treated as reachable).",
+  "overapprox_only": [
+   "libc_printf@libr/util/print.c",
+   "nullprinter@libr/util/print.c"
+  ]
+ },
+ {
+  "file": "libr/debug/debug.c",
+  "line": 1076,
+  "col": 4,
+  "targets": [
+   "r_io_read_at"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "r_io_read_at": "libr/io/io.c:486 (r_io_bind), bound to core->dbg->iob at libr/core/core.c:2949"
+  },
+  "certain": true,
+  "notes": "RDebug.iob.read_at (RIOBind); single store."
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 857,
+  "col": 5,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "nullprinter": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "libc_printf": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site",
+   "nullprinter@libr/util/print.c": "only stored into cb_printf by r_print_mute (libr/util/print.c:161, or via oprintf at :165), which is never called anywhere in the tree",
+   "libc_printf@libr/util/print.c": "stored into RPrint.cb_printf at libr/util/print.c:310/1606/2374, but the only RPrint that reaches r_print_format is core->print, where it is overwritten by r_cons_printf at core.c:2802 before any use; other RPrints holding libc_printf never reach this site"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2802 (core->print->cb_printf = r_cons_printf)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is p->cb_printf (RPrint.cb_printf) in r_print_format or one of its static helpers in libr/util/format.c. Every caller of r_print_format passes core->print (libr/core/cbin.c:250, cmd_meta.c:875, cmd_print.c:1588/1591/1595/1631, disasm.c:3279; internal recursion format.c:1904 passes p through). core->print is created at core.c:2795 with cb_printf = libc_printf (libr/util/print.c:310) and overwritten at core.c:2802, seven lines later, before any formatting. nullprinter is stored only inside r_print_mute (print.c:155-167), which has no caller anywhere in the tree (p->oprintf, initialised to nullprinter at print.c:312, is copied into cb_printf only there). The RPrints that keep libc_printf (print.c:1605 staticp, print.c:2374 myp, rax2.c:416, ragg2.c:664, rafind2.c:478, io_r2k_linux.c:441) are never passed to r_print_format. A flow-insensitive analysis would also report libc_printf (and nullprinter if uncalled API functions are treated as reachable).",
+  "overapprox_only": [
+   "libc_printf@libr/util/print.c",
+   "nullprinter@libr/util/print.c"
+  ]
+ },
+ {
+  "file": "libr/io/p/io_gdb.c",
+  "line": 373,
+  "col": 3,
+  "targets": [
+   "r_cons_printf"
+  ],
+  "rejected": {
+   "printf": "stored at libr/io/io.c:17 (r_io_new) but overwritten at core.c:2959 for the only RIO whose plugin->system is ever invoked (core->io); RIOs created by rahash2/rasign2/rafind2 keep printf but never call r_io_system"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2959 (core->io->cb_printf = r_cons_printf)"
+  },
+  "certain": true,
+  "notes": "Strict (flow-aware) verdict. Call is io->cb_printf (RIO.cb_printf) in __system (libr/io/p/io_gdb.c:208). RIOPlugin.system is only reached via r_io_system (libr/io/io.c:366), whose callers all pass core->io or dbg->iob.io (== core->io, bound at core.c:2949). r_io_new stores printf (libr/io/io.c:17) but r_core_init overwrites it at core.c:2959 before any command; the standalone RIOs (rahash2.c:705, rasign2.c:140, rafind2.c:218) keep printf but never call r_io_system. A flow-insensitive analysis would also report printf.",
+  "overapprox_only": [
+   "printf"
+  ]
+ },
+ {
+  "file": "shlr/zip/zlib/inflate.c",
+  "line": 1482,
+  "col": 18,
+  "targets": [
+   "zcalloc"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "zcalloc": "shlr/zip/zlib/inflate.c:213 (inflateInit2_: strm->zalloc = zcalloc when the caller left it Z_NULL); same default in deflate.c:271 and infback.c:48"
+  },
+  "certain": true,
+  "notes": "ZALLOC(source, ...) = (*source->zalloc)(source->opaque, ...) (zutil.h:263) inside inflateCopy. Every z_stream user in the tree sets zalloc to Z_NULL (libr/util/zip.c:41, compress.c:37, uncompr.c:52, gzwrite.c:41, gzread.c:110, zip_source_deflate.c:256/331), so zcalloc is the only possible value. Note inflateCopy itself has no caller in the tree, so the site is never executed in practice."
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 291,
+  "col": 16,
+  "targets": [
+   "boffset@libr/bin/p/bin_ninds.c",
+   "boffset@libr/bin/p/bin_elf.inc",
+   "boffset@libr/bin/p/bin_z64.c"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "boffset@libr/bin/p/bin_ninds.c": "libr/bin/p/bin_ninds.c:136 (.boffset initialiser of a statically linked RBinPlugin)",
+   "boffset@libr/bin/p/bin_elf.inc": "libr/bin/p/bin_elf.c:136, libr/bin/p/bin_cgc.c:105, libr/bin/p/bin_elf64.c:135 (.boffset initialiser of a statically linked RBinPlugin)",
+   "boffset@libr/bin/p/bin_z64.c": "libr/bin/p/bin_z64.c:157 (.boffset initialiser of a statically linked RBinPlugin)"
+  },
+  "certain": true,
+  "notes": "p is the RBinPlugin chosen for the object in r_bin_object_new; it can be any plugin in R_BIN_STATIC_PLUGINS (libr/config.h:146, all bin plugins under libr/bin/p are compiled; r_bin_add memcpy's each struct, bin.c:420). Static functions whose body lives in a shared .inc/.c that is compiled into several plugins are listed once under the defining file. boffset@bin_elf.inc covers the elf, elf64 and cgc plugins."
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 302,
+  "col": 19,
+  "targets": [
+   "binsym@libr/bin/p/bin_coff.c",
+   "binsym@libr/bin/p/bin_mach0.c",
+   "binsym@libr/bin/p/bin_nro.c",
+   "binsym@libr/bin/p/bin_xbe.c",
+   "binsym@libr/bin/p/bin_p9.c",
+   "binsym@libr/bin/p/bin_nso.c",
+   "binsym@libr/bin/p/bin_wasm.c",
+   "binsym@libr/bin/p/bin_ningb.c",
+   "binsym@libr/bin/p/bin_mz.c",
+   "binsym@libr/bin/p/bin_elf.inc",
+   "binsym@libr/bin/p/bin_mach064.c",
+   "binsym@libr/bin/p/bin_te.c",
+   "binsym@libr/bin/p/bin_pe.inc",
+   "binsym@libr/bin/p/bin_java.c"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "binsym@libr/bin/p/bin_coff.c": "libr/bin/p/bin_coff.c:648 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_mach0.c": "libr/bin/p/bin_mach0.c:1167 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_nro.c": "libr/bin/p/bin_nro.c:262 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_xbe.c": "libr/bin/p/bin_xbe.c:365 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_p9.c": "libr/bin/p/bin_p9.c:229 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_nso.c": "libr/bin/p/bin_nso.c:289 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_wasm.c": "libr/bin/p/bin_wasm.c:361 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_ningb.c": "libr/bin/p/bin_ningb.c:293 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_mz.c": "libr/bin/p/bin_mz.c:245 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_elf.inc": "libr/bin/p/bin_elf.c:137, libr/bin/p/bin_cgc.c:106, libr/bin/p/bin_elf64.c:136 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_mach064.c": "libr/bin/p/bin_mach064.c:291 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_te.c": "libr/bin/p/bin_te.c:159 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_pe.inc": "libr/bin/p/bin_pe64.c:458, libr/bin/p/bin_pe.c:416 (.binsym initialiser of a statically linked RBinPlugin)",
+   "binsym@libr/bin/p/bin_java.c": "libr/bin/p/bin_java.c:212 (.binsym initialiser of a statically linked RBinPlugin)"
+  },
+  "certain": true,
+  "notes": "p is the RBinPlugin chosen for the object in r_bin_object_new; it can be any plugin in R_BIN_STATIC_PLUGINS (libr/config.h:146, all bin plugins under libr/bin/p are compiled; r_bin_add memcpy's each struct, bin.c:420). Static functions whose body lives in a shared .inc/.c that is compiled into several plugins are listed once under the defining file. bin_mach0.c's binsym (line 1122) is inside #if !R_BIN_MACH064 so the mach064 plugin uses its own binsym (bin_mach064.c:267); elf.inc covers elf/elf64/cgc, pe.inc covers pe/pe64."
+ },
+ {
+  "file": "libr/egg/egg_lang.c",
+  "line": 1167,
+  "col": 40,
+  "targets": [
+   "emit_regs@libr/egg/emit_arm.c",
+   "emit_regs@libr/egg/emit_trace.c",
+   "emit_regs@libr/egg/emit_x86.c"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "emit_regs@libr/egg/emit_arm.c": "libr/egg/emit_arm.c:301 (.regs = emit_regs in REggEmit emit_arm; selected at libr/egg/egg.c:158)",
+   "emit_regs@libr/egg/emit_trace.c": "libr/egg/emit_trace.c:196 (emit_trace; selected at egg.c:165)",
+   "emit_regs@libr/egg/emit_x86.c": "libr/egg/emit_x86.c:556 (emit_x86 and, through emit_x64.c which #includes emit_x86.c, emit_x64; selected at egg.c:48/142/147)"
+  },
+  "certain": true,
+  "notes": "e is egg->remit (REggEmit); four emitters exist (x86, x64, arm, trace); x64 re-compiles emit_x86.c so its emit_regs is listed once under emit_x86.c."
+ },
+ {
+  "file": "shlr/grub/kern/env.c",
+  "line": 157,
+  "col": 12,
+  "targets": [],
+  "rejected": {},
+  "added": [],
+  "evidence": {},
+  "certain": true,
+  "notes": "var->read_hook (struct grub_env_var). The only store is in grub_register_variable_hook (shlr/grub/kern/env.c:252), which is never called anywhere in the tree, so read_hook is always NULL and the guarded call never executes. The disk->read_hook / file->read_hook stores in shlr/grub/fs are different structs."
+ },
+ {
+  "file": "shlr/winkd/winkd.c",
+  "line": 190,
+  "col": 2,
+  "targets": [
+   "iob_pipe_close",
+   "iob_net_close"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "iob_pipe_close": "shlr/winkd/iob_pipe.c:136 (.close = &iob_pipe_close in io_backend_t iob_pipe); iob chosen at libr/io/p/io_winkd.c:43 and stored in desc->iob by io_desc_new (shlr/winkd/transport.c:8) (candidate is the unqualified spelling of static iob_pipe_close@shlr/winkd/iob_pipe.c)",
+   "iob_net_close": "shlr/winkd/iob_net.c:532 (.close = &iob_net_close in io_backend_t iob_net); iob chosen at libr/io/p/io_winkd.c:41 (candidate is the unqualified spelling of static iob_net_close@shlr/winkd/iob_net.c)"
+  },
+  "certain": true,
+  "notes": "desc->iob is &iob_net or &iob_pipe (the only two io_backend_t objects). Both functions are static (iob_pipe.c:85 for the non-Windows variant, iob_net.c:148); the candidates use the unqualified spelling and are accepted as such."
+ },
+ {
+  "file": "libr/debug/debug.c",
+  "line": 591,
+  "col": 9,
+  "targets": [
+   "__esil_detach",
+   "r_debug_native_detach",
+   "r_debug_bf_detach@libr/debug/p/debug_bf.c",
+   "r_debug_gdb_detach@libr/debug/p/debug_gdb.c",
+   "r_debug_bf_detach",
+   "r_debug_qnx_detach@libr/debug/p/debug_qnx.c",
+   "__rap_detach@libr/debug/p/debug_rap.c",
+   "r_debug_native_detach@libr/debug/p/debug_native.c",
+   "r_debug_winkd_detach",
+   "__esil_detach@libr/debug/p/debug_esil.c",
+   "__rap_detach",
+   "r_debug_qnx_detach",
+   "r_debug_bochs_detach@libr/debug/p/debug_bochs.c",
+   "r_debug_bochs_detach",
+   "r_debug_winkd_detach@libr/debug/p/debug_winkd.c",
+   "r_debug_gdb_detach"
+  ],
+  "rejected": {
+   "r_io_use_fd": "r_io API function, never stored into RDebugPlugin.detach",
+   "__rap_attach@libr/debug/p/debug_rap.c": "not a .detach initialiser: stored in RDebugPlugin.attach (or not a debug-plugin callback at all); never stored into RDebugPlugin.detach",
+   "r_io_fd_close": "r_io API function, never stored into RDebugPlugin.detach",
+   "__esil_attach@libr/debug/p/debug_esil.c": "not a .detach initialiser: stored in RDebugPlugin.attach (or not a debug-plugin callback at all); never stored into RDebugPlugin.detach",
+   "r_io_fd_is_dbg": "r_io API function, never stored into RDebugPlugin.detach",
+   "r_debug_bf_attach@libr/debug/p/debug_bf.c": "not a .detach initialiser: stored in RDebugPlugin.attach (or not a debug-plugin callback at all); never stored into RDebugPlugin.detach",
+   "__io_attach@libr/debug/p/debug_io.c": "not a .detach initialiser: stored in RDebugPlugin.attach (or not a debug-plugin callback at all); never stored into RDebugPlugin.detach",
+   "r_debug_gdb_attach@libr/debug/p/debug_gdb.c": "not a .detach initialiser: stored in RDebugPlugin.attach (or not a debug-plugin callback at all); never stored into RDebugPlugin.detach",
+   "r_debug_qnx_attach@libr/debug/p/debug_qnx.c": "not a .detach initialiser: stored in RDebugPlugin.attach (or not a debug-plugin callback at all); never stored into RDebugPlugin.detach",
+   "r_debug_native_attach@libr/debug/p/debug_native.c": "not a .detach initialiser: stored in RDebugPlugin.attach (or not a debug-plugin callback at all); never stored into RDebugPlugin.detach",
+   "r_debug_bochs_attach@libr/debug/p/debug_bochs.c": "not a .detach initialiser: stored in RDebugPlugin.attach (or not a debug-plugin callback at all); never stored into RDebugPlugin.detach",
+   "r_debug_winkd_attach@libr/debug/p/debug_winkd.c": "not a .detach initialiser: stored in RDebugPlugin.attach (or not a debug-plugin callback at all); never stored into RDebugPlugin.detach",
+   "chmodr@libr/util/chmod.c": "unrelated static helper in libr/util/chmod.c, never stored into RDebugPlugin.detach"
+  },
+  "added": [],
+  "evidence": {
+   "__esil_detach": "libr/debug/p/debug_esil.c:149 (.detach initialiser of a statically linked RDebugPlugin) (candidate is the unqualified spelling of static __esil_detach@libr/debug/p/debug_esil.c)",
+   "r_debug_native_detach": "libr/debug/p/debug_native.c:1646 (DEBUGGER=1 branch) (.detach initialiser of a statically linked RDebugPlugin) (candidate is the unqualified spelling of static r_debug_native_detach@libr/debug/p/debug_native.c)",
+   "r_debug_bf_detach@libr/debug/p/debug_bf.c": "libr/debug/p/debug_bf.c:214 (.detach initialiser of a statically linked RDebugPlugin)",
+   "r_debug_gdb_detach@libr/debug/p/debug_gdb.c": "libr/debug/p/debug_gdb.c:553 (.detach initialiser of a statically linked RDebugPlugin)",
+   "r_debug_bf_detach": "libr/debug/p/debug_bf.c:214 (.detach initialiser of a statically linked RDebugPlugin) (candidate is the unqualified spelling of static r_debug_bf_detach@libr/debug/p/debug_bf.c)",
+   "r_debug_qnx_detach@libr/debug/p/debug_qnx.c": "libr/debug/p/debug_qnx.c:351 (.detach initialiser of a statically linked RDebugPlugin)",
+   "__rap_detach@libr/debug/p/debug_rap.c": "libr/debug/p/debug_rap.c:76 (.detach initialiser of a statically linked RDebugPlugin)",
+   "r_debug_native_detach@libr/debug/p/debug_native.c": "libr/debug/p/debug_native.c:1646 (DEBUGGER=1 branch) (.detach initialiser of a statically linked RDebugPlugin)",
+   "r_debug_winkd_detach": "libr/debug/p/debug_winkd.c:275 (.detach initialiser of a statically linked RDebugPlugin) (candidate is the unqualified spelling of static r_debug_winkd_detach@libr/debug/p/debug_winkd.c)",
+   "__esil_detach@libr/debug/p/debug_esil.c": "libr/debug/p/debug_esil.c:149 (.detach initialiser of a statically linked RDebugPlugin)",
+   "__rap_detach": "libr/debug/p/debug_rap.c:76 (.detach initialiser of a statically linked RDebugPlugin) (candidate is the unqualified spelling of static __rap_detach@libr/debug/p/debug_rap.c)",
+   "r_debug_qnx_detach": "libr/debug/p/debug_qnx.c:351 (.detach initialiser of a statically linked RDebugPlugin) (candidate is the unqualified spelling of static r_debug_qnx_detach@libr/debug/p/debug_qnx.c)",
+   "r_debug_bochs_detach@libr/debug/p/debug_bochs.c": "libr/debug/p/debug_bochs.c:553 (.detach initialiser of a statically linked RDebugPlugin)",
+   "r_debug_bochs_detach": "libr/debug/p/debug_bochs.c:553 (.detach initialiser of a statically linked RDebugPlugin) (candidate is the unqualified spelling of static r_debug_bochs_detach@libr/debug/p/debug_bochs.c)",
+   "r_debug_winkd_detach@libr/debug/p/debug_winkd.c": "libr/debug/p/debug_winkd.c:275 (.detach initialiser of a statically linked RDebugPlugin)",
+   "r_debug_gdb_detach": "libr/debug/p/debug_gdb.c:553 (.detach initialiser of a statically linked RDebugPlugin) (candidate is the unqualified spelling of static r_debug_gdb_detach@libr/debug/p/debug_gdb.c)"
+  },
+  "certain": true,
+  "notes": "dbg->h is one of R_DEBUG_STATIC_PLUGINS (libr/config.h: bf, bochs, esil, gdb, io, native, null, qnx, rap, winkd). 8 distinct static functions; several appear in the candidate list under both the unqualified and the @file spelling and both are accepted. debug_io.c:157 (.detach = &__esil_detach) is inside #if 0 and debug_null has no detach. windbg_detach (debug_windbg.c:611) is Windows-only and not in the static plugin list, so it is not a target."
+ },
+ {
+  "file": "libr/io/p/io_winkd.c",
+  "line": 51,
+  "col": 17,
+  "targets": [
+   "iob_pipe_open",
+   "iob_net_open"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "iob_pipe_open": "shlr/winkd/iob_pipe.c:135 (.open = &iob_pipe_open); iob = &iob_pipe at libr/io/p/io_winkd.c:43 (candidate is the unqualified spelling of static iob_pipe_open@shlr/winkd/iob_pipe.c)",
+   "iob_net_open": "shlr/winkd/iob_net.c:531 (.open = &iob_net_open); iob = &iob_net at libr/io/p/io_winkd.c:41 (candidate is the unqualified spelling of static iob_net_open@shlr/winkd/iob_net.c)"
+  },
+  "certain": true,
+  "notes": "iob is &iob_net or &iob_pipe (io_winkd.c:39-44). Both functions are static (iob_pipe.c:62 non-Windows variant, iob_net.c:94); candidates use the unqualified spelling and are accepted as such."
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 971,
+  "col": 26,
+  "targets": [
+   "compute_hashes"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "compute_hashes": "libr/bin/p/bin_pe.c:431 and libr/bin/p/bin_pe64.c:471 (.hashes = &compute_hashes); body at libr/bin/p/bin_pe.inc:625 (candidate is the unqualified spelling of static compute_hashes@libr/bin/p/bin_pe.inc)"
+  },
+  "certain": true,
+  "notes": "RBinPlugin.hashes; only the pe and pe64 plugins set it. The candidate is the unqualified spelling of the static function compute_hashes@libr/bin/p/bin_pe.inc (compiled into bin_pe.c and bin_pe64.c); accepted under the candidate's spelling."
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 431,
+  "col": 3,
+  "targets": [],
+  "rejected": {},
+  "added": [],
+  "evidence": {},
+  "certain": true,
+  "notes": "Line 431 is foo->init (bin->user) in r_bin_ldr_add, i.e. RBinLdrPlugin.init. The only RBinLdrPlugin in the tree is r_bin_ldr_plugin_ldr_linux (libr/bin/p/bin_ldr_linux.c:19), which sets only .load, so init is NULL and the guarded call never executes. (.init = init in bin_java.c:205 is RBinPlugin.init, called from r_bin_add at bin.c:411, a different site.) Only an out-of-tree loader plugin registered via rabin2.c:507 / r_lib could supply a target."
+ },
+ {
+  "file": "libr/anal/rtti_msvc.c",
+  "line": 994,
+  "col": 8,
+  "targets": [
+   "vtable_read_addr_be64",
+   "vtable_read_addr_be32",
+   "vtable_read_addr_be64@libr/anal/vtable.c",
+   "vtable_read_addr_le16@libr/anal/vtable.c",
+   "vtable_read_addr_be16",
+   "vtable_read_addr_be8@libr/anal/vtable.c",
+   "vtable_read_addr_le64",
+   "vtable_read_addr_le64@libr/anal/vtable.c",
+   "vtable_read_addr_le32@libr/anal/vtable.c",
+   "vtable_read_addr_be32@libr/anal/vtable.c",
+   "vtable_read_addr_be8",
+   "vtable_read_addr_le8@libr/anal/vtable.c",
+   "vtable_read_addr_be16@libr/anal/vtable.c",
+   "vtable_read_addr_le8",
+   "vtable_read_addr_le32",
+   "vtable_read_addr_le16"
+  ],
+  "rejected": {
+   "__desc_cache_commit_cb@libr/io/p_cache.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "serialize_memory_cb@libr/debug/dsession.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "noreturn_get_blocks_cb@libr/anal/block.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "__desc_cache_list_cb@libr/io/p_cache.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "u_foreach_cb@shlr/sdb/src/set.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "count_cb@libr/anal/xrefs.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "__rebase_refs@libr/core/cmd.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "attribute_delete_cb@libr/cons/canvas.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "_restore_memory_cb@libr/debug/dsession.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "addr_hint_range_delete_cb@libr/anal/hint.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "foreach_offset_annotation@libr/anal/codemeta.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "addr_hint_foreach_cb@libr/anal/hint.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "__rebase_refs_i@libr/core/cmd.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "noreturn_remove_unreachable_cb@libr/anal/block.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "restore_memory_cb@libr/anal/esil_trace.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "print_function_labels_cb@libr/core/cmd.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "serialize_register_cb@libr/debug/dsession.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "appendRef@libr/anal/xrefs.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "del_hook@libr/util/event.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "regcb@libr/core/cmd.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "sort_loclists@libr/bin/dwarf.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "exists_var@libr/core/core.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "__desc_cache_cleanup_cb@libr/io/p_cache.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57",
+   "mylistrefs_cb@libr/anal/xrefs.c": "callback for an unrelated API (sdb/ht foreach, r_event, list sort, etc.); never stored into RVTableContext.read_addr, whose only stores are libr/anal/vtable.c:48-57"
+  },
+  "added": [],
+  "evidence": {
+   "vtable_read_addr_be64": "libr/anal/vtable.c:57 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 8) (candidate is the unqualified spelling of static vtable_read_addr_be64@libr/anal/vtable.c)",
+   "vtable_read_addr_be32": "libr/anal/vtable.c:54 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 4) (candidate is the unqualified spelling of static vtable_read_addr_be32@libr/anal/vtable.c)",
+   "vtable_read_addr_be64@libr/anal/vtable.c": "libr/anal/vtable.c:57 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 8)",
+   "vtable_read_addr_le16@libr/anal/vtable.c": "libr/anal/vtable.c:51 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 2)",
+   "vtable_read_addr_be16": "libr/anal/vtable.c:51 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 2) (candidate is the unqualified spelling of static vtable_read_addr_be16@libr/anal/vtable.c)",
+   "vtable_read_addr_be8@libr/anal/vtable.c": "libr/anal/vtable.c:48 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 1)",
+   "vtable_read_addr_le64": "libr/anal/vtable.c:57 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 8) (candidate is the unqualified spelling of static vtable_read_addr_le64@libr/anal/vtable.c)",
+   "vtable_read_addr_le64@libr/anal/vtable.c": "libr/anal/vtable.c:57 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 8)",
+   "vtable_read_addr_le32@libr/anal/vtable.c": "libr/anal/vtable.c:54 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 4)",
+   "vtable_read_addr_be32@libr/anal/vtable.c": "libr/anal/vtable.c:54 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 4)",
+   "vtable_read_addr_be8": "libr/anal/vtable.c:48 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 1) (candidate is the unqualified spelling of static vtable_read_addr_be8@libr/anal/vtable.c)",
+   "vtable_read_addr_le8@libr/anal/vtable.c": "libr/anal/vtable.c:48 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 1)",
+   "vtable_read_addr_be16@libr/anal/vtable.c": "libr/anal/vtable.c:51 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 2)",
+   "vtable_read_addr_le8": "libr/anal/vtable.c:48 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 1) (candidate is the unqualified spelling of static vtable_read_addr_le8@libr/anal/vtable.c)",
+   "vtable_read_addr_le32": "libr/anal/vtable.c:54 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 4) (candidate is the unqualified spelling of static vtable_read_addr_le32@libr/anal/vtable.c)",
+   "vtable_read_addr_le16": "libr/anal/vtable.c:51 (r_anal_vtable_begin: context->read_addr = anal->big_endian ? be : le for word_size 2) (candidate is the unqualified spelling of static vtable_read_addr_le16@libr/anal/vtable.c)"
+  },
+  "certain": true,
+  "notes": "vt_context->read_addr (RVTableContext); the only stores are the four ternaries in r_anal_vtable_begin (vtable.c:48-57), selected by anal->bits/8 (r_anal_set_bits allows 8/16/32/64) and endianness. The functions are static, generated by VTABLE_READ_ADDR_FUNC (vtable.c:8-24); each appears in the candidate list under both the unqualified and the @file spelling, both accepted (8 distinct functions)."
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1014,
+  "col": 6,
+  "targets": [
+   "r_cons_printf",
+   "libc_printf@libr/util/print.c",
+   "libc_printf"
+  ],
+  "rejected": {
+   "printf": "initial value of printfmt (print.c:819) is always overwritten at print.c:862 because r_return_if_fail (p ...) at print.c:818 (R_CHECKS_LEVEL=2) guarantees p != NULL; no RPrint reaching r_print_hexdump has cb_printf == printf",
+   "libc_eprintf@libr/util/print.c": "stored only into RPrint.cb_eprintf (print.c:311), a different field",
+   "nullprinter@libr/util/print.c": "only stored into cb_printf by r_print_mute (print.c:161/165), which is never called in the tree",
+   "nullprinter": "only stored into cb_printf by r_print_mute (print.c:161/165), which is never called in the tree"
+  },
+  "added": [],
+  "evidence": {
+   "r_cons_printf": "libr/core/core.c:2802 (core->print->cb_printf), loaded into printfmt at libr/util/print.c:862; r_print_hexdump called with core->print e.g. libr/core/cmd_print.c:6694",
+   "libc_printf@libr/util/print.c": "libr/util/print.c:310 (r_print_new default) loaded at print.c:862; r_print_hexdump called with a fresh r_print_new() RPrint at libr/main/rafind2.c:156 (ro->pr from rafind2.c:478) and libr/io/p/io_r2k_linux.c:503 (print from :441)",
+   "libc_printf": "libr/util/print.c:310 (r_print_new default) loaded at print.c:862; r_print_hexdump called with a fresh r_print_new() RPrint at libr/main/rafind2.c:156 (ro->pr from rafind2.c:478) and libr/io/p/io_r2k_linux.c:503 (print from :441) (candidate is the unqualified spelling of static libc_printf@libr/util/print.c)"
+  },
+  "certain": true,
+  "notes": "Call is the macro print(x) -> printfmt(\"%s\", x) (print.c:820) in r_print_hexdump. printfmt is initialised to printf at print.c:819 and replaced by p->cb_printf at print.c:862 when p != NULL. With the default R_CHECKS_LEVEL 2 (libr/include/r_userconf.h:6) r_return_if_fail (p && ...) at print.c:818 returns for p == NULL, so printfmt is always p->cb_printf here; the NULL-p callers (print.c:1408, io_gprobe.c:1016) never get this far. If the build used R_CHECKS_LEVEL 0, printf would become a real target.",
+  "overapprox_only": [
+   "printf",
+   "nullprinter@libr/util/print.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/arm/gnu/arm-dis.c",
+  "line": 5824,
+  "col": 7,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c"
+  ],
+  "rejected": {
+   "generic_fprintf_func@libr/asm/p/asm_cris_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "r_core_cmdf": "never stored into any disassemble_info.fprintf_func",
+   "generic_fprintf_func@libr/asm/p/asm_s390_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_v850_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_lanai_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_nios2.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_m68k_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_sparc_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_ppc_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_alpha.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_pdp11_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_sh.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "dummy_printer@libr/asm/arch/m68k/gnu/m68k-dis.c": "stored into info->fprintf_func only temporarily inside libr/asm/arch/m68k/gnu/m68k-dis.c:1434 on the m68k plugin's disassemble_info; cannot reach arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_mips_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_arc.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_hppa_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_xtensa.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_vax.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c"
+  },
+  "added": [],
+  "evidence": {
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c": "libr/asm/p/asm_arm_gnu.c:181 (obj.fprintf_func = &generic_fprintf_func), obj passed to print_insn_little_arm/print_insn_big_arm at asm_arm_gnu.c:194-195"
+  },
+  "certain": true,
+  "notes": "func/fprintf_fn is info->fprintf_func (struct disassemble_info). arm-dis.c is entered only from print_insn_little_arm/print_insn_big_arm called at libr/asm/p/asm_arm_gnu.c:194-195, whose local disassemble_info gets fprintf_func = &generic_fprintf_func at asm_arm_gnu.c:181 and nothing in arm-dis.c rewrites it. generic_fprintf_func is a static function generated by the DECLARE_GENERIC_FPRINTF_FUNC() macro (body in libr/asm/arch/include/disas-asm.h:435, instantiated at asm_arm_gnu.c:95); the candidate names it by the instantiating .c file, accepted under that spelling (equivalently generic_fprintf_func@libr/asm/arch/include/disas-asm.h as instantiated in that plugin). The same-named instances in other asm plugins are distinct functions whose disassemble_info objects are only passed to their own architecture's print_insn_* routine."
+ },
+ {
+  "file": "libr/socket/run.c",
+  "line": 657,
+  "col": 2,
+  "targets": [],
+  "rejected": {},
+  "added": [],
+  "evidence": {},
+  "certain": false,
+  "notes": "The real call is ((void (*)(void *))(fcn))(arg1) in the static inline r_run_call1 at libr/include/r_types.h:657, inlined into libr/socket/run.c:1322. fcn comes from r_lib_dl_sym (addr, p->_runlib_fcn) at run.c:1312, i.e. dlsym of a user-named symbol in a user-named shared library (rarun2 runlib/runlib.fcn profile keys). No function in the tree is ever stored into this pointer; the target set is open (any exported symbol of any loadable library). Marked uncertain because the target set is determined at run time by dlsym and cannot be enumerated from the source."
+ },
+ {
+  "file": "libr/asm/arch/arm/gnu/arm-dis.c",
+  "line": 6030,
+  "col": 8,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c"
+  ],
+  "rejected": {
+   "generic_fprintf_func@libr/asm/p/asm_sh.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_s390_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_alpha.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_xtensa.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "dummy_printer@libr/asm/arch/m68k/gnu/m68k-dis.c": "stored into info->fprintf_func only temporarily inside libr/asm/arch/m68k/gnu/m68k-dis.c:1434 on the m68k plugin's disassemble_info; cannot reach arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_lanai_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_m68k_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "r_core_cmdf": "never stored into any disassemble_info.fprintf_func",
+   "generic_fprintf_func@libr/asm/p/asm_sparc_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_pdp11_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_vax.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_mips_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_cris_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_v850_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_hppa_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_arc.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_nios2.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_ppc_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c"
+  },
+  "added": [],
+  "evidence": {
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c": "libr/asm/p/asm_arm_gnu.c:181 (obj.fprintf_func = &generic_fprintf_func), obj passed to print_insn_little_arm/print_insn_big_arm at asm_arm_gnu.c:194-195"
+  },
+  "certain": true,
+  "notes": "func/fprintf_fn is info->fprintf_func (struct disassemble_info). arm-dis.c is entered only from print_insn_little_arm/print_insn_big_arm called at libr/asm/p/asm_arm_gnu.c:194-195, whose local disassemble_info gets fprintf_func = &generic_fprintf_func at asm_arm_gnu.c:181 and nothing in arm-dis.c rewrites it. generic_fprintf_func is a static function generated by the DECLARE_GENERIC_FPRINTF_FUNC() macro (body in libr/asm/arch/include/disas-asm.h:435, instantiated at asm_arm_gnu.c:95); the candidate names it by the instantiating .c file, accepted under that spelling (equivalently generic_fprintf_func@libr/asm/arch/include/disas-asm.h as instantiated in that plugin). The same-named instances in other asm plugins are distinct functions whose disassemble_info objects are only passed to their own architecture's print_insn_* routine."
+ },
+ {
+  "file": "shlr/gdb/src/gdbserver/core.c",
+  "line": 303,
+  "col": 6,
+  "targets": [
+   "r_core_rtr_gdb_cb",
+   "r_core_rtr_gdb_cb@libr/core/rtr.c"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "r_core_rtr_gdb_cb": "libr/core/rtr.c:622 (gdbr_server_serve (g, r_core_rtr_gdb_cb, core)) -> shlr/gdb/src/gdbserver/core.c:561 (_server_handle_Hg (g, cmd_cb, core_ptr)) (candidate is the unqualified spelling of static r_core_rtr_gdb_cb@libr/core/rtr.c)",
+   "r_core_rtr_gdb_cb@libr/core/rtr.c": "libr/core/rtr.c:622 (gdbr_server_serve (g, r_core_rtr_gdb_cb, core)) -> shlr/gdb/src/gdbserver/core.c:561 (_server_handle_Hg (g, cmd_cb, core_ptr))"
+  },
+  "certain": true,
+  "notes": "cmd_cb is the parameter of static _server_handle_Hg, called only from gdbr_server_serve (shlr/gdb/src/gdbserver/core.c:561), whose only caller is libr/core/rtr.c:622. r_core_rtr_gdb_cb is static (rtr.c:344); the candidate list has it under both spellings, both accepted (one function)."
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 5512,
+  "col": 2,
+  "targets": [
+   "printf"
+  ],
+  "rejected": {
+   "nullprinter@libr/util/print.c": "never stored into Eprintf: the only setter r_bin_java_external_printf (shlr/java/class.c:9220) is never called in the tree",
+   "libc_eprintf@libr/util/print.c": "never stored into Eprintf: the only setter r_bin_java_external_printf (shlr/java/class.c:9220) is never called in the tree",
+   "r_cons_printf": "never stored into Eprintf: the only setter r_bin_java_external_printf (shlr/java/class.c:9220) is never called in the tree",
+   "libc_printf@libr/util/print.c": "never stored into Eprintf: the only setter r_bin_java_external_printf (shlr/java/class.c:9220) is never called in the tree"
+  },
+  "added": [],
+  "evidence": {
+   "printf": "shlr/java/class.c:16 (static PrintfCallback Eprintf = (PrintfCallback) printf)"
+  },
+  "certain": true,
+  "notes": "Call is through the file-static variable Eprintf. Its only other store is r_bin_java_external_printf (class.c:9220-9222), which has no caller anywhere in the tree (and falls back to printf for NULL)."
+ },
+ {
+  "file": "shlr/grub/partmap/sun.c",
+  "line": 143,
+  "col": 8,
+  "targets": [
+   "grub_parhook"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "grub_parhook": "libr/fs/fs.c:570-571 (gpt->iterate (disk, (void*) partitions[i].iterate, list) with partitions[] entry {\"sun\", &grub_sun_partition_map, grub_parhook} at fs.c:528; .iterate = sun_partition_map_iterate at shlr/grub/partmap/sun.c:157) (candidate is the unqualified spelling of static grub_parhook@libr/fs/fs.c)"
+  },
+  "certain": true,
+  "notes": "hook is the parameter of sun_partition_map_iterate. Its only reachable caller is r_fs_partitions (libr/fs/fs.c:570, USE_GRUB && WITH_GPL are 1 in the default build), which passes grub_parhook (static, fs.c:497; the candidate uses the unqualified spelling, accepted as such). The other partmap->iterate callers (shlr/grub/kern/partition.c:63 find_func, :169/:196 part_iterate) only iterate grub_partition_map_list via FOR_PARTITION_MAPS, and grub_partition_map_register is never called in the tree, so that list is always empty and find_func/part_iterate cannot reach this site.",
+  "overapprox_only": [
+   "find_func@shlr/grub/kern/partition.c",
+   "part_iterate@shlr/grub/kern/partition.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 275,
+  "col": 10,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ],
+  "rejected": {
+   "generic_fprintf_func@libr/asm/p/asm_hppa_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_nios2.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_pdp11_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_sparc_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "r_core_cmdf": "never stored into any disassemble_info.fprintf_func",
+   "generic_fprintf_func@libr/asm/p/asm_alpha.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_cris_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_s390_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_m68k_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_ppc_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_xtensa.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_arc.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_vax.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "dummy_printer@libr/asm/arch/m68k/gnu/m68k-dis.c": "stored into info->fprintf_func only temporarily inside libr/asm/arch/m68k/gnu/m68k-dis.c:1434 on the m68k plugin's disassemble_info; cannot reach sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_lanai_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_v850_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_mips_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to sh-dis.c"
+  },
+  "added": [],
+  "evidence": {
+   "generic_fprintf_func@libr/asm/p/asm_sh.c": "libr/asm/p/asm_sh.c:53 (disasm_obj.fprintf_func = &generic_fprintf_func), passed to print_insn_shl at asm_sh.c:59"
+  },
+  "certain": true,
+  "notes": "func/fprintf_fn is info->fprintf_func (struct disassemble_info). sh-dis.c (print_insn_shx) is entered only from print_insn_shl called at libr/asm/p/asm_sh.c:59, whose local disassemble_info gets fprintf_func = &generic_fprintf_func at asm_sh.c:53 and nothing in sh-dis.c rewrites it. generic_fprintf_func is a static function generated by the DECLARE_GENERIC_FPRINTF_FUNC() macro (body in libr/asm/arch/include/disas-asm.h:435, instantiated at asm_sh.c:34); the candidate names it by the instantiating .c file, accepted under that spelling (equivalently generic_fprintf_func@libr/asm/arch/include/disas-asm.h as instantiated in that plugin). The same-named instances in other asm plugins are distinct functions whose disassemble_info objects are only passed to their own architecture's print_insn_* routine."
+ },
+ {
+  "file": "libr/asm/arch/arm/gnu/arm-dis.c",
+  "line": 3967,
+  "col": 10,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c"
+  ],
+  "rejected": {
+   "generic_fprintf_func@libr/asm/p/asm_vax.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_nios2.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_hppa_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_sparc_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_m68k_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_lanai_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "r_core_cmdf": "never stored into any disassemble_info.fprintf_func",
+   "generic_fprintf_func@libr/asm/p/asm_mips_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_v850_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "dummy_printer@libr/asm/arch/m68k/gnu/m68k-dis.c": "stored into info->fprintf_func only temporarily inside libr/asm/arch/m68k/gnu/m68k-dis.c:1434 on the m68k plugin's disassemble_info; cannot reach arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_arc.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_cris_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_ppc_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_alpha.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_sh.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_pdp11_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_xtensa.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c",
+   "generic_fprintf_func@libr/asm/p/asm_s390_gnu.c": "a different plugin's instance of generic_fprintf_func; its disassemble_info is only passed to that plugin's own print_insn_* routine, never to arm-dis.c"
+  },
+  "added": [],
+  "evidence": {
+   "generic_fprintf_func@libr/asm/p/asm_arm_gnu.c": "libr/asm/p/asm_arm_gnu.c:181 (obj.fprintf_func = &generic_fprintf_func), obj passed to print_insn_little_arm/print_insn_big_arm at asm_arm_gnu.c:194-195"
+  },
+  "certain": true,
+  "notes": "func/fprintf_fn is info->fprintf_func (struct disassemble_info). arm-dis.c is entered only from print_insn_little_arm/print_insn_big_arm called at libr/asm/p/asm_arm_gnu.c:194-195, whose local disassemble_info gets fprintf_func = &generic_fprintf_func at asm_arm_gnu.c:181 and nothing in arm-dis.c rewrites it. generic_fprintf_func is a static function generated by the DECLARE_GENERIC_FPRINTF_FUNC() macro (body in libr/asm/arch/include/disas-asm.h:435, instantiated at asm_arm_gnu.c:95); the candidate names it by the instantiating .c file, accepted under that spelling (equivalently generic_fprintf_func@libr/asm/arch/include/disas-asm.h as instantiated in that plugin). The same-named instances in other asm plugins are distinct functions whose disassemble_info objects are only passed to their own architecture's print_insn_* routine."
+ },
+ {
+  "file": "shlr/mpc/mpc.c",
+  "line": 545,
+  "col": 10,
+  "targets": [
+   "mpc_boundary_newline_anchor@shlr/mpc/mpc.c",
+   "mpc_boundary_newline_anchor",
+   "mpc_boundary_anchor",
+   "mpc_boundary_anchor@shlr/mpc/mpc.c"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "mpc_boundary_newline_anchor@shlr/mpc/mpc.c": "shlr/mpc/mpc.c:2006 (mpc_anchor(mpc_boundary_newline_anchor)) -> :1680 -> :1070",
+   "mpc_boundary_newline_anchor": "shlr/mpc/mpc.c:2006 (mpc_anchor(mpc_boundary_newline_anchor)) -> :1680 -> :1070 (candidate is the unqualified spelling of static mpc_boundary_newline_anchor@shlr/mpc/mpc.c)",
+   "mpc_boundary_anchor": "shlr/mpc/mpc.c:2005 (mpc_anchor(mpc_boundary_anchor)) -> :1680 (p->data.anchor.f = f) -> :1070 (mpc_input_anchor(i, p->data.anchor.f, ...)) (candidate is the unqualified spelling of static mpc_boundary_anchor@shlr/mpc/mpc.c)",
+   "mpc_boundary_anchor@shlr/mpc/mpc.c": "shlr/mpc/mpc.c:2005 (mpc_anchor(mpc_boundary_anchor)) -> :1680 (p->data.anchor.f = f) -> :1070 (mpc_input_anchor(i, p->data.anchor.f, ...))"
+  },
+  "certain": true,
+  "notes": "f is the parameter of mpc_input_anchor, fed from p->data.anchor.f (mpc.c:1070), which is only written by mpc_anchor (mpc.c:1680); mpc_anchor is called only at mpc.c:2005-2006. Both functions are static; each appears under both spellings in the candidate list, both accepted (2 distinct functions)."
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 343,
+  "col": 18,
+  "targets": [
+   "sections@libr/bin/p/bin_coff.c",
+   "sections@libr/bin/p/bin_art.c",
+   "sections@libr/bin/p/bin_dyldcache.c",
+   "sections@libr/bin/p/bin_dol.c",
+   "sections@libr/bin/p/bin_ningba.c",
+   "sections@libr/bin/p/bin_java.c",
+   "sections@libr/bin/p/bin_nin3ds.c",
+   "sections@libr/bin/p/bin_mbn.c",
+   "sections@libr/bin/p/bin_wasm.c",
+   "sections@libr/bin/p/bin_prg.c",
+   "sections@libr/bin/p/bin_z64.c",
+   "sections@libr/bin/p/bin_msx.c",
+   "sections@libr/bin/p/bin_sfc.c",
+   "sections@libr/bin/p/bin_tic.c",
+   "sections@libr/bin/p/bin_psxexe.c",
+   "sections@libr/bin/p/bin_dex.c",
+   "sections@libr/bin/p/bin_omf.c",
+   "sections@libr/bin/p/bin_xbe.c",
+   "sections@libr/bin/p/bin_nso.c",
+   "sections@libr/bin/p/bin_nes.c",
+   "sections@libr/bin/p/bin_vsf.c",
+   "sections",
+   "sections@libr/bin/p/bin_pe.inc",
+   "sections@libr/bin/p/bin_menuet.c",
+   "sections@libr/bin/p/bin_elf.inc",
+   "sections@libr/bin/p/bin_smd.c",
+   "sections@libr/bin/p/bin_ninds.c",
+   "sections@libr/bin/p/bin_bootimg.c",
+   "sections@libr/bin/p/bin_mdmp.c",
+   "sections@libr/bin/p/bin_qnx.c",
+   "sections@libr/bin/p/bin_mz.c",
+   "sections@libr/bin/p/bin_p9.c",
+   "sections@libr/bin/p/bin_xnu_kernelcache.c",
+   "sections@libr/bin/p/bin_dmp64.c",
+   "sections@libr/bin/p/bin_ningb.c",
+   "sections@libr/bin/p/bin_le.c",
+   "sections@libr/bin/p/bin_nro.c",
+   "sections@libr/bin/p/bin_bios.c",
+   "sections@libr/bin/p/bin_pyc.c",
+   "sections@libr/bin/p/bin_hunk.c",
+   "sections@libr/bin/p/bin_pebble.c",
+   "sections@libr/bin/p/bin_symbols.c",
+   "sections@libr/bin/p/bin_mach0.c",
+   "sections@libr/bin/p/bin_te.c"
+  ],
+  "rejected": {},
+  "added": [],
+  "evidence": {
+   "sections@libr/bin/p/bin_coff.c": "libr/bin/p/bin_coff.c:650 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_art.c": "libr/bin/p/bin_art.c:221 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_dyldcache.c": "libr/bin/p/bin_dyldcache.c:2356 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_dol.c": "libr/bin/p/bin_dol.c:179 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_ningba.c": "libr/bin/p/bin_ningba.c:93 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_java.c": "libr/bin/p/bin_java.c:214 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_nin3ds.c": "libr/bin/p/bin_nin3ds.c:137 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_mbn.c": "libr/bin/p/bin_mbn.c:195 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_wasm.c": "libr/bin/p/bin_wasm.c:363 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_prg.c": "libr/bin/p/bin_prg.c:82 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_z64.c": "libr/bin/p/bin_z64.c:159 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_msx.c": "libr/bin/p/bin_msx.c:201 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_sfc.c": "libr/bin/p/bin_sfc.c:282 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_tic.c": "libr/bin/p/bin_tic.c:304 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_psxexe.c": "libr/bin/p/bin_psxexe.c:122 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_dex.c": "libr/bin/p/bin_dex.c:2178 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_omf.c": "libr/bin/p/bin_omf.c:168 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_xbe.c": "libr/bin/p/bin_xbe.c:367 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_nso.c": "libr/bin/p/bin_nso.c:291 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_nes.c": "libr/bin/p/bin_nes.c:233 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_vsf.c": "libr/bin/p/bin_vsf.c:553 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections": "libr/bin/p/bin_ne.c:120 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_pe.inc": "libr/bin/p/bin_pe64.c:460, libr/bin/p/bin_pe.c:418 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_menuet.c": "libr/bin/p/bin_menuet.c:215 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_elf.inc": "libr/bin/p/bin_elf.c:139, libr/bin/p/bin_cgc.c:108, libr/bin/p/bin_elf64.c:138 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_smd.c": "libr/bin/p/bin_smd.c:328 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_ninds.c": "libr/bin/p/bin_ninds.c:138 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_bootimg.c": "libr/bin/p/bin_bootimg.c:255 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_mdmp.c": "libr/bin/p/bin_mdmp.c:480 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_qnx.c": "libr/bin/p/bin_qnx.c:284 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_mz.c": "libr/bin/p/bin_mz.c:247 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_p9.c": "libr/bin/p/bin_p9.c:231 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_xnu_kernelcache.c": "libr/bin/p/bin_xnu_kernelcache.c:2244 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_dmp64.c": "libr/bin/p/bin_dmp64.c:146 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_ningb.c": "libr/bin/p/bin_ningb.c:295 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_le.c": "libr/bin/p/bin_le.c:156 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_nro.c": "libr/bin/p/bin_nro.c:264 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_bios.c": "libr/bin/p/bin_bios.c:138 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_pyc.c": "libr/bin/p/bin_pyc.c:137 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_hunk.c": "libr/bin/p/bin_hunk.c:115 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_pebble.c": "libr/bin/p/bin_pebble.c:194 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_symbols.c": "libr/bin/p/bin_symbols.c:438 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_mach0.c": "libr/bin/p/bin_mach064.c:293, libr/bin/p/bin_mach0.c:1170 (.sections initialiser of a statically linked RBinPlugin)",
+   "sections@libr/bin/p/bin_te.c": "libr/bin/p/bin_te.c:161 (.sections initialiser of a statically linked RBinPlugin)"
+  },
+  "certain": true,
+  "notes": "p is the RBinPlugin chosen for the object in r_bin_object_new; it can be any plugin in R_BIN_STATIC_PLUGINS (libr/config.h:146, all bin plugins under libr/bin/p are compiled; r_bin_add memcpy's each struct, bin.c:420). Static functions whose body lives in a shared .inc/.c that is compiled into several plugins are listed once under the defining file. The unqualified candidate 'sections' is the non-static sections() of bin_ne.c:101. sections@bin_mach0.c is compiled into both mach0 and mach064 (bin_mach064.c includes bin_mach0.c); elf.inc covers elf/elf64/cgc, pe.inc covers pe/pe64. bin_wad.c sets .sections = NULL."
+ }
+]

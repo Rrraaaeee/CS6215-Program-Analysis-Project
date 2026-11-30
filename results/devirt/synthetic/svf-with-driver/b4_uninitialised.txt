@@ -1,0 +1,7 @@
+==================Function Pointer Targets==================
+
+NodeID: 50
+CallSite: CallICFGNode34 {fun: b4_use{ "ln": 13, "cl": 19, "fl": "experiments/devirt/resolvers/src/b4_uninitialised/b4_uninitialised.c" }}
+   %call = call ptr %2(ptr noundef %3, ptr noundef %err), !dbg !62 CallICFGNode: { "ln": 13, "cl": 19, "fl": "experiments/devirt/resolvers/src/b4_uninitialised/b4_uninitialised.c" }	Location: CallICFGNode: { "ln": 13, "cl": 19, "fl": "experiments/devirt/resolvers/src/b4_uninitialised/b4_uninitialised.c" }	 with Targets: 
+	disk_open
+	blob_open

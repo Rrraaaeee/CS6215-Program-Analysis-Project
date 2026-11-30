@@ -1,0 +1,7664 @@
+[
+ {
+  "file": "libr/anal/anal.c",
+  "line": 147,
+  "col": 3,
+  "targets": [
+   "fini@libr/anal/p/anal_arm_cs.c",
+   "fini@libr/anal/p/anal_x86_cs.c",
+   "finish@libr/anal/p/anal_pyc.c",
+   "snes_anal_fini@libr/anal/p/anal_snes.c",
+   "tms320_fini@libr/anal/p/anal_tms320.c"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 212,
+  "col": 3,
+  "targets": [
+   "init@libr/anal/p/anal_arm_cs.c",
+   "init@libr/anal/p/anal_x86_cs.c",
+   "snes_anal_init@libr/anal/p/anal_snes.c",
+   "tms320_init@libr/anal/p/anal_tms320.c"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 243,
+  "col": 5,
+  "targets": [
+   "get_reg_profile@libr/anal/p/anal_arm_regprofile.inc",
+   "get_reg_profile@libr/anal/p/anal_bf.c",
+   "get_reg_profile@libr/anal/p/anal_mips_cs.c",
+   "get_reg_profile@libr/anal/p/anal_riscv.c",
+   "get_reg_profile@libr/anal/p/anal_v850.c",
+   "get_reg_profile@libr/anal/p/anal_vax.c",
+   "get_reg_profile@libr/anal/p/anal_wasm.c",
+   "get_reg_profile@libr/anal/p/anal_x86_cs.c"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 253,
+  "col": 9,
+  "targets": [
+   "set_reg_profile@libr/anal/p/anal_6502.c",
+   "set_reg_profile@libr/anal/p/anal_avr.c",
+   "set_reg_profile@libr/anal/p/anal_dalvik.c",
+   "set_reg_profile@libr/anal/p/anal_gb.c",
+   "set_reg_profile@libr/anal/p/anal_hexagon.c",
+   "set_reg_profile@libr/anal/p/anal_m68k_cs.c",
+   "set_reg_profile@libr/anal/p/anal_ppc_cs.c",
+   "set_reg_profile@libr/anal/p/anal_pyc.c",
+   "set_reg_profile@libr/anal/p/anal_s390_cs.c",
+   "set_reg_profile@libr/anal/p/anal_tricore.c",
+   "set_reg_profile@libr/anal/p/anal_z80.c",
+   "sh_set_reg_profile@libr/anal/p/anal_sh.c"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 467,
+  "col": 11,
+  "targets": [
+   "archinfo@libr/anal/p/anal_arm_cs.c",
+   "archinfo@libr/anal/p/anal_avr.c",
+   "archinfo@libr/anal/p/anal_gb.c",
+   "archinfo@libr/anal/p/anal_mips_cs.c",
+   "archinfo@libr/anal/p/anal_ppc_cs.c",
+   "archinfo@libr/anal/p/anal_pyc.c",
+   "archinfo@libr/anal/p/anal_s390_cs.c",
+   "archinfo@libr/anal/p/anal_sh.c",
+   "archinfo@libr/anal/p/anal_v850.c",
+   "archinfo@libr/anal/p/anal_vax.c",
+   "archinfo@libr/anal/p/anal_wasm.c",
+   "archinfo@libr/anal/p/anal_x86_cs.c",
+   "archinfo@libr/anal/p/anal_z80.c"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 683,
+  "col": 18,
+  "targets": [
+   "r_core_flag_get_by_spaces@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 106,
+  "col": 8,
+  "targets": [
+   "block_list_cb@libr/anal/block.c",
+   "fcn_in_cb@libr/anal/function.c",
+   "get_functions_block_cb@libr/anal/function.c"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 394,
+  "col": 2,
+  "targets": [
+   "block_recurse_successor_cb@libr/anal/block.c"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 395,
+  "col": 2,
+  "targets": [
+   "block_recurse_successor_cb@libr/anal/block.c"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 400,
+  "col": 4,
+  "targets": [
+   "block_recurse_successor_cb@libr/anal/block.c"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 472,
+  "col": 13,
+  "targets": [
+   "fcn_takeover_block_recursive_followthrough_cb@libr/anal/fcn.c"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 507,
+  "col": 13,
+  "targets": [
+   "anal_block_cb@libr/core/canal.c"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 538,
+  "col": 20,
+  "targets": [
+   "anal_block_cb@libr/core/canal.c"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 544,
+  "col": 5,
+  "targets": [
+   "anal_block_on_exit@libr/core/canal.c"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 704,
+  "col": 7,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/data.c",
+  "line": 69,
+  "col": 10,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/dwarf_process.c",
+  "line": 1447,
+  "col": 19,
+  "targets": [
+   "r_bin_demangle@libr/bin/demangle.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 239,
+  "col": 8,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 242,
+  "col": 7,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 289,
+  "col": 9,
+  "targets": [
+   "internal_esil_mem_read@libr/anal/esil.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 326,
+  "col": 6,
+  "targets": [
+   "r_io_write_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 331,
+  "col": 7,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 381,
+  "col": 9,
+  "targets": [
+   "internal_esil_mem_write@libr/anal/esil.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 537,
+  "col": 9,
+  "targets": [
+   "internal_esil_reg_write@libr/anal/esil.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 565,
+  "col": 9,
+  "targets": [
+   "internal_esil_reg_read@libr/anal/esil.c"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 3473,
+  "col": 21,
+  "targets": [
+   "esil_add@libr/anal/esil.c",
+   "esil_and@libr/anal/esil.c",
+   "esil_cmp@libr/anal/esil.c",
+   "esil_eq@libr/anal/esil.c",
+   "esil_if@libr/anal/esil.c",
+   "esil_neg@libr/anal/esil.c",
+   "esil_or@libr/anal/esil.c",
+   "esil_poke4@libr/anal/esil.c",
+   "esil_smaller@libr/anal/esil.c",
+   "esil_sub@libr/anal/esil.c",
+   "esil_zf@libr/anal/esil.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 71,
+  "col": 3,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 256,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 384,
+  "col": 9,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 484,
+  "col": 20,
+  "targets": [
+   "r_core_flag_get_by_spaces@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 565,
+  "col": 111,
+  "targets": [
+   "cfgget@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 583,
+  "col": 7,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 714,
+  "col": 20,
+  "targets": [
+   "r_flag_get_at@libr/flag/flag.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1037,
+  "col": 21,
+  "targets": [
+   "r_flag_get_at@libr/flag/flag.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1056,
+  "col": 19,
+  "targets": [
+   "r_io_map_get_at@libr/io/io_map.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1226,
+  "col": 7,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1338,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1347,
+  "col": 9,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1841,
+  "col": 20,
+  "targets": [
+   "r_core_flag_get_by_spaces@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 2077,
+  "col": 9,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/function.c",
+  "line": 133,
+  "col": 3,
+  "targets": [
+   "on_fcn_new@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/function.c",
+  "line": 136,
+  "col": 3,
+  "targets": [
+   "core_flg_fcn_set@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 24,
+  "col": 3,
+  "targets": [
+   "r_flag_set@libr/flag/flag.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 34,
+  "col": 3,
+  "targets": [
+   "r_flag_set@libr/flag/flag.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 38,
+  "col": 4,
+  "targets": [
+   "r_flag_set@libr/flag/flag.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 98,
+  "col": 18,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 103,
+  "col": 19,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 133,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 137,
+  "col": 9,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 195,
+  "col": 107,
+  "targets": [
+   "cfgget@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 197,
+  "col": 2,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 227,
+  "col": 15,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 231,
+  "col": 9,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 296,
+  "col": 2,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 425,
+  "col": 19,
+  "targets": [
+   "__get_vsection_at@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 459,
+  "col": 2,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/op.c",
+  "line": 99,
+  "col": 4,
+  "targets": [
+   "archbits@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/op.c",
+  "line": 108,
+  "col": 9,
+  "targets": [
+   "_6502_op@libr/anal/p/anal_6502.c",
+   "analop@libr/anal/p/anal_arm_cs.c",
+   "analop@libr/anal/p/anal_m68k_cs.c",
+   "analop@libr/anal/p/anal_mips_cs.c",
+   "analop@libr/anal/p/anal_ppc_cs.c",
+   "analop@libr/anal/p/anal_s390_cs.c",
+   "analop@libr/anal/p/anal_x86_cs.c",
+   "avr_op@libr/anal/p/anal_avr.c",
+   "bf_op@libr/anal/p/anal_bf.c",
+   "dalvik_op@libr/anal/p/anal_dalvik.c",
+   "gb_anop@libr/anal/p/anal_gb.c",
+   "hexagon_v6_op@libr/anal/p/anal_hexagon.c",
+   "java_op@libr/anal/p/anal_java.c",
+   "pyc_op@libr/anal/p/anal_pyc.c",
+   "riscv_op@libr/anal/p/anal_riscv.c",
+   "sh_op@libr/anal/p/anal_sh.c",
+   "v850_op@libr/anal/p/anal_v850.c",
+   "vax_op@libr/anal/p/anal_vax.c",
+   "wasm_op@libr/anal/p/anal_wasm.c",
+   "z80_anal_op@libr/anal/p/anal_z80.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_avr.c",
+  "line": 1633,
+  "col": 4,
+  "targets": [
+   "_inst__adc@libr/anal/p/anal_avr.c",
+   "_inst__add@libr/anal/p/anal_avr.c",
+   "_inst__adiw@libr/anal/p/anal_avr.c",
+   "_inst__and@libr/anal/p/anal_avr.c",
+   "_inst__andi@libr/anal/p/anal_avr.c",
+   "_inst__bclr@libr/anal/p/anal_avr.c",
+   "_inst__bld@libr/anal/p/anal_avr.c",
+   "_inst__brbx@libr/anal/p/anal_avr.c",
+   "_inst__bset@libr/anal/p/anal_avr.c",
+   "_inst__bst@libr/anal/p/anal_avr.c",
+   "_inst__call@libr/anal/p/anal_avr.c",
+   "_inst__com@libr/anal/p/anal_avr.c",
+   "_inst__cp@libr/anal/p/anal_avr.c",
+   "_inst__cpc@libr/anal/p/anal_avr.c",
+   "_inst__cpi@libr/anal/p/anal_avr.c",
+   "_inst__dec@libr/anal/p/anal_avr.c",
+   "_inst__elpm@libr/anal/p/anal_avr.c",
+   "_inst__eor@libr/anal/p/anal_avr.c",
+   "_inst__icall@libr/anal/p/anal_avr.c",
+   "_inst__in@libr/anal/p/anal_avr.c",
+   "_inst__inc@libr/anal/p/anal_avr.c",
+   "_inst__jmp@libr/anal/p/anal_avr.c",
+   "_inst__ldd@libr/anal/p/anal_avr.c",
+   "_inst__ldi@libr/anal/p/anal_avr.c",
+   "_inst__lds@libr/anal/p/anal_avr.c",
+   "_inst__lpm@libr/anal/p/anal_avr.c",
+   "_inst__lsr@libr/anal/p/anal_avr.c",
+   "_inst__mov@libr/anal/p/anal_avr.c",
+   "_inst__movw@libr/anal/p/anal_avr.c",
+   "_inst__mul@libr/anal/p/anal_avr.c",
+   "_inst__neg@libr/anal/p/anal_avr.c",
+   "_inst__nop@libr/anal/p/anal_avr.c",
+   "_inst__or@libr/anal/p/anal_avr.c",
+   "_inst__ori@libr/anal/p/anal_avr.c",
+   "_inst__out@libr/anal/p/anal_avr.c",
+   "_inst__pop@libr/anal/p/anal_avr.c",
+   "_inst__push@libr/anal/p/anal_avr.c",
+   "_inst__rcall@libr/anal/p/anal_avr.c",
+   "_inst__ret@libr/anal/p/anal_avr.c",
+   "_inst__rjmp@libr/anal/p/anal_avr.c",
+   "_inst__ror@libr/anal/p/anal_avr.c",
+   "_inst__sbc@libr/anal/p/anal_avr.c",
+   "_inst__sbci@libr/anal/p/anal_avr.c",
+   "_inst__sbiw@libr/anal/p/anal_avr.c",
+   "_inst__sbrx@libr/anal/p/anal_avr.c",
+   "_inst__st@libr/anal/p/anal_avr.c",
+   "_inst__std@libr/anal/p/anal_avr.c",
+   "_inst__sts@libr/anal/p/anal_avr.c",
+   "_inst__sub@libr/anal/p/anal_avr.c",
+   "_inst__subi@libr/anal/p/anal_avr.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_bf.c",
+  "line": 73,
+  "col": 13,
+  "targets": [
+   "r_core_anal_read_at@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 484,
+  "col": 18,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 496,
+  "col": 18,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 508,
+  "col": 18,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 557,
+  "col": 14,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 744,
+  "col": 14,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 791,
+  "col": 13,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 1076,
+  "col": 15,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_riscv.c",
+  "line": 330,
+  "col": 25,
+  "targets": [
+   "match_c_add@libr/asm/arch/riscv/riscv-opc.c",
+   "match_c_lui@libr/asm/arch/riscv/riscv-opc.c",
+   "match_opcode@libr/asm/arch/riscv/riscv-opc.c",
+   "match_rd_nonzero@libr/asm/arch/riscv/riscv-opc.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_sh.c",
+  "line": 1104,
+  "col": 8,
+  "targets": [
+   "add_imm@libr/anal/p/anal_sh.c",
+   "bra@libr/anal/p/anal_sh.c",
+   "first_nibble_is_0@libr/anal/p/anal_sh.c",
+   "first_nibble_is_2@libr/anal/p/anal_sh.c",
+   "first_nibble_is_3@libr/anal/p/anal_sh.c",
+   "first_nibble_is_4@libr/anal/p/anal_sh.c",
+   "first_nibble_is_6@libr/anal/p/anal_sh.c",
+   "first_nibble_is_8@libr/anal/p/anal_sh.c",
+   "mov_imm_reg@libr/anal/p/anal_sh.c",
+   "movl_pcdisp_reg@libr/anal/p/anal_sh.c",
+   "movl_rdisp_reg@libr/anal/p/anal_sh.c",
+   "movl_reg_rdisp@libr/anal/p/anal_sh.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_wasm.c",
+  "line": 25,
+  "col": 9,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_wasm.c",
+  "line": 34,
+  "col": 9,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_x86_cs.c",
+  "line": 1311,
+  "col": 9,
+  "targets": [
+   "r_core_anal_read_at@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/anal/reflines.c",
+  "line": 153,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/xrefs.c",
+  "line": 105,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/anal/xrefs.c",
+  "line": 108,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/pyc/opcode.c",
+  "line": 147,
+  "col": 11,
+  "targets": [
+   "opcode_27@libr/asm/arch/pyc/opcode_27.c",
+   "opcode_36@libr/asm/arch/pyc/opcode_36.c",
+   "opcode_37@libr/asm/arch/pyc/opcode_37.c",
+   "opcode_38@libr/asm/arch/pyc/opcode_38.c",
+   "opcode_39@libr/asm/arch/pyc/opcode_39.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/pyc/opcode_anal.c",
+  "line": 903,
+  "col": 4,
+  "targets": [
+   "anal_BINARY_ADD@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BINARY_AND@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BINARY_OR@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BINARY_POWER@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BINARY_SUBSCR@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BINARY_SUBTRACT@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BINARY_XOR@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BREAK_LOOP@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_CONST_KEY_MAP@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_LIST@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_MAP@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_MAP_UNPACK@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_MAP_UNPACK_WITH_CALL@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_SET@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_SLICE@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_STRING@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_TUPLE@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_BUILD_TUPLE_UNPACK_WITH_CALL@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_CALL_FUNCTION@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_CALL_FUNCTION_EX@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_CALL_FUNCTION_KW@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_CALL_METHOD@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_DELETE_ATTR@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_DELETE_NAME@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_DELETE_SUBSCR@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_DUP_TOP@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_END_FINALLY@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_EXTENDED_ARG@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_FORMAT_VALUE@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_FOR_ITER@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_GET_ITER@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_IMPORT_FROM@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_IMPORT_NAME@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_IMPORT_STAR@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_INPLACE_ADD@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LIST_APPEND@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LOAD_ATTR@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LOAD_BUILD_CLASS@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LOAD_CLOSURE@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LOAD_CONST@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LOAD_DEREF@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LOAD_FAST@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LOAD_GLOBAL@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LOAD_METHOD@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_LOAD_NAME@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_MAKE_FUNCTION@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_MAP_ADD@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_POP_BLOCK@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_POP_EXCEPT@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_POP_TOP@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_PRINT_ITEM@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_PRINT_NEWLINE@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_RAISE_VARARGS@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_RETURN_VALUE@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_ROT_THREE@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_ROT_TWO@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_SETUP_EXCEPT@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_SETUP_FINALLY@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_SETUP_LOOP@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_SETUP_WITH@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_SET_ADD@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_STORE_ATTR@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_STORE_FAST@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_STORE_GLOBAL@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_STORE_NAME@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_STORE_SUBSCR@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_UNARY_NEGATIVE@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_UNARY_NOT@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_UNPACK_EX@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_UNPACK_SEQUENCE@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_WITH_CLEANUP_FINISH@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_WITH_CLEANUP_START@libr/asm/arch/pyc/opcode_anal.c",
+   "anal_YIELD_VALUE@libr/asm/arch/pyc/opcode_anal.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/pyc/pyc_dis.c",
+  "line": 85,
+  "col": 11,
+  "targets": [
+   "format_CALL_FUNCTION_EX_36@libr/asm/arch/pyc/opcode_arg_fmt.c",
+   "format_CALL_FUNCTION_KW_36@libr/asm/arch/pyc/opcode_arg_fmt.c",
+   "format_CALL_FUNCTION_pos_name_encoded@libr/asm/arch/pyc/opcode_arg_fmt.c",
+   "format_MAKE_FUNCTION_arg_36@libr/asm/arch/pyc/opcode_arg_fmt.c",
+   "format_extended_arg_36@libr/asm/arch/pyc/opcode_arg_fmt.c",
+   "format_value_flags_36@libr/asm/arch/pyc/opcode_arg_fmt.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/riscv/riscv.c",
+  "line": 295,
+  "col": 9,
+  "targets": [
+   "match_c_add@libr/asm/arch/riscv/riscv-opc.c",
+   "match_c_lui@libr/asm/arch/riscv/riscv-opc.c",
+   "match_never@libr/asm/arch/riscv/riscv-opc.c",
+   "match_opcode@libr/asm/arch/riscv/riscv-opc.c",
+   "match_rd_nonzero@libr/asm/arch/riscv/riscv-opc.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 42,
+  "col": 12,
+  "targets": [
+   "sh_buffer_read_memory@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 156,
+  "col": 7,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 160,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 164,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 170,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 176,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 179,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 182,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 185,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 188,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 194,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 205,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 342,
+  "col": 13,
+  "targets": [
+   "sh_buffer_read_memory@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 365,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_sh.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1187,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1278,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1306,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1310,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1316,
+  "col": 6,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1318,
+  "col": 5,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1327,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1345,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1352,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1366,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1373,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1385,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1387,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1388,
+  "col": 4,
+  "targets": [
+   "generic_print_address_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1389,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1396,
+  "col": 4,
+  "targets": [
+   "generic_print_address_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1410,
+  "col": 3,
+  "targets": [
+   "generic_print_address_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1418,
+  "col": 3,
+  "targets": [
+   "generic_print_address_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1426,
+  "col": 3,
+  "targets": [
+   "generic_print_address_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1435,
+  "col": 4,
+  "targets": [
+   "generic_print_address_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1449,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1455,
+  "col": 5,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1464,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1466,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1490,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1527,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1533,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1574,
+  "col": 4,
+  "targets": [
+   "decode_abs@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_b@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_bo@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_bol@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_brc@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_brn@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_brr@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_rc@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_rlc@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_rr@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_rrpw@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_sb@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_sbr@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_sc@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_slr@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_slro@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_sr@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_src@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_sro@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_srr@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_srrs@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_ssr@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_ssro@libr/asm/arch/tricore/gnu/tricore-dis.c",
+   "decode_sys@libr/asm/arch/tricore/gnu/tricore-dis.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1585,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1919,
+  "col": 13,
+  "targets": [
+   "tricore_buffer_read_memory@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1927,
+  "col": 13,
+  "targets": [
+   "tricore_buffer_read_memory@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1943,
+  "col": 16,
+  "targets": [
+   "tricore_buffer_read_memory@libr/asm/p/asm_tricore.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 109,
+  "col": 12,
+  "targets": [
+   "vax_buffer_read_memory@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 244,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 261,
+  "col": 7,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 275,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 298,
+  "col": 10,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 303,
+  "col": 2,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 318,
+  "col": 2,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 322,
+  "col": 7,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 328,
+  "col": 2,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 336,
+  "col": 2,
+  "targets": [
+   "generic_print_address_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 379,
+  "col": 2,
+  "targets": [
+   "generic_print_address_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 381,
+  "col": 2,
+  "targets": [
+   "generic_print_address_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 491,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 493,
+  "col": 5,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 500,
+  "col": 2,
+  "targets": [
+   "generic_fprintf_func@libr/asm/p/asm_vax.c"
+  ]
+ },
+ {
+  "file": "libr/asm/asm.c",
+  "line": 203,
+  "col": 3,
+  "targets": [
+   "fini@libr/asm/p/asm_arm_cs.c",
+   "finish@libr/asm/p/asm_pyc.c",
+   "snes_asm_fini@libr/asm/p/asm_snes.c",
+   "the_end@libr/asm/p/asm_m680x_cs.c",
+   "the_end@libr/asm/p/asm_ppc_cs.c",
+   "the_end@libr/asm/p/asm_s390_cs.c",
+   "the_end@libr/asm/p/asm_x86_cs.c",
+   "tms320_fini@libr/asm/p/asm_tms320.c"
+  ]
+ },
+ {
+  "file": "libr/asm/asm.c",
+  "line": 265,
+  "col": 3,
+  "targets": [
+   "fini@libr/asm/p/asm_arm_cs.c",
+   "finish@libr/asm/p/asm_pyc.c",
+   "the_end@libr/asm/p/asm_ppc_cs.c",
+   "the_end@libr/asm/p/asm_s390_cs.c",
+   "the_end@libr/asm/p/asm_x86_cs.c"
+  ]
+ },
+ {
+  "file": "libr/asm/asm.c",
+  "line": 288,
+  "col": 3,
+  "targets": [
+   "init@libr/asm/p/asm_arm_cs.c",
+   "snes_asm_init@libr/asm/p/asm_snes.c",
+   "tms320_init@libr/asm/p/asm_tms320.c"
+  ]
+ },
+ {
+  "file": "libr/asm/asm.c",
+  "line": 498,
+  "col": 10,
+  "targets": [
+   "dalvik_disassemble@libr/asm/p/asm_dalvik.c",
+   "disassemble@libr/asm/p/asm_6502.c",
+   "disassemble@libr/asm/p/asm_arm_cs.c",
+   "disassemble@libr/asm/p/asm_avr.c",
+   "disassemble@libr/asm/p/asm_bf.c",
+   "disassemble@libr/asm/p/asm_gb.c",
+   "disassemble@libr/asm/p/asm_hexagon.c",
+   "disassemble@libr/asm/p/asm_java.c",
+   "disassemble@libr/asm/p/asm_m68k_cs.c",
+   "disassemble@libr/asm/p/asm_mips_cs.c",
+   "disassemble@libr/asm/p/asm_ppc_cs.c",
+   "disassemble@libr/asm/p/asm_pyc.c",
+   "disassemble@libr/asm/p/asm_riscv.c",
+   "disassemble@libr/asm/p/asm_s390_cs.c",
+   "disassemble@libr/asm/p/asm_sh.c",
+   "disassemble@libr/asm/p/asm_tricore.c",
+   "disassemble@libr/asm/p/asm_v850.c",
+   "disassemble@libr/asm/p/asm_vax.c",
+   "disassemble@libr/asm/p/asm_wasm.c",
+   "disassemble@libr/asm/p/asm_x86_cs.c",
+   "do_disassemble@libr/asm/p/asm_z80.c"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 269,
+  "col": 14,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 276,
+  "col": 16,
+  "targets": [
+   "__getname@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 283,
+  "col": 16,
+  "targets": [
+   "__getname@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 320,
+  "col": 16,
+  "targets": [
+   "__getname@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 327,
+  "col": 16,
+  "targets": [
+   "__getname@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 339,
+  "col": 13,
+  "targets": [
+   "__getoffset@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 419,
+  "col": 16,
+  "targets": [
+   "__getname@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 183,
+  "col": 8,
+  "targets": [
+   "r_cons_is_breaked@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 426,
+  "col": 27,
+  "targets": [
+   "cfgget@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 733,
+  "col": 3,
+  "targets": [
+   "destroy@libr/bin/p/bin_any.c",
+   "destroy@libr/bin/p/bin_avr.c",
+   "destroy@libr/bin/p/bin_bf.c",
+   "destroy@libr/bin/p/bin_bflt.c",
+   "destroy@libr/bin/p/bin_bios.c",
+   "destroy@libr/bin/p/bin_coff.c",
+   "destroy@libr/bin/p/bin_dex.c",
+   "destroy@libr/bin/p/bin_elf.inc",
+   "destroy@libr/bin/p/bin_fs.c",
+   "destroy@libr/bin/p/bin_java.c",
+   "destroy@libr/bin/p/bin_le.c",
+   "destroy@libr/bin/p/bin_mach0.c",
+   "destroy@libr/bin/p/bin_mdmp.c",
+   "destroy@libr/bin/p/bin_mz.c",
+   "destroy@libr/bin/p/bin_ne.c",
+   "destroy@libr/bin/p/bin_omf.c",
+   "destroy@libr/bin/p/bin_p9.c",
+   "destroy@libr/bin/p/bin_pe.inc",
+   "destroy@libr/bin/p/bin_qnx.c",
+   "destroy@libr/bin/p/bin_symbols.c",
+   "destroy@libr/bin/p/bin_tic.c",
+   "destroy@libr/bin/p/bin_vsf.c",
+   "destroy@libr/bin/p/bin_wasm.c",
+   "destroy@libr/bin/p/bin_xbe.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 737,
+  "col": 3,
+  "targets": [
+   "free_xtr@libr/bin/p/bin_xtr_fatmach0.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 772,
+  "col": 18,
+  "targets": [
+   "oneshotall_buffer@libr/bin/p/bin_xtr_fatmach0.c",
+   "oneshotall_buffer@libr/bin/p/bin_xtr_sep64.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 971,
+  "col": 26,
+  "targets": [
+   "compute_hashes@libr/bin/p/bin_pe.inc"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 40,
+  "col": 10,
+  "targets": [
+   "getoffset@libr/bin/p/bin_dex.c",
+   "getoffset@libr/bin/p/bin_wasm.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 49,
+  "col": 10,
+  "targets": [
+   "getname@libr/bin/p/bin_dex.c",
+   "getname@libr/bin/p/bin_wasm.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 222,
+  "col": 7,
+  "targets": [
+   "r_io_desc_get@libr/io/io_desc.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 273,
+  "col": 8,
+  "targets": [
+   "check_buffer@libr/bin/p/bin_xtr_dyldcache.c",
+   "check_buffer@libr/bin/p/bin_xtr_fatmach0.c",
+   "check_buffer@libr/bin/p/bin_xtr_pemixed.c",
+   "check_buffer@libr/bin/p/bin_xtr_sep64.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 306,
+  "col": 21,
+  "targets": [
+   "r_io_fd_is_dbg@libr/io/io_fd.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 307,
+  "col": 22,
+  "targets": [
+   "r_io_fd_get_name@libr/io/io_fd.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 373,
+  "col": 8,
+  "targets": [
+   "check_buffer@libr/bin/p/bin_art.c",
+   "check_buffer@libr/bin/p/bin_avr.c",
+   "check_buffer@libr/bin/p/bin_bf.c",
+   "check_buffer@libr/bin/p/bin_bflt.c",
+   "check_buffer@libr/bin/p/bin_bios.c",
+   "check_buffer@libr/bin/p/bin_bootimg.c",
+   "check_buffer@libr/bin/p/bin_cgc.c",
+   "check_buffer@libr/bin/p/bin_coff.c",
+   "check_buffer@libr/bin/p/bin_dex.c",
+   "check_buffer@libr/bin/p/bin_dmp64.c",
+   "check_buffer@libr/bin/p/bin_dol.c",
+   "check_buffer@libr/bin/p/bin_dyldcache.c",
+   "check_buffer@libr/bin/p/bin_elf.c",
+   "check_buffer@libr/bin/p/bin_elf64.c",
+   "check_buffer@libr/bin/p/bin_fs.c",
+   "check_buffer@libr/bin/p/bin_hunk.c",
+   "check_buffer@libr/bin/p/bin_java.c",
+   "check_buffer@libr/bin/p/bin_le.c",
+   "check_buffer@libr/bin/p/bin_mach0.c",
+   "check_buffer@libr/bin/p/bin_mach064.c",
+   "check_buffer@libr/bin/p/bin_mbn.c",
+   "check_buffer@libr/bin/p/bin_mdmp.c",
+   "check_buffer@libr/bin/p/bin_menuet.c",
+   "check_buffer@libr/bin/p/bin_msx.c",
+   "check_buffer@libr/bin/p/bin_mz.c",
+   "check_buffer@libr/bin/p/bin_ne.c",
+   "check_buffer@libr/bin/p/bin_nes.c",
+   "check_buffer@libr/bin/p/bin_nin3ds.c",
+   "check_buffer@libr/bin/p/bin_ninds.c",
+   "check_buffer@libr/bin/p/bin_ningb.c",
+   "check_buffer@libr/bin/p/bin_ningba.c",
+   "check_buffer@libr/bin/p/bin_nro.c",
+   "check_buffer@libr/bin/p/bin_nso.c",
+   "check_buffer@libr/bin/p/bin_off.c",
+   "check_buffer@libr/bin/p/bin_omf.c",
+   "check_buffer@libr/bin/p/bin_p9.c",
+   "check_buffer@libr/bin/p/bin_pe.c",
+   "check_buffer@libr/bin/p/bin_pe64.c",
+   "check_buffer@libr/bin/p/bin_pebble.c",
+   "check_buffer@libr/bin/p/bin_prg.c",
+   "check_buffer@libr/bin/p/bin_psxexe.c",
+   "check_buffer@libr/bin/p/bin_pyc.c",
+   "check_buffer@libr/bin/p/bin_qnx.c",
+   "check_buffer@libr/bin/p/bin_sfc.c",
+   "check_buffer@libr/bin/p/bin_smd.c",
+   "check_buffer@libr/bin/p/bin_sms.c",
+   "check_buffer@libr/bin/p/bin_symbols.c",
+   "check_buffer@libr/bin/p/bin_te.c",
+   "check_buffer@libr/bin/p/bin_tic.c",
+   "check_buffer@libr/bin/p/bin_vsf.c",
+   "check_buffer@libr/bin/p/bin_wad.c",
+   "check_buffer@libr/bin/p/bin_wasm.c",
+   "check_buffer@libr/bin/p/bin_xbe.c",
+   "check_buffer@libr/bin/p/bin_xnu_kernelcache.c",
+   "check_buffer@libr/bin/p/bin_z64.c",
+   "check_buffer@libr/bin/p/bin_zimg.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 398,
+  "col": 3,
+  "targets": [
+   "fini@libr/bin/p/bin_java.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 411,
+  "col": 3,
+  "targets": [
+   "init@libr/bin/p/bin_java.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 639,
+  "col": 21,
+  "targets": [
+   "baddr@libr/bin/p/bin_any.c",
+   "baddr@libr/bin/p/bin_bf.c",
+   "baddr@libr/bin/p/bin_bios.c",
+   "baddr@libr/bin/p/bin_coff.c",
+   "baddr@libr/bin/p/bin_dex.c",
+   "baddr@libr/bin/p/bin_dol.c",
+   "baddr@libr/bin/p/bin_elf.inc",
+   "baddr@libr/bin/p/bin_fs.c",
+   "baddr@libr/bin/p/bin_hunk.c",
+   "baddr@libr/bin/p/bin_java.c",
+   "baddr@libr/bin/p/bin_mach0.c",
+   "baddr@libr/bin/p/bin_menuet.c",
+   "baddr@libr/bin/p/bin_msx.c",
+   "baddr@libr/bin/p/bin_nes.c",
+   "baddr@libr/bin/p/bin_ninds.c",
+   "baddr@libr/bin/p/bin_ningb.c",
+   "baddr@libr/bin/p/bin_nro.c",
+   "baddr@libr/bin/p/bin_omf.c",
+   "baddr@libr/bin/p/bin_p9.c",
+   "baddr@libr/bin/p/bin_pe.inc",
+   "baddr@libr/bin/p/bin_pebble.c",
+   "baddr@libr/bin/p/bin_pyc.c",
+   "baddr@libr/bin/p/bin_qnx.c",
+   "baddr@libr/bin/p/bin_smd.c",
+   "baddr@libr/bin/p/bin_symbols.c",
+   "baddr@libr/bin/p/bin_tic.c",
+   "baddr@libr/bin/p/bin_wasm.c",
+   "baddr@libr/bin/p/bin_xbe.c",
+   "baddr@libr/bin/p/bin_z64.c",
+   "baddr@libr/bin/p/bin_zimg.c"
+  ]
+ },
+ {
+  "file": "libr/bin/blang.c",
+  "line": 208,
+  "col": 10,
+  "targets": [
+   "retdemangle@libr/bin/p/bin_java.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 151,
+  "col": 8,
+  "targets": [
+   "load@libr/bin/p/bin_mz.c",
+   "load_buffer@libr/bin/p/bin_any.c",
+   "load_buffer@libr/bin/p/bin_avr.c",
+   "load_buffer@libr/bin/p/bin_bf.c",
+   "load_buffer@libr/bin/p/bin_bflt.c",
+   "load_buffer@libr/bin/p/bin_bios.c",
+   "load_buffer@libr/bin/p/bin_coff.c",
+   "load_buffer@libr/bin/p/bin_dex.c",
+   "load_buffer@libr/bin/p/bin_dol.c",
+   "load_buffer@libr/bin/p/bin_dyldcache.c",
+   "load_buffer@libr/bin/p/bin_elf.inc",
+   "load_buffer@libr/bin/p/bin_fs.c",
+   "load_buffer@libr/bin/p/bin_hunk.c",
+   "load_buffer@libr/bin/p/bin_java.c",
+   "load_buffer@libr/bin/p/bin_le.c",
+   "load_buffer@libr/bin/p/bin_mach0.c",
+   "load_buffer@libr/bin/p/bin_mdmp.c",
+   "load_buffer@libr/bin/p/bin_menuet.c",
+   "load_buffer@libr/bin/p/bin_msx.c",
+   "load_buffer@libr/bin/p/bin_ne.c",
+   "load_buffer@libr/bin/p/bin_nes.c",
+   "load_buffer@libr/bin/p/bin_ninds.c",
+   "load_buffer@libr/bin/p/bin_ningb.c",
+   "load_buffer@libr/bin/p/bin_ningba.c",
+   "load_buffer@libr/bin/p/bin_nro.c",
+   "load_buffer@libr/bin/p/bin_nso.c",
+   "load_buffer@libr/bin/p/bin_omf.c",
+   "load_buffer@libr/bin/p/bin_p9.c",
+   "load_buffer@libr/bin/p/bin_pe.inc",
+   "load_buffer@libr/bin/p/bin_pebble.c",
+   "load_buffer@libr/bin/p/bin_psxexe.c",
+   "load_buffer@libr/bin/p/bin_pyc.c",
+   "load_buffer@libr/bin/p/bin_qnx.c",
+   "load_buffer@libr/bin/p/bin_sfc.c",
+   "load_buffer@libr/bin/p/bin_smd.c",
+   "load_buffer@libr/bin/p/bin_sms.c",
+   "load_buffer@libr/bin/p/bin_symbols.c",
+   "load_buffer@libr/bin/p/bin_tic.c",
+   "load_buffer@libr/bin/p/bin_vsf.c",
+   "load_buffer@libr/bin/p/bin_wasm.c",
+   "load_buffer@libr/bin/p/bin_xbe.c",
+   "load_buffer@libr/bin/p/bin_z64.c",
+   "load_buffer@libr/bin/p/bin_zimg.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 279,
+  "col": 14,
+  "targets": [
+   "get_file_type@libr/bin/p/bin_elf.inc"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 291,
+  "col": 16,
+  "targets": [
+   "boffset@libr/bin/p/bin_elf.inc",
+   "boffset@libr/bin/p/bin_ninds.c",
+   "boffset@libr/bin/p/bin_z64.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 297,
+  "col": 13,
+  "targets": [
+   "size@libr/bin/p/bin_coff.c",
+   "size@libr/bin/p/bin_dex.c",
+   "size@libr/bin/p/bin_elf.inc",
+   "size@libr/bin/p/bin_mach0.c",
+   "size@libr/bin/p/bin_menuet.c",
+   "size@libr/bin/p/bin_p9.c",
+   "size@libr/bin/p/bin_symbols.c",
+   "size@libr/bin/p/bin_wasm.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 302,
+  "col": 19,
+  "targets": [
+   "binsym@libr/bin/p/bin_coff.c",
+   "binsym@libr/bin/p/bin_elf.inc",
+   "binsym@libr/bin/p/bin_java.c",
+   "binsym@libr/bin/p/bin_mach0.c",
+   "binsym@libr/bin/p/bin_mach064.c",
+   "binsym@libr/bin/p/bin_mz.c",
+   "binsym@libr/bin/p/bin_ningb.c",
+   "binsym@libr/bin/p/bin_nro.c",
+   "binsym@libr/bin/p/bin_p9.c",
+   "binsym@libr/bin/p/bin_pe.inc",
+   "binsym@libr/bin/p/bin_wasm.c",
+   "binsym@libr/bin/p/bin_xbe.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 309,
+  "col": 16,
+  "targets": [
+   "entries@libr/bin/p/bin_avr.c",
+   "entries@libr/bin/p/bin_bf.c",
+   "entries@libr/bin/p/bin_bflt.c",
+   "entries@libr/bin/p/bin_bios.c",
+   "entries@libr/bin/p/bin_coff.c",
+   "entries@libr/bin/p/bin_dex.c",
+   "entries@libr/bin/p/bin_dol.c",
+   "entries@libr/bin/p/bin_elf.inc",
+   "entries@libr/bin/p/bin_hunk.c",
+   "entries@libr/bin/p/bin_java.c",
+   "entries@libr/bin/p/bin_le.c",
+   "entries@libr/bin/p/bin_mach0.c",
+   "entries@libr/bin/p/bin_mdmp.c",
+   "entries@libr/bin/p/bin_menuet.c",
+   "entries@libr/bin/p/bin_msx.c",
+   "entries@libr/bin/p/bin_mz.c",
+   "entries@libr/bin/p/bin_ne.c",
+   "entries@libr/bin/p/bin_nes.c",
+   "entries@libr/bin/p/bin_ninds.c",
+   "entries@libr/bin/p/bin_ningb.c",
+   "entries@libr/bin/p/bin_ningba.c",
+   "entries@libr/bin/p/bin_nro.c",
+   "entries@libr/bin/p/bin_omf.c",
+   "entries@libr/bin/p/bin_p9.c",
+   "entries@libr/bin/p/bin_pe.inc",
+   "entries@libr/bin/p/bin_pebble.c",
+   "entries@libr/bin/p/bin_psxexe.c",
+   "entries@libr/bin/p/bin_pyc.c",
+   "entries@libr/bin/p/bin_qnx.c",
+   "entries@libr/bin/p/bin_sfc.c",
+   "entries@libr/bin/p/bin_smd.c",
+   "entries@libr/bin/p/bin_tic.c",
+   "entries@libr/bin/p/bin_vsf.c",
+   "entries@libr/bin/p/bin_wasm.c",
+   "entries@libr/bin/p/bin_xbe.c",
+   "entries@libr/bin/p/bin_z64.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 313,
+  "col": 15,
+  "targets": [
+   "dex_fields@libr/bin/p/bin_dex.c",
+   "fields@libr/bin/p/bin_coff.c",
+   "fields@libr/bin/p/bin_elf.inc",
+   "fields@libr/bin/p/bin_java.c",
+   "fields@libr/bin/p/bin_pe.c",
+   "fields@libr/bin/p/bin_pe64.c",
+   "mach_fields@libr/bin/format/mach0/mach0.c",
+   "mach_fields_64@libr/bin/format/mach0/mach0.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 321,
+  "col": 16,
+  "targets": [
+   "imports@libr/bin/p/bin_coff.c",
+   "imports@libr/bin/p/bin_dex.c",
+   "imports@libr/bin/p/bin_elf.inc",
+   "imports@libr/bin/p/bin_java.c",
+   "imports@libr/bin/p/bin_le.c",
+   "imports@libr/bin/p/bin_mach0.c",
+   "imports@libr/bin/p/bin_mdmp.c",
+   "imports@libr/bin/p/bin_ne.c",
+   "imports@libr/bin/p/bin_nro.c",
+   "imports@libr/bin/p/bin_p9.c",
+   "imports@libr/bin/p/bin_pe.inc",
+   "imports@libr/bin/p/bin_wasm.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 327,
+  "col": 16,
+  "targets": [
+   "methods@libr/bin/p/bin_dex.c",
+   "symbols@libr/bin/p/bin_avr.c",
+   "symbols@libr/bin/p/bin_coff.c",
+   "symbols@libr/bin/p/bin_elf.inc",
+   "symbols@libr/bin/p/bin_hunk.c",
+   "symbols@libr/bin/p/bin_java.c",
+   "symbols@libr/bin/p/bin_le.c",
+   "symbols@libr/bin/p/bin_mach0.c",
+   "symbols@libr/bin/p/bin_mdmp.c",
+   "symbols@libr/bin/p/bin_msx.c",
+   "symbols@libr/bin/p/bin_ne.c",
+   "symbols@libr/bin/p/bin_nes.c",
+   "symbols@libr/bin/p/bin_ningb.c",
+   "symbols@libr/bin/p/bin_nro.c",
+   "symbols@libr/bin/p/bin_omf.c",
+   "symbols@libr/bin/p/bin_p9.c",
+   "symbols@libr/bin/p/bin_pe.inc",
+   "symbols@libr/bin/p/bin_pyc.c",
+   "symbols@libr/bin/p/bin_qnx.c",
+   "symbols@libr/bin/p/bin_sfc.c",
+   "symbols@libr/bin/p/bin_smd.c",
+   "symbols@libr/bin/p/bin_symbols.c",
+   "symbols@libr/bin/p/bin_vsf.c",
+   "symbols@libr/bin/p/bin_wasm.c",
+   "symbols@libr/bin/p/bin_xbe.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 336,
+  "col": 21,
+  "targets": [
+   "info@libr/bin/p/bin_any.c",
+   "info@libr/bin/p/bin_avr.c",
+   "info@libr/bin/p/bin_bf.c",
+   "info@libr/bin/p/bin_bflt.c",
+   "info@libr/bin/p/bin_bios.c",
+   "info@libr/bin/p/bin_coff.c",
+   "info@libr/bin/p/bin_dex.c",
+   "info@libr/bin/p/bin_dol.c",
+   "info@libr/bin/p/bin_elf.inc",
+   "info@libr/bin/p/bin_fs.c",
+   "info@libr/bin/p/bin_hunk.c",
+   "info@libr/bin/p/bin_java.c",
+   "info@libr/bin/p/bin_le.c",
+   "info@libr/bin/p/bin_mach0.c",
+   "info@libr/bin/p/bin_mdmp.c",
+   "info@libr/bin/p/bin_menuet.c",
+   "info@libr/bin/p/bin_msx.c",
+   "info@libr/bin/p/bin_mz.c",
+   "info@libr/bin/p/bin_ne.c",
+   "info@libr/bin/p/bin_nes.c",
+   "info@libr/bin/p/bin_ninds.c",
+   "info@libr/bin/p/bin_ningb.c",
+   "info@libr/bin/p/bin_ningba.c",
+   "info@libr/bin/p/bin_nro.c",
+   "info@libr/bin/p/bin_omf.c",
+   "info@libr/bin/p/bin_p9.c",
+   "info@libr/bin/p/bin_pe.inc",
+   "info@libr/bin/p/bin_pebble.c",
+   "info@libr/bin/p/bin_psxexe.c",
+   "info@libr/bin/p/bin_pyc.c",
+   "info@libr/bin/p/bin_qnx.c",
+   "info@libr/bin/p/bin_sfc.c",
+   "info@libr/bin/p/bin_smd.c",
+   "info@libr/bin/p/bin_sms.c",
+   "info@libr/bin/p/bin_symbols.c",
+   "info@libr/bin/p/bin_tic.c",
+   "info@libr/bin/p/bin_vsf.c",
+   "info@libr/bin/p/bin_wasm.c",
+   "info@libr/bin/p/bin_xbe.c",
+   "info@libr/bin/p/bin_z64.c",
+   "info@libr/bin/p/bin_zimg.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 338,
+  "col": 13,
+  "targets": [
+   "libs@libr/bin/p/bin_coff.c",
+   "libs@libr/bin/p/bin_dex.c",
+   "libs@libr/bin/p/bin_elf.inc",
+   "libs@libr/bin/p/bin_java.c",
+   "libs@libr/bin/p/bin_le.c",
+   "libs@libr/bin/p/bin_mach0.c",
+   "libs@libr/bin/p/bin_mdmp.c",
+   "libs@libr/bin/p/bin_nro.c",
+   "libs@libr/bin/p/bin_p9.c",
+   "libs@libr/bin/p/bin_pe.inc",
+   "libs@libr/bin/p/bin_wasm.c",
+   "libs@libr/bin/p/bin_xbe.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 343,
+  "col": 18,
+  "targets": [
+   "sections@libr/bin/p/bin_bios.c",
+   "sections@libr/bin/p/bin_coff.c",
+   "sections@libr/bin/p/bin_dex.c",
+   "sections@libr/bin/p/bin_dol.c",
+   "sections@libr/bin/p/bin_hunk.c",
+   "sections@libr/bin/p/bin_java.c",
+   "sections@libr/bin/p/bin_le.c",
+   "sections@libr/bin/p/bin_mach0.c",
+   "sections@libr/bin/p/bin_mdmp.c",
+   "sections@libr/bin/p/bin_menuet.c",
+   "sections@libr/bin/p/bin_msx.c",
+   "sections@libr/bin/p/bin_mz.c",
+   "sections@libr/bin/p/bin_ne.c",
+   "sections@libr/bin/p/bin_nes.c",
+   "sections@libr/bin/p/bin_ninds.c",
+   "sections@libr/bin/p/bin_ningb.c",
+   "sections@libr/bin/p/bin_ningba.c",
+   "sections@libr/bin/p/bin_nro.c",
+   "sections@libr/bin/p/bin_omf.c",
+   "sections@libr/bin/p/bin_p9.c",
+   "sections@libr/bin/p/bin_pe.inc",
+   "sections@libr/bin/p/bin_pebble.c",
+   "sections@libr/bin/p/bin_psxexe.c",
+   "sections@libr/bin/p/bin_pyc.c",
+   "sections@libr/bin/p/bin_qnx.c",
+   "sections@libr/bin/p/bin_sfc.c",
+   "sections@libr/bin/p/bin_smd.c",
+   "sections@libr/bin/p/bin_symbols.c",
+   "sections@libr/bin/p/bin_tic.c",
+   "sections@libr/bin/p/bin_vsf.c",
+   "sections@libr/bin/p/bin_wasm.c",
+   "sections@libr/bin/p/bin_xbe.c",
+   "sections@libr/bin/p/bin_z64.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 352,
+  "col": 15,
+  "targets": [
+   "relocs@libr/bin/p/bin_bflt.c",
+   "relocs@libr/bin/p/bin_coff.c",
+   "relocs@libr/bin/p/bin_elf.inc",
+   "relocs@libr/bin/p/bin_le.c",
+   "relocs@libr/bin/p/bin_mach0.c",
+   "relocs@libr/bin/p/bin_mdmp.c",
+   "relocs@libr/bin/p/bin_mz.c",
+   "relocs@libr/bin/p/bin_ne.c",
+   "relocs@libr/bin/p/bin_pe.inc",
+   "relocs@libr/bin/p/bin_qnx.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 363,
+  "col": 6,
+  "targets": [
+   "strings@libr/bin/p/bin_avr.c",
+   "strings@libr/bin/p/bin_bf.c",
+   "strings@libr/bin/p/bin_bios.c",
+   "strings@libr/bin/p/bin_dex.c",
+   "strings@libr/bin/p/bin_fs.c",
+   "strings@libr/bin/p/bin_java.c",
+   "strings@libr/bin/p/bin_pebble.c",
+   "strings@libr/bin/p/bin_psxexe.c",
+   "strings@libr/bin/p/bin_tic.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 372,
+  "col": 21,
+  "targets": [
+   "classes@libr/bin/p/bin_dex.c",
+   "classes@libr/bin/p/bin_java.c",
+   "classes@libr/bin/p/bin_mach0.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 410,
+  "col": 14,
+  "targets": [
+   "lines@libr/bin/p/bin_dex.c",
+   "lines@libr/bin/p/bin_java.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 413,
+  "col": 17,
+  "targets": [
+   "get_sdb@libr/bin/p/bin_coff.c",
+   "get_sdb@libr/bin/p/bin_dex.c",
+   "get_sdb@libr/bin/p/bin_elf.inc",
+   "get_sdb@libr/bin/p/bin_java.c",
+   "get_sdb@libr/bin/p/bin_mach0.c",
+   "get_sdb@libr/bin/p/bin_mdmp.c",
+   "get_sdb@libr/bin/p/bin_mz.c",
+   "get_sdb@libr/bin/p/bin_nro.c",
+   "get_sdb@libr/bin/p/bin_pe.inc",
+   "get_sdb@libr/bin/p/bin_qnx.c",
+   "get_sdb@libr/bin/p/bin_vsf.c",
+   "get_sdb@libr/bin/p/bin_zimg.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 420,
+  "col": 12,
+  "targets": [
+   "mem@libr/bin/p/bin_mdmp.c",
+   "mem@libr/bin/p/bin_nes.c",
+   "mem@libr/bin/p/bin_ningb.c",
+   "mem@libr/bin/p/bin_sfc.c",
+   "mem@libr/bin/p/bin_vsf.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 436,
+  "col": 16,
+  "targets": [
+   "patch_relocs@libr/bin/p/bin_bflt.c",
+   "patch_relocs@libr/bin/p/bin_coff.c",
+   "patch_relocs@libr/bin/p/bin_elf.inc",
+   "patch_relocs@libr/bin/p/bin_mach0.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dbginfo.c",
+  "line": 15,
+  "col": 12,
+  "targets": [
+   "get_line@libr/bin/p/bin_dbginfo_dex.c",
+   "get_line@libr/bin/p/bin_dbginfo_elf.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 436,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 448,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 459,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 460,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 461,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 528,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 543,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 619,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 620,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 621,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 622,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 623,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 624,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 625,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 626,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 627,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 628,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 635,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 644,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 648,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 694,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 739,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 755,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 766,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 773,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 774,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 793,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 799,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 832,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 833,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 870,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 875,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 892,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 900,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 906,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 913,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 920,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 938,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 946,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 952,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 958,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1021,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1034,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1058,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1074,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1124,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1125,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1134,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1139,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1144,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1149,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1171,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1327,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1329,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1331,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1333,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1340,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1430,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1432,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1440,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1442,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1447,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1453,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1456,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1459,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1471,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1474,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1484,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1495,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1514,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1515,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1516,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1517,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1518,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1519,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1521,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1523,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1528,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1531,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1533,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1546,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1548,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 1551,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 2526,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/dwarf.c",
+  "line": 2546,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 2569,
+  "col": 6,
+  "targets": [
+   "assign_export_symbol_t@libr/bin/format/mach0/mach0.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4023,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4024,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4026,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4028,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4030,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4032,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4034,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4036,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4067,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4069,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4077,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4084,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4086,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4089,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4093,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4097,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4098,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4104,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4117,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4119,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4122,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4124,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4144,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4147,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4150,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4161,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4163,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4165,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4173,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4178,
+  "col": 7,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4181,
+  "col": 7,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4191,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4194,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4197,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4206,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4216,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4218,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4220,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4226,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4227,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 4228,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/objc/mach0_classes.c",
+  "line": 146,
+  "col": 11,
+  "targets": [
+   "sections@libr/bin/p/bin_mach0.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/pe/pe.c",
+  "line": 3635,
+  "col": 4,
+  "targets": [
+   "free_rsdr_hdr@libr/bin/format/pe/pe.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/wasm/wasm.c",
+  "line": 28,
+  "col": 13,
+  "targets": [
+   "read_i32_leb128@libr/util/uleb128.c",
+   "read_u32_leb128@libr/util/uleb128.c"
+  ]
+ },
+ {
+  "file": "libr/bin/format/wasm/wasm.c",
+  "line": 248,
+  "col": 17,
+  "targets": [
+   "parse_code_entry@libr/bin/format/wasm/wasm.c",
+   "parse_export_entry@libr/bin/format/wasm/wasm.c",
+   "parse_import_entry@libr/bin/format/wasm/wasm.c",
+   "parse_table_entry@libr/bin/format/wasm/wasm.c",
+   "parse_type_entry@libr/bin/format/wasm/wasm.c"
+  ]
+ },
+ {
+  "file": "libr/bin/mangling/cxx/cp-demangle.c",
+  "line": 4226,
+  "col": 3,
+  "targets": [
+   "d_growable_string_callback_adapter@libr/bin/mangling/cxx/cp-demangle.c"
+  ]
+ },
+ {
+  "file": "libr/bin/mangling/microsoft_demangle.c",
+  "line": 135,
+  "col": 2,
+  "targets": [
+   "tc_state_A@libr/bin/mangling/microsoft_demangle.c",
+   "tc_state_D@libr/bin/mangling/microsoft_demangle.c",
+   "tc_state_H@libr/bin/mangling/microsoft_demangle.c",
+   "tc_state_I@libr/bin/mangling/microsoft_demangle.c",
+   "tc_state_P@libr/bin/mangling/microsoft_demangle.c",
+   "tc_state_U@libr/bin/mangling/microsoft_demangle.c",
+   "tc_state_V@libr/bin/mangling/microsoft_demangle.c",
+   "tc_state_X@libr/bin/mangling/microsoft_demangle.c",
+   "tc_state__@libr/bin/mangling/microsoft_demangle.c",
+   "tc_state_start@libr/bin/mangling/microsoft_demangle.c"
+  ]
+ },
+ {
+  "file": "libr/bin/mangling/msvc.c",
+  "line": 15,
+  "col": 3,
+  "targets": [
+   "microsoft_demangle@libr/bin/mangling/microsoft_demangle.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_coff.c",
+  "line": 271,
+  "col": 7,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 658,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 660,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 664,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 670,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 676,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 689,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 696,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1101,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1103,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1104,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1105,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1229,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1230,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1231,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1232,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1238,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1239,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1240,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1241,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1242,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1249,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1280,
+  "col": 7,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1320,
+  "col": 9,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1338,
+  "col": 8,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1345,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1352,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1439,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1440,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1483,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1484,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1486,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1487,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1506,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1514,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1548,
+  "col": 18,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1551,
+  "col": 18,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1554,
+  "col": 18,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1558,
+  "col": 18,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1566,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1570,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1653,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2024,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2025,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2026,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2027,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2029,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2030,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2031,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2032,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2033,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2034,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2035,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2036,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2037,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2038,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2039,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2040,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2041,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2042,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2043,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2044,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2045,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 2046,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 7,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 8,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 9,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 10,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 11,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 12,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 13,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 14,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 15,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 16,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 17,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 18,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 19,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.c",
+  "line": 20,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.inc",
+  "line": 918,
+  "col": 18,
+  "targets": [
+   "r_io_bank_get@libr/io/io_bank.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.inc",
+  "line": 922,
+  "col": 17,
+  "targets": [
+   "r_io_map_get@libr/io/io_map.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 29,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 30,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 31,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 32,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 33,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 34,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 35,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 36,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 37,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 38,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 39,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 40,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 41,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf64.c",
+  "line": 42,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 51,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 52,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 53,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 54,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 55,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 56,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 57,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 58,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 59,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 60,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 61,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 62,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 63,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 64,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 66,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 68,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 70,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 71,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 72,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 73,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 74,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 75,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 76,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 77,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 78,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 79,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 80,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 81,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 82,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 83,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 84,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 85,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 86,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 87,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 88,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 89,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 90,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 91,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 92,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 93,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 94,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 95,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 96,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 97,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 98,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 99,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 100,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_le.c",
+  "line": 101,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_mach0.c",
+  "line": 744,
+  "col": 10,
+  "targets": [
+   "__read@libr/io/p/io_default.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_mach0.c",
+  "line": 757,
+  "col": 15,
+  "targets": [
+   "__read@libr/io/p/io_default.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 43,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 44,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 45,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 46,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 47,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 48,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 49,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 50,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 51,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 52,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 53,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 54,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 55,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 56,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 57,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 58,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 59,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 60,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 61,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 62,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 63,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 64,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 65,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 66,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 67,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 68,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 69,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 70,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 71,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 72,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 73,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_ne.c",
+  "line": 74,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 300,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 301,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 302,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 303,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 304,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 305,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 306,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 307,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 308,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 309,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 310,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 311,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 312,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 313,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 314,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 315,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 316,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 317,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 318,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 319,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 320,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 321,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 322,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 323,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 324,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 325,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 326,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 327,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 328,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 329,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 330,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 331,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 332,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 333,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 334,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 335,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 336,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 337,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 338,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 339,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 340,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 341,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 344,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 346,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 353,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 356,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 359,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 362,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 365,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 368,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 371,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 374,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 375,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 378,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 381,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 384,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 387,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 390,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 393,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 396,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 399,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 400,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 211,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 212,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 213,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 214,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 215,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 216,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 217,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 218,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 219,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 220,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 221,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 222,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 223,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 224,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 225,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 226,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 227,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 228,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 229,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 230,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 231,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 232,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 233,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 234,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 235,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 236,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 237,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 238,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 239,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 240,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 241,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 242,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 243,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 244,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 245,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 246,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 247,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 248,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 249,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 250,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 251,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 254,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 256,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 266,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 269,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 272,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 278,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 281,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 291,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 294,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 297,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 300,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 303,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 309,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_pe64.c",
+  "line": 310,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 177,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 178,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 179,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 180,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 181,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 182,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 183,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 184,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 185,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 186,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 187,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 188,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 189,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 190,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 191,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_symbols.c",
+  "line": 427,
+  "col": 2,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 339,
+  "col": 4,
+  "targets": [
+   "cb_color_getter@libr/core/cconfig.c"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 376,
+  "col": 9,
+  "targets": [
+   "boolify_var_cb@libr/core/cconfig.c",
+   "cb_anal_bb_max_size@libr/core/cconfig.c",
+   "cb_anal_brokenrefs@libr/core/cconfig.c",
+   "cb_anal_cjmpref@libr/core/cconfig.c",
+   "cb_anal_cpp_abi@libr/core/cconfig.c",
+   "cb_anal_delay@libr/core/cconfig.c",
+   "cb_anal_endsize@libr/core/cconfig.c",
+   "cb_anal_followdatarefs@libr/core/cconfig.c",
+   "cb_anal_ignbithints@libr/core/cconfig.c",
+   "cb_anal_jmpabove@libr/core/cconfig.c",
+   "cb_anal_jmpmid@libr/core/cconfig.c",
+   "cb_anal_jmpref@libr/core/cconfig.c",
+   "cb_anal_jmpretpoline@libr/core/cconfig.c",
+   "cb_anal_jmptbl@libr/core/cconfig.c",
+   "cb_anal_limits@libr/core/cconfig.c",
+   "cb_anal_loads@libr/core/cconfig.c",
+   "cb_anal_pushret@libr/core/cconfig.c",
+   "cb_anal_rnr@libr/core/cconfig.c",
+   "cb_anal_roregs@libr/core/cconfig.c",
+   "cb_anal_searchstringrefs@libr/core/cconfig.c",
+   "cb_anal_trycatch@libr/core/cconfig.c",
+   "cb_analarch@libr/core/cconfig.c",
+   "cb_analarmthumb@libr/core/cconfig.c",
+   "cb_analcc@libr/core/cconfig.c",
+   "cb_analcpu@libr/core/cconfig.c",
+   "cb_analhpskip@libr/core/cconfig.c",
+   "cb_analijmp@libr/core/cconfig.c",
+   "cb_analnopskip@libr/core/cconfig.c",
+   "cb_analnorevisit@libr/core/cconfig.c",
+   "cb_analrecont@libr/core/cconfig.c",
+   "cb_analstrings@libr/core/cconfig.c",
+   "cb_analsyscc@libr/core/cconfig.c",
+   "cb_analvars@libr/core/cconfig.c",
+   "cb_analvars_stackname@libr/core/cconfig.c",
+   "cb_analverbose@libr/core/cconfig.c",
+   "cb_asm_invhex@libr/core/cconfig.c",
+   "cb_asmarch@libr/core/cconfig.c",
+   "cb_asmassembler@libr/core/cconfig.c",
+   "cb_asmcpu@libr/core/cconfig.c",
+   "cb_asmfeatures@libr/core/cconfig.c",
+   "cb_asmos@libr/core/cconfig.c",
+   "cb_asmparser@libr/core/cconfig.c",
+   "cb_asmpseudo@libr/core/cconfig.c",
+   "cb_asmsubsec@libr/core/cconfig.c",
+   "cb_asmsubtail@libr/core/cconfig.c",
+   "cb_asmsyntax@libr/core/cconfig.c",
+   "cb_bdc@libr/core/cconfig.c",
+   "cb_bigendian@libr/core/cconfig.c",
+   "cb_binat@libr/core/cconfig.c",
+   "cb_bindbginfo@libr/core/cconfig.c",
+   "cb_binfilter@libr/core/cconfig.c",
+   "cb_binforce@libr/core/cconfig.c",
+   "cb_binprefix@libr/core/cconfig.c",
+   "cb_binstrenc@libr/core/cconfig.c",
+   "cb_binstrings@libr/core/cconfig.c",
+   "cb_binverbose@libr/core/cconfig.c",
+   "cb_breaklines@libr/core/cconfig.c",
+   "cb_cfg_fortunes@libr/core/cconfig.c",
+   "cb_cfg_fortunes_type@libr/core/cconfig.c",
+   "cb_cfgcharset@libr/core/cconfig.c",
+   "cb_cfgcorelog@libr/core/cconfig.c",
+   "cb_cfgdatefmt@libr/core/cconfig.c",
+   "cb_cfgdebug@libr/core/cconfig.c",
+   "cb_cfgsanbox@libr/core/cconfig.c",
+   "cb_cmd_esil_intr@libr/core/cconfig.c",
+   "cb_cmd_esil_ioer@libr/core/cconfig.c",
+   "cb_cmd_esil_mdev@libr/core/cconfig.c",
+   "cb_cmd_esil_pin@libr/core/cconfig.c",
+   "cb_cmd_esil_step@libr/core/cconfig.c",
+   "cb_cmd_esil_step_out@libr/core/cconfig.c",
+   "cb_cmd_esil_todo@libr/core/cconfig.c",
+   "cb_cmd_esil_trap@libr/core/cconfig.c",
+   "cb_cmd_hexcursor@libr/core/cconfig.c",
+   "cb_cmdlog@libr/core/cconfig.c",
+   "cb_cmdpdc@libr/core/cconfig.c",
+   "cb_cmdrepeat@libr/core/cconfig.c",
+   "cb_cmdtimes@libr/core/cconfig.c",
+   "cb_consbreak@libr/core/cconfig.c",
+   "cb_contiguous@libr/core/cconfig.c",
+   "cb_dbg_aftersc@libr/core/cconfig.c",
+   "cb_dbg_args@libr/core/cconfig.c",
+   "cb_dbg_bpinmaps@libr/core/cconfig.c",
+   "cb_dbg_btalgo@libr/core/cconfig.c",
+   "cb_dbg_clone@libr/core/cconfig.c",
+   "cb_dbg_execs@libr/core/cconfig.c",
+   "cb_dbg_follow_child@libr/core/cconfig.c",
+   "cb_dbg_forks@libr/core/cconfig.c",
+   "cb_dbg_libs@libr/core/cconfig.c",
+   "cb_dbg_maxsnapsize@libr/core/cconfig.c",
+   "cb_dbg_trace_continue@libr/core/cconfig.c",
+   "cb_dbg_unlibs@libr/core/cconfig.c",
+   "cb_dbg_verbose@libr/core/cconfig.c",
+   "cb_dbg_wrap@libr/core/cconfig.c",
+   "cb_dbgbackend@libr/core/cconfig.c",
+   "cb_dbgbep@libr/core/cconfig.c",
+   "cb_dbgstatus@libr/core/cconfig.c",
+   "cb_debase64@libr/core/cconfig.c",
+   "cb_decoff@libr/core/cconfig.c",
+   "cb_demangle_trylib@libr/core/cconfig.c",
+   "cb_diff_sort@libr/core/cconfig.c",
+   "cb_dir_projects@libr/core/cconfig.c",
+   "cb_dirhome@libr/core/cconfig.c",
+   "cb_dirpfx@libr/core/cconfig.c",
+   "cb_dirsrc@libr/core/cconfig.c",
+   "cb_dirtmp@libr/core/cconfig.c",
+   "cb_dirzigns@libr/core/cconfig.c",
+   "cb_dotted@libr/core/cconfig.c",
+   "cb_emuskip@libr/core/cconfig.c",
+   "cb_emustr@libr/core/cconfig.c",
+   "cb_exectrap@libr/core/cconfig.c",
+   "cb_flag_realnames@libr/core/cconfig.c",
+   "cb_fps@libr/core/cconfig.c",
+   "cb_fsview@libr/core/cconfig.c",
+   "cb_graphformat@libr/core/cconfig.c",
+   "cb_hex_align@libr/core/cconfig.c",
+   "cb_hex_ascii@libr/core/cconfig.c",
+   "cb_hex_bytes@libr/core/cconfig.c",
+   "cb_hex_hdroff@libr/core/cconfig.c",
+   "cb_hex_header@libr/core/cconfig.c",
+   "cb_hex_pairs@libr/core/cconfig.c",
+   "cb_hex_section@libr/core/cconfig.c",
+   "cb_hex_style@libr/core/cconfig.c",
+   "cb_hexcomments@libr/core/cconfig.c",
+   "cb_hexcompact@libr/core/cconfig.c",
+   "cb_io_cache@libr/core/cconfig.c",
+   "cb_io_cache_mode@libr/core/cconfig.c",
+   "cb_io_cache_nodup@libr/core/cconfig.c",
+   "cb_io_cache_read@libr/core/cconfig.c",
+   "cb_io_cache_write@libr/core/cconfig.c",
+   "cb_io_pava@libr/core/cconfig.c",
+   "cb_io_unalloc@libr/core/cconfig.c",
+   "cb_io_unalloc_ch@libr/core/cconfig.c",
+   "cb_ioaslr@libr/core/cconfig.c",
+   "cb_ioautofd@libr/core/cconfig.c",
+   "cb_ioff@libr/core/cconfig.c",
+   "cb_iopcache@libr/core/cconfig.c",
+   "cb_iopcacheread@libr/core/cconfig.c",
+   "cb_iopcachewrite@libr/core/cconfig.c",
+   "cb_iotrap@libr/core/cconfig.c",
+   "cb_iova@libr/core/cconfig.c",
+   "cb_jsonencoding@libr/core/cconfig.c",
+   "cb_jsonencoding_numbers@libr/core/cconfig.c",
+   "cb_linesabs@libr/core/cconfig.c",
+   "cb_linesto@libr/core/cconfig.c",
+   "cb_log_config_colors@libr/core/cconfig.c",
+   "cb_log_config_file@libr/core/cconfig.c",
+   "cb_log_config_srcinfo@libr/core/cconfig.c",
+   "cb_log_events@libr/core/cconfig.c",
+   "cb_malloc@libr/core/cconfig.c",
+   "cb_mdevrange@libr/core/cconfig.c",
+   "cb_pager@libr/core/cconfig.c",
+   "cb_prjname@libr/core/cconfig.c",
+   "cb_prjvctype@libr/core/cconfig.c",
+   "cb_rawstr@libr/core/cconfig.c",
+   "cb_runprofile@libr/core/cconfig.c",
+   "cb_scr_bgfill@libr/core/cconfig.c",
+   "cb_scr_color_grep@libr/core/cconfig.c",
+   "cb_scr_color_grep_highlight@libr/core/cconfig.c",
+   "cb_scr_demo@libr/core/cconfig.c",
+   "cb_scr_gadgets@libr/core/cconfig.c",
+   "cb_scr_histblock@libr/core/cconfig.c",
+   "cb_scr_histfilter@libr/core/cconfig.c",
+   "cb_scr_prompt_mode@libr/core/cconfig.c",
+   "cb_scr_prompt_popup@libr/core/cconfig.c",
+   "cb_scr_vi@libr/core/cconfig.c",
+   "cb_scr_wideoff@libr/core/cconfig.c",
+   "cb_scrbreakword@libr/core/cconfig.c",
+   "cb_screcho@libr/core/cconfig.c",
+   "cb_screrrmode@libr/core/cconfig.c",
+   "cb_scrfgets@libr/core/cconfig.c",
+   "cb_scrflush@libr/core/cconfig.c",
+   "cb_scrhighlight@libr/core/cconfig.c",
+   "cb_scrhtml@libr/core/cconfig.c",
+   "cb_scrint@libr/core/cconfig.c",
+   "cb_scrlast@libr/core/cconfig.c",
+   "cb_scrnkey@libr/core/cconfig.c",
+   "cb_scrnull@libr/core/cconfig.c",
+   "cb_scrprompt@libr/core/cconfig.c",
+   "cb_scrrainbow@libr/core/cconfig.c",
+   "cb_scrrows@libr/core/cconfig.c",
+   "cb_scrstrconv@libr/core/cconfig.c",
+   "cb_searchin@libr/core/cconfig.c",
+   "cb_segoff@libr/core/cconfig.c",
+   "cb_stopthreads@libr/core/cconfig.c",
+   "cb_str_escbslash@libr/core/cconfig.c",
+   "cb_strfilter@libr/core/cconfig.c",
+   "cb_strpurge@libr/core/cconfig.c",
+   "cb_swstep@libr/core/cconfig.c",
+   "cb_teefile@libr/core/cconfig.c",
+   "cb_trace@libr/core/cconfig.c",
+   "cb_useldr@libr/core/cconfig.c",
+   "cb_usextr@libr/core/cconfig.c",
+   "cb_utf8@libr/core/cconfig.c",
+   "cb_utf8_curvy@libr/core/cconfig.c",
+   "cb_zoombyte@libr/core/cconfig.c"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 384,
+  "col": 8,
+  "targets": [
+   "cb_anal_cs@libr/core/cconfig.c",
+   "cb_anal_from@libr/core/cconfig.c",
+   "cb_anal_gp@libr/core/cconfig.c",
+   "cb_anal_jmptailcall@libr/core/cconfig.c",
+   "cb_anal_nonull@libr/core/cconfig.c",
+   "cb_analdepth@libr/core/cconfig.c",
+   "cb_analgraphdepth@libr/core/cconfig.c",
+   "cb_analmaxrefs@libr/core/cconfig.c",
+   "cb_analsleep@libr/core/cconfig.c",
+   "cb_asm_armimm@libr/core/cconfig.c",
+   "cb_asm_pcalign@libr/core/cconfig.c",
+   "cb_asmbits@libr/core/cconfig.c",
+   "cb_asmlineswidth@libr/core/cconfig.c",
+   "cb_asmsubvarmin@libr/core/cconfig.c",
+   "cb_binmaxstr@libr/core/cconfig.c",
+   "cb_binmaxstrbuf@libr/core/cconfig.c",
+   "cb_binminstr@libr/core/cconfig.c",
+   "cb_cmddepth@libr/core/cconfig.c",
+   "cb_color@libr/core/cconfig.c",
+   "cb_completion_maxtab@libr/core/cconfig.c",
+   "cb_dbg_gdb_page_size@libr/core/cconfig.c",
+   "cb_dbg_gdb_retries@libr/core/cconfig.c",
+   "cb_dbgbpsize@libr/core/cconfig.c",
+   "cb_dbgbtdepth@libr/core/cconfig.c",
+   "cb_debug_hitinfo@libr/core/cconfig.c",
+   "cb_esilstackdepth@libr/core/cconfig.c",
+   "cb_esilverbose@libr/core/cconfig.c",
+   "cb_fixcolumns@libr/core/cconfig.c",
+   "cb_fixrows@libr/core/cconfig.c",
+   "cb_gotolimit@libr/core/cconfig.c",
+   "cb_hexcols@libr/core/cconfig.c",
+   "cb_hexstride@libr/core/cconfig.c",
+   "cb_io_oxff@libr/core/cconfig.c",
+   "cb_iomask@libr/core/cconfig.c",
+   "cb_log_config_level@libr/core/cconfig.c",
+   "cb_log_config_traplevel@libr/core/cconfig.c",
+   "cb_maxname@libr/core/cconfig.c",
+   "cb_midflags@libr/core/cconfig.c",
+   "cb_rows@libr/core/cconfig.c",
+   "cb_scrcolumns@libr/core/cconfig.c",
+   "cb_scrlinesleep@libr/core/cconfig.c",
+   "cb_scroptimize@libr/core/cconfig.c",
+   "cb_scrpagesize@libr/core/cconfig.c",
+   "cb_search_kwidx@libr/core/cconfig.c",
+   "cb_searchalign@libr/core/cconfig.c",
+   "cb_seggrn@libr/core/cconfig.c",
+   "cb_timezone@libr/core/cconfig.c",
+   "cb_tracetag@libr/core/cconfig.c"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 470,
+  "col": 8,
+  "targets": [
+   "boolify_var_cb@libr/core/cconfig.c",
+   "cb_anal_cpp_abi@libr/core/cconfig.c",
+   "cb_anal_limits@libr/core/cconfig.c",
+   "cb_anal_roregs@libr/core/cconfig.c",
+   "cb_analarch@libr/core/cconfig.c",
+   "cb_analcpu@libr/core/cconfig.c",
+   "cb_asmarch@libr/core/cconfig.c",
+   "cb_asmbits@libr/core/cconfig.c",
+   "cb_asmcpu@libr/core/cconfig.c",
+   "cb_asmos@libr/core/cconfig.c",
+   "cb_asmparser@libr/core/cconfig.c",
+   "cb_bigendian@libr/core/cconfig.c",
+   "cb_cfg_fortunes@libr/core/cconfig.c",
+   "cb_cmd_esil_intr@libr/core/cconfig.c",
+   "cb_cmdpdc@libr/core/cconfig.c",
+   "cb_scrint@libr/core/cconfig.c",
+   "cb_scrprompt@libr/core/cconfig.c",
+   "cb_segoff@libr/core/cconfig.c",
+   "cb_strfilter@libr/core/cconfig.c",
+   "cb_utf8@libr/core/cconfig.c"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 572,
+  "col": 13,
+  "targets": [
+   "cb_anal_gp@libr/core/cconfig.c",
+   "cb_asm_pcalign@libr/core/cconfig.c",
+   "cb_asmbits@libr/core/cconfig.c",
+   "cb_color@libr/core/cconfig.c",
+   "cb_dbgbpsize@libr/core/cconfig.c",
+   "cb_iova@libr/core/cconfig.c",
+   "cb_rawstr@libr/core/cconfig.c",
+   "cb_scrrows@libr/core/cconfig.c"
+  ]
+ },
+ {
+  "file": "libr/core/cbin.c",
+  "line": 1082,
+  "col": 10,
+  "targets": [
+   "lines@libr/bin/p/bin_dex.c",
+   "lines@libr/bin/p/bin_java.c"
+  ]
+ },
+ {
+  "file": "libr/core/cbin.c",
+  "line": 4150,
+  "col": 3,
+  "targets": [
+   "dex_header@libr/bin/p/bin_dex.c",
+   "header@libr/bin/p/bin_le.c",
+   "header@libr/bin/p/bin_mz.c",
+   "header@libr/bin/p/bin_ne.c",
+   "header@libr/bin/p/bin_pe.c",
+   "header@libr/bin/p/bin_pe64.c",
+   "header@libr/bin/p/bin_qnx.c",
+   "header@libr/bin/p/bin_symbols.c",
+   "headers32@libr/bin/p/bin_elf.c",
+   "headers64@libr/bin/p/bin_elf64.c",
+   "mach_headerfields@libr/bin/format/mach0/mach0.c",
+   "mach_headerfields_64@libr/bin/format/mach0/mach0.c"
+  ]
+ },
+ {
+  "file": "libr/core/cfile.c",
+  "line": 754,
+  "col": 7,
+  "targets": [
+   "get_file_type@libr/bin/p/bin_elf.inc"
+  ]
+ },
+ {
+  "file": "libr/core/cmd_anal.c",
+  "line": 3133,
+  "col": 4,
+  "targets": [
+   "on_fcn_rename@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/core/cmd_api.c",
+  "line": 525,
+  "col": 20,
+  "targets": [
+   "r_cmd_anal_call@libr/core/p/core_a2f.c",
+   "r_cmd_java_call@libr/core/p/core_java.c",
+   "r_cmdsixref_call@libr/core/p/core_sixref.c"
+  ]
+ },
+ {
+  "file": "libr/core/cmd_api.c",
+  "line": 537,
+  "col": 10,
+  "targets": [
+   "cmd_anal@libr/core/cmd_anal.c",
+   "cmd_eval@libr/core/cmd_eval.c",
+   "cmd_flag@libr/core/cmd_flag.c",
+   "cmd_info@libr/core/cmd_info.c",
+   "cmd_interpret@libr/core/cmd.c",
+   "cmd_macro@libr/core/cmd_macro.c",
+   "cmd_meta@libr/core/cmd_meta.c",
+   "cmd_mount@libr/core/cmd_mount.c",
+   "cmd_print@libr/core/cmd_print.c",
+   "cmd_rap@libr/core/cmd.c",
+   "cmd_seek@libr/core/cmd_seek.c"
+  ]
+ },
+ {
+  "file": "libr/debug/dreg.c",
+  "line": 143,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/debug/dreg.c",
+  "line": 232,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/debug/dreg.c",
+  "line": 290,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/debug/plugin.c",
+  "line": 34,
+  "col": 13,
+  "targets": [
+   "r_debug_native_reg_profile@libr/debug/p/debug_native.c"
+  ]
+ },
+ {
+  "file": "libr/debug/plugin.c",
+  "line": 42,
+  "col": 5,
+  "targets": [
+   "r_debug_native_init@libr/debug/p/debug_native.c"
+  ]
+ },
+ {
+  "file": "libr/fs/fs.c",
+  "line": 169,
+  "col": 7,
+  "targets": [
+   "ext2__mount@libr/fs/p/fs_grub_base.c",
+   "grub_hfs_mount@libr/fs/p/fs_grub_base.c"
+  ]
+ },
+ {
+  "file": "libr/fs/fs_file.c",
+  "line": 67,
+  "col": 4,
+  "targets": [
+   "ext2__umount@libr/fs/p/fs_grub_base.c",
+   "grub_hfs_umount@libr/fs/p/fs_grub_base.c"
+  ]
+ },
+ {
+  "file": "libr/fs/p/fs_grub_base.c",
+  "line": 76,
+  "col": 8,
+  "targets": [
+   "grub_ext2_dir@shlr/grub/fs/ext2.c",
+   "grub_hfs_dir@shlr/grub/fs/hfs.c"
+  ]
+ },
+ {
+  "file": "libr/io/io_desc.c",
+  "line": 125,
+  "col": 18,
+  "targets": [
+   "__open@libr/io/p/io_null.c",
+   "__open_default@libr/io/p/io_default.c"
+  ]
+ },
+ {
+  "file": "libr/io/io_desc.c",
+  "line": 226,
+  "col": 9,
+  "targets": [
+   "__lseek@libr/io/p/io_default.c",
+   "__lseek@libr/io/p/io_null.c"
+  ]
+ },
+ {
+  "file": "libr/io/io_desc.c",
+  "line": 382,
+  "col": 3,
+  "targets": [
+   "__close@libr/io/p/io_default.c",
+   "__close@libr/io/p/io_null.c"
+  ]
+ },
+ {
+  "file": "libr/io/io_plugin.c",
+  "line": 56,
+  "col": 7,
+  "targets": [
+   "__check@libr/io/p/io_fd.c",
+   "__check@libr/io/p/io_http.c",
+   "__check@libr/io/p/io_isotp.c",
+   "__check@libr/io/p/io_malloc.c",
+   "__plugin_open@libr/io/p/io_bfdbg.c",
+   "__plugin_open@libr/io/p/io_bochs.c",
+   "__plugin_open@libr/io/p/io_debug.c",
+   "__plugin_open@libr/io/p/io_gdb.c",
+   "__plugin_open@libr/io/p/io_gprobe.c",
+   "__plugin_open@libr/io/p/io_gzip.c",
+   "__plugin_open@libr/io/p/io_ihex.c",
+   "__plugin_open@libr/io/p/io_mmap.c",
+   "__plugin_open@libr/io/p/io_null.c",
+   "__plugin_open_default@libr/io/p/io_default.c",
+   "r_io_ar_plugin_open@libr/io/p/io_ar.c"
+  ]
+ },
+ {
+  "file": "libr/io/io_plugin.c",
+  "line": 161,
+  "col": 9,
+  "targets": [
+   "__read@libr/io/p/io_default.c",
+   "__read@libr/io/p/io_null.c",
+   "rebasing_and_stripping_io_read@libr/bin/p/bin_mach0.c"
+  ]
+ },
+ {
+  "file": "libr/lang/lang.c",
+  "line": 140,
+  "col": 4,
+  "targets": [
+   "lang_c_init@libr/lang/p/c.c",
+   "lang_cpipe_init@libr/lang/p/cpipe.c",
+   "lang_lib_init@libr/lang/p/lib.c",
+   "lang_rust_init@libr/lang/p/rust.c",
+   "lang_spp_init@libr/lang/p/spp.c",
+   "lang_vala_init@libr/lang/p/vala.c",
+   "lang_zig_init@libr/lang/p/zig.c"
+  ]
+ },
+ {
+  "file": "libr/parse/c/libtcc.c",
+  "line": 740,
+  "col": 3,
+  "targets": [
+   "__appendString@libr/parse/code.c"
+  ]
+ },
+ {
+  "file": "libr/parse/filter.c",
+  "line": 194,
+  "col": 10,
+  "targets": [
+   "r_anal_get_fcn_in@libr/anal/fcn.c"
+  ]
+ },
+ {
+  "file": "libr/parse/filter.c",
+  "line": 219,
+  "col": 12,
+  "targets": [
+   "r_core_flag_get_by_spaces@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/parse/filter.c",
+  "line": 222,
+  "col": 14,
+  "targets": [
+   "r_core_flag_get_by_spaces@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/parse/filter.c",
+  "line": 230,
+  "col": 30,
+  "targets": [
+   "r_anal_function_get_label_at@libr/anal/labels.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 376,
+  "col": 11,
+  "targets": [
+   "r_anal_function_get_var_fields@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 377,
+  "col": 11,
+  "targets": [
+   "r_anal_function_get_var_fields@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 382,
+  "col": 6,
+  "targets": [
+   "get_ptr_at@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 391,
+  "col": 10,
+  "targets": [
+   "get_reg_at@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 406,
+  "col": 6,
+  "targets": [
+   "get_ptr_at@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 415,
+  "col": 10,
+  "targets": [
+   "get_reg_at@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_mips_pseudo.c",
+  "line": 263,
+  "col": 18,
+  "targets": [
+   "r_anal_function_get_var_fields@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_mips_pseudo.c",
+  "line": 264,
+  "col": 18,
+  "targets": [
+   "r_anal_function_get_var_fields@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_wasm_pseudo.c",
+  "line": 13,
+  "col": 18,
+  "targets": [
+   "__getname@libr/bin/bin.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 427,
+  "col": 11,
+  "targets": [
+   "r_anal_function_get_var_fields@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 428,
+  "col": 11,
+  "targets": [
+   "r_anal_function_get_var_fields@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 436,
+  "col": 10,
+  "targets": [
+   "get_op_ireg@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 442,
+  "col": 6,
+  "targets": [
+   "get_ptr_at@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 455,
+  "col": 10,
+  "targets": [
+   "get_reg_at@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 489,
+  "col": 6,
+  "targets": [
+   "get_ptr_at@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 502,
+  "col": 10,
+  "targets": [
+   "get_reg_at@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/parse/parse.c",
+  "line": 159,
+  "col": 10,
+  "targets": [
+   "subvar@libr/parse/p/parse_arm_pseudo.c",
+   "subvar@libr/parse/p/parse_mips_pseudo.c",
+   "subvar@libr/parse/p/parse_wasm_pseudo.c",
+   "subvar@libr/parse/p/parse_x86_pseudo.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 25,
+  "col": 27,
+  "targets": [
+   "buf_bytes_init@libr/util/buf_bytes.c",
+   "buf_io_init@libr/util/buf_io.c",
+   "buf_mmap_init@libr/util/buf_mmap.c",
+   "buf_ref_init@libr/util/buf_ref.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 36,
+  "col": 27,
+  "targets": [
+   "buf_bytes_fini@libr/util/buf_bytes.c",
+   "buf_io_fini@libr/util/buf_io.c",
+   "buf_mmap_fini@libr/util/buf_mmap.c",
+   "buf_ref_fini@libr/util/buf_ref.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 41,
+  "col": 31,
+  "targets": [
+   "buf_bytes_get_size@libr/util/buf_bytes.c",
+   "buf_io_get_size@libr/util/buf_io.c",
+   "buf_ref_get_size@libr/util/buf_ref.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 46,
+  "col": 27,
+  "targets": [
+   "buf_bytes_read@libr/util/buf_bytes.c",
+   "buf_io_read@libr/util/buf_io.c",
+   "buf_ref_read@libr/util/buf_ref.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 52,
+  "col": 28,
+  "targets": [
+   "buf_bytes_write@libr/util/buf_bytes.c",
+   "buf_io_write@libr/util/buf_io.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 57,
+  "col": 27,
+  "targets": [
+   "buf_bytes_seek@libr/util/buf_bytes.c",
+   "buf_io_seek@libr/util/buf_io.c",
+   "buf_ref_seek@libr/util/buf_ref.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 62,
+  "col": 29,
+  "targets": [
+   "buf_bytes_resize@libr/util/buf_bytes.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 68,
+  "col": 10,
+  "targets": [
+   "buf_bytes_get_whole_buf@libr/util/buf_bytes.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf_io.c",
+  "line": 57,
+  "col": 9,
+  "targets": [
+   "r_io_fd_seek@libr/io/io_fd.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf_io.c",
+  "line": 62,
+  "col": 9,
+  "targets": [
+   "r_io_fd_size@libr/io/io_fd.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf_io.c",
+  "line": 72,
+  "col": 9,
+  "targets": [
+   "r_io_fd_read@libr/io/io_fd.c"
+  ]
+ },
+ {
+  "file": "libr/util/buf_io.c",
+  "line": 77,
+  "col": 9,
+  "targets": [
+   "r_io_fd_write@libr/io/io_fd.c"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 1284,
+  "col": 7,
+  "targets": [
+   "r_io_is_valid_offset@libr/io/ioutils.c"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 1287,
+  "col": 7,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "libr/util/idpool.c",
+  "line": 252,
+  "col": 28,
+  "targets": [
+   "__desc_fini_cb@libr/io/p_cache.c",
+   "_map_free_cb@libr/io/io_map.c",
+   "desc_fini_cb@libr/io/io_desc.c",
+   "findFile@libr/core/cbin.c"
+  ]
+ },
+ {
+  "file": "libr/util/idpool.c",
+  "line": 257,
+  "col": 10,
+  "targets": [
+   "__desc_fini_cb@libr/io/p_cache.c",
+   "_bank_free_cb@libr/io/io_bank.c",
+   "_map_free_cb@libr/io/io_map.c",
+   "desc_fini_cb@libr/io/io_desc.c",
+   "findFile@libr/core/cbin.c"
+  ]
+ },
+ {
+  "file": "libr/util/intervaltree.c",
+  "line": 110,
+  "col": 3,
+  "targets": [
+   "r_meta_item_free@libr/anal/anal.c"
+  ]
+ },
+ {
+  "file": "libr/util/intervaltree.c",
+  "line": 230,
+  "col": 9,
+  "targets": [
+   "collect_nodes_cb@libr/anal/meta.c",
+   "find_node_cb@libr/anal/meta.c"
+  ]
+ },
+ {
+  "file": "libr/util/intervaltree.c",
+  "line": 251,
+  "col": 8,
+  "targets": [
+   "collect_nodes_cb@libr/anal/meta.c"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 123,
+  "col": 3,
+  "targets": [
+   "__free_resource@libr/bin/format/ne/ne.c",
+   "__free_resource_entry@libr/bin/format/ne/ne.c",
+   "_free_resource@libr/bin/format/pe/pe.c",
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c",
+   "free_leaddr_pair@libr/anal/fcn.c",
+   "free_object@libr/bin/format/pyc/marshal.c",
+   "plugin_free@libr/asm/asm.c",
+   "r_anal_block_unref@libr/anal/block.c",
+   "r_anal_function_free@libr/anal/function.c",
+   "r_anal_plugin_free@libr/anal/anal.c",
+   "r_anal_ref_free@libr/anal/xrefs.c",
+   "r_anal_value_free@libr/anal/value.c",
+   "r_bin_class_free@libr/bin/bfile.c",
+   "r_bin_field_free@libr/bin/bin.c",
+   "r_bin_file_free@libr/bin/bfile.c",
+   "r_bin_file_hash_free@libr/bin/bin.c",
+   "r_bin_import_free@libr/bin/bin.c",
+   "r_bin_java_annotation_free@shlr/java/class.c",
+   "r_bin_java_attribute_free@shlr/java/class.c",
+   "r_bin_java_classes_free@shlr/java/class.c",
+   "r_bin_java_constant_pool@shlr/java/class.c",
+   "r_bin_java_element_pair_free@shlr/java/class.c",
+   "r_bin_java_fmtype_free@shlr/java/class.c",
+   "r_bin_java_interface_free@shlr/java/class.c",
+   "r_bin_java_local_variable_table_attr_entry_free@shlr/java/class.c",
+   "r_bin_java_verification_info_free@shlr/java/class.c",
+   "r_bin_mem_free@libr/bin/bobj.c",
+   "r_bin_plugin_free@libr/bin/bin.c",
+   "r_bin_section_free@libr/bin/bin.c",
+   "r_bin_string_free@libr/bin/bin.c",
+   "r_bin_symbol_free@libr/bin/bin.c",
+   "r_bin_wasm_free_codes@libr/bin/format/wasm/wasm.c",
+   "r_bin_wasm_free_types@libr/bin/format/wasm/wasm.c",
+   "r_bin_xtrdata_free@libr/bin/bin.c",
+   "r_cmd_macro_item_free@libr/core/cmd_api.c",
+   "r_config_node_free@libr/config/config.c",
+   "r_core_task_decref@libr/core/task.c",
+   "r_fs_root_free@libr/fs/fs_file.c",
+   "r_lang_def_free@libr/lang/lang.c",
+   "r_lang_plugin_free@libr/lang/lang.c",
+   "r_reg_arena_free@libr/reg/arena.c",
+   "r_reg_item_free@libr/reg/reg.c",
+   "r_table_column_free@libr/util/table.c",
+   "r_table_row_free@libr/util/table.c",
+   "row_free@libr/bin/dwarf.c",
+   "sstrinfo_free@libr/bin/mangling/microsoft_demangle.c",
+   "var_field_free@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 418,
+  "col": 42,
+  "targets": [
+   "cmp_asc@libr/anal/reflines.c",
+   "cmp_by_ref_lvl@libr/anal/reflines.c",
+   "cmp_sections@libr/bin/format/mz/mz.c"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 496,
+  "col": 8,
+  "targets": [
+   "__find_symbol_by_paddr@libr/bin/format/ne/ne.c",
+   "cmp_sections@libr/bin/format/mz/mz.c",
+   "find_sym_flag@libr/core/canal.c"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 512,
+  "col": 14,
+  "targets": [
+   "cmp@libr/config/config.c",
+   "cmpaddr@libr/anal/fcn.c",
+   "ref_cmp@libr/anal/xrefs.c",
+   "regcmp@libr/reg/reg.c",
+   "sort_by_offset@libr/bin/format/objc/mach0_classes.c",
+   "var_comparator@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 561,
+  "col": 8,
+  "targets": [
+   "cmp@libr/config/config.c",
+   "cmpaddr@libr/anal/fcn.c",
+   "ref_cmp@libr/anal/xrefs.c",
+   "regcmp@libr/reg/reg.c",
+   "sort_by_offset@libr/bin/format/objc/mach0_classes.c",
+   "var_comparator@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 610,
+  "col": 10,
+  "targets": [
+   "cmp_path@libr/bin/p/bin_dex.c",
+   "cmpaddr@libr/anal/fcn.c",
+   "ref_cmp@libr/anal/xrefs.c",
+   "regcmp@libr/reg/reg.c",
+   "regvar_comparator@libr/anal/var.c",
+   "sort_by_offset@libr/bin/format/objc/mach0_classes.c",
+   "var_comparator@libr/anal/var.c"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 645,
+  "col": 8,
+  "targets": [
+   "flagCmp@libr/core/disasm.c"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 63,
+  "col": 5,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 90,
+  "col": 19,
+  "targets": [
+   "_find_lowest_intersection_sm_cb@libr/io/io_bank.c",
+   "_find_sm_by_vaddr_cb@libr/io/io_bank.c"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 194,
+  "col": 9,
+  "targets": [
+   "_find_sm_by_from_vaddr_cb@libr/io/io_bank.c"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 307,
+  "col": 9,
+  "targets": [
+   "_find_sm_by_from_vaddr_cb@libr/io/io_bank.c"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 362,
+  "col": 4,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 465,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 497,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 638,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 640,
+  "col": 3,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 642,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 928,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 937,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 956,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 960,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 970,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 985,
+  "col": 7,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 989,
+  "col": 8,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 998,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1002,
+  "col": 6,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1017,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1021,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1075,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1230,
+  "col": 9,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1251,
+  "col": 5,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1380,
+  "col": 4,
+  "targets": [
+   "r_cons_printf@libr/cons/cons.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 2091,
+  "col": 14,
+  "targets": [
+   "exists_var@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 2130,
+  "col": 23,
+  "targets": [
+   "r_core_print_offname@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 23,
+  "col": 3,
+  "targets": [
+   "__max_end@libr/anal/block.c",
+   "node_max@libr/util/intervaltree.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 45,
+  "col": 3,
+  "targets": [
+   "__max_end@libr/anal/block.c",
+   "node_max@libr/util/intervaltree.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 46,
+  "col": 3,
+  "targets": [
+   "__max_end@libr/anal/block.c",
+   "node_max@libr/util/intervaltree.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 114,
+  "col": 16,
+  "targets": [
+   "__bb_addr_cmp@libr/anal/block.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 192,
+  "col": 4,
+  "targets": [
+   "__block_free_rb@libr/anal/block.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 201,
+  "col": 4,
+  "targets": [
+   "__max_end@libr/anal/block.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 218,
+  "col": 4,
+  "targets": [
+   "__max_end@libr/anal/block.c",
+   "node_max@libr/util/intervaltree.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 261,
+  "col": 15,
+  "targets": [
+   "__bb_addr_cmp@libr/anal/block.c",
+   "cmp@libr/util/intervaltree.c",
+   "ranged_hint_record_cmp@libr/anal/hint.c",
+   "reloc_cmp@libr/bin/bobj.c",
+   "space_cmp@libr/util/spaces.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 279,
+  "col": 3,
+  "targets": [
+   "__max_end@libr/anal/block.c",
+   "node_max@libr/util/intervaltree.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 281,
+  "col": 4,
+  "targets": [
+   "__max_end@libr/anal/block.c",
+   "node_max@libr/util/intervaltree.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 305,
+  "col": 19,
+  "targets": [
+   "__bb_addr_cmp@libr/anal/block.c",
+   "cmp_exact_node@libr/util/intervaltree.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 310,
+  "col": 3,
+  "targets": [
+   "__max_end@libr/anal/block.c",
+   "node_max@libr/util/intervaltree.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 321,
+  "col": 19,
+  "targets": [
+   "__bb_addr_cmp@libr/anal/block.c",
+   "getreloc_tree@libr/core/core.c",
+   "name_space_cmp@libr/util/spaces.c",
+   "ranged_hint_record_cmp@libr/anal/hint.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 337,
+  "col": 3,
+  "targets": [
+   "__block_free_rb@libr/anal/block.c",
+   "bits_hint_record_free_rb@libr/anal/hint.c",
+   "interval_node_free@libr/util/intervaltree.c",
+   "reloc_free@libr/bin/bobj.c",
+   "space_node_free@libr/util/spaces.c"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 366,
+  "col": 19,
+  "targets": [
+   "ranged_hint_record_cmp@libr/anal/hint.c"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 31,
+  "col": 4,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c",
+   "flag_skiplist_free@libr/flag/flag.c"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 58,
+  "col": 8,
+  "targets": [
+   "flag_skiplist_cmp@libr/flag/flag.c",
+   "reloc_comparator@libr/bin/format/mach0/mach0.c"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 81,
+  "col": 25,
+  "targets": [
+   "flag_skiplist_cmp@libr/flag/flag.c"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 165,
+  "col": 26,
+  "targets": [
+   "flag_skiplist_cmp@libr/flag/flag.c",
+   "reloc_comparator@libr/bin/format/mach0/mach0.c"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 205,
+  "col": 4,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 224,
+  "col": 25,
+  "targets": [
+   "reloc_comparator@libr/bin/format/mach0/mach0.c"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 241,
+  "col": 7,
+  "targets": [
+   "flag_skiplist_cmp@libr/flag/flag.c"
+  ]
+ },
+ {
+  "file": "libr/util/unum.c",
+  "line": 228,
+  "col": 9,
+  "targets": [
+   "num_callback@libr/core/core.c"
+  ]
+ },
+ {
+  "file": "libr/util/vector.c",
+  "line": 51,
+  "col": 4,
+  "targets": [
+   "addr_hint_record_fini@libr/anal/hint.c",
+   "enum_type_case_free@libr/anal/type.c",
+   "pvector_free_elem@libr/util/vector.c",
+   "struct_type_member_free@libr/anal/type.c",
+   "union_type_member_free@libr/anal/type.c"
+  ]
+ },
+ {
+  "file": "libr/util/vector.c",
+  "line": 229,
+  "col": 2,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/SStream.c",
+  "line": 49,
+  "col": 8,
+  "targets": [
+   "vsnprintf@/home/qingxuan/proj_cs6215/libio/vsnprintf.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/AArch64/AArch64InstPrinter.c",
+  "line": 446,
+  "col": 3,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/AArch64/AArch64Module.c",
+  "line": 16,
+  "col": 8,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/ARM/ARMInstPrinter.c",
+  "line": 235,
+  "col": 22,
+  "targets": [
+   "getRegisterName@shlr/capstone/arch/ARM/ARMGenAsmWriter.inc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/ARM/ARMModule.c",
+  "line": 16,
+  "col": 8,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/M68K/M68KDisassembler.c",
+  "line": 3586,
+  "col": 3,
+  "targets": [
+   "d68000_1111@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_addi_16@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_addq_16@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_andi_16@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_andi_8@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_bcc_16@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_bcc_8@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_bclr_r@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_bra_8@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_bset_r@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_bsr_16@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_btst_r@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_btst_s@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_clr_16@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_dbra@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_eori_16@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_lea@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_move_16@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_move_32@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_move_8@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_move_to_sr@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_movea_32@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_ori_32@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_ori_8@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_rts@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_sub_er_8@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68000_tst_16@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68020_chk_32@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "d68020_cpgen@shlr/capstone/arch/M68K/M68KDisassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/M68K/M68KModule.c",
+  "line": 16,
+  "col": 9,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/Mips/MipsInstPrinter.c",
+  "line": 180,
+  "col": 3,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/Mips/MipsModule.c",
+  "line": 26,
+  "col": 8,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/PowerPC/PPCInstPrinter.c",
+  "line": 216,
+  "col": 3,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/PowerPC/PPCModule.c",
+  "line": 16,
+  "col": 27,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/SystemZ/SystemZModule.c",
+  "line": 16,
+  "col": 8,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 283,
+  "col": 12,
+  "targets": [
+   "reader@shlr/capstone/arch/X86/X86Disassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 300,
+  "col": 9,
+  "targets": [
+   "reader@shlr/capstone/arch/X86/X86Disassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 336,
+  "col": 1,
+  "targets": [
+   "reader@shlr/capstone/arch/X86/X86Disassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 337,
+  "col": 1,
+  "targets": [
+   "reader@shlr/capstone/arch/X86/X86Disassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 338,
+  "col": 1,
+  "targets": [
+   "reader@shlr/capstone/arch/X86/X86Disassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 339,
+  "col": 1,
+  "targets": [
+   "reader@shlr/capstone/arch/X86/X86Disassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 340,
+  "col": 1,
+  "targets": [
+   "reader@shlr/capstone/arch/X86/X86Disassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 341,
+  "col": 1,
+  "targets": [
+   "reader@shlr/capstone/arch/X86/X86Disassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86IntelInstPrinter.c",
+  "line": 787,
+  "col": 3,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86Module.c",
+  "line": 16,
+  "col": 8,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 469,
+  "col": 8,
+  "targets": [
+   "calloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 484,
+  "col": 9,
+  "targets": [
+   "AArch64_global_init@shlr/capstone/arch/AArch64/AArch64Module.c",
+   "ARM_global_init@shlr/capstone/arch/ARM/ARMModule.c",
+   "M68K_global_init@shlr/capstone/arch/M68K/M68KModule.c",
+   "Mips_global_init@shlr/capstone/arch/Mips/MipsModule.c",
+   "PPC_global_init@shlr/capstone/arch/PowerPC/PPCModule.c",
+   "SystemZ_global_init@shlr/capstone/arch/SystemZ/SystemZModule.c",
+   "X86_global_init@shlr/capstone/arch/X86/X86Module.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 513,
+  "col": 3,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 523,
+  "col": 2,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 526,
+  "col": 2,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 555,
+  "col": 3,
+  "targets": [
+   "AArch64_post_printer@shlr/capstone/arch/AArch64/AArch64InstPrinter.c",
+   "ARM_post_printer@shlr/capstone/arch/ARM/ARMInstPrinter.c",
+   "PPC_post_printer@shlr/capstone/arch/PowerPC/PPCInstPrinter.c",
+   "SystemZ_post_printer@shlr/capstone/arch/SystemZ/SystemZInstPrinter.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 760,
+  "col": 9,
+  "targets": [
+   "AArch64_option@shlr/capstone/arch/AArch64/AArch64Module.c",
+   "ARM_option@shlr/capstone/arch/ARM/ARMModule.c",
+   "Mips_option@shlr/capstone/arch/Mips/MipsModule.c",
+   "X86_option@shlr/capstone/arch/X86/X86Module.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 841,
+  "col": 10,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 859,
+  "col": 25,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 873,
+  "col": 7,
+  "targets": [
+   "AArch64_getInstruction@shlr/capstone/arch/AArch64/AArch64Disassembler.c",
+   "ARM_getInstruction@shlr/capstone/arch/ARM/ARMDisassembler.c",
+   "M68K_getInstruction@shlr/capstone/arch/M68K/M68KDisassembler.c",
+   "Mips_getInstruction@shlr/capstone/arch/Mips/MipsDisassembler.c",
+   "PPC_getInstruction@shlr/capstone/arch/PowerPC/PPCDisassembler.c",
+   "SystemZ_getInstruction@shlr/capstone/arch/SystemZ/SystemZDisassembler.c",
+   "Thumb_getInstruction@shlr/capstone/arch/ARM/ARMDisassembler.c",
+   "X86_getInstruction@shlr/capstone/arch/X86/X86Disassembler.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 882,
+  "col": 4,
+  "targets": [
+   "AArch64_get_insn_id@shlr/capstone/arch/AArch64/AArch64Mapping.c",
+   "ARM_get_insn_id@shlr/capstone/arch/ARM/ARMMapping.c",
+   "M68K_get_insn_id@shlr/capstone/arch/M68K/M68KInstPrinter.c",
+   "Mips_get_insn_id@shlr/capstone/arch/Mips/MipsMapping.c",
+   "PPC_get_insn_id@shlr/capstone/arch/PowerPC/PPCMapping.c",
+   "SystemZ_get_insn_id@shlr/capstone/arch/SystemZ/SystemZMapping.c",
+   "X86_get_insn_id@shlr/capstone/arch/X86/X86Mapping.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 884,
+  "col": 4,
+  "targets": [
+   "AArch64_printInst@shlr/capstone/arch/AArch64/AArch64InstPrinter.c",
+   "ARM_printInst@shlr/capstone/arch/ARM/ARMInstPrinter.c",
+   "M68K_printInst@shlr/capstone/arch/M68K/M68KInstPrinter.c",
+   "Mips_printInst@shlr/capstone/arch/Mips/MipsInstPrinter.c",
+   "PPC_printInst@shlr/capstone/arch/PowerPC/PPCInstPrinter.c",
+   "SystemZ_printInst@shlr/capstone/arch/SystemZ/SystemZInstPrinter.c",
+   "X86_Intel_printInst@shlr/capstone/arch/X86/X86IntelInstPrinter.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 897,
+  "col": 5,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 979,
+  "col": 3,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 1021,
+  "col": 3,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 1024,
+  "col": 2,
+  "targets": [
+   "cfree@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 1160,
+  "col": 9,
+  "targets": [
+   "AArch64_reg_name@shlr/capstone/arch/AArch64/AArch64Mapping.c",
+   "ARM_reg_name@shlr/capstone/arch/ARM/ARMMapping.c",
+   "M68K_reg_name@shlr/capstone/arch/M68K/M68KInstPrinter.c",
+   "Mips_reg_name@shlr/capstone/arch/Mips/MipsMapping.c",
+   "PPC_reg_name@shlr/capstone/arch/PowerPC/PPCMapping.c",
+   "SystemZ_reg_name@shlr/capstone/arch/SystemZ/SystemZMapping.c",
+   "X86_reg_name@shlr/capstone/arch/X86/X86Mapping.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 1534,
+  "col": 3,
+  "targets": [
+   "X86_reg_access@shlr/capstone/arch/X86/X86Mapping.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/utils.c",
+  "line": 21,
+  "col": 44,
+  "targets": [
+   "calloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/utils.c",
+  "line": 95,
+  "col": 14,
+  "targets": [
+   "__libc_malloc@/home/qingxuan/proj_cs6215/malloc/malloc.c"
+  ]
+ },
+ {
+  "file": "shlr/capstone/utils.c",
+  "line": 110,
+  "col": 8,
+  "targets": [
+   "vsnprintf@/home/qingxuan/proj_cs6215/libio/vsnprintf.c"
+  ]
+ },
+ {
+  "file": "shlr/grub/fs/fshelp.c",
+  "line": 311,
+  "col": 15,
+  "targets": [
+   "grub_ext2_read_block@shlr/grub/fs/ext2.c"
+  ]
+ },
+ {
+  "file": "shlr/grub/fs/hfs.c",
+  "line": 747,
+  "col": 8,
+  "targets": [
+   "grub_hfs_find_node_node_found@shlr/grub/fs/hfs.c"
+  ]
+ },
+ {
+  "file": "shlr/grub/grubfs.c",
+  "line": 30,
+  "col": 10,
+  "targets": [
+   "r_io_read_at@libr/io/io.c"
+  ]
+ },
+ {
+  "file": "shlr/grub/kern/disk.c",
+  "line": 489,
+  "col": 12,
+  "targets": [
+   "read_foo@shlr/grub/grubfs.c"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 1629,
+  "col": 14,
+  "targets": [
+   "r_bin_java_class_cp_new@shlr/java/class.c",
+   "r_bin_java_fieldref_cp_new@shlr/java/class.c",
+   "r_bin_java_integer_cp_new@shlr/java/class.c",
+   "r_bin_java_interfacemethodref_cp_new@shlr/java/class.c",
+   "r_bin_java_methodref_cp_new@shlr/java/class.c",
+   "r_bin_java_name_and_type_cp_new@shlr/java/class.c",
+   "r_bin_java_string_cp_new@shlr/java/class.c",
+   "r_bin_java_utf8_cp_new@shlr/java/class.c"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 2095,
+  "col": 15,
+  "targets": [
+   "r_bin_java_bootstrap_methods_attr_new@shlr/java/class.c",
+   "r_bin_java_code_attr_new@shlr/java/class.c",
+   "r_bin_java_exceptions_attr_new@shlr/java/class.c",
+   "r_bin_java_line_number_table_attr_new@shlr/java/class.c",
+   "r_bin_java_local_variable_table_attr_new@shlr/java/class.c",
+   "r_bin_java_rtip_annotations_attr_new@shlr/java/class.c",
+   "r_bin_java_rtv_annotations_attr_new@shlr/java/class.c",
+   "r_bin_java_source_code_file_attr_new@shlr/java/class.c"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 2159,
+  "col": 11,
+  "targets": [
+   "r_bin_java_class_cp_calc_size@shlr/java/class.c",
+   "r_bin_java_fieldref_cp_calc_size@shlr/java/class.c",
+   "r_bin_java_integer_cp_calc_size@shlr/java/class.c",
+   "r_bin_java_interfacemethodref_cp_calc_size@shlr/java/class.c",
+   "r_bin_java_methodref_cp_calc_size@shlr/java/class.c",
+   "r_bin_java_name_and_type_cp_calc_size@shlr/java/class.c",
+   "r_bin_java_string_cp_calc_size@shlr/java/class.c",
+   "r_bin_java_utf8_cp_calc_size@shlr/java/class.c"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 3170,
+  "col": 5,
+  "targets": [
+   "r_bin_java_bootstrap_methods_attr_free@shlr/java/class.c",
+   "r_bin_java_code_attr_free@shlr/java/class.c",
+   "r_bin_java_line_number_table_attr_free@shlr/java/class.c",
+   "r_bin_java_local_variable_table_attr_free@shlr/java/class.c",
+   "r_bin_java_rtip_annotations_attr_free@shlr/java/class.c",
+   "r_bin_java_rtv_annotations_attr_free@shlr/java/class.c",
+   "r_bin_java_source_code_file_attr_free@shlr/java/class.c"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 3181,
+  "col": 3,
+  "targets": [
+   "r_bin_java_default_free@shlr/java/class.c",
+   "r_bin_java_utf8_info_free@shlr/java/class.c"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 6430,
+  "col": 5,
+  "targets": [
+   "r_bin_java_default_free@shlr/java/class.c",
+   "r_bin_java_utf8_info_free@shlr/java/class.c"
+  ]
+ }
+]

@@ -1,0 +1,4 @@
+experiments/devirt/bugtypes/out/after/b1_use_after_free.c:15:10: warning: Use of memory after it is freed [unix.Malloc]
+   15 |   return s->b->n;
+      |          ^~~~~~~
+1 warning generated.

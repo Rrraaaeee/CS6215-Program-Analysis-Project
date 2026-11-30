@@ -1,0 +1,41 @@
+[
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1664,
+  "col": 6,
+  "caller": "gf_isom_box_new_ex",
+  "t": [
+   "moov_box_new",
+   "trak_box_new"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1801,
+  "col": 9,
+  "caller": "gf_isom_box_read",
+  "t": [
+   "moov_box_read",
+   "trak_box_read"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1757,
+  "col": 8,
+  "caller": "gf_isom_box_array_read_ex",
+  "t": [
+   "moov_on_child_box",
+   "trak_on_child_box"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1894,
+  "col": 9,
+  "caller": "gf_isom_box_size_listing",
+  "t": [
+   "trak_box_size"
+  ]
+ }
+]

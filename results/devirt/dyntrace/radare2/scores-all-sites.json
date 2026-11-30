@@ -1,0 +1,44 @@
+[
+ {
+  "resolver": "Signature",
+  "sites": 754,
+  "observed_pairs": 1846,
+  "found": 1783,
+  "missed": 63,
+  "recall": 0.966,
+  "covers": 727,
+  "equal": 5,
+  "no_answer": 1,
+  "returned": 80678,
+  "unobserved": 78895,
+  "share_observed": 0.022
+ },
+ {
+  "resolver": "Field",
+  "sites": 754,
+  "observed_pairs": 1846,
+  "found": 1670,
+  "missed": 176,
+  "recall": 0.905,
+  "covers": 721,
+  "equal": 310,
+  "no_answer": 0,
+  "returned": 60920,
+  "unobserved": 59250,
+  "share_observed": 0.027
+ },
+ {
+  "resolver": "KallGraph",
+  "sites": 754,
+  "observed_pairs": 1846,
+  "found": 1078,
+  "missed": 768,
+  "recall": 0.584,
+  "covers": 313,
+  "equal": 117,
+  "no_answer": 405,
+  "returned": 3071,
+  "unobserved": 1993,
+  "share_observed": 0.351
+ }
+]

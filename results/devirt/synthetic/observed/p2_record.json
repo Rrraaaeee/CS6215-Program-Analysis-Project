@@ -1,0 +1,11 @@
+[
+ {
+  "file": "p2_record.c",
+  "line": 14,
+  "col": 19,
+  "targets": [
+   "file_read@p2_record.c",
+   "mem_read@p2_record.c"
+  ]
+ }
+]

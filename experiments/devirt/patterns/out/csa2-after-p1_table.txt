@@ -1,0 +1,4 @@
+experiments/devirt/patterns/out/after/p1_table.c:10:11: warning: Access to field 'n' results in a dereference of a null pointer (loaded from variable 'i') [core.NullDereference]
+   10 |   int n = i->n;
+      |           ^~~~
+1 warning generated.

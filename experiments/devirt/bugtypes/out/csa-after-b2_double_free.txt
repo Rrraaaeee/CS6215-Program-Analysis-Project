@@ -1,0 +1,4 @@
+experiments/devirt/bugtypes/out/after/b2_double_free.c:15:3: warning: Attempt to free released memory [unix.Malloc]
+   15 |   free(b);
+      |   ^~~~~~~
+1 warning generated.

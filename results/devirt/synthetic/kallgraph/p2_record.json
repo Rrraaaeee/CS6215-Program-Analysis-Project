@@ -1,0 +1,28 @@
+{
+"translation_units": 1,
+"skipped": 0,
+"functions": 7,
+"address_taken": 5,
+"sites": [
+{
+"file": "p2_record.c",
+"line": 14,
+"col": 19,
+"caller": "p2_use",
+"sig": "ptr(ptr,i32)",
+"key": "%struct.ops#0",
+"flta": [
+"file_read@p2_record.c",
+"mem_read@p2_record.c"
+],
+"field": [
+"file_read@p2_record.c",
+"mem_read@p2_record.c"
+],
+"kallgraph": [
+"file_read@p2_record.c",
+"mem_read@p2_record.c"
+]
+}
+]
+}

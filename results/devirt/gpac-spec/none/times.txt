@@ -1,0 +1,2 @@
+capture 11
+pulse-default 33 rc=0

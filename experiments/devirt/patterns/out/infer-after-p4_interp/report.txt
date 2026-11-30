@@ -1,0 +1,13 @@
+#0
+experiments/devirt/patterns/out/after/p4_interp.c:13: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `r` could be null (from the call to `op_find()` on line 12) and is dereferenced. 
+  11.   for (int pc = 0; pc + 1 < len; pc += 2) {
+  12.     struct img *r = (/*DEVIRT*/ (optable[code[pc] % 3]) == op_dup ? op_dup(vm, code[pc + 1]) : (optable[code[pc] % 3]) == op_find ? op_find(vm, code[pc + 1]) : (optable[code[pc] % 3]) == op_load ? op_load(vm, code[pc + 1]) : (*optable[code[pc] % 3])(vm, code[pc + 1]));
+  13.     total += r->n;
+                   ^
+  14.     free(r);
+  15.   }
+
+Found 1 issue
+                    Issue Type(ISSUED_TYPE_ID): #
+  Null Dereference(NULLPTR_DEREFERENCE_LATENT): 1

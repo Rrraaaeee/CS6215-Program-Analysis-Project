@@ -1,0 +1,34 @@
+[
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1664,
+  "col": 6,
+  "caller": "gf_isom_box_new_ex",
+  "t": [
+   "moof_box_new",
+   "traf_box_new",
+   "saio_box_new"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1801,
+  "col": 9,
+  "caller": "gf_isom_box_read",
+  "t": [
+   "moof_box_read",
+   "traf_box_read",
+   "saio_box_read"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1757,
+  "col": 8,
+  "caller": "gf_isom_box_array_read_ex",
+  "t": [
+   "moof_on_child_box",
+   "traf_on_child_box"
+  ]
+ }
+]

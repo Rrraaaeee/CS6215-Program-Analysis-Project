@@ -1,0 +1,11 @@
+[
+ {
+  "file": "b3_memory_leak.c",
+  "line": 12,
+  "col": 19,
+  "targets": [
+   "cached_get@b3_memory_leak.c",
+   "simple_get@b3_memory_leak.c"
+  ]
+ }
+]

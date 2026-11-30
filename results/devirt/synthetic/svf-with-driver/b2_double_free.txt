@@ -1,0 +1,7 @@
+==================Function Pointer Targets==================
+
+NodeID: 57
+CallSite: CallICFGNode43 {fun: b2_use{ "ln": 14, "cl": 3, "fl": "experiments/devirt/resolvers/src/b2_double_free/b2_double_free.c" }}
+   call void %4(ptr noundef %5), !dbg !58 CallICFGNode: { "ln": 14, "cl": 3, "fl": "experiments/devirt/resolvers/src/b2_double_free/b2_double_free.c" }	Location: CallICFGNode: { "ln": 14, "cl": 3, "fl": "experiments/devirt/resolvers/src/b2_double_free/b2_double_free.c" }	 with Targets: 
+	borrow_release
+	own_release

@@ -1,0 +1,3588 @@
+[
+ {
+  "file": "libr/anal/anal.c",
+  "line": 147,
+  "col": 3,
+  "targets": [
+   "fini",
+   "finish",
+   "snes_anal_fini",
+   "tms320_fini"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 212,
+  "col": 3,
+  "targets": [
+   "init",
+   "snes_anal_init",
+   "tms320_init"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 243,
+  "col": 5,
+  "targets": [
+   "get_reg_profile"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 253,
+  "col": 9,
+  "targets": [
+   "set_reg_profile",
+   "sh_set_reg_profile"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 467,
+  "col": 11,
+  "targets": [
+   "archinfo"
+  ]
+ },
+ {
+  "file": "libr/anal/anal.c",
+  "line": 683,
+  "col": 18,
+  "targets": [
+   "r_core_flag_get_by_spaces"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 106,
+  "col": 8,
+  "targets": [
+   "block_list_cb",
+   "fcn_in_cb",
+   "get_functions_block_cb"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 394,
+  "col": 2,
+  "targets": [
+   "block_recurse_successor_cb"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 395,
+  "col": 2,
+  "targets": [
+   "block_recurse_successor_cb"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 400,
+  "col": 4,
+  "targets": [
+   "block_recurse_successor_cb"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 472,
+  "col": 13,
+  "targets": [
+   "fcn_takeover_block_recursive_followthrough_cb"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 507,
+  "col": 13,
+  "targets": [
+   "anal_block_cb"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 538,
+  "col": 20,
+  "targets": [
+   "anal_block_cb"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 544,
+  "col": 5,
+  "targets": [
+   "anal_block_on_exit"
+  ]
+ },
+ {
+  "file": "libr/anal/block.c",
+  "line": 704,
+  "col": 7,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/data.c",
+  "line": 69,
+  "col": 10,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/dwarf_process.c",
+  "line": 1447,
+  "col": 19,
+  "targets": [
+   "r_bin_demangle"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 239,
+  "col": 8,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 242,
+  "col": 7,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 289,
+  "col": 9,
+  "targets": [
+   "internal_esil_mem_read"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 326,
+  "col": 6,
+  "targets": [
+   "r_io_write_at"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 331,
+  "col": 7,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 381,
+  "col": 9,
+  "targets": [
+   "internal_esil_mem_write"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 537,
+  "col": 9,
+  "targets": [
+   "internal_esil_reg_write"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 565,
+  "col": 9,
+  "targets": [
+   "internal_esil_reg_read"
+  ]
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 3473,
+  "col": 21,
+  "targets": [
+   "esil_add",
+   "esil_and",
+   "esil_cmp",
+   "esil_eq",
+   "esil_if",
+   "esil_neg",
+   "esil_or",
+   "esil_poke4",
+   "esil_smaller",
+   "esil_sub",
+   "esil_zf"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 71,
+  "col": 3,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 256,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 384,
+  "col": 9,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 484,
+  "col": 20,
+  "targets": [
+   "r_core_flag_get_by_spaces"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 565,
+  "col": 111,
+  "targets": [
+   "cfgget"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 583,
+  "col": 7,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 714,
+  "col": 20,
+  "targets": [
+   "r_flag_get_at"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1037,
+  "col": 21,
+  "targets": [
+   "r_flag_get_at"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1056,
+  "col": 19,
+  "targets": [
+   "r_io_map_get_at"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1226,
+  "col": 7,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1338,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1347,
+  "col": 9,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 1841,
+  "col": 20,
+  "targets": [
+   "r_core_flag_get_by_spaces"
+  ]
+ },
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 2077,
+  "col": 9,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/function.c",
+  "line": 133,
+  "col": 3,
+  "targets": [
+   "on_fcn_new"
+  ]
+ },
+ {
+  "file": "libr/anal/function.c",
+  "line": 136,
+  "col": 3,
+  "targets": [
+   "core_flg_fcn_set"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 24,
+  "col": 3,
+  "targets": [
+   "r_flag_set"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 34,
+  "col": 3,
+  "targets": [
+   "r_flag_set"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 38,
+  "col": 4,
+  "targets": [
+   "r_flag_set"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 98,
+  "col": 18,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 103,
+  "col": 19,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 133,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 137,
+  "col": 9,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 195,
+  "col": 107,
+  "targets": [
+   "cfgget"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 197,
+  "col": 2,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 227,
+  "col": 15,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 231,
+  "col": 9,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 296,
+  "col": 2,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 425,
+  "col": 19,
+  "targets": [
+   "__get_vsection_at"
+  ]
+ },
+ {
+  "file": "libr/anal/jmptbl.c",
+  "line": 459,
+  "col": 2,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/op.c",
+  "line": 99,
+  "col": 4,
+  "targets": [
+   "archbits"
+  ]
+ },
+ {
+  "file": "libr/anal/op.c",
+  "line": 108,
+  "col": 9,
+  "targets": [
+   "_6502_op",
+   "analop",
+   "avr_op",
+   "bf_op",
+   "dalvik_op",
+   "gb_anop",
+   "hexagon_v6_op",
+   "java_op",
+   "pyc_op",
+   "riscv_op",
+   "sh_op",
+   "v850_op",
+   "vax_op",
+   "wasm_op",
+   "z80_anal_op"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_avr.c",
+  "line": 1633,
+  "col": 4,
+  "targets": [
+   "_inst__adc",
+   "_inst__add",
+   "_inst__adiw",
+   "_inst__and",
+   "_inst__andi",
+   "_inst__bclr",
+   "_inst__bld",
+   "_inst__brbx",
+   "_inst__bset",
+   "_inst__bst",
+   "_inst__call",
+   "_inst__com",
+   "_inst__cp",
+   "_inst__cpc",
+   "_inst__cpi",
+   "_inst__dec",
+   "_inst__elpm",
+   "_inst__eor",
+   "_inst__icall",
+   "_inst__in",
+   "_inst__inc",
+   "_inst__jmp",
+   "_inst__ldd",
+   "_inst__ldi",
+   "_inst__lds",
+   "_inst__lpm",
+   "_inst__lsr",
+   "_inst__mov",
+   "_inst__movw",
+   "_inst__mul",
+   "_inst__neg",
+   "_inst__nop",
+   "_inst__or",
+   "_inst__ori",
+   "_inst__out",
+   "_inst__pop",
+   "_inst__push",
+   "_inst__rcall",
+   "_inst__ret",
+   "_inst__rjmp",
+   "_inst__ror",
+   "_inst__sbc",
+   "_inst__sbci",
+   "_inst__sbiw",
+   "_inst__sbrx",
+   "_inst__st",
+   "_inst__std",
+   "_inst__sts",
+   "_inst__sub",
+   "_inst__subi"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_bf.c",
+  "line": 73,
+  "col": 13,
+  "targets": [
+   "r_core_anal_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 484,
+  "col": 18,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 496,
+  "col": 18,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 508,
+  "col": 18,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 557,
+  "col": 14,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 744,
+  "col": 14,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 791,
+  "col": 13,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_dalvik.c",
+  "line": 1076,
+  "col": 15,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_riscv.c",
+  "line": 330,
+  "col": 25,
+  "targets": [
+   "match_c_add",
+   "match_c_lui",
+   "match_opcode",
+   "match_rd_nonzero"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_sh.c",
+  "line": 1104,
+  "col": 8,
+  "targets": [
+   "add_imm",
+   "bra",
+   "first_nibble_is_0",
+   "first_nibble_is_2",
+   "first_nibble_is_3",
+   "first_nibble_is_4",
+   "first_nibble_is_6",
+   "first_nibble_is_8",
+   "mov_imm_reg",
+   "movl_pcdisp_reg",
+   "movl_rdisp_reg",
+   "movl_reg_rdisp"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_wasm.c",
+  "line": 25,
+  "col": 9,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_wasm.c",
+  "line": 34,
+  "col": 9,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/p/anal_x86_cs.c",
+  "line": 1311,
+  "col": 9,
+  "targets": [
+   "r_core_anal_read_at"
+  ]
+ },
+ {
+  "file": "libr/anal/reflines.c",
+  "line": 153,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/xrefs.c",
+  "line": 105,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/anal/xrefs.c",
+  "line": 108,
+  "col": 8,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/pyc/opcode.c",
+  "line": 147,
+  "col": 11,
+  "targets": [
+   "opcode_27",
+   "opcode_36",
+   "opcode_37",
+   "opcode_38",
+   "opcode_39"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/pyc/opcode_anal.c",
+  "line": 903,
+  "col": 4,
+  "targets": [
+   "anal_BINARY_ADD",
+   "anal_BINARY_AND",
+   "anal_BINARY_OR",
+   "anal_BINARY_POWER",
+   "anal_BINARY_SUBSCR",
+   "anal_BINARY_SUBTRACT",
+   "anal_BINARY_XOR",
+   "anal_BREAK_LOOP",
+   "anal_BUILD_CONST_KEY_MAP",
+   "anal_BUILD_LIST",
+   "anal_BUILD_MAP",
+   "anal_BUILD_MAP_UNPACK",
+   "anal_BUILD_MAP_UNPACK_WITH_CALL",
+   "anal_BUILD_SET",
+   "anal_BUILD_SLICE",
+   "anal_BUILD_STRING",
+   "anal_BUILD_TUPLE",
+   "anal_BUILD_TUPLE_UNPACK_WITH_CALL",
+   "anal_CALL_FUNCTION",
+   "anal_CALL_FUNCTION_EX",
+   "anal_CALL_FUNCTION_KW",
+   "anal_CALL_METHOD",
+   "anal_DELETE_ATTR",
+   "anal_DELETE_NAME",
+   "anal_DELETE_SUBSCR",
+   "anal_DUP_TOP",
+   "anal_END_FINALLY",
+   "anal_EXTENDED_ARG",
+   "anal_FORMAT_VALUE",
+   "anal_FOR_ITER",
+   "anal_GET_ITER",
+   "anal_IMPORT_FROM",
+   "anal_IMPORT_NAME",
+   "anal_IMPORT_STAR",
+   "anal_INPLACE_ADD",
+   "anal_LIST_APPEND",
+   "anal_LOAD_ATTR",
+   "anal_LOAD_BUILD_CLASS",
+   "anal_LOAD_CLOSURE",
+   "anal_LOAD_CONST",
+   "anal_LOAD_DEREF",
+   "anal_LOAD_FAST",
+   "anal_LOAD_GLOBAL",
+   "anal_LOAD_METHOD",
+   "anal_LOAD_NAME",
+   "anal_MAKE_FUNCTION",
+   "anal_MAP_ADD",
+   "anal_POP_BLOCK",
+   "anal_POP_EXCEPT",
+   "anal_POP_TOP",
+   "anal_PRINT_ITEM",
+   "anal_PRINT_NEWLINE",
+   "anal_RAISE_VARARGS",
+   "anal_RETURN_VALUE",
+   "anal_ROT_THREE",
+   "anal_ROT_TWO",
+   "anal_SETUP_EXCEPT",
+   "anal_SETUP_FINALLY",
+   "anal_SETUP_LOOP",
+   "anal_SETUP_WITH",
+   "anal_SET_ADD",
+   "anal_STORE_ATTR",
+   "anal_STORE_FAST",
+   "anal_STORE_GLOBAL",
+   "anal_STORE_NAME",
+   "anal_STORE_SUBSCR",
+   "anal_UNARY_NEGATIVE",
+   "anal_UNARY_NOT",
+   "anal_UNPACK_EX",
+   "anal_UNPACK_SEQUENCE",
+   "anal_WITH_CLEANUP_FINISH",
+   "anal_WITH_CLEANUP_START",
+   "anal_YIELD_VALUE"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/pyc/pyc_dis.c",
+  "line": 85,
+  "col": 11,
+  "targets": [
+   "format_CALL_FUNCTION_EX_36",
+   "format_CALL_FUNCTION_KW_36",
+   "format_CALL_FUNCTION_pos_name_encoded",
+   "format_MAKE_FUNCTION_arg_36",
+   "format_extended_arg_36",
+   "format_value_flags_36"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/riscv/riscv.c",
+  "line": 295,
+  "col": 9,
+  "targets": [
+   "match_c_add",
+   "match_c_lui",
+   "match_never",
+   "match_opcode",
+   "match_rd_nonzero"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 42,
+  "col": 12,
+  "targets": [
+   "sh_buffer_read_memory"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 156,
+  "col": 7,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 160,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 164,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 170,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 176,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 179,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 182,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 185,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 188,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 194,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 205,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 342,
+  "col": 13,
+  "targets": [
+   "sh_buffer_read_memory"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 365,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1187,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1278,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1306,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1310,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1316,
+  "col": 6,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1318,
+  "col": 5,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1327,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1345,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1352,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1366,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1373,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1385,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1387,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1388,
+  "col": 4,
+  "targets": [
+   "generic_print_address_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1389,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1396,
+  "col": 4,
+  "targets": [
+   "generic_print_address_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1410,
+  "col": 3,
+  "targets": [
+   "generic_print_address_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1418,
+  "col": 3,
+  "targets": [
+   "generic_print_address_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1426,
+  "col": 3,
+  "targets": [
+   "generic_print_address_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1435,
+  "col": 4,
+  "targets": [
+   "generic_print_address_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1449,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1455,
+  "col": 5,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1464,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1466,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1490,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1527,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1533,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1574,
+  "col": 4,
+  "targets": [
+   "decode_abs",
+   "decode_b",
+   "decode_bo",
+   "decode_bol",
+   "decode_brc",
+   "decode_brn",
+   "decode_brr",
+   "decode_rc",
+   "decode_rlc",
+   "decode_rr",
+   "decode_rrpw",
+   "decode_sb",
+   "decode_sbr",
+   "decode_sc",
+   "decode_slr",
+   "decode_slro",
+   "decode_sr",
+   "decode_src",
+   "decode_sro",
+   "decode_srr",
+   "decode_srrs",
+   "decode_ssr",
+   "decode_ssro",
+   "decode_sys"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1585,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1919,
+  "col": 13,
+  "targets": [
+   "tricore_buffer_read_memory"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1927,
+  "col": 13,
+  "targets": [
+   "tricore_buffer_read_memory"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/tricore/gnu/tricore-dis.c",
+  "line": 1943,
+  "col": 16,
+  "targets": [
+   "tricore_buffer_read_memory"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 109,
+  "col": 12,
+  "targets": [
+   "vax_buffer_read_memory"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 244,
+  "col": 9,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 261,
+  "col": 7,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 275,
+  "col": 4,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 298,
+  "col": 10,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 303,
+  "col": 2,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 318,
+  "col": 2,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 322,
+  "col": 7,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 328,
+  "col": 2,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 336,
+  "col": 2,
+  "targets": [
+   "generic_print_address_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 379,
+  "col": 2,
+  "targets": [
+   "generic_print_address_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 381,
+  "col": 2,
+  "targets": [
+   "generic_print_address_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 491,
+  "col": 3,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 493,
+  "col": 5,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/arch/vax/vax-dis.c",
+  "line": 500,
+  "col": 2,
+  "targets": [
+   "generic_fprintf_func"
+  ]
+ },
+ {
+  "file": "libr/asm/asm.c",
+  "line": 203,
+  "col": 3,
+  "targets": [
+   "fini",
+   "finish",
+   "snes_asm_fini",
+   "the_end",
+   "tms320_fini"
+  ]
+ },
+ {
+  "file": "libr/asm/asm.c",
+  "line": 265,
+  "col": 3,
+  "targets": [
+   "fini",
+   "finish",
+   "the_end"
+  ]
+ },
+ {
+  "file": "libr/asm/asm.c",
+  "line": 288,
+  "col": 3,
+  "targets": [
+   "init",
+   "snes_asm_init",
+   "tms320_init"
+  ]
+ },
+ {
+  "file": "libr/asm/asm.c",
+  "line": 498,
+  "col": 10,
+  "targets": [
+   "dalvik_disassemble",
+   "disassemble",
+   "do_disassemble"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 269,
+  "col": 14,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 276,
+  "col": 16,
+  "targets": [
+   "__getname"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 283,
+  "col": 16,
+  "targets": [
+   "__getname"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 320,
+  "col": 16,
+  "targets": [
+   "__getname"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 327,
+  "col": 16,
+  "targets": [
+   "__getname"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 339,
+  "col": 13,
+  "targets": [
+   "__getoffset"
+  ]
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 419,
+  "col": 16,
+  "targets": [
+   "__getname"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 183,
+  "col": 8,
+  "targets": [
+   "r_cons_is_breaked"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 426,
+  "col": 27,
+  "targets": [
+   "cfgget"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 733,
+  "col": 3,
+  "targets": [
+   "destroy"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 737,
+  "col": 3,
+  "targets": [
+   "free_xtr"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 772,
+  "col": 18,
+  "targets": [
+   "oneshotall_buffer"
+  ]
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 971,
+  "col": 26,
+  "targets": [
+   "compute_hashes"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 40,
+  "col": 10,
+  "targets": [
+   "getoffset"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 49,
+  "col": 10,
+  "targets": [
+   "getname"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 222,
+  "col": 7,
+  "targets": [
+   "r_io_desc_get"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 273,
+  "col": 8,
+  "targets": [
+   "check_buffer"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 306,
+  "col": 21,
+  "targets": [
+   "r_io_fd_is_dbg"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 307,
+  "col": 22,
+  "targets": [
+   "r_io_fd_get_name"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 373,
+  "col": 8,
+  "targets": [
+   "check_buffer"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 398,
+  "col": 3,
+  "targets": [
+   "fini"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 411,
+  "col": 3,
+  "targets": [
+   "init"
+  ]
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 639,
+  "col": 21,
+  "targets": [
+   "baddr"
+  ]
+ },
+ {
+  "file": "libr/bin/blang.c",
+  "line": 208,
+  "col": 10,
+  "targets": [
+   "retdemangle"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 151,
+  "col": 8,
+  "targets": [
+   "load",
+   "load_buffer"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 279,
+  "col": 14,
+  "targets": [
+   "get_file_type"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 291,
+  "col": 16,
+  "targets": [
+   "boffset"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 297,
+  "col": 13,
+  "targets": [
+   "size"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 302,
+  "col": 19,
+  "targets": [
+   "binsym"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 309,
+  "col": 16,
+  "targets": [
+   "entries"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 313,
+  "col": 15,
+  "targets": [
+   "dex_fields",
+   "fields",
+   "mach_fields",
+   "mach_fields_64"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 321,
+  "col": 16,
+  "targets": [
+   "imports"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 327,
+  "col": 16,
+  "targets": [
+   "methods",
+   "symbols"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 336,
+  "col": 21,
+  "targets": [
+   "info"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 338,
+  "col": 13,
+  "targets": [
+   "libs"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 343,
+  "col": 18,
+  "targets": [
+   "sections"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 352,
+  "col": 15,
+  "targets": [
+   "relocs"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 363,
+  "col": 6,
+  "targets": [
+   "strings"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 372,
+  "col": 21,
+  "targets": [
+   "classes"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 410,
+  "col": 14,
+  "targets": [
+   "lines"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 413,
+  "col": 17,
+  "targets": [
+   "get_sdb"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 420,
+  "col": 12,
+  "targets": [
+   "mem"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 436,
+  "col": 16,
+  "targets": [
+   "patch_relocs"
+  ]
+ },
+ {
+  "file": "libr/bin/dbginfo.c",
+  "line": 15,
+  "col": 12,
+  "targets": [
+   "get_line"
+  ]
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 2569,
+  "col": 6,
+  "targets": [
+   "assign_export_symbol_t"
+  ]
+ },
+ {
+  "file": "libr/bin/format/objc/mach0_classes.c",
+  "line": 146,
+  "col": 11,
+  "targets": [
+   "sections"
+  ]
+ },
+ {
+  "file": "libr/bin/format/pe/pe.c",
+  "line": 3635,
+  "col": 4,
+  "targets": [
+   "free_rsdr_hdr"
+  ]
+ },
+ {
+  "file": "libr/bin/format/wasm/wasm.c",
+  "line": 28,
+  "col": 13,
+  "targets": [
+   "read_i32_leb128",
+   "read_u32_leb128"
+  ]
+ },
+ {
+  "file": "libr/bin/format/wasm/wasm.c",
+  "line": 248,
+  "col": 17,
+  "targets": [
+   "parse_code_entry",
+   "parse_export_entry",
+   "parse_import_entry",
+   "parse_table_entry",
+   "parse_type_entry"
+  ]
+ },
+ {
+  "file": "libr/bin/mangling/cxx/cp-demangle.c",
+  "line": 4226,
+  "col": 3,
+  "targets": [
+   "d_growable_string_callback_adapter"
+  ]
+ },
+ {
+  "file": "libr/bin/mangling/microsoft_demangle.c",
+  "line": 135,
+  "col": 2,
+  "targets": [
+   "tc_state_A",
+   "tc_state_D",
+   "tc_state_H",
+   "tc_state_I",
+   "tc_state_P",
+   "tc_state_U",
+   "tc_state_V",
+   "tc_state_X",
+   "tc_state__",
+   "tc_state_start"
+  ]
+ },
+ {
+  "file": "libr/bin/mangling/msvc.c",
+  "line": 15,
+  "col": 3,
+  "targets": [
+   "microsoft_demangle"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_coff.c",
+  "line": 271,
+  "col": 7,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.inc",
+  "line": 918,
+  "col": 18,
+  "targets": [
+   "r_io_bank_get"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_elf.inc",
+  "line": 922,
+  "col": 17,
+  "targets": [
+   "r_io_map_get"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_mach0.c",
+  "line": 744,
+  "col": 10,
+  "targets": [
+   "__read"
+  ]
+ },
+ {
+  "file": "libr/bin/p/bin_mach0.c",
+  "line": 757,
+  "col": 15,
+  "targets": [
+   "__read"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 339,
+  "col": 4,
+  "targets": [
+   "cb_color_getter"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 376,
+  "col": 9,
+  "targets": [
+   "boolify_var_cb",
+   "cb_anal_bb_max_size",
+   "cb_anal_brokenrefs",
+   "cb_anal_cjmpref",
+   "cb_anal_cpp_abi",
+   "cb_anal_delay",
+   "cb_anal_endsize",
+   "cb_anal_followdatarefs",
+   "cb_anal_ignbithints",
+   "cb_anal_jmpabove",
+   "cb_anal_jmpmid",
+   "cb_anal_jmpref",
+   "cb_anal_jmpretpoline",
+   "cb_anal_jmptbl",
+   "cb_anal_limits",
+   "cb_anal_loads",
+   "cb_anal_pushret",
+   "cb_anal_rnr",
+   "cb_anal_roregs",
+   "cb_anal_searchstringrefs",
+   "cb_anal_trycatch",
+   "cb_analarch",
+   "cb_analarmthumb",
+   "cb_analcc",
+   "cb_analcpu",
+   "cb_analhpskip",
+   "cb_analijmp",
+   "cb_analnopskip",
+   "cb_analnorevisit",
+   "cb_analrecont",
+   "cb_analstrings",
+   "cb_analsyscc",
+   "cb_analvars",
+   "cb_analvars_stackname",
+   "cb_analverbose",
+   "cb_asm_invhex",
+   "cb_asmarch",
+   "cb_asmassembler",
+   "cb_asmcpu",
+   "cb_asmfeatures",
+   "cb_asmos",
+   "cb_asmparser",
+   "cb_asmpseudo",
+   "cb_asmsubsec",
+   "cb_asmsubtail",
+   "cb_asmsyntax",
+   "cb_bdc",
+   "cb_bigendian",
+   "cb_binat",
+   "cb_bindbginfo",
+   "cb_binfilter",
+   "cb_binforce",
+   "cb_binprefix",
+   "cb_binstrenc",
+   "cb_binstrings",
+   "cb_binverbose",
+   "cb_breaklines",
+   "cb_cfg_fortunes",
+   "cb_cfg_fortunes_type",
+   "cb_cfgcharset",
+   "cb_cfgcorelog",
+   "cb_cfgdatefmt",
+   "cb_cfgdebug",
+   "cb_cfgsanbox",
+   "cb_cmd_esil_intr",
+   "cb_cmd_esil_ioer",
+   "cb_cmd_esil_mdev",
+   "cb_cmd_esil_pin",
+   "cb_cmd_esil_step",
+   "cb_cmd_esil_step_out",
+   "cb_cmd_esil_todo",
+   "cb_cmd_esil_trap",
+   "cb_cmd_hexcursor",
+   "cb_cmdlog",
+   "cb_cmdpdc",
+   "cb_cmdrepeat",
+   "cb_cmdtimes",
+   "cb_consbreak",
+   "cb_contiguous",
+   "cb_dbg_aftersc",
+   "cb_dbg_args",
+   "cb_dbg_bpinmaps",
+   "cb_dbg_btalgo",
+   "cb_dbg_clone",
+   "cb_dbg_execs",
+   "cb_dbg_follow_child",
+   "cb_dbg_forks",
+   "cb_dbg_libs",
+   "cb_dbg_maxsnapsize",
+   "cb_dbg_trace_continue",
+   "cb_dbg_unlibs",
+   "cb_dbg_verbose",
+   "cb_dbg_wrap",
+   "cb_dbgbackend",
+   "cb_dbgbep",
+   "cb_dbgstatus",
+   "cb_debase64",
+   "cb_decoff",
+   "cb_demangle_trylib",
+   "cb_diff_sort",
+   "cb_dir_projects",
+   "cb_dirhome",
+   "cb_dirpfx",
+   "cb_dirsrc",
+   "cb_dirtmp",
+   "cb_dirzigns",
+   "cb_dotted",
+   "cb_emuskip",
+   "cb_emustr",
+   "cb_exectrap",
+   "cb_flag_realnames",
+   "cb_fps",
+   "cb_fsview",
+   "cb_graphformat",
+   "cb_hex_align",
+   "cb_hex_ascii",
+   "cb_hex_bytes",
+   "cb_hex_hdroff",
+   "cb_hex_header",
+   "cb_hex_pairs",
+   "cb_hex_section",
+   "cb_hex_style",
+   "cb_hexcomments",
+   "cb_hexcompact",
+   "cb_io_cache",
+   "cb_io_cache_mode",
+   "cb_io_cache_nodup",
+   "cb_io_cache_read",
+   "cb_io_cache_write",
+   "cb_io_pava",
+   "cb_io_unalloc",
+   "cb_io_unalloc_ch",
+   "cb_ioaslr",
+   "cb_ioautofd",
+   "cb_ioff",
+   "cb_iopcache",
+   "cb_iopcacheread",
+   "cb_iopcachewrite",
+   "cb_iotrap",
+   "cb_iova",
+   "cb_jsonencoding",
+   "cb_jsonencoding_numbers",
+   "cb_linesabs",
+   "cb_linesto",
+   "cb_log_config_colors",
+   "cb_log_config_file",
+   "cb_log_config_srcinfo",
+   "cb_log_events",
+   "cb_malloc",
+   "cb_mdevrange",
+   "cb_pager",
+   "cb_prjname",
+   "cb_prjvctype",
+   "cb_rawstr",
+   "cb_runprofile",
+   "cb_scr_bgfill",
+   "cb_scr_color_grep",
+   "cb_scr_color_grep_highlight",
+   "cb_scr_demo",
+   "cb_scr_gadgets",
+   "cb_scr_histblock",
+   "cb_scr_histfilter",
+   "cb_scr_prompt_mode",
+   "cb_scr_prompt_popup",
+   "cb_scr_vi",
+   "cb_scr_wideoff",
+   "cb_scrbreakword",
+   "cb_screcho",
+   "cb_screrrmode",
+   "cb_scrfgets",
+   "cb_scrflush",
+   "cb_scrhighlight",
+   "cb_scrhtml",
+   "cb_scrint",
+   "cb_scrlast",
+   "cb_scrnkey",
+   "cb_scrnull",
+   "cb_scrprompt",
+   "cb_scrrainbow",
+   "cb_scrrows",
+   "cb_scrstrconv",
+   "cb_searchin",
+   "cb_segoff",
+   "cb_stopthreads",
+   "cb_str_escbslash",
+   "cb_strfilter",
+   "cb_strpurge",
+   "cb_swstep",
+   "cb_teefile",
+   "cb_trace",
+   "cb_useldr",
+   "cb_usextr",
+   "cb_utf8",
+   "cb_utf8_curvy",
+   "cb_zoombyte"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 384,
+  "col": 8,
+  "targets": [
+   "cb_anal_cs",
+   "cb_anal_from",
+   "cb_anal_gp",
+   "cb_anal_jmptailcall",
+   "cb_anal_nonull",
+   "cb_analdepth",
+   "cb_analgraphdepth",
+   "cb_analmaxrefs",
+   "cb_analsleep",
+   "cb_asm_armimm",
+   "cb_asm_pcalign",
+   "cb_asmbits",
+   "cb_asmlineswidth",
+   "cb_asmsubvarmin",
+   "cb_binmaxstr",
+   "cb_binmaxstrbuf",
+   "cb_binminstr",
+   "cb_cmddepth",
+   "cb_color",
+   "cb_completion_maxtab",
+   "cb_dbg_gdb_page_size",
+   "cb_dbg_gdb_retries",
+   "cb_dbgbpsize",
+   "cb_dbgbtdepth",
+   "cb_debug_hitinfo",
+   "cb_esilstackdepth",
+   "cb_esilverbose",
+   "cb_fixcolumns",
+   "cb_fixrows",
+   "cb_gotolimit",
+   "cb_hexcols",
+   "cb_hexstride",
+   "cb_io_oxff",
+   "cb_iomask",
+   "cb_log_config_level",
+   "cb_log_config_traplevel",
+   "cb_maxname",
+   "cb_midflags",
+   "cb_rows",
+   "cb_scrcolumns",
+   "cb_scrlinesleep",
+   "cb_scroptimize",
+   "cb_scrpagesize",
+   "cb_search_kwidx",
+   "cb_searchalign",
+   "cb_seggrn",
+   "cb_timezone",
+   "cb_tracetag"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 470,
+  "col": 8,
+  "targets": [
+   "boolify_var_cb",
+   "cb_anal_cpp_abi",
+   "cb_anal_limits",
+   "cb_anal_roregs",
+   "cb_analarch",
+   "cb_analcpu",
+   "cb_asmarch",
+   "cb_asmbits",
+   "cb_asmcpu",
+   "cb_asmos",
+   "cb_asmparser",
+   "cb_bigendian",
+   "cb_cfg_fortunes",
+   "cb_cmd_esil_intr",
+   "cb_cmdpdc",
+   "cb_scrint",
+   "cb_scrprompt",
+   "cb_segoff",
+   "cb_strfilter",
+   "cb_utf8"
+  ]
+ },
+ {
+  "file": "libr/config/config.c",
+  "line": 572,
+  "col": 13,
+  "targets": [
+   "cb_anal_gp",
+   "cb_asm_pcalign",
+   "cb_asmbits",
+   "cb_color",
+   "cb_dbgbpsize",
+   "cb_iova",
+   "cb_rawstr",
+   "cb_scrrows"
+  ]
+ },
+ {
+  "file": "libr/core/cbin.c",
+  "line": 1082,
+  "col": 10,
+  "targets": [
+   "lines"
+  ]
+ },
+ {
+  "file": "libr/core/cbin.c",
+  "line": 4150,
+  "col": 3,
+  "targets": [
+   "dex_header",
+   "header",
+   "headers32",
+   "headers64",
+   "mach_headerfields",
+   "mach_headerfields_64"
+  ]
+ },
+ {
+  "file": "libr/core/cfile.c",
+  "line": 754,
+  "col": 7,
+  "targets": [
+   "get_file_type"
+  ]
+ },
+ {
+  "file": "libr/core/cmd_anal.c",
+  "line": 3133,
+  "col": 4,
+  "targets": [
+   "on_fcn_rename"
+  ]
+ },
+ {
+  "file": "libr/core/cmd_api.c",
+  "line": 525,
+  "col": 20,
+  "targets": [
+   "r_cmd_anal_call",
+   "r_cmd_java_call",
+   "r_cmdsixref_call"
+  ]
+ },
+ {
+  "file": "libr/core/cmd_api.c",
+  "line": 537,
+  "col": 10,
+  "targets": [
+   "cmd_anal",
+   "cmd_eval",
+   "cmd_flag",
+   "cmd_info",
+   "cmd_interpret",
+   "cmd_macro",
+   "cmd_meta",
+   "cmd_mount",
+   "cmd_print",
+   "cmd_rap",
+   "cmd_seek"
+  ]
+ },
+ {
+  "file": "libr/debug/plugin.c",
+  "line": 34,
+  "col": 13,
+  "targets": [
+   "r_debug_native_reg_profile"
+  ]
+ },
+ {
+  "file": "libr/debug/plugin.c",
+  "line": 42,
+  "col": 5,
+  "targets": [
+   "r_debug_native_init"
+  ]
+ },
+ {
+  "file": "libr/fs/fs.c",
+  "line": 169,
+  "col": 7,
+  "targets": [
+   "ext2__mount",
+   "grub_hfs_mount"
+  ]
+ },
+ {
+  "file": "libr/fs/fs_file.c",
+  "line": 67,
+  "col": 4,
+  "targets": [
+   "ext2__umount",
+   "grub_hfs_umount"
+  ]
+ },
+ {
+  "file": "libr/fs/p/fs_grub_base.c",
+  "line": 76,
+  "col": 8,
+  "targets": [
+   "grub_ext2_dir",
+   "grub_hfs_dir"
+  ]
+ },
+ {
+  "file": "libr/io/io_desc.c",
+  "line": 125,
+  "col": 18,
+  "targets": [
+   "__open",
+   "__open_default"
+  ]
+ },
+ {
+  "file": "libr/io/io_desc.c",
+  "line": 226,
+  "col": 9,
+  "targets": [
+   "__lseek"
+  ]
+ },
+ {
+  "file": "libr/io/io_desc.c",
+  "line": 382,
+  "col": 3,
+  "targets": [
+   "__close"
+  ]
+ },
+ {
+  "file": "libr/io/io_plugin.c",
+  "line": 56,
+  "col": 7,
+  "targets": [
+   "__check",
+   "__plugin_open",
+   "__plugin_open_default",
+   "r_io_ar_plugin_open"
+  ]
+ },
+ {
+  "file": "libr/io/io_plugin.c",
+  "line": 161,
+  "col": 9,
+  "targets": [
+   "__read",
+   "rebasing_and_stripping_io_read"
+  ]
+ },
+ {
+  "file": "libr/lang/lang.c",
+  "line": 140,
+  "col": 4,
+  "targets": [
+   "lang_c_init",
+   "lang_cpipe_init",
+   "lang_lib_init",
+   "lang_rust_init",
+   "lang_spp_init",
+   "lang_vala_init",
+   "lang_zig_init"
+  ]
+ },
+ {
+  "file": "libr/parse/c/libtcc.c",
+  "line": 740,
+  "col": 3,
+  "targets": [
+   "__appendString"
+  ]
+ },
+ {
+  "file": "libr/parse/filter.c",
+  "line": 194,
+  "col": 10,
+  "targets": [
+   "r_anal_get_fcn_in"
+  ]
+ },
+ {
+  "file": "libr/parse/filter.c",
+  "line": 219,
+  "col": 12,
+  "targets": [
+   "r_core_flag_get_by_spaces"
+  ]
+ },
+ {
+  "file": "libr/parse/filter.c",
+  "line": 222,
+  "col": 14,
+  "targets": [
+   "r_core_flag_get_by_spaces"
+  ]
+ },
+ {
+  "file": "libr/parse/filter.c",
+  "line": 230,
+  "col": 30,
+  "targets": [
+   "r_anal_function_get_label_at"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 376,
+  "col": 11,
+  "targets": [
+   "r_anal_function_get_var_fields"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 377,
+  "col": 11,
+  "targets": [
+   "r_anal_function_get_var_fields"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 382,
+  "col": 6,
+  "targets": [
+   "get_ptr_at"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 391,
+  "col": 10,
+  "targets": [
+   "get_reg_at"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 406,
+  "col": 6,
+  "targets": [
+   "get_ptr_at"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_arm_pseudo.c",
+  "line": 415,
+  "col": 10,
+  "targets": [
+   "get_reg_at"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_mips_pseudo.c",
+  "line": 263,
+  "col": 18,
+  "targets": [
+   "r_anal_function_get_var_fields"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_mips_pseudo.c",
+  "line": 264,
+  "col": 18,
+  "targets": [
+   "r_anal_function_get_var_fields"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_wasm_pseudo.c",
+  "line": 13,
+  "col": 18,
+  "targets": [
+   "__getname"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 427,
+  "col": 11,
+  "targets": [
+   "r_anal_function_get_var_fields"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 428,
+  "col": 11,
+  "targets": [
+   "r_anal_function_get_var_fields"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 436,
+  "col": 10,
+  "targets": [
+   "get_op_ireg"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 442,
+  "col": 6,
+  "targets": [
+   "get_ptr_at"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 455,
+  "col": 10,
+  "targets": [
+   "get_reg_at"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 489,
+  "col": 6,
+  "targets": [
+   "get_ptr_at"
+  ]
+ },
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 502,
+  "col": 10,
+  "targets": [
+   "get_reg_at"
+  ]
+ },
+ {
+  "file": "libr/parse/parse.c",
+  "line": 159,
+  "col": 10,
+  "targets": [
+   "subvar"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 25,
+  "col": 27,
+  "targets": [
+   "buf_bytes_init",
+   "buf_io_init",
+   "buf_mmap_init",
+   "buf_ref_init"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 36,
+  "col": 27,
+  "targets": [
+   "buf_bytes_fini",
+   "buf_io_fini",
+   "buf_mmap_fini",
+   "buf_ref_fini"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 41,
+  "col": 31,
+  "targets": [
+   "buf_bytes_get_size",
+   "buf_io_get_size",
+   "buf_ref_get_size"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 46,
+  "col": 27,
+  "targets": [
+   "buf_bytes_read",
+   "buf_io_read",
+   "buf_ref_read"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 52,
+  "col": 28,
+  "targets": [
+   "buf_bytes_write",
+   "buf_io_write"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 57,
+  "col": 27,
+  "targets": [
+   "buf_bytes_seek",
+   "buf_io_seek",
+   "buf_ref_seek"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 62,
+  "col": 29,
+  "targets": [
+   "buf_bytes_resize"
+  ]
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 68,
+  "col": 10,
+  "targets": [
+   "buf_bytes_get_whole_buf"
+  ]
+ },
+ {
+  "file": "libr/util/buf_io.c",
+  "line": 57,
+  "col": 9,
+  "targets": [
+   "r_io_fd_seek"
+  ]
+ },
+ {
+  "file": "libr/util/buf_io.c",
+  "line": 62,
+  "col": 9,
+  "targets": [
+   "r_io_fd_size"
+  ]
+ },
+ {
+  "file": "libr/util/buf_io.c",
+  "line": 72,
+  "col": 9,
+  "targets": [
+   "r_io_fd_read"
+  ]
+ },
+ {
+  "file": "libr/util/buf_io.c",
+  "line": 77,
+  "col": 9,
+  "targets": [
+   "r_io_fd_write"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 1284,
+  "col": 7,
+  "targets": [
+   "r_io_is_valid_offset"
+  ]
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 1287,
+  "col": 7,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "libr/util/idpool.c",
+  "line": 252,
+  "col": 28,
+  "targets": [
+   "__desc_fini_cb",
+   "_map_free_cb",
+   "desc_fini_cb",
+   "findFile"
+  ]
+ },
+ {
+  "file": "libr/util/idpool.c",
+  "line": 257,
+  "col": 10,
+  "targets": [
+   "__desc_fini_cb",
+   "_bank_free_cb",
+   "_map_free_cb",
+   "desc_fini_cb",
+   "findFile"
+  ]
+ },
+ {
+  "file": "libr/util/intervaltree.c",
+  "line": 110,
+  "col": 3,
+  "targets": [
+   "r_meta_item_free"
+  ]
+ },
+ {
+  "file": "libr/util/intervaltree.c",
+  "line": 230,
+  "col": 9,
+  "targets": [
+   "collect_nodes_cb",
+   "find_node_cb"
+  ]
+ },
+ {
+  "file": "libr/util/intervaltree.c",
+  "line": 251,
+  "col": 8,
+  "targets": [
+   "collect_nodes_cb"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 123,
+  "col": 3,
+  "targets": [
+   "__free_resource",
+   "__free_resource_entry",
+   "_free_resource",
+   "cfree",
+   "free_leaddr_pair",
+   "free_object",
+   "plugin_free",
+   "r_anal_block_unref",
+   "r_anal_function_free",
+   "r_anal_plugin_free",
+   "r_anal_ref_free",
+   "r_anal_value_free",
+   "r_bin_class_free",
+   "r_bin_field_free",
+   "r_bin_file_free",
+   "r_bin_file_hash_free",
+   "r_bin_import_free",
+   "r_bin_java_annotation_free",
+   "r_bin_java_attribute_free",
+   "r_bin_java_classes_free",
+   "r_bin_java_constant_pool",
+   "r_bin_java_element_pair_free",
+   "r_bin_java_fmtype_free",
+   "r_bin_java_interface_free",
+   "r_bin_java_local_variable_table_attr_entry_free",
+   "r_bin_java_verification_info_free",
+   "r_bin_mem_free",
+   "r_bin_plugin_free",
+   "r_bin_section_free",
+   "r_bin_string_free",
+   "r_bin_symbol_free",
+   "r_bin_wasm_free_codes",
+   "r_bin_wasm_free_types",
+   "r_bin_xtrdata_free",
+   "r_cmd_macro_item_free",
+   "r_config_node_free",
+   "r_core_task_decref",
+   "r_fs_root_free",
+   "r_lang_def_free",
+   "r_lang_plugin_free",
+   "r_reg_arena_free",
+   "r_reg_item_free",
+   "r_table_column_free",
+   "r_table_row_free",
+   "row_free",
+   "sstrinfo_free",
+   "var_field_free"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 418,
+  "col": 42,
+  "targets": [
+   "cmp_asc",
+   "cmp_by_ref_lvl",
+   "cmp_sections"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 496,
+  "col": 8,
+  "targets": [
+   "__find_symbol_by_paddr",
+   "cmp_sections",
+   "find_sym_flag"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 512,
+  "col": 14,
+  "targets": [
+   "cmp",
+   "cmpaddr",
+   "ref_cmp",
+   "regcmp",
+   "sort_by_offset",
+   "var_comparator"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 561,
+  "col": 8,
+  "targets": [
+   "cmp",
+   "cmpaddr",
+   "ref_cmp",
+   "regcmp",
+   "sort_by_offset",
+   "var_comparator"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 610,
+  "col": 10,
+  "targets": [
+   "cmp_path",
+   "cmpaddr",
+   "ref_cmp",
+   "regcmp",
+   "regvar_comparator",
+   "sort_by_offset",
+   "var_comparator"
+  ]
+ },
+ {
+  "file": "libr/util/list.c",
+  "line": 645,
+  "col": 8,
+  "targets": [
+   "flagCmp"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 63,
+  "col": 5,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 90,
+  "col": 19,
+  "targets": [
+   "_find_lowest_intersection_sm_cb",
+   "_find_sm_by_vaddr_cb"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 194,
+  "col": 9,
+  "targets": [
+   "_find_sm_by_from_vaddr_cb"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 307,
+  "col": 9,
+  "targets": [
+   "_find_sm_by_from_vaddr_cb"
+  ]
+ },
+ {
+  "file": "libr/util/new_rbtree.c",
+  "line": 362,
+  "col": 4,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 2091,
+  "col": 14,
+  "targets": [
+   "exists_var"
+  ]
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 2130,
+  "col": 23,
+  "targets": [
+   "r_core_print_offname"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 23,
+  "col": 3,
+  "targets": [
+   "__max_end",
+   "node_max"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 45,
+  "col": 3,
+  "targets": [
+   "__max_end",
+   "node_max"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 46,
+  "col": 3,
+  "targets": [
+   "__max_end",
+   "node_max"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 114,
+  "col": 16,
+  "targets": [
+   "__bb_addr_cmp"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 192,
+  "col": 4,
+  "targets": [
+   "__block_free_rb"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 201,
+  "col": 4,
+  "targets": [
+   "__max_end"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 218,
+  "col": 4,
+  "targets": [
+   "__max_end",
+   "node_max"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 261,
+  "col": 15,
+  "targets": [
+   "__bb_addr_cmp",
+   "cmp",
+   "ranged_hint_record_cmp",
+   "reloc_cmp",
+   "space_cmp"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 279,
+  "col": 3,
+  "targets": [
+   "__max_end",
+   "node_max"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 281,
+  "col": 4,
+  "targets": [
+   "__max_end",
+   "node_max"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 305,
+  "col": 19,
+  "targets": [
+   "__bb_addr_cmp",
+   "cmp_exact_node"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 310,
+  "col": 3,
+  "targets": [
+   "__max_end",
+   "node_max"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 321,
+  "col": 19,
+  "targets": [
+   "__bb_addr_cmp",
+   "getreloc_tree",
+   "name_space_cmp",
+   "ranged_hint_record_cmp"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 337,
+  "col": 3,
+  "targets": [
+   "__block_free_rb",
+   "bits_hint_record_free_rb",
+   "interval_node_free",
+   "reloc_free",
+   "space_node_free"
+  ]
+ },
+ {
+  "file": "libr/util/rbtree.c",
+  "line": 366,
+  "col": 19,
+  "targets": [
+   "ranged_hint_record_cmp"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 31,
+  "col": 4,
+  "targets": [
+   "cfree",
+   "flag_skiplist_free"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 58,
+  "col": 8,
+  "targets": [
+   "flag_skiplist_cmp",
+   "reloc_comparator"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 81,
+  "col": 25,
+  "targets": [
+   "flag_skiplist_cmp"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 165,
+  "col": 26,
+  "targets": [
+   "flag_skiplist_cmp",
+   "reloc_comparator"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 205,
+  "col": 4,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 224,
+  "col": 25,
+  "targets": [
+   "reloc_comparator"
+  ]
+ },
+ {
+  "file": "libr/util/skiplist.c",
+  "line": 241,
+  "col": 7,
+  "targets": [
+   "flag_skiplist_cmp"
+  ]
+ },
+ {
+  "file": "libr/util/unum.c",
+  "line": 228,
+  "col": 9,
+  "targets": [
+   "num_callback"
+  ]
+ },
+ {
+  "file": "libr/util/vector.c",
+  "line": 51,
+  "col": 4,
+  "targets": [
+   "addr_hint_record_fini",
+   "enum_type_case_free",
+   "pvector_free_elem",
+   "struct_type_member_free",
+   "union_type_member_free"
+  ]
+ },
+ {
+  "file": "libr/util/vector.c",
+  "line": 229,
+  "col": 2,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/SStream.c",
+  "line": 49,
+  "col": 8,
+  "targets": [
+   "vsnprintf"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/AArch64/AArch64InstPrinter.c",
+  "line": 446,
+  "col": 3,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/AArch64/AArch64Module.c",
+  "line": 16,
+  "col": 8,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/ARM/ARMInstPrinter.c",
+  "line": 235,
+  "col": 22,
+  "targets": [
+   "getRegisterName"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/ARM/ARMModule.c",
+  "line": 16,
+  "col": 8,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/M68K/M68KDisassembler.c",
+  "line": 3586,
+  "col": 3,
+  "targets": [
+   "d68000_1111",
+   "d68000_addi_16",
+   "d68000_addq_16",
+   "d68000_andi_16",
+   "d68000_andi_8",
+   "d68000_bcc_16",
+   "d68000_bcc_8",
+   "d68000_bclr_r",
+   "d68000_bra_8",
+   "d68000_bset_r",
+   "d68000_bsr_16",
+   "d68000_btst_r",
+   "d68000_btst_s",
+   "d68000_clr_16",
+   "d68000_dbra",
+   "d68000_eori_16",
+   "d68000_lea",
+   "d68000_move_16",
+   "d68000_move_32",
+   "d68000_move_8",
+   "d68000_move_to_sr",
+   "d68000_movea_32",
+   "d68000_ori_32",
+   "d68000_ori_8",
+   "d68000_rts",
+   "d68000_sub_er_8",
+   "d68000_tst_16",
+   "d68020_chk_32",
+   "d68020_cpgen"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/M68K/M68KModule.c",
+  "line": 16,
+  "col": 9,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/Mips/MipsInstPrinter.c",
+  "line": 180,
+  "col": 3,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/Mips/MipsModule.c",
+  "line": 26,
+  "col": 8,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/PowerPC/PPCInstPrinter.c",
+  "line": 216,
+  "col": 3,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/PowerPC/PPCModule.c",
+  "line": 16,
+  "col": 27,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/SystemZ/SystemZModule.c",
+  "line": 16,
+  "col": 8,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 283,
+  "col": 12,
+  "targets": [
+   "reader"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 300,
+  "col": 9,
+  "targets": [
+   "reader"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 336,
+  "col": 1,
+  "targets": [
+   "reader"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 337,
+  "col": 1,
+  "targets": [
+   "reader"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 338,
+  "col": 1,
+  "targets": [
+   "reader"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 339,
+  "col": 1,
+  "targets": [
+   "reader"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 340,
+  "col": 1,
+  "targets": [
+   "reader"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86DisassemblerDecoder.c",
+  "line": 341,
+  "col": 1,
+  "targets": [
+   "reader"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86IntelInstPrinter.c",
+  "line": 787,
+  "col": 3,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/arch/X86/X86Module.c",
+  "line": 16,
+  "col": 8,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 469,
+  "col": 8,
+  "targets": [
+   "calloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 484,
+  "col": 9,
+  "targets": [
+   "AArch64_global_init",
+   "ARM_global_init",
+   "M68K_global_init",
+   "Mips_global_init",
+   "PPC_global_init",
+   "SystemZ_global_init",
+   "X86_global_init"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 513,
+  "col": 3,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 523,
+  "col": 2,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 526,
+  "col": 2,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 555,
+  "col": 3,
+  "targets": [
+   "AArch64_post_printer",
+   "ARM_post_printer",
+   "PPC_post_printer",
+   "SystemZ_post_printer"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 760,
+  "col": 9,
+  "targets": [
+   "AArch64_option",
+   "ARM_option",
+   "Mips_option",
+   "X86_option"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 841,
+  "col": 10,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 859,
+  "col": 25,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 873,
+  "col": 7,
+  "targets": [
+   "AArch64_getInstruction",
+   "ARM_getInstruction",
+   "M68K_getInstruction",
+   "Mips_getInstruction",
+   "PPC_getInstruction",
+   "SystemZ_getInstruction",
+   "Thumb_getInstruction",
+   "X86_getInstruction"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 882,
+  "col": 4,
+  "targets": [
+   "AArch64_get_insn_id",
+   "ARM_get_insn_id",
+   "M68K_get_insn_id",
+   "Mips_get_insn_id",
+   "PPC_get_insn_id",
+   "SystemZ_get_insn_id",
+   "X86_get_insn_id"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 884,
+  "col": 4,
+  "targets": [
+   "AArch64_printInst",
+   "ARM_printInst",
+   "M68K_printInst",
+   "Mips_printInst",
+   "PPC_printInst",
+   "SystemZ_printInst",
+   "X86_Intel_printInst"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 897,
+  "col": 5,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 979,
+  "col": 3,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 1021,
+  "col": 3,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 1024,
+  "col": 2,
+  "targets": [
+   "cfree"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 1160,
+  "col": 9,
+  "targets": [
+   "AArch64_reg_name",
+   "ARM_reg_name",
+   "M68K_reg_name",
+   "Mips_reg_name",
+   "PPC_reg_name",
+   "SystemZ_reg_name",
+   "X86_reg_name"
+  ]
+ },
+ {
+  "file": "shlr/capstone/cs.c",
+  "line": 1534,
+  "col": 3,
+  "targets": [
+   "X86_reg_access"
+  ]
+ },
+ {
+  "file": "shlr/capstone/utils.c",
+  "line": 21,
+  "col": 44,
+  "targets": [
+   "calloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/utils.c",
+  "line": 95,
+  "col": 14,
+  "targets": [
+   "__libc_malloc"
+  ]
+ },
+ {
+  "file": "shlr/capstone/utils.c",
+  "line": 110,
+  "col": 8,
+  "targets": [
+   "vsnprintf"
+  ]
+ },
+ {
+  "file": "shlr/grub/fs/fshelp.c",
+  "line": 311,
+  "col": 15,
+  "targets": [
+   "grub_ext2_read_block"
+  ]
+ },
+ {
+  "file": "shlr/grub/fs/hfs.c",
+  "line": 747,
+  "col": 8,
+  "targets": [
+   "grub_hfs_find_node_node_found"
+  ]
+ },
+ {
+  "file": "shlr/grub/grubfs.c",
+  "line": 30,
+  "col": 10,
+  "targets": [
+   "r_io_read_at"
+  ]
+ },
+ {
+  "file": "shlr/grub/kern/disk.c",
+  "line": 489,
+  "col": 12,
+  "targets": [
+   "read_foo"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 1629,
+  "col": 14,
+  "targets": [
+   "r_bin_java_class_cp_new",
+   "r_bin_java_fieldref_cp_new",
+   "r_bin_java_integer_cp_new",
+   "r_bin_java_interfacemethodref_cp_new",
+   "r_bin_java_methodref_cp_new",
+   "r_bin_java_name_and_type_cp_new",
+   "r_bin_java_string_cp_new",
+   "r_bin_java_utf8_cp_new"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 2095,
+  "col": 15,
+  "targets": [
+   "r_bin_java_bootstrap_methods_attr_new",
+   "r_bin_java_code_attr_new",
+   "r_bin_java_exceptions_attr_new",
+   "r_bin_java_line_number_table_attr_new",
+   "r_bin_java_local_variable_table_attr_new",
+   "r_bin_java_rtip_annotations_attr_new",
+   "r_bin_java_rtv_annotations_attr_new",
+   "r_bin_java_source_code_file_attr_new"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 2159,
+  "col": 11,
+  "targets": [
+   "r_bin_java_class_cp_calc_size",
+   "r_bin_java_fieldref_cp_calc_size",
+   "r_bin_java_integer_cp_calc_size",
+   "r_bin_java_interfacemethodref_cp_calc_size",
+   "r_bin_java_methodref_cp_calc_size",
+   "r_bin_java_name_and_type_cp_calc_size",
+   "r_bin_java_string_cp_calc_size",
+   "r_bin_java_utf8_cp_calc_size"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 3170,
+  "col": 5,
+  "targets": [
+   "r_bin_java_bootstrap_methods_attr_free",
+   "r_bin_java_code_attr_free",
+   "r_bin_java_line_number_table_attr_free",
+   "r_bin_java_local_variable_table_attr_free",
+   "r_bin_java_rtip_annotations_attr_free",
+   "r_bin_java_rtv_annotations_attr_free",
+   "r_bin_java_source_code_file_attr_free"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 3181,
+  "col": 3,
+  "targets": [
+   "r_bin_java_default_free",
+   "r_bin_java_utf8_info_free"
+  ]
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 6430,
+  "col": 5,
+  "targets": [
+   "r_bin_java_default_free",
+   "r_bin_java_utf8_info_free"
+  ]
+ }
+]

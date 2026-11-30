@@ -1,0 +1,340 @@
+[
+ {
+  "file": "src/quickjs/quickjs.c", "line": 8568, "col": 31,
+  "targets": ["js_string_get_own_property"],
+  "evidence": {
+   "js_string_get_own_property": "src/quickjs/quickjs.c:40098 .get_own_property in js_string_exotic_methods; table installed at src/quickjs/quickjs.c:1664 (class_array[JS_CLASS_STRING].exotic)"
+  },
+  "complete": true,
+  "notes": "em comes from rt->class_array[class_id].exotic. Writers of .exotic: quickjs.c:1663-1665 (arguments, string, module_ns tables), quickjs.c:45320 (proxy table), quickjs.c:3442 (JS_NewClass copy of class_def->exotic; the only non-NULL class_def->exotic in the tree are SFNode_exotic / MFArray_exotic in src/scenegraph/vrml_js.c:3094,3173, which define only get_property/set_property). Only the string and proxy tables define get_own_property. js_proxy_get_own_property (quickjs.c:45220) is in the field-wide set but cannot be reached at this site: the site is only reached when em->set_property is NULL (line 8557 returns first) and the proxy table defines set_property = js_proxy_set."
+ },
+ {
+  "file": "src/filters/out_file.c", "line": 590, "col": 17,
+  "targets": ["gf_sc_frame_ifce_get_plane", "ut_source_ifce_get_plane", "vcrop_frame_get_plane", "nvframe_get_frame", "vtbframe_get_plane", "ohevcframe_get_plane", "mcdec_hw_get_plane"],
+  "evidence": {
+   "gf_sc_frame_ifce_get_plane": "src/compositor/compositor.c:2911 compositor->frame_ifce.get_plane = gf_sc_frame_ifce_get_plane",
+   "ut_source_ifce_get_plane": "src/filters/unit_test_filter.c:298 pidctx->frame_ifce.get_plane = ut_source_ifce_get_plane",
+   "vcrop_frame_get_plane": "src/filters/vcrop.c:211 vframe->frame_ifce.get_plane = vcrop_frame_get_plane",
+   "nvframe_get_frame": "src/filters/dec_nvdec.c:1300 f->gframe.get_plane = nvframe_get_frame",
+   "vtbframe_get_plane": "src/filters/dec_vtb.c:1895 vtb_frame->frame_ifce.get_plane = vtbframe_get_plane",
+   "ohevcframe_get_plane": "src/filters/dec_openhevc.c:745 ctx->frame_ifce.get_plane = ohevcframe_get_plane",
+   "mcdec_hw_get_plane": "src/filters/dec_mediacodec.c:1137 mc_frame->frame_ifce.get_plane = mcdec_hw_get_plane"
+  },
+  "complete": true,
+  "notes": "hwf is the GF_FilterFrameInterface attached to the input packet (gf_filter_pck_get_frame_interface, out_file.c:491); any filter that emits frame-interface packets can feed this sink, so the set is every writer of GF_FilterFrameInterface.get_plane. Default-build members: gf_sc_frame_ifce_get_plane, ut_source_ifce_get_plane, vcrop_frame_get_plane. Conditional members: nvframe_get_frame (dec_nvdec.c:31, compiled only if !GPAC_STATIC_BUILD and WIN32/Linux/Darwin - present in a default shared Linux build, absent in static builds); vtbframe_get_plane (dec_vtb.c:31, Darwin/iOS with GPAC_HAS_VTB - not in default Linux build); ohevcframe_get_plane (dec_openhevc.c:31, GPAC_HAS_OPENHEVC - external dependency, disabled); mcdec_hw_get_plane (dec_mediacodec.c:30, Android + GPAC_HAS_MEDIACODEC - disabled)."
+ },
+ {
+  "file": "src/media_tools/mpegts.c", "line": 1011, "col": 20,
+  "targets": ["m2tsdmx_on_event", "m2tsdmx_on_event_duration_probe", "m2tssplit_on_event", "on_m2ts_dump_event@applications/mp4box/filedump.c", "on_m2ts_event@applications/testapps/mpeg2ts/main.c", "on_m2ts_event@applications/testapps/ts2udp/main.c", "mpedemux_on_event@applications/testapps/mpedemux/main.c"],
+  "evidence": {
+   "m2tsdmx_on_event": "src/filters/dmx_m2ts.c:877 and :1051 ctx->ts->on_event = m2tsdmx_on_event",
+   "m2tsdmx_on_event_duration_probe": "src/filters/dmx_m2ts.c:867 ctx->ts->on_event = m2tsdmx_on_event_duration_probe",
+   "m2tssplit_on_event": "src/filters/tssplit.c:418 ctx->dmx->on_event = m2tssplit_on_event",
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "applications/mp4box/filedump.c:3801 ts->on_event = on_m2ts_dump_event",
+   "on_m2ts_event@applications/testapps/mpeg2ts/main.c": "applications/testapps/mpeg2ts/main.c:51 ts->on_event = on_m2ts_event",
+   "on_m2ts_event@applications/testapps/ts2udp/main.c": "applications/testapps/ts2udp/main.c:108 ts->on_event = on_m2ts_event",
+   "mpedemux_on_event@applications/testapps/mpedemux/main.c": "applications/testapps/mpedemux/main.c:87 mpedemux->ts_demux->on_event = mpedemux_on_event"
+  },
+  "complete": true,
+  "notes": "ts is a GF_M2TS_Demuxer; all writers of its on_event field are listed. Core-library (src/) targets: m2tsdmx_on_event, m2tsdmx_on_event_duration_probe (both static in src/filters/dmx_m2ts.c) and m2tssplit_on_event (src/filters/tssplit.c). The four targets under applications/ (MP4Box and test apps) are outside the default core-library build. The demuxer created in gf_m2ts_probe_buffer (mpegts.c:3095) leaves on_event NULL."
+ },
+ {
+  "file": "src/compositor/compositor.c", "line": 908, "col": 9,
+  "targets": ["validator_process@modules/validator/validator.c"],
+  "evidence": {
+   "validator_process@modules/validator/validator.c": "modules/validator/validator.c:1158 dr->process = validator_process, in validator_new() returned for GF_COMPOSITOR_EXT_INTERFACE (validator.c:1185); loaded by gf_modules_load at compositor.c:905"
+  },
+  "complete": true,
+  "notes": "ifce is a GF_CompositorExt obtained from the module loader (gf_modules_load(i, GF_COMPOSITOR_EXT_INTERFACE)). The only provider of that interface in the tree is the validator module, which lives under modules/ and is outside the core library under src/: in the core-library build there is no in-library target (the set is empty unless that module is loaded at run time). Modules under modules/deprecated/old_arch use the old terminal-extension interface and do not register GF_COMPOSITOR_EXT_INTERFACE."
+ },
+ {
+  "file": "src/scenegraph/smil_anim.c", "line": 1012, "col": 5,
+  "targets": ["gf_smil_anim_evaluate"],
+  "evidence": {
+   "gf_smil_anim_evaluate": "src/scenegraph/smil_anim.c:1344 timingp->runtime->evaluate = gf_smil_anim_evaluate (end of gf_smil_anim_init_runtime_info, which is what adds rai to aa->anims at :1295/:1323)"
+  },
+  "complete": true,
+  "notes": "Site-specific subset. Field-wide writers of SMIL_Timing_RTI.evaluate are: gf_smil_timing_null_timed_function (smil_timing.c:371, default), gf_smil_anim_evaluate (smil_anim.c:1344) and gf_smil_set_evaluation_callback (smil_timing.c:1050) called with svg_video_smil_evaluate / svg_audio_smil_evaluate / svg_updates_smil_evaluate (src/compositor/svg_media.c:568,766,899) and svg_animation_smil_evaluate (src/compositor/svg_grouping.c:1342). At this site rti is rai->timingp->runtime for an rai taken from aa->anims; entries are only added to that list by gf_smil_anim_init_runtime_info (animate/set/animateColor/animateTransform/animateMotion elements, svg_types.c:147-152), which always overwrites evaluate with gf_smil_anim_evaluate. The compositor callbacks are installed only on video/audio/updates/animation nodes, which never get an anim RTI in aa->anims; discard elements (gf_smil_anim_init_discard) keep the null function but are not added to an anims list."
+ },
+ {
+  "file": "src/media_tools/dash_client.c", "line": 7058, "col": 3,
+  "targets": ["dashdmx_io_on_dash_event"],
+  "evidence": {
+   "dashdmx_io_on_dash_event": "src/filters/dmx_dash.c:1827 ctx->dash_io.on_dash_event = dashdmx_io_on_dash_event; &ctx->dash_io passed to gf_dash_new at dmx_dash.c:1899, stored at dash_client.c:7898 dash->dash_io = dash_io"
+  },
+  "complete": true,
+  "notes": "gf_dash_new is called only from src/filters/dmx_dash.c in the whole tree, and that is the only writer of GF_DASHFileIO.on_dash_event."
+ },
+ {
+  "file": "src/media_tools/dash_client.c", "line": 5223, "col": 20,
+  "targets": ["dashdmx_io_get_cache_name"],
+  "evidence": {
+   "dashdmx_io_get_cache_name": "src/filters/dmx_dash.c:1811 ctx->dash_io.get_cache_name = dashdmx_io_get_cache_name; &ctx->dash_io passed to gf_dash_new at dmx_dash.c:1899, stored at dash_client.c:7898"
+  },
+  "complete": true,
+  "notes": "The pointer is GF_DASHFileIO.get_cache_name. http_ifce_cache_name (dash_client.c:7574, dash->getter.get_cache_name) is a field of the same name in a different struct (the MPD/M3U8 file getter), not reachable through dash->dash_io."
+ },
+ {
+  "file": "src/crypto/g_crypt.c", "line": 88, "col": 2,
+  "targets": ["gf_set_key_tinyaes_cbc", "gf_set_key_tinyaes_ctr"],
+  "evidence": {
+   "gf_set_key_tinyaes_cbc": "src/crypto/g_crypt_tinyaes.c:176 td->_set_key = gf_set_key_tinyaes_cbc (gf_crypt_open_open_tinyaes, called from g_crypt.c:40)",
+   "gf_set_key_tinyaes_ctr": "src/crypto/g_crypt_tinyaes.c:185 td->_set_key = gf_set_key_tinyaes_ctr"
+  },
+  "complete": true,
+  "notes": "Default configuration (GPAC_HAS_SSL undefined, external dependencies disabled): gf_crypt_open uses gf_crypt_open_open_tinyaes (g_crypt.c:37-41). With GPAC_HAS_SSL the set is instead gf_set_key_openssl_cbc (src/crypto/g_crypt_openssl.c:201) and gf_set_key_openssl_ctr (g_crypt_openssl.c:210); the two back ends are mutually exclusive."
+ },
+ {
+  "file": "src/filters/out_video.c", "line": 1286, "col": 7,
+  "targets": ["gf_sc_frame_ifce_get_plane", "ut_source_ifce_get_plane", "vcrop_frame_get_plane", "nvframe_get_frame", "vtbframe_get_plane", "ohevcframe_get_plane", "mcdec_hw_get_plane"],
+  "evidence": {
+   "gf_sc_frame_ifce_get_plane": "src/compositor/compositor.c:2911 compositor->frame_ifce.get_plane = gf_sc_frame_ifce_get_plane",
+   "ut_source_ifce_get_plane": "src/filters/unit_test_filter.c:298 pidctx->frame_ifce.get_plane = ut_source_ifce_get_plane",
+   "vcrop_frame_get_plane": "src/filters/vcrop.c:211 vframe->frame_ifce.get_plane = vcrop_frame_get_plane",
+   "nvframe_get_frame": "src/filters/dec_nvdec.c:1300 f->gframe.get_plane = nvframe_get_frame",
+   "vtbframe_get_plane": "src/filters/dec_vtb.c:1895 vtb_frame->frame_ifce.get_plane = vtbframe_get_plane",
+   "ohevcframe_get_plane": "src/filters/dec_openhevc.c:745 ctx->frame_ifce.get_plane = ohevcframe_get_plane",
+   "mcdec_hw_get_plane": "src/filters/dec_mediacodec.c:1137 mc_frame->frame_ifce.get_plane = mcdec_hw_get_plane"
+  },
+  "complete": true,
+  "notes": "frame_ifce is the GF_FilterFrameInterface of the input packet (out_video.c:1279); same reasoning and same set as the out_file.c:590 site. Default-build members: gf_sc_frame_ifce_get_plane, ut_source_ifce_get_plane, vcrop_frame_get_plane. Conditional: nvframe_get_frame (dec_nvdec.c:31, non-static builds on WIN32/Linux/Darwin), vtbframe_get_plane (Darwin/iOS + GPAC_HAS_VTB), ohevcframe_get_plane (GPAC_HAS_OPENHEVC), mcdec_hw_get_plane (Android + GPAC_HAS_MEDIACODEC) - the last three are not in the default Linux core build."
+ },
+ {
+  "file": "src/media_tools/dash_client.c", "line": 1392, "col": 4,
+  "targets": ["dashdmx_io_del"],
+  "evidence": {
+   "dashdmx_io_del": "src/filters/dmx_dash.c:1807 ctx->dash_io.del = dashdmx_io_del; &ctx->dash_io passed to gf_dash_new at dmx_dash.c:1899, stored at dash_client.c:7898, read into local dash_io at dash_client.c:1315"
+  },
+  "complete": true,
+  "notes": "Only writer of GF_DASHFileIO.del in the tree."
+ },
+ {
+  "file": "src/scene_manager/loader_svg.c", "line": 155, "col": 4,
+  "targets": ["inline_on_media_event"],
+  "evidence": {
+   "inline_on_media_event": "src/compositor/scene.c:330 tmp->on_media_event = inline_on_media_event (gf_scene_new); static function defined at scene.c:65"
+  },
+  "complete": true,
+  "notes": "parser->load->is is a GF_Scene; the only writer of GF_Scene.on_media_event in the tree is gf_scene_new."
+ },
+ {
+  "file": "src/compositor/audio_mixer.c", "line": 927, "col": 11,
+  "targets": ["gf_audio_input_get_speed", "audiobuffer_get_speed", "resample_get_speed"],
+  "evidence": {
+   "gf_audio_input_get_speed": "src/compositor/audio_input.c:214 ai->input_ifce.GetSpeed = gf_audio_input_get_speed; interface added to a mixer at src/compositor/audio_render.c:229 and src/compositor/mpeg4_audio.c:377",
+   "audiobuffer_get_speed": "src/compositor/mpeg4_audio.c:593 ai->input_ifce.GetSpeed = audiobuffer_get_speed (AudioBuffer output interface, registered as an audio source and added to the renderer mixer via audio_render.c:229)",
+   "resample_get_speed": "src/filters/resample_audio.c:143 ctx->input_ai.GetSpeed = resample_get_speed; added with gf_mixer_add_input at resample_audio.c:182"
+  },
+  "complete": true,
+  "notes": "in->src is a GF_AudioInterface registered through gf_mixer_add_input; these three are the only writers of GF_AudioInterface.GetSpeed. All three are static, each in a single file. Which one is seen depends on which mixer instance runs (compositor audio renderer / AudioBuffer node mixer / resample filter mixer); gf_mixer_get_output is shared by all of them."
+ },
+ {
+  "file": "src/utils/downloader.c", "line": 3072, "col": 4,
+  "targets": ["http_do_requests"],
+  "evidence": {
+   "http_do_requests": "src/utils/downloader.c:2202 and :2437 sess->do_requests = http_do_requests (defined at downloader.c:5606)"
+  },
+  "complete": true,
+  "notes": "Only non-NULL value ever stored in GF_DownloadSession.do_requests (downloader.c:2215 stores NULL for non-HTTP URLs)."
+ },
+ {
+  "file": "src/quickjs/quickjs.c", "line": 52618, "col": 19,
+  "targets": ["js_TA_get_int8", "js_TA_get_uint8", "js_TA_get_int16", "js_TA_get_uint16", "js_TA_get_int32", "js_TA_get_uint32", "js_TA_get_float32", "js_TA_get_float64"],
+  "evidence": {
+   "js_TA_get_int8": "src/quickjs/quickjs.c:52682 tsc.getfun = js_TA_get_int8",
+   "js_TA_get_uint8": "src/quickjs/quickjs.c:52687 tsc.getfun = js_TA_get_uint8",
+   "js_TA_get_int16": "src/quickjs/quickjs.c:52691 tsc.getfun = js_TA_get_int16",
+   "js_TA_get_uint16": "src/quickjs/quickjs.c:52695 tsc.getfun = js_TA_get_uint16",
+   "js_TA_get_int32": "src/quickjs/quickjs.c:52699 tsc.getfun = js_TA_get_int32",
+   "js_TA_get_uint32": "src/quickjs/quickjs.c:52703 tsc.getfun = js_TA_get_uint32",
+   "js_TA_get_float32": "src/quickjs/quickjs.c:52717 tsc.getfun = js_TA_get_float32",
+   "js_TA_get_float64": "src/quickjs/quickjs.c:52721 tsc.getfun = js_TA_get_float64"
+  },
+  "complete": true,
+  "notes": "psc is the TA_sort_context built in js_typed_array_sort; getfun is chosen by the switch on the typed-array class at quickjs.c:52680-52725. Conditional members, only with CONFIG_BIGNUM (#ifdef at 52706-52715): js_TA_get_int64 (52708) and js_TA_get_uint64 (52712). CONFIG_BIGNUM is not defined anywhere in the tree (no #define in the sources, nothing in src/Makefile), so they are excluded from the default set."
+ },
+ {
+  "file": "src/media_tools/dash_client.c", "line": 7224, "col": 6,
+  "targets": ["dashdmx_io_on_dash_event"],
+  "evidence": {
+   "dashdmx_io_on_dash_event": "src/filters/dmx_dash.c:1827 ctx->dash_io.on_dash_event = dashdmx_io_on_dash_event; &ctx->dash_io passed to gf_dash_new at dmx_dash.c:1899, stored at dash_client.c:7898"
+  },
+  "complete": true,
+  "notes": "Same field and same single writer as the dash_client.c:7058 site."
+ },
+ {
+  "file": "src/scenegraph/base_scenegraph.c", "line": 146, "col": 9,
+  "targets": ["gf_scene_get_time", "CTXLoad_GetVRMLTime", "get_scene_time@applications/deprecated/old_arch/mp42avi/main.c"],
+  "evidence": {
+   "gf_scene_get_time": "src/compositor/scene.c:313 gf_sg_set_scene_time_callback(tmp->graph, gf_scene_get_time) -> base_scenegraph.c:138 sg->GetSceneTime = GetSceneTime",
+   "CTXLoad_GetVRMLTime": "src/filters/load_bt_xmt.c:504 gf_sg_set_scene_time_callback(priv->scene->graph, CTXLoad_GetVRMLTime) -> base_scenegraph.c:138",
+   "get_scene_time@applications/deprecated/old_arch/mp42avi/main.c": "applications/deprecated/old_arch/mp42avi/main.c:292 and :500 gf_sg_set_scene_time_callback(b2v.sg, get_scene_time, &b2v)"
+  },
+  "complete": true,
+  "notes": "GF_SceneGraph.GetSceneTime is written only by gf_sg_set_scene_time_callback (base_scenegraph.c:138) and by the sub-scene copy at base_scenegraph.c:119 (tmp->GetSceneTime = scene->GetSceneTime, which propagates the parent's value). get_scene_time lives in a deprecated application (old architecture, call has a stale 3-argument form) and is outside the default core-library build. src/laser/lsr_dec.c:244 writes a GetSceneTime field of a different struct (GF_LASeRCodec), not this one."
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c", "line": 721, "col": 2,
+  "targets": ["rtp_stream_on_packet_done", "MP4T_OnPacketDone", "OnPacketDone@applications/testapps/broadcaster/RTP_serv_packetizer.c"],
+  "evidence": {
+   "rtp_stream_on_packet_done": "src/ietf/rtp_streamer.c:449-452 gf_rtp_builder_new(..., rtp_stream_on_new_packet, rtp_stream_on_packet_done, NULL, rtp_stream_on_data) -> src/ietf/rtp_packetizer.c:64 tmp->OnPacketDone = OnPacketDone",
+   "MP4T_OnPacketDone": "src/media_tools/isom_hinter.c:615-616 gf_rtp_builder_new(..., MP4T_OnNewPacket, MP4T_OnPacketDone, ...) -> rtp_packetizer.c:64",
+   "OnPacketDone@applications/testapps/broadcaster/RTP_serv_packetizer.c": "applications/testapps/broadcaster/RTP_serv_packetizer.c:43-48 gf_rtp_builder_new(..., OnNewPacket, OnPacketDone, NULL, OnData) -> rtp_packetizer.c:64"
+  },
+  "complete": true,
+  "notes": "GP_RTPPacketizer.OnPacketDone is written only in gf_rtp_builder_new (rtp_packetizer.c:64, NULL rejected at :48); the three callers of gf_rtp_builder_new in the tree are listed. The broadcaster test application is outside the default core-library build."
+ },
+ {
+  "file": "src/utils/os_file.c", "line": 1122, "col": 9,
+  "targets": ["fio_write@applications/gpac/main.c"],
+  "evidence": {
+   "fio_write@applications/gpac/main.c": "applications/gpac/main.c:4140, :4214, :4263 gf_fileio_new(..., fio_read, fio_write, fio_tell, fio_eof, fio_printf) -> src/utils/os_file.c:1031 tmp->write = write"
+  },
+  "complete": true,
+  "notes": "GF_FileIO.write is written only in gf_fileio_new (os_file.c:1031). Callers of gf_fileio_new in the tree: applications/gpac/main.c (passes fio_write) and os_file.c:1291 (blob wrapper, passes NULL for write). fio_write is static in the gpac command-line application, outside the default core-library build; within the core library alone there is no non-NULL writer. Caveat: this particular site (the fallback in gf_fileio_printf) is reached only when gfio->printf is NULL and gfio->write is non-NULL; the gpac application always passes fio_printf together with fio_write, so with the callers present in the tree the call is not actually reachable with fio_write - it is listed because it is the only function whose address is ever stored in the field (external users of the public gf_fileio_new API could supply write without printf)."
+ },
+ {
+  "file": "src/filter_core/filter.c", "line": 1974, "col": 6,
+  "targets": ["compose_reconfig_output", "resample_reconfigure_output", "ffsws_reconfigure_output"],
+  "evidence": {
+   "compose_reconfig_output": "src/filters/compose.c:1020 .reconfigure_output = compose_reconfig_output in the compositor GF_FilterRegister",
+   "resample_reconfigure_output": "src/filters/resample_audio.c:449 .reconfigure_output = resample_reconfigure_output in the resample GF_FilterRegister",
+   "ffsws_reconfigure_output": "src/filters/ff_rescale.c:442 .reconfigure_output = ffsws_reconfigure_output in the ffsws GF_FilterRegister"
+  },
+  "complete": true,
+  "notes": "filter->freg is the filter's GF_FilterRegister; these are all initialisers of .reconfigure_output in the tree. Default-build members: compose_reconfig_output, resample_reconfigure_output. ffsws_reconfigure_output is conditional: src/filters/ff_rescale.c is entirely under #ifdef GPAC_HAS_FFMPEG (external dependency, disabled in the build under study). The field can also be written for custom filters by gf_filter_set_reconfigure_output_ckb (filter.c:4265), but its only caller in the tree (applications/gpac/main.c:4338) passes NULL; the jsfilter assignments (src/filters/jsfilter.c:4749, 4769) are commented out. Third-party code using that public setter could add targets not visible in the tree."
+ },
+ {
+  "file": "src/filter_core/filter.c", "line": 2706, "col": 3,
+  "targets": ["filelist_on_filter_setup_error", "on_import_setup_failure", "cryptfile_on_filter_setup_error", "jsf_on_setup_error", "dashdmx_on_filter_setup_error", "scene_ns_on_setup_error", "rtspout_on_filter_setup_error"],
+  "evidence": {
+   "filelist_on_filter_setup_error": "src/filters/filelist.c:1116 gf_filter_set_setup_failure_callback(filter, fsrc, filelist_on_filter_setup_error, filter) -> filter.c:2645 source_filter->on_setup_error = on_setup_error",
+   "on_import_setup_failure": "src/media_tools/media_import.c:1172 gf_filter_set_setup_failure_callback(prober, src_filter, on_import_setup_failure, importer) -> filter.c:2645",
+   "cryptfile_on_filter_setup_error": "src/filters/io_fcryp.c:127 gf_filter_set_setup_failure_callback(filter, ctx->for_filter, cryptfile_on_filter_setup_error, filter) -> filter.c:2645",
+   "jsf_on_setup_error": "src/filters/jsfilter.c:1795 gf_filter_set_setup_failure_callback(f_inst->jsf->filter, f_inst->filter, jsf_on_setup_error, f_inst) -> filter.c:2645",
+   "dashdmx_on_filter_setup_error": "src/filters/dmx_dash.c:466 gf_filter_set_setup_failure_callback(ctx->filter, group->seg_filter_src, dashdmx_on_filter_setup_error, group) -> filter.c:2645",
+   "scene_ns_on_setup_error": "src/compositor/scene_ns.c:587 gf_filter_set_setup_failure_callback(scene->compositor->filter, odm->scene_ns->source_filter, scene_ns_on_setup_error, odm) -> filter.c:2645",
+   "rtspout_on_filter_setup_error": "src/filters/out_rtsp.c:637 gf_filter_set_setup_failure_callback(filter, filter_src, rtspout_on_filter_setup_error, sess) -> filter.c:2645"
+  },
+  "complete": true,
+  "notes": "GF_Filter.on_setup_error is written only by gf_filter_set_setup_failure_callback (filter.c:2645); all seven callers in the tree are in the core library. Each of these files may itself be subject to GPAC_DISABLE_* feature switches, none of which is set in a default build."
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c", "line": 519, "col": 5,
+  "targets": ["rtp_stream_on_packet_done", "MP4T_OnPacketDone", "OnPacketDone@applications/testapps/broadcaster/RTP_serv_packetizer.c"],
+  "evidence": {
+   "rtp_stream_on_packet_done": "src/ietf/rtp_streamer.c:449-452 gf_rtp_builder_new(..., rtp_stream_on_packet_done, ...) -> src/ietf/rtp_packetizer.c:64 tmp->OnPacketDone = OnPacketDone",
+   "MP4T_OnPacketDone": "src/media_tools/isom_hinter.c:615-616 gf_rtp_builder_new(..., MP4T_OnNewPacket, MP4T_OnPacketDone, ...) -> rtp_packetizer.c:64",
+   "OnPacketDone@applications/testapps/broadcaster/RTP_serv_packetizer.c": "applications/testapps/broadcaster/RTP_serv_packetizer.c:43-48 gf_rtp_builder_new(GF_RTP_PAYT_MPEG4, ..., OnNewPacket, OnPacketDone, NULL, OnData) -> rtp_packetizer.c:64"
+  },
+  "complete": true,
+  "notes": "Same field as the rtp_pck_3gpp.c:721 site. The broadcaster test application is outside the default core-library build; moreover it always creates the packetizer with GF_RTP_PAYT_MPEG4, so its OnPacketDone is in the field-wide set but would not be reached through the 3GPP timed-text packetizer path (gp_rtp_builder_do_tx3g) in practice."
+ },
+ {
+  "file": "src/quickjs/quickjs.c", "line": 1866, "col": 11,
+  "targets": ["js_dynamic_import_job", "promise_reaction_job", "js_promise_resolve_thenable_job"],
+  "evidence": {
+   "js_dynamic_import_job": "src/quickjs/quickjs.c:28297 JS_EnqueueJob(ctx, js_dynamic_import_job, 4, args) -> quickjs.c:1834 e->job_func = job_func",
+   "promise_reaction_job": "src/quickjs/quickjs.c:46365 and :47104 JS_EnqueueJob(ctx, promise_reaction_job, 5, args) -> quickjs.c:1834",
+   "js_promise_resolve_thenable_job": "src/quickjs/quickjs.c:46525 JS_EnqueueJob(ctx, js_promise_resolve_thenable_job, 3, args) -> quickjs.c:1834"
+  },
+  "complete": true,
+  "notes": "JSJobEntry.job_func is written only in JS_EnqueueJob (quickjs.c:1834); JS_EnqueueJob is called only from within quickjs.c (no caller elsewhere in the tree)."
+ },
+ {
+  "file": "src/utils/bitstream.c", "line": 293, "col": 3,
+  "targets": ["mp4_mux_on_data"],
+  "evidence": {
+   "mp4_mux_on_data": "src/filters/mux_isom.c:5756 gf_isom_set_write_callback(ctx->file, mp4_mux_on_data, mp4_mux_on_data_patch, filter, ctx->block_size) -> src/isomedia/isom_intern.c:900 mov->on_block_out = on_block_out -> gf_bs_new_cbk / gf_bs_new_cbk_buffer(movie->on_block_out, ...) at src/isomedia/isom_write.c:74, isom_read.c:590, movie_fragments.c:1167/1381/1712/2223, isom_store.c:2290/2364 -> src/utils/bitstream.c:242 tmp->on_block_out = on_block_out"
+  },
+  "complete": true,
+  "notes": "GF_BitStream.on_block_out is written only in gf_bs_new_cbk_buffer (bitstream.c:242). Every caller of gf_bs_new_cbk / gf_bs_new_cbk_buffer in the tree is in src/isomedia and forwards movie->on_block_out, whose only writer is gf_isom_set_write_callback, called only from src/filters/mux_isom.c with mp4_mux_on_data (static)."
+ },
+ {
+  "file": "src/quickjs/cutils.c", "line": 491, "col": 17,
+  "targets": ["exchange_bytes", "exchange_one_byte", "exchange_int16s", "exchange_one_int16", "exchange_int32s", "exchange_one_int32", "exchange_int64s", "exchange_one_int64", "exchange_int128s", "exchange_one_int128"],
+  "evidence": {
+   "exchange_bytes": "src/quickjs/cutils.c:471-476 returned by exchange_func (default case), assigned at cutils.c:477 exchange_f swap = exchange_func(base, size)",
+   "exchange_one_byte": "src/quickjs/cutils.c:471-474 returned by exchange_func (default case, size==1) -> swap at :477",
+   "exchange_int16s": "src/quickjs/cutils.c:463-470 returned by exchange_func (cases 2/6/10/14) -> swap at :477",
+   "exchange_one_int16": "src/quickjs/cutils.c:463-468 returned by exchange_func (cases 2/6/10/14, size==2) -> swap at :477",
+   "exchange_int32s": "src/quickjs/cutils.c:457-462 returned by exchange_func (cases 4/12) -> swap at :477",
+   "exchange_one_int32": "src/quickjs/cutils.c:457-460 returned by exchange_func (cases 4/12, size==4) -> swap at :477",
+   "exchange_int64s": "src/quickjs/cutils.c:452-456 returned by exchange_func (case 8) -> swap at :477",
+   "exchange_one_int64": "src/quickjs/cutils.c:452-454 returned by exchange_func (case 8, size==8) -> swap at :477",
+   "exchange_int128s": "src/quickjs/cutils.c:447-451 returned by exchange_func (case 0) -> swap at :477",
+   "exchange_one_int128": "src/quickjs/cutils.c:447-449 returned by exchange_func (case 0, size==16) -> swap at :477"
+  },
+  "complete": true,
+  "notes": "swap is a local initialised once from exchange_func(base, size) in heapsortx; the ten static exchange_* functions (defined at cutils.c:339-436) are all its possible return values, selected by alignment/size of the array being sorted. Which ones occur in practice depends on the element sizes passed to rqsort by quickjs.c callers; all ten are statically possible."
+ },
+ {
+  "file": "src/quickjs/quickjs.c", "line": 18839, "col": 16,
+  "targets": ["js_call_c_function", "js_call_bound_function", "js_proxy_call"],
+  "evidence": {
+   "js_call_c_function": "src/quickjs/quickjs.c:1667 rt->class_array[JS_CLASS_C_FUNCTION].call = js_call_c_function; C functions get is_constructor at quickjs.c:5043",
+   "js_call_bound_function": "src/quickjs/quickjs.c:1669 rt->class_array[JS_CLASS_BOUND_FUNCTION].call = js_call_bound_function; bound functions get is_constructor at quickjs.c:37694",
+   "js_proxy_call": "src/quickjs/quickjs.c:45321 rt->class_array[JS_CLASS_PROXY].call = js_proxy_call; proxies get the constructor bit at quickjs.c:45255"
+  },
+  "complete": true,
+  "notes": "call_func = ctx->rt->class_array[p->class_id].call. Site-specific subset: the call is reached only when p->is_constructor is set and class_id != JS_CLASS_BYTECODE_FUNCTION (lines 18830-18832). is_constructor is set only for C functions (5043), bound functions (37694), proxies (45255) and bytecode functions/classes (15861, 15924, excluded by the class test). The other writers of the .call slot are in the field-wide set but belong to classes that are never constructors, so they are not reachable here: js_c_function_data_call (1668), js_generator_function_call (1670), js_promise_resolve_function_call (47483-47484), js_async_function_call (47485), js_async_function_resolve_call (47486-47487), js_async_generator_function_call (47488). JS_NewClass copies class_def->call (3441) but no JSClassDef in the tree (src/jsmods, src/filters/jsfilter.c, src/filter_core/filter_session_js.c, src/scenegraph) sets .call. JS_SetConstructorBit is a public API with no caller outside quickjs.c."
+ },
+ {
+  "file": "src/filter_core/filter_session.c", "line": 2919, "col": 4,
+  "targets": ["gf_sys_format_help"],
+  "evidence": {
+   "gf_sys_format_help": "applications/gpac/main.c:1971 gf_fs_print_all_connections(session, view_conn_for_filter, gf_sys_format_help) -> filter_session.c:2956 / :3037 gf_fs_print_jsf_connection(session, filter_name, ..., print_fn); function defined at src/utils/os_config_init.c:1803"
+  },
+  "complete": true,
+  "notes": "print_fn is a parameter of the static gf_fs_print_jsf_connection, called only from gf_fs_print_all_connections which forwards its own print_fn parameter. The only caller of gf_fs_print_all_connections in the tree is the gpac command-line application (outside the core library), but the function it passes, gf_sys_format_help, is defined in the core library. Callers may pass NULL (guarded by if (print_fn)). gf_fs_print_all_connections is a public API, so external callers could pass other functions."
+ },
+ {
+  "file": "src/filter_core/filter_session.c", "line": 2926, "col": 5,
+  "targets": ["gf_sys_format_help"],
+  "evidence": {
+   "gf_sys_format_help": "applications/gpac/main.c:1971 gf_fs_print_all_connections(session, view_conn_for_filter, gf_sys_format_help) -> filter_session.c:2956 / :3037 gf_fs_print_jsf_connection(..., print_fn); defined at src/utils/os_config_init.c:1803"
+  },
+  "complete": true,
+  "notes": "Same parameter as the filter_session.c:2919 site; single caller chain, value supplied by the gpac application (call site outside the core library, target function inside it)."
+ },
+ {
+  "file": "src/filter_core/filter_session.c", "line": 2986, "col": 6,
+  "targets": ["gf_sys_format_help"],
+  "evidence": {
+   "gf_sys_format_help": "applications/gpac/main.c:1971 gf_fs_print_all_connections(session, view_conn_for_filter, gf_sys_format_help); print_fn is the parameter declared at filter_session.c:2946; defined at src/utils/os_config_init.c:1803"
+  },
+  "complete": true,
+  "notes": "print_fn is the parameter of the exported gf_fs_print_all_connections; its only caller in the tree is applications/gpac/main.c:1971 (outside the core library), passing gf_sys_format_help, which is defined in the core library."
+ },
+ {
+  "file": "src/quickjs/quickjs.c", "line": 16101, "col": 19,
+  "targets": ["js_object_get___proto__", "js_function_proto_fileName", "js_function_proto_lineNumber", "js_get_this", "js_regexp_get_flags", "js_regexp_get_source", "js_symbol_get_description", "js_typed_array_get_length", "js_typed_array_get_toStringTag"],
+  "evidence": {
+   "js_object_get___proto__": "src/quickjs/quickjs.c:37481 JS_CGETSET_DEF(\"__proto__\", js_object_get___proto__, js_object_set___proto__); turned into a JS_CFUNC_getter C function at quickjs.c:36080-36082",
+   "js_function_proto_fileName": "src/quickjs/quickjs.c:37824 JS_CGETSET_DEF(\"fileName\", js_function_proto_fileName, NULL) -> 36080-36082",
+   "js_function_proto_lineNumber": "src/quickjs/quickjs.c:37825 JS_CGETSET_DEF(\"lineNumber\", js_function_proto_lineNumber, NULL) -> 36080-36082",
+   "js_get_this": "src/quickjs/quickjs.c:38253, 43453, 46123, 47238, 51218, 51373, 52795 JS_CGETSET_DEF(\"[Symbol.species]\", js_get_this, NULL) -> 36080-36082",
+   "js_regexp_get_flags": "src/quickjs/quickjs.c:43459 JS_CGETSET_DEF(\"flags\", js_regexp_get_flags, NULL) -> 36080-36082",
+   "js_regexp_get_source": "src/quickjs/quickjs.c:43460 JS_CGETSET_DEF(\"source\", js_regexp_get_source, NULL) -> 36080-36082",
+   "js_symbol_get_description": "src/quickjs/quickjs.c:45412 JS_CGETSET_DEF(\"description\", js_symbol_get_description, NULL) -> 36080-36082",
+   "js_typed_array_get_length": "src/quickjs/quickjs.c:52802 JS_CGETSET_DEF(\"length\", js_typed_array_get_length, NULL) -> 36080-36082",
+   "js_typed_array_get_toStringTag": "src/quickjs/quickjs.c:52811 JS_CGETSET_DEF(\"[Symbol.toStringTag]\", js_typed_array_get_toStringTag, NULL) -> 36080-36082"
+  },
+  "complete": true,
+  "notes": "func is p->u.cfunc.c_function of a C-function object whose cproto is JS_CFUNC_getter. The only place in the tree that creates a C function with cproto JS_CFUNC_getter is JS_InstantiateFunctionListItem (quickjs.c:36080-36082) for JS_DEF_CGETSET entries, i.e. entries written with the non-magic JS_CGETSET_DEF macro (quickjs.h:1044, .get.getter). All JS_CGETSET_DEF uses in the whole tree are in quickjs.c (19 lines, two of them commented out at 43476-43477); the GPAC JS bindings (src/jsmods, src/filters/jsfilter.c, src/scenegraph/*js*.c, ...) use only JS_CGETSET_MAGIC_DEF, which goes through JS_CFUNC_getter_magic and a different call site. No JS_CFUNC_SPECIAL_DEF(..., getter, ...) and no direct JS_NewCFunction2/3 call with JS_CFUNC_getter exist. Conditional members, only with CONFIG_BIGNUM (block 48753-50787, not defined in this tree): js_float_env_get_prec (quickjs.c:50232) and js_float_env_get_expBits (quickjs.c:50233). I did not individually verify that each function-list table containing these entries is passed to JS_SetPropertyFunctionList; they are standard QuickJS prototype tables."
+ },
+ {
+  "file": "src/quickjs/libbf.c", "line": 2201, "col": 15,
+  "targets": ["__bf_add", "__bf_sub", "__bf_div", "__bfdec_add", "__bfdec_sub", "__bfdec_div"],
+  "evidence": {
+   "__bf_add": "src/quickjs/libbf.c:2209 return bf_op2(r, a, b, prec, flags, __bf_add) (bf_add)",
+   "__bf_sub": "src/quickjs/libbf.c:2215 return bf_op2(r, a, b, prec, flags, __bf_sub) (bf_sub)",
+   "__bf_div": "src/quickjs/libbf.c:2221 return bf_op2(r, a, b, prec, flags, __bf_div) (bf_div)",
+   "__bfdec_add": "src/quickjs/libbf.c:6729-6731 bf_op2(..., (bf_op2_func_t *)__bfdec_add) (bfdec_add)",
+   "__bfdec_sub": "src/quickjs/libbf.c:6736-6738 bf_op2(..., (bf_op2_func_t *)__bfdec_sub) (bfdec_sub)",
+   "__bfdec_div": "src/quickjs/libbf.c:6921-6923 bf_op2(..., (bf_op2_func_t *)__bfdec_div) (bfdec_div)"
+  },
+  "complete": true,
+  "notes": "func is the last parameter of the static bf_op2; its six callers are all in libbf.c. The three __bfdec_* targets sit inside #ifdef USE_BF_DEC (libbf.c:5338-7234), and USE_BF_DEC is defined unconditionally at libbf.c:43, so they are part of the default set; they are passed through a cast from a bfdec_t-typed signature. libbf.o is part of the core library object list (src/Makefile:142). Note that with CONFIG_BIGNUM undefined, quickjs.c does not use libbf at all, so none of these call paths is exercised by the rest of the library at run time, although the code is compiled."
+ }
+]

@@ -1,0 +1,212 @@
+[
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 8568,
+  "col": 31,
+  "caller": "JS_SetPropertyInternal",
+  "text": "ret = em->get_own_property(ctx, &desc,"
+ },
+ {
+  "file": "src/filters/out_file.c",
+  "line": 590,
+  "col": 17,
+  "caller": "fileout_process",
+  "text": "GF_Err e = hwf->get_plane(hwf, i, &out_ptr, &out_stride);"
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1011,
+  "col": 20,
+  "caller": "gf_m2ts_process_tdt_tot",
+  "text": "if (ts->on_event) ts->on_event(ts, GF_M2TS_EVT_TOT, time_table);"
+ },
+ {
+  "file": "src/compositor/compositor.c",
+  "line": 908,
+  "col": 9,
+  "caller": "gf_sc_load",
+  "text": "if (!ifce->process(ifce, GF_COMPOSITOR_EXT_START, compositor)) {"
+ },
+ {
+  "file": "src/scenegraph/smil_anim.c",
+  "line": 1012,
+  "col": 5,
+  "caller": "gf_svg_apply_animations",
+  "text": "rti->evaluate(rti, rti->normalized_simple_time, rti->evaluate_status);"
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7058,
+  "col": 3,
+  "caller": "dash_setup_period_and_groups",
+  "text": "dash->dash_io->on_dash_event(dash->dash_io, GF_DASH_EVENT_PERIOD_SETUP_ERROR, -1, e);"
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5223,
+  "col": 20,
+  "caller": "gf_dash_setup_single_index_mode",
+  "text": "cache_name = group->dash->dash_io->get_cache_name(group->dash->dash_io, *download_sess);"
+ },
+ {
+  "file": "src/crypto/g_crypt.c",
+  "line": 88,
+  "col": 2,
+  "caller": "gf_crypt_init",
+  "text": "td->_set_key(td, key);"
+ },
+ {
+  "file": "src/filters/out_video.c",
+  "line": 1286,
+  "col": 7,
+  "caller": "vout_draw_2d",
+  "text": "e = frame_ifce->get_plane(frame_ifce, 0, (const u8 **) &src_surf.video_buffer, &stride_luma);"
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1392,
+  "col": 4,
+  "caller": "gf_dash_download_resource",
+  "text": "dash_io->del(dash_io, *sess);"
+ },
+ {
+  "file": "src/scene_manager/loader_svg.c",
+  "line": 155,
+  "col": 4,
+  "caller": "svg_progress",
+  "text": "parser->load->is->on_media_event(parser->load->is, GF_EVENT_MEDIA_LOAD_DONE);"
+ },
+ {
+  "file": "src/compositor/audio_mixer.c",
+  "line": 927,
+  "col": 11,
+  "caller": "gf_mixer_get_output",
+  "text": "speed = in->src->GetSpeed(in->src->callback);"
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 3072,
+  "col": 4,
+  "caller": "gf_dm_refresh_cache_entry",
+  "text": "sess->do_requests(sess);"
+ },
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 52618,
+  "col": 19,
+  "caller": "js_TA_cmp_generic",
+  "text": "argv[1] = psc->getfun(ctx, psc->array_ptr +"
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7224,
+  "col": 6,
+  "caller": "dash_check_mpd_update_and_cache",
+  "text": "dash->dash_io->on_dash_event(dash->dash_io, GF_DASH_EVENT_END_OF_PERIOD, 0, GF_OK);"
+ },
+ {
+  "file": "src/scenegraph/base_scenegraph.c",
+  "line": 146,
+  "col": 9,
+  "caller": "gf_node_get_scene_time",
+  "text": "return node->sgprivate->scenegraph->GetSceneTime(node->sgprivate->scenegraph->userpriv);"
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c",
+  "line": 721,
+  "col": 2,
+  "caller": "gf_rtp_ac3_flush",
+  "text": "builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);"
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1122,
+  "col": 9,
+  "caller": "gf_fileio_printf",
+  "text": "return gfio->write(gfio, gfio->printf_buf, len+1);"
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 1974,
+  "col": 6,
+  "caller": "gf_filter_reconf_output",
+  "text": "e = filter->freg->reconfigure_output(filter, pid);"
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 2706,
+  "col": 3,
+  "caller": "gf_filter_setup_failure_notify_task",
+  "text": "st->filter->on_setup_error(st->filter, st->filter->on_setup_error_udta, st->e);"
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c",
+  "line": 519,
+  "col": 5,
+  "caller": "gp_rtp_builder_do_tx3g",
+  "text": "builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);"
+ },
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 1866,
+  "col": 11,
+  "caller": "JS_ExecutePendingJob",
+  "text": "res = e->job_func(e->ctx, e->argc, (JSValueConst *)e->argv);"
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 293,
+  "col": 3,
+  "caller": "gf_bs_del",
+  "text": "bs->on_block_out(bs->usr_data, bs->original, (u32) (bs->position - bs->bytes_out) );"
+ },
+ {
+  "file": "src/quickjs/cutils.c",
+  "line": 491,
+  "col": 17,
+  "caller": "heapsortx",
+  "text": "swap(basep + r, basep + c, size);"
+ },
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 18839,
+  "col": 16,
+  "caller": "JS_CallConstructorInternal",
+  "text": "return call_func(ctx, func_obj, new_target, argc,"
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 2919,
+  "col": 4,
+  "caller": "gf_fs_print_jsf_connection",
+  "text": "print_fn(stderr, 1, \"%s %s:\", js_name, type);"
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 2926,
+  "col": 5,
+  "caller": "gf_fs_print_jsf_connection",
+  "text": "print_fn(stderr, 0, \" %s\", a_reg->name);"
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 2986,
+  "col": 6,
+  "caller": "gf_fs_print_all_connections",
+  "text": "print_fn(stderr, 0, \" %s\", src->edges[j].src_reg->freg->name);"
+ },
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 16101,
+  "col": 19,
+  "caller": "js_call_c_function",
+  "text": "ret_val = func.getter(ctx, this_obj);"
+ },
+ {
+  "file": "src/quickjs/libbf.c",
+  "line": 2201,
+  "col": 15,
+  "caller": "bf_op2",
+  "text": "ret = func(r, a, b, prec, flags);"
+ }
+]

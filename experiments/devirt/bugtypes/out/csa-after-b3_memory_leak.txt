@@ -1,0 +1,4 @@
+experiments/devirt/bugtypes/out/after/b3_memory_leak.c:14:3: warning: Potential leak of memory pointed to by 'b' [unix.Malloc]
+   14 |   return b->n;
+      |   ^~~~~~~~~~~
+1 warning generated.

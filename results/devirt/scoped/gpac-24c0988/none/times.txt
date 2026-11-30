@@ -1,0 +1,3 @@
+capture 23
+pulse-default 47 rc=0
+clangsa 62

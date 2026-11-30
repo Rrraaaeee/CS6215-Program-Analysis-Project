@@ -1,0 +1,51 @@
+#0
+recursive.c:20: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `parse()` on line 20 is not freed after the last access at line 20, column 93. 
+  18. }
+  19. /* R1: one level, no recursion needed */
+  20. int r1_leaf(int count) { int t[2] = { SAIO, count }; struct box *b = parse(0, t, 1); return b->offsets[0]; }
+                                                                                                  ^
+  21. /* R2: leaf below one container (recursion depth 2) */
+  22. int r2_nested(int count) { int t[3] = { CONT, SAIO, count }; struct box *b = parse(0, t, 2);
+
+#1
+recursive.c:20: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `b->offsets` could be null (from the call to `parse()` on line 20) and is dereferenced. 
+  18. }
+  19. /* R1: one level, no recursion needed */
+  20. int r1_leaf(int count) { int t[2] = { SAIO, count }; struct box *b = parse(0, t, 1); return b->offsets[0]; }
+                                                                                                  ^
+  21. /* R2: leaf below one container (recursion depth 2) */
+  22. int r2_nested(int count) { int t[3] = { CONT, SAIO, count }; struct box *b = parse(0, t, 2);
+
+#2
+recursive.c:20: error: Uninitialized Value(PULSE_UNINITIALIZED_VALUE)
+  a value is read without initialization. 
+  18. }
+  19. /* R1: one level, no recursion needed */
+  20. int r1_leaf(int count) { int t[2] = { SAIO, count }; struct box *b = parse(0, t, 1); return b->offsets[0]; }
+                                                                                                  ^
+  21. /* R2: leaf below one container (recursion depth 2) */
+  22. int r2_nested(int count) { int t[3] = { CONT, SAIO, count }; struct box *b = parse(0, t, 2);
+
+#3
+recursive.c:23: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `parse()` on line 22 is not freed after the last access at line 23, column 8. 
+  21. /* R2: leaf below one container (recursion depth 2) */
+  22. int r2_nested(int count) { int t[3] = { CONT, SAIO, count }; struct box *b = parse(0, t, 2);
+  23.   if (!b->child) return -1; return b->child->offsets[0]; }
+             ^
+
+#4
+recursive.c:23: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `parse()` on line 22 is not freed after the last access at line 23, column 36. 
+  21. /* R2: leaf below one container (recursion depth 2) */
+  22. int r2_nested(int count) { int t[3] = { CONT, SAIO, count }; struct box *b = parse(0, t, 2);
+  23.   if (!b->child) return -1; return b->child->offsets[0]; }
+                                         ^
+
+Found 5 issues
+                      Issue Type(ISSUED_TYPE_ID): #
+                      Memory Leak(MEMORY_LEAK_C): 3
+  Uninitialized Value(PULSE_UNINITIALIZED_VALUE): 1
+    Null Dereference(NULLPTR_DEREFERENCE_LATENT): 1

@@ -1,0 +1,12 @@
+#0
+experiments/devirt/bugtypes/out/after/b3_memory_leak.c:14: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `simple_get()` on line 12 is not freed after the last access at line 14, column 10. 
+  12.   struct buf *b = (/*DEVIRT*/ (t->ops->get) == cached_get ? cached_get(t) : (t->ops->get) == simple_get ? simple_get(t) : (*t->ops->get)(t));
+  13.   if (!b) return -1;
+  14.   return b->n;
+               ^
+  15. }
+
+Found 1 issue
+  Issue Type(ISSUED_TYPE_ID): #
+  Memory Leak(MEMORY_LEAK_C): 1

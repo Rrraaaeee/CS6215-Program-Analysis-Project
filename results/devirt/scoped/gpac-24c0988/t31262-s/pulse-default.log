@@ -1,0 +1,248 @@
+Found 90 source files to analyze in /home/qingxuan/proj_cs6215/results/devirt/scoped/gpac-24c0988/t31262-s/infer-out
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/movie_fragments.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/desc_private.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/desc_private.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/hint_track.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/movie_fragments.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/stbl_read.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/stbl_read.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/hint_track.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/av_parsers.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/list.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/list.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/media_odf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/media_odf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/sample_descs.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/av_parsers.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_command.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_base.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_base.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/isom_tools.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/sample_descs.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/avc_ext.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_command.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_funcs.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/isom_tools.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/crypt_tools.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/crypt_tools.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/isom_write.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_funcs.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/av_parsers.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/math.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/math.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_code.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/av_parsers.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_dump.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_code.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/isom_read.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/isom_write.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/alloc.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/alloc.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/avc_ext.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/drm_sample.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/isom_hinter.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/drm_sample.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/descriptors.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/isom_hinter.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/gpac_ogg.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/gpac_ogg.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/gzio.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/gzio.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_apple.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/descriptors.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/path2d.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/path2d.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/dash_segmenter.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/isom_read.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/meta.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/dash_segmenter.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/unicode.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/unicode.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_codec.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/meta.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/utf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/utf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/oci_codec.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/oci_codec.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/hinting.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_codec.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/iff.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/hinting.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/xml_parser.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_apple.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/token.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/token.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/gltools.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/gltools.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_parse.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_parse.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/mpd.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/xml_parser.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/vobsub.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/vobsub.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/mpegts.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/track.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/track.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/m2ts_mux.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/mpegts.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/data_map.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/iff.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/data_map.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/url.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/color.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/m2ts_mux.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_drm.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/url.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_divers.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/Remotery.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/Remotery.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/stbl_write.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/webvtt.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/stbl_write.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_net.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/mpd.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/route_dmx.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_divers.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_meta.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_net.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/qos.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/qos.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/isom_store.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/webvtt.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/route_dmx.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/img.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/sha1.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/img.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/cache.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/sha1.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/base_encoding.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_dump.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/ipmpx_code.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/ipmpx_code.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/saf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/saf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_meta.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/constants.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/isom_intern.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/base_encoding.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/path2d_stroker.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/color.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/media_export.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/cache.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_dump.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/isom_store.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/dash_client.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/path2d_stroker.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/configfile.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_drm.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/media_import.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/odf_dump.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/media_import.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/isom_intern.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/slc.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/avilib.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/mpeg2_ps.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/constants.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_3gpp.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/slc.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_config_init.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/configfile.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/error.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_config_init.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/uni_bidi.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/avilib.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/uni_bidi.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/module.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_file.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/module.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/ipmpx_dump.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/ipmpx_dump.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_thread.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/error.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/tx3g.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/media_export.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_module.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_file.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/m3u8.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_module.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/downloader.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/os_thread.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/ipmpx_parse.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/odf/ipmpx_parse.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/mpeg2_ps.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/bitstream.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_adobe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/m3u8.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/media.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_adobe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/media.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/tx3g.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/bitstream.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_3gpp.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/utils/downloader.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/dash_client.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_base.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_base.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/crypt_tools.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/crypt_tools.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/av_parsers.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_base.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_adobe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_adobe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/media_tools/av_parsers.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/box_code_base.c DONE
+Skipped large procedure (bidi_get_class, size:34125) in pulse.
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/avc_ext.c:148: error: Uninitialized Value(PULSE_UNINITIALIZED_VALUE)
+  `dpnd` is read without initialization. 
+  146. 			Track_FindRef(mdia->mediaTrack, GF_ISOM_REF_SCAL, &dpnd);
+  147. 			ref_track_num = 0;
+  148. 			if (dpnd && ref_track_index && (ref_track_index<=dpnd->trackIDCount))
+              ^
+  149. 				ref_track_num = gf_isom_get_track_by_id(file, dpnd->trackIDs[ref_track_index-1]);
+  150. 
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/avc_ext.c:508: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `entry` could be null (from the call to `gf_list_get()` on line 502) and is dereferenced in the call to `is_sample_idr()`. 
+  506. 	if (sample->IsRAP < SAP_TYPE_2) {
+  507. 		if (mdia->information->sampleTable->no_sync_found || (!sample->IsRAP && check_cra_bla) ) {
+  508. 			sample->IsRAP = is_sample_idr(mdia, sample, entry);
+                          ^
+  509. 		}
+  510. 	}
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/avc_ext.c:508: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  null (from the call to `gf_list_get()` on line 502) is dereferenced in the call to `is_sample_idr()`. 
+  506. 	if (sample->IsRAP < SAP_TYPE_2) {
+  507. 		if (mdia->information->sampleTable->no_sync_found || (!sample->IsRAP && check_cra_bla) ) {
+  508. 			sample->IsRAP = is_sample_idr(mdia, sample, entry);
+                          ^
+  509. 		}
+  510. 	}
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/avc_ext.c:572: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `mdia->in_sample_buffer` could be null (from the call to `gf_realloc()` on line 570) and is dereferenced. 
+  570. 		mdia->in_sample_buffer = gf_realloc(mdia->in_sample_buffer, sample->dataLength);
+  571. 	}
+  572. 	memcpy(mdia->in_sample_buffer, sample->data, sample->dataLength);
+        ^
+  573. 
+  574. 	if (!mdia->nalu_parser) {
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-t31262-s/src/isomedia/avc_ext.c:586: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `mdia->nalu_out_bs` could be null (from the call to `gf_bs_new()` on line 585) and is dereferenced in the call to `gf_bs_get_content()`. 
+  584. 		u32 outSize;
+  585. 		mdia->nalu_out_bs = gf_bs_new(NULL, 0, GF_BITSTREAM_WRITE);
+  586. 		gf_bs_get_content(mdia->nalu_out_bs, &output, &outSize);
+         ^
+  587. 	}
+  588. 
+
+
+Found 1182 issues (console output truncated to 5, see '/home/qingxuan/proj_cs6215/results/devirt/scoped/gpac-24c0988/t31262-s/infer-out/report.txt' for the full list)
+                      Issue Type(ISSUED_TYPE_ID): #
+    Null Dereference(NULLPTR_DEREFERENCE_LATENT): 776
+  Uninitialized Value(PULSE_UNINITIALIZED_VALUE): 139
+                      Memory Leak(MEMORY_LEAK_C): 136
+           Null Dereference(NULLPTR_DEREFERENCE): 130
+          Use After Lifetime(USE_AFTER_LIFETIME): 1

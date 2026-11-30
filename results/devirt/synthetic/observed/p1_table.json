@@ -1,0 +1,11 @@
+[
+ {
+  "file": "p1_table.c",
+  "line": 9,
+  "col": 19,
+  "targets": [
+   "bmp_decode@p1_table.c",
+   "jpg_decode@p1_table.c"
+  ]
+ }
+]

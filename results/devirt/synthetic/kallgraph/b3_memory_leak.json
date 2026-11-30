@@ -1,0 +1,28 @@
+{
+"translation_units": 1,
+"skipped": 0,
+"functions": 4,
+"address_taken": 2,
+"sites": [
+{
+"file": "b3_memory_leak.c",
+"line": 12,
+"col": 19,
+"caller": "b3_use",
+"sig": "ptr(ptr)",
+"key": "%struct.ops#0",
+"flta": [
+"cached_get@b3_memory_leak.c",
+"simple_get@b3_memory_leak.c"
+],
+"field": [
+"cached_get@b3_memory_leak.c",
+"simple_get@b3_memory_leak.c"
+],
+"kallgraph": [
+"cached_get@b3_memory_leak.c",
+"simple_get@b3_memory_leak.c"
+]
+}
+]
+}

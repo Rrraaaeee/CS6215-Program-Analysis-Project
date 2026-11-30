@@ -1,0 +1,35 @@
+{
+ "wpa": "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa",
+ "lib_files": 52,
+ "modules": [
+  "imgcmp",
+  "imginfo",
+  "jasper",
+  "tmrdemo"
+ ],
+ "build_seconds": 4.52,
+ "wpa_seconds": {
+  "ander": {
+   "jasper": 4.99,
+   "imginfo": 4.79,
+   "imgcmp": 4.83,
+   "tmrdemo": 4.76
+  },
+  "fspta": {
+   "jasper": 10.7,
+   "imginfo": 10.47,
+   "imgcmp": 10.5,
+   "tmrdemo": 7.63
+  }
+ },
+ "commands": [
+  "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -ander -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf/work/libjasper+jasper.bc",
+  "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -ander -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf/work/libjasper+imginfo.bc",
+  "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -ander -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf/work/libjasper+imgcmp.bc",
+  "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -ander -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf/work/libjasper+tmrdemo.bc",
+  "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -fspta -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf/work/libjasper+jasper.bc",
+  "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -fspta -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf/work/libjasper+imginfo.bc",
+  "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -fspta -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf/work/libjasper+imgcmp.bc",
+  "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -fspta -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf/work/libjasper+tmrdemo.bc"
+ ]
+}

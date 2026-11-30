@@ -1,0 +1,13 @@
+#0
+r1_lut_product.c:10: error: Null Dereference(NULLPTR_DEREFERENCE)
+  `i` could be null (null value originating from line 7) and is dereferenced. 
+   8.   n = l->chans * l->ents;
+   9.   for (i = 0; i < n; ++i)
+  10.     if (put(l->buf[i])) return -1;
+                  ^
+  11.   return 0;
+  12. }
+
+Found 1 issue
+             Issue Type(ISSUED_TYPE_ID): #
+  Null Dereference(NULLPTR_DEREFERENCE): 1

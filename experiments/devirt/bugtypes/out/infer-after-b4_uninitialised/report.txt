@@ -1,0 +1,13 @@
+#0
+experiments/devirt/bugtypes/out/after/b4_uninitialised.c:14: error: Uninitialized Value(PULSE_UNINITIALIZED_VALUE)
+  `err` is read without initialization. 
+  12.   int err;
+  13.   struct buf *b = (/*DEVIRT*/ (f->ops->open) == blob_open ? blob_open(f, &err) : (f->ops->open) == disk_open ? disk_open(f, &err) : (*f->ops->open)(f, &err));
+  14.   if (err) return -1;
+            ^
+  15.   return b ? 1 : 0;
+  16. }
+
+Found 1 issue
+                      Issue Type(ISSUED_TYPE_ID): #
+  Uninitialized Value(PULSE_UNINITIALIZED_VALUE): 1

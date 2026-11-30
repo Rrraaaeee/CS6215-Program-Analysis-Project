@@ -1,0 +1,339 @@
+Found 136 source files to analyze in /home/qingxuan/proj_cs6215/results/devirt/scoped/radare2-59a9dfb/field8/infer-out
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_z64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/swift.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/swift.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_coff.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_z64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bfile.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_coff.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mbn.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mbn.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xtr_pemixed.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_java.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xtr_pemixed.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/filter.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/filter.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mdmp/mdmp.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_java.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/fatmach0.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/fatmach0.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/objc.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/objc.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/mach064.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/mach064.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_nso.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mdmp/mdmp.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ningba.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_nso.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ningba.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dex.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mach0.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mach0.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dyldcache.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/te/te.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bfile.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_any.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/te/te.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_menuet.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dex.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_art.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_any.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_nro.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_menuet.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_art.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin_write.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_qnx.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin_write.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/elf/elf_write.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/elf/elf_write.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_elf64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_elf64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ningb.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dyldcache.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/pdb_downloader.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_nro.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/pdb_downloader.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_bootimg.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/ne/ne.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ningb.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_elf64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_qnx.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/objc/mach0_classes.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/ne/ne.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_bootimg.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pyc/pyc.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xtr_fatmach0.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pyc/pyc.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/demangler.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/demangler.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dbginfo_dex.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dbginfo_dex.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/rust.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/rust.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_wad.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_elf64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dbginfo_elf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dbginfo_elf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_wad.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mz/mz.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/le/le.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xtr_fatmach0.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_omf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mz/mz.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_sfc.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_sfc.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ninds.c starting
+Skipped large procedure (__infer_globals_initializer_dwarf_attr_encodings, size:16391) in pulse.
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/omf/omf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ninds.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/dmp/dmp64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/dmp/dmp64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dmp64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dmp64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pe64_write.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pe64_write.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_pe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_pe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_prg.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/omf/omf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ne.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_prg.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_avr.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/le/le.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_elf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ne.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_avr.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pe64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/cxx.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_elf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/cxx.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/xnu/r_cf_dict.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/wasm/wasm.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pe64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/microsoft_demangle.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/xnu/r_cf_dict.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/msvc.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/msvc.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_mach064.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_mach064.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/dbginfo.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/dbginfo.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/stream_file.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/stream_file.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_pe64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/wasm/wasm.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/gdata.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_pe64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/nxo/nxo.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ldr_linux.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_ldr_linux.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_p9.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/gdata.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xbe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/nxo/nxo.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_bflt.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_p9.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_zimg.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_zimg.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_sms.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_sms.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_cgc.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xbe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mach064.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_bflt.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_te.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_omf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_le.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_te.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_cgc.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_fs.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_mach0.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_le.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pemixed.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_fs.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/omap.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pemixed.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/blang.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/omap.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/dwarf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_write_mach0.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mach064.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/blang.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/demangle.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/dbi.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bobj.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/microsoft_demangle.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_tic.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_tic.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mdmp/mdmp_pe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bobj.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/cxx/cp-demangle.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mdmp/mdmp_pe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_wasm.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/demangle.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_elf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/dwarf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/pdb.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_elf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/elf/elf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/pdb.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_bios.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_bios.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_nes.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_nes.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_bf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_bf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/swift-sd.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/swift-sd.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/p9/p9bin.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/p9/p9bin.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/fpo.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/fpo.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/coresymbolication.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/coresymbolication.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_symbols.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_symbols.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/tpi.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/elf/elf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/elf/elf64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/elf/elf64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pyc.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pyc.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/java.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/java.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_nin3ds.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_nin3ds.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mdmp.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pyc/marshal.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pyc/marshal.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_vsf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_vsf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dbginfo_elf64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dbginfo_elf64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mdmp.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/coff/coff.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/coff/coff.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_off.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_off.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_psxexe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_psxexe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/objc/mach064_classes.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/objc/mach064_classes.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pebble.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pebble.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin_ldr.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin_ldr.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pyc/pyc_magic.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pyc/pyc_magic.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pe_write.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pe_write.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/zimg/zimg.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/zimg/zimg.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pe64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pe64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/elf/elf64_write.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/elf/elf64_write.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_smd.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_smd.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/pe/pe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xnu_kernelcache.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_msx.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_msx.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mz.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_hunk.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mz.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_hunk.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mdmp/mdmp_pe64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mdmp/mdmp_pe64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/bflt/bflt.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/dex/dex.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/bflt/bflt.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dol.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dol.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xtr_sep64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xtr_sep64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/dyldcache.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/dyldcache.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xtr_dyldcache.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xtr_dyldcache.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/stream_pe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/stream_pe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/mach0.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/mach0.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/dex/dex.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/tpi.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_xnu_kernelcache.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_wasm.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/mangling/cxx/cp-demangle.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/objc/mach0_classes.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/pdb/dbi.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mach0.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_mach0.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dex.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pe64.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_dex.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pe64.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pe.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/mach0.c starting
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/p/bin_pe.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/format/mach0/mach0.c DONE
+
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bfile.c:529: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `o->info` could be null (null value originating from line 527) and is dereferenced. 
+  527. 		o->info = R_NEW0 (RBinInfo);
+  528. 	}
+  529. 	free (o->info->file);
+              ^
+  530. 	free (o->info->arch);
+  531. 	free (o->info->machine);
+
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin.c:419: error: Null Dereference(NULLPTR_DEREFERENCE)
+  `plugin` could be null (null value originating from line 418) and is dereferenced. 
+  417. 	}
+  418. 	plugin = R_NEW0 (RBinPlugin);
+  419. 	memcpy (plugin, foo, sizeof (RBinPlugin));
+        ^
+  420. 	r_list_append (bin->plugins, plugin);
+  421. 	return true;
+
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin.c:419: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `plugin` could be null (null value originating from line 418) and is dereferenced. 
+  417. 	}
+  418. 	plugin = R_NEW0 (RBinPlugin);
+  419. 	memcpy (plugin, foo, sizeof (RBinPlugin));
+        ^
+  420. 	r_list_append (bin->plugins, plugin);
+  421. 	return true;
+
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin.c:701: error: Uninitialized Value(PULSE_UNINITIALIZED_VALUE)
+  `_.len` is read without initialization. 
+  699. 	RBIter it;
+  700. 
+  701. 	r_rbtree_foreach (root, it, reloc, RBinReloc, vrb) {
+        ^
+  702. 		r_list_append (res, reloc);
+  703. 	}
+
+benchmarks/realworld/worktrees/devirt/scoped-radare2-59a9dfb-field8/libr/bin/bin.c:952: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `binfile` could be null (from the call to `r_bin_cur()` on line 951) and is dereferenced. 
+  950. static void list_xtr_archs(RBin *bin, PJ *pj, int mode) {
+  951. 	RBinFile *binfile = r_bin_cur (bin);
+  952. 	if (binfile->xtr_data) {
+            ^
+  953. 		RListIter *iter_xtr;
+  954. 		RBinXtrData *xtr_data;
+
+
+Found 273 issues (console output truncated to 5, see '/home/qingxuan/proj_cs6215/results/devirt/scoped/radare2-59a9dfb/field8/infer-out/report.txt' for the full list)
+                                    Issue Type(ISSUED_TYPE_ID): #
+                  Null Dereference(NULLPTR_DEREFERENCE_LATENT): 112
+                         Null Dereference(NULLPTR_DEREFERENCE): 71
+                                    Memory Leak(MEMORY_LEAK_C): 65
+                Uninitialized Value(PULSE_UNINITIALIZED_VALUE): 14
+                                Use After Free(USE_AFTER_FREE): 9
+  Stack Variable Address Escape(STACK_VARIABLE_ADDRESS_ESCAPE): 2

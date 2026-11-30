@@ -1,0 +1,108 @@
+{
+ "radare2": {
+  "findings": 19,
+  "none/default": {
+   "direct": 2,
+   "direct_true": 2,
+   "direct_input": [
+    1
+   ],
+   "direct_cve": [],
+   "labelled_false_confirmed": []
+  },
+  "none/large": {
+   "direct": 4,
+   "direct_true": 4,
+   "direct_input": [
+    1
+   ],
+   "direct_cve": [],
+   "labelled_false_confirmed": []
+  },
+  "field8/default": {
+   "direct": 2,
+   "direct_true": 2,
+   "direct_input": [
+    1
+   ],
+   "direct_cve": [],
+   "labelled_false_confirmed": []
+  },
+  "field8/large": {
+   "direct": 4,
+   "direct_true": 4,
+   "direct_input": [
+    1
+   ],
+   "direct_cve": [],
+   "labelled_false_confirmed": []
+  }
+ },
+ "gpac": {
+  "findings": 63,
+  "none/default": {
+   "direct": 19,
+   "direct_true": 6,
+   "direct_input": [
+    10,
+    15,
+    37,
+    51
+   ],
+   "direct_cve": [
+    15,
+    51
+   ],
+   "labelled_false_confirmed": [
+    58
+   ]
+  },
+  "field8/default": {
+   "direct": 19,
+   "direct_true": 7,
+   "direct_input": [
+    10,
+    15,
+    37,
+    48,
+    51
+   ],
+   "direct_cve": [
+    15,
+    51
+   ],
+   "labelled_false_confirmed": []
+  }
+ },
+ "jasper-run3": {
+  "findings": 37,
+  "none/default": {
+   "direct": 5,
+   "direct_true": 4,
+   "direct_input": [],
+   "direct_cve": [],
+   "labelled_false_confirmed": []
+  },
+  "none/large": {
+   "direct": 5,
+   "direct_true": 4,
+   "direct_input": [],
+   "direct_cve": [],
+   "labelled_false_confirmed": []
+  },
+  "llm/default": {
+   "direct": 6,
+   "direct_true": 5,
+   "direct_input": [],
+   "direct_cve": [],
+   "labelled_false_confirmed": []
+  },
+  "llm/large": {
+   "direct": 6,
+   "direct_true": 5,
+   "direct_input": [],
+   "direct_cve": [],
+   "labelled_false_confirmed": []
+  }
+ }
+}

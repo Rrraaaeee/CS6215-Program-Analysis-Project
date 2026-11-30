@@ -1,0 +1,4 @@
+experiments/devirt/patterns/out/after/p3_callback.c:13:11: warning: Access to field 'n' results in a dereference of a null pointer (loaded from variable 'i') [core.NullDereference]
+   13 |   int n = i->n;
+      |           ^~~~
+1 warning generated.

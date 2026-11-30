@@ -1,0 +1,244 @@
+[
+{
+"file": "src/libjasper/base/jas_cm.c",
+"line": 551,
+"col": 8,
+"kallgraph": [
+"jas_cmshapmat_apply@src/libjasper/base/jas_cm.c"
+]
+},
+{
+"file": "src/libjasper/base/jas_cm.c",
+"line": 735,
+"col": 3,
+"kallgraph": [
+"jas_cmshapmat_destroy@src/libjasper/base/jas_cm.c"
+]
+},
+{
+"file": "src/libjasper/base/jas_image.c",
+"line": 372,
+"col": 16,
+"kallgraph": [
+"bmp_decode",
+"jp2_decode",
+"jpc_decode",
+"jpg_decode",
+"mif_decode",
+"pgx_decode",
+"pnm_decode",
+"ras_decode"
+]
+},
+{
+"file": "src/libjasper/base/jas_image.c",
+"line": 396,
+"col": 33,
+"kallgraph": [
+"bmp_encode",
+"jp2_encode",
+"jpc_encode",
+"jpg_encode",
+"mif_encode",
+"pgx_encode",
+"pnm_encode",
+"ras_encode"
+]
+},
+{
+"file": "src/libjasper/base/jas_image.c",
+"line": 601,
+"col": 9,
+"kallgraph": [
+"bmp_validate",
+"jp2_validate",
+"jpc_validate",
+"jpg_validate",
+"mif_validate",
+"pgx_validate",
+"pnm_validate",
+"ras_validate"
+]
+},
+{
+"file": "src/libjasper/base/jas_stream.c",
+"line": 466,
+"col": 2,
+"kallgraph": [
+"file_close@src/libjasper/base/jas_stream.c",
+"mem_close@src/libjasper/base/jas_stream.c",
+"sfile_close@src/libjasper/base/jas_stream.c"
+]
+},
+{
+"file": "src/libjasper/base/jas_stream.c",
+"line": 626,
+"col": 7,
+"kallgraph": [
+"file_seek@src/libjasper/base/jas_stream.c",
+"mem_seek@src/libjasper/base/jas_stream.c",
+"sfile_seek@src/libjasper/base/jas_stream.c"
+]
+},
+{
+"file": "src/libjasper/base/jas_stream.c",
+"line": 664,
+"col": 16,
+"kallgraph": [
+"file_seek@src/libjasper/base/jas_stream.c",
+"mem_seek@src/libjasper/base/jas_stream.c",
+"sfile_seek@src/libjasper/base/jas_stream.c"
+]
+},
+{
+"file": "src/libjasper/base/jas_stream.c",
+"line": 685,
+"col": 16,
+"kallgraph": [
+"file_seek@src/libjasper/base/jas_stream.c",
+"mem_seek@src/libjasper/base/jas_stream.c",
+"sfile_seek@src/libjasper/base/jas_stream.c"
+]
+},
+{
+"file": "src/libjasper/base/jas_stream.c",
+"line": 778,
+"col": 22,
+"kallgraph": [
+"file_read@src/libjasper/base/jas_stream.c",
+"mem_read@src/libjasper/base/jas_stream.c",
+"sfile_read@src/libjasper/base/jas_stream.c"
+]
+},
+{
+"file": "src/libjasper/base/jas_stream.c",
+"line": 819,
+"col": 7,
+"kallgraph": [
+"file_write@src/libjasper/base/jas_stream.c",
+"mem_write@src/libjasper/base/jas_stream.c",
+"sfile_write@src/libjasper/base/jas_stream.c"
+]
+},
+{
+"file": "src/libjasper/jpc/jpc_cs.c",
+"line": 280,
+"col": 7,
+"kallgraph": [
+"jpc_coc_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_cod_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_com_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_crg_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_poc_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_ppm_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_ppt_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_qcc_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_qcd_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_rgn_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_siz_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_sop_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_sot_getparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_unk_getparms@src/libjasper/jpc/jpc_cs.c"
+]
+},
+{
+"file": "src/libjasper/jpc/jpc_cs.c",
+"line": 337,
+"col": 7,
+"kallgraph": [
+"jpc_coc_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_cod_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_com_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_crg_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_poc_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_ppm_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_ppt_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_qcc_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_qcd_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_rgn_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_siz_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_sop_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_sot_putparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_unk_putparms@src/libjasper/jpc/jpc_cs.c"
+]
+},
+{
+"file": "src/libjasper/jpc/jpc_cs.c",
+"line": 397,
+"col": 3,
+"kallgraph": [
+"jpc_coc_destroyparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_cod_destroyparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_com_destroyparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_poc_destroyparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_ppm_destroyparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_ppt_destroyparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_qcc_destroyparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_qcd_destroyparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_siz_destroyparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_unk_destroyparms@src/libjasper/jpc/jpc_cs.c"
+]
+},
+{
+"file": "src/libjasper/jpc/jpc_cs.c",
+"line": 411,
+"col": 4,
+"kallgraph": [
+"jpc_coc_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_cod_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_com_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_crg_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_poc_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_ppm_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_ppt_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_qcc_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_qcd_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_rgn_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_siz_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_sop_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_sot_dumpparms@src/libjasper/jpc/jpc_cs.c",
+"jpc_unk_dumpparms@src/libjasper/jpc/jpc_cs.c"
+]
+},
+{
+"file": "src/libjasper/jpc/jpc_dec.c",
+"line": 390,
+"col": 10,
+"kallgraph": [
+"jpc_dec_process_coc@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_cod@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_com@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_crg@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_eoc@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_poc@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_ppm@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_ppt@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_qcc@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_qcd@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_rgn@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_siz@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_soc@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_sod@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_sot@src/libjasper/jpc/jpc_dec.c",
+"jpc_dec_process_unk@src/libjasper/jpc/jpc_dec.c"
+]
+},
+{
+"file": "src/libjasper/jpc/jpc_tsfb.c",
+"line": 134,
+"col": 7,
+"kallgraph": [
+"jpc_ft_analyze",
+"jpc_ns_analyze"
+]
+},
+{
+"file": "src/libjasper/jpc/jpc_tsfb.c",
+"line": 170,
+"col": 7,
+"kallgraph": [
+"jpc_ft_synthesize",
+"jpc_ns_synthesize"
+]
+}
+]

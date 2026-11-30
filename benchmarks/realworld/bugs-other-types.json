@@ -1,0 +1,478 @@
+{
+ "snapshots": {
+  "jasper": "4549e05",
+  "radare2": "59a9dfb",
+  "gpac": "24c0988"
+ },
+ "cwe_histogram": {
+  "jasper": {
+   "CWE-476": 8,
+   "CWE-190": 6,
+   "NVD-CWE-Other": 4,
+   "CWE-617": 3,
+   "CWE-20": 3,
+   "CWE-369": 2,
+   "CWE-416": 2,
+   "CWE-119": 2,
+   "CWE-125": 2,
+   "CWE-415": 1,
+   "CWE-787": 1,
+   "CWE-122": 1,
+   "CWE-404": 1
+  },
+  "radare2": {
+   "CWE-125": 31,
+   "CWE-119": 20,
+   "CWE-416": 12,
+   "CWE-476": 8,
+   "CWE-787": 8,
+   "CWE-78": 6,
+   "CWE-190": 4,
+   "CWE-189": 3,
+   "CWE-908": 2,
+   "CWE-415": 2,
+   "CWE-770": 2,
+   "CWE-786": 1,
+   "CWE-193": 1,
+   "CWE-369": 1,
+   "CWE-120": 1,
+   "NVD-CWE-noinfo": 1,
+   "CWE-22": 1,
+   "CWE-59": 1,
+   "CWE-122": 1,
+   "CWE-400": 1,
+   "CWE-834": 1,
+   "CWE-191": 1,
+   "CWE-170": 1,
+   "CWE-835": 1,
+   "CWE-693": 1
+  },
+  "gpac": {
+   "CWE-476": 78,
+   "CWE-416": 72,
+   "CWE-119": 41,
+   "CWE-125": 32,
+   "CWE-787": 31,
+   "CWE-122": 19,
+   "CWE-121": 13,
+   "CWE-401": 11,
+   "CWE-120": 11,
+   "CWE-415": 10,
+   "CWE-404": 10,
+   "CWE-843": 10,
+   "CWE-617": 7,
+   "CWE-190": 6,
+   "NVD-CWE-noinfo": 6,
+   "CWE-674": 6,
+   "CWE-369": 6,
+   "CWE-835": 5,
+   "CWE-126": 4,
+   "CWE-400": 4,
+   "CWE-191": 4,
+   "CWE-193": 2,
+   "CWE-1077": 2,
+   "CWE-697": 1,
+   "CWE-189": 1,
+   "CWE-252": 1,
+   "CWE-20": 1,
+   "CWE-770": 1,
+   "CWE-409": 1,
+   "CWE-94": 1,
+   "CWE-908": 1,
+   "CWE-824": 1,
+   "CWE-457": 1,
+   "CWE-763": 1,
+   "CWE-22": 1
+  }
+ },
+ "funnel": {
+  "jasper": {
+   "with fix commit in the project repository": 32,
+   "of a type with a Pulse checker": 3,
+   "fix does not apply at snapshot": 2,
+   "already fixed at snapshot": 1
+  },
+  "radare2": {
+   "with fix commit in the project repository": 97,
+   "of a type with a Pulse checker": 15,
+   "already fixed at snapshot": 11,
+   "fix does not apply at snapshot": 5
+  },
+  "gpac": {
+   "with fix commit in the project repository": 342,
+   "of a type with a Pulse checker": 96,
+   "already fixed at snapshot": 6,
+   "fix does not apply at snapshot": 80,
+   "present": 20
+  }
+ },
+ "present": [
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-33366",
+   "cwe": [
+    "CWE-401"
+   ],
+   "type": [
+    "memory leak"
+   ],
+   "fix_commit": "0a85029d694f992f3631e2f249e4999daee15cbf",
+   "patched_files": [
+    "src/isomedia/avc_ext.c"
+   ],
+   "patched_functions": [
+    "gf_isom_oinf_read_entry"
+   ],
+   "description": "Memory leak in the gf_isom_oinf_read_entry function in MP4Box in GPAC 1.0.1 allows attackers to read memory via a crafted file."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-33361",
+   "cwe": [
+    "CWE-401"
+   ],
+   "type": [
+    "memory leak"
+   ],
+   "fix_commit": "a51f951b878c2b73c1d8e2f1518c7cdc5fb82c3f",
+   "patched_files": [
+    "applications/mp4box/main.c",
+    "src/isomedia/box_code_adobe.c"
+   ],
+   "patched_functions": [
+    "mp4box_cleanup",
+    "afra_box_read"
+   ],
+   "description": "Memory leak in the afra_box_read function in MP4Box in GPAC 1.0.1 allows attackers to read memory via a crafted file."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-33363",
+   "cwe": [
+    "CWE-401"
+   ],
+   "type": [
+    "memory leak"
+   ],
+   "fix_commit": "ec64c7b8966d7e4642d12debb888be5acf18efb9",
+   "patched_files": [
+    "src/isomedia/box_code_meta.c"
+   ],
+   "patched_functions": [
+    "infe_box_read"
+   ],
+   "description": "Memory leak in the infe_box_read function in MP4Box in GPAC 1.0.1 allows attackers to read memory via a crafted file."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-33365",
+   "cwe": [
+    "CWE-401"
+   ],
+   "type": [
+    "memory leak"
+   ],
+   "fix_commit": "984787de3d414a5f7d43d0b4584d9469dff2a5a5",
+   "patched_files": [
+    "src/isomedia/isom_read.c"
+   ],
+   "patched_functions": [
+    "gf_isom_get_root_od"
+   ],
+   "description": "Memory leak in the gf_isom_get_root_od function in MP4Box in GPAC 1.0.1 allows attackers to read memory via a crafted file."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-40566",
+   "cwe": [
+    "CWE-416"
+   ],
+   "type": [
+    "use after free"
+   ],
+   "fix_commit": "96047e0e6166407c40cc19f4e94fb35cd7624391",
+   "patched_files": [
+    "src/filters/dec_xvid.c",
+    "src/filters/reframe_mpgvid.c"
+   ],
+   "patched_functions": [
+    "xviddec_configure_pid",
+    "mpgviddmx_process"
+   ],
+   "description": "A Segmentation fault casued by heap use after free vulnerability exists in Gpac through 1.0.1 via the mpgviddmx_process function in reframe_mpgvid.c when using mp4box, which causes a denial of service."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-40569",
+   "cwe": [
+    "CWE-415"
+   ],
+   "type": [
+    "double free"
+   ],
+   "fix_commit": "b03c9f252526bb42fbd1b87b9f5e339c3cf2390a",
+   "patched_files": [
+    "src/isomedia/box_code_meta.c"
+   ],
+   "patched_functions": [
+    "iloc_box_read"
+   ],
+   "description": "The binary MP4Box in Gpac through 1.0.1 has a double-free vulnerability in the iloc_entry_del funciton in box_code_meta.c, which allows attackers to cause a denial of service."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-40570",
+   "cwe": [
+    "CWE-415"
+   ],
+   "type": [
+    "double free"
+   ],
+   "fix_commit": "04dbf08bff4d61948bab80c3f9096ecc60c7f302",
+   "patched_files": [
+    "src/media_tools/av_parsers.c"
+   ],
+   "patched_functions": [
+    "gf_avc_read_sps_bs_internal"
+   ],
+   "description": "The binary MP4Box in Gpac 1.0.1 has a double-free vulnerability in the avc_compute_poc function in av_parsers.c, which allows attackers to cause a denial of service, even code execution and escalation of privileges."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-40571",
+   "cwe": [
+    "CWE-415"
+   ],
+   "type": [
+    "double free"
+   ],
+   "fix_commit": "a69b567b8c95c72f9560c873c5ab348be058f340",
+   "patched_files": [
+    "src/odf/descriptors.c"
+   ],
+   "patched_functions": [
+    "gf_odf_av1_cfg_read_bs_size"
+   ],
+   "description": "The binary MP4Box in Gpac 1.0.1 has a double-free vulnerability in the ilst_box_read function in box_code_apple.c, which allows attackers to cause a denial of service, even code execution and escalation of privileges."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-40572",
+   "cwe": [
+    "CWE-415"
+   ],
+   "type": [
+    "double free"
+   ],
+   "fix_commit": "7bb1b4a4dd23c885f9db9f577dfe79ecc5433109",
+   "patched_files": [
+    "src/media_tools/av_parsers.c"
+   ],
+   "patched_functions": [
+    "gf_av1_reset_state"
+   ],
+   "description": "The binary MP4Box in Gpac 1.0.1 has a double-free bug in the av1dmx_finalize function in reframe_av1.c, which allows attackers to cause a denial of service."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-40573",
+   "cwe": [
+    "CWE-415"
+   ],
+   "type": [
+    "double free"
+   ],
+   "fix_commit": "b03c9f252526bb42fbd1b87b9f5e339c3cf2390a",
+   "patched_files": [
+    "src/isomedia/box_code_meta.c"
+   ],
+   "patched_functions": [
+    "iloc_box_read"
+   ],
+   "description": "The binary MP4Box in Gpac 1.0.1 has a double-free vulnerability in the gf_list_del function in list.c, which allows attackers to cause a denial of service."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2021-40574",
+   "cwe": [
+    "CWE-415"
+   ],
+   "type": [
+    "double free"
+   ],
+   "fix_commit": "30ac5e5236b790accd1f25347eebf2dc8c6c1bcb",
+   "patched_files": [
+    "src/filters/load_text.c"
+   ],
+   "patched_functions": [
+    "gf_text_get_utf8_line",
+    "gf_text_process_sub"
+   ],
+   "description": "The binary MP4Box in Gpac from 0.9.0-preview to 1.0.1 has a double-free vulnerability in the gf_text_get_utf8_line function in load_text.c, which allows attackers to cause a denial of service, even code execution and escalation of privileges."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2022-1795",
+   "cwe": [
+    "CWE-416"
+   ],
+   "type": [
+    "use after free"
+   ],
+   "fix_commit": "c535bad50d5812d27ee5b22b54371bddec411514",
+   "patched_files": [
+    "src/bifs/memory_decoder.c"
+   ],
+   "patched_functions": [
+    "BM_ParseGlobalQuantizer"
+   ],
+   "description": "Use After Free in GitHub repository gpac/gpac prior to v2.1.0-DEV."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2022-2453",
+   "cwe": [
+    "CWE-416"
+   ],
+   "type": [
+    "use after free"
+   ],
+   "fix_commit": "dc7de8d3d604426c7a6e628d90cb9fb88e7b4c2c",
+   "patched_files": [
+    "src/bifs/field_decode.c"
+   ],
+   "patched_functions": [
+    "BD_DecMFFieldVec"
+   ],
+   "description": "Use After Free in GitHub repository gpac/gpac prior to 2.1-DEV."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2023-4755",
+   "cwe": [
+    "CWE-416"
+   ],
+   "type": [
+    "use after free"
+   ],
+   "fix_commit": "895ac12da168435eb8db3f96978ffa4c69d66c3a",
+   "patched_files": [
+    "src/filters/mux_isom.c"
+   ],
+   "patched_functions": [
+    "mp4_mux_configure_pid"
+   ],
+   "description": "Use After Free in GitHub repository gpac/gpac prior to 2.3-DEV."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2023-48011",
+   "cwe": [
+    "CWE-416"
+   ],
+   "type": [
+    "use after free"
+   ],
+   "fix_commit": "c70f49dda4946d6db6aa55588f6a756b76bd84ea",
+   "patched_files": [
+    "src/isomedia/movie_fragments.c"
+   ],
+   "patched_functions": [
+    "UpdateRuns"
+   ],
+   "description": "GPAC v2.3-DEV-rev566-g50c2ab06f-master was discovered to contain a heap-use-after-free via the flush_ref_samples function at /gpac/src/isomedia/movie_fragments.c."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2025-71471",
+   "cwe": [
+    "CWE-908"
+   ],
+   "type": [
+    "uninitialised read"
+   ],
+   "fix_commit": "a8c83bd36ca074b81c39ae5ccc0c8580d098072a",
+   "patched_files": [
+    "src/isomedia/stbl_write.c"
+   ],
+   "patched_functions": [
+    "stbl_AddCTS",
+    "stbl_RemoveChunk",
+    "stbl_AppendChunk"
+   ],
+   "description": "GPAC before 26.02.0 contains a use of uninitialized memory vulnerability in stbl_AddCTS() that allows attackers to corrupt sample table data via crafted MP4 files. Attackers can supply an MP4 with out-of-order composition time offsets for MP4Box import, triggering invalid memory access in gf_list_get() and crashing the process."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2026-130797",
+   "cwe": [
+    "CWE-457"
+   ],
+   "type": [
+    "uninitialised read"
+   ],
+   "fix_commit": "10faf1cd466097cc6a7ce5b0dea715a82cb1455d",
+   "patched_files": [
+    "src/scene_manager/loader_xmt.c"
+   ],
+   "patched_functions": [
+    "xmt_parse_element"
+   ],
+   "description": "GPAC through 26.07.0 contains a use of uninitialized variable vulnerability in xmt_parse_element() that allows local attackers to corrupt memory by supplying duplicate PROTO field names. Attackers can trick a user into opening a crafted XMT file with MP4Box, causing xmt_parse_sf_field() to write through an uninitialized pointer and crash the process."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2026-134692",
+   "cwe": [
+    "CWE-416"
+   ],
+   "type": [
+    "use after free"
+   ],
+   "fix_commit": "c3aa04432e63e0f19b41f5c898a9073eaf6b5815",
+   "patched_files": [
+    "src/scene_manager/loader_xmt.c"
+   ],
+   "patched_functions": [
+    "xmt_find_node"
+   ],
+   "description": "GPAC MP4Box through 26.07.0 contains a use-after-free vulnerability because xmt_find_node() in loader_xmt.c resolves DEF names without verifying the node belongs to the current scene graph. Attackers can craft an XMT scene reusing a PROTO node across graphs, causing gf_node_unregister() to read freed memory during teardown, crashing MP4Box and corrupting heap memory."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2026-134696",
+   "cwe": [
+    "CWE-416"
+   ],
+   "type": [
+    "use after free"
+   ],
+   "fix_commit": "6d198eda188c0e813ac32a078ddb7546a2dc4368",
+   "patched_files": [
+    "src/scenegraph/commands.c"
+   ],
+   "patched_functions": [
+    "gf_sg_command_apply"
+   ],
+   "description": "GPAC MP4Box through 26.07.0 contains a use-after-free vulnerability in gf_sg_proto_del that allows attackers to free PROTOs still owned by another scene command via the GF_SG_PROTO_DELETE handler. Attackers can craft an XMT scene that declares a PROTO in one command and deletes it by ID in another, crashing MP4Box and corrupting heap memory when opened."
+  },
+  {
+   "project": "gpac",
+   "cve": "CVE-2026-134696",
+   "cwe": [
+    "CWE-416"
+   ],
+   "type": [
+    "use after free"
+   ],
+   "fix_commit": "a6954817dbdc4a5c9c2e9f7ea7d6b26ea8f057b1",
+   "patched_files": [
+    "src/scenegraph/commands.c"
+   ],
+   "patched_functions": [
+    "gf_sg_command_apply"
+   ],
+   "description": "GPAC MP4Box through 26.07.0 contains a use-after-free vulnerability in gf_sg_proto_del that allows attackers to free PROTOs still owned by another scene command via the GF_SG_PROTO_DELETE handler. Attackers can craft an XMT scene that declares a PROTO in one command and deletes it by ID in another, crashing MP4Box and corrupting heap memory when opened."
+  }
+ ]
+}

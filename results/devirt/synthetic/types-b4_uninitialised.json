@@ -1,0 +1,24 @@
+{
+ "translation_units": 1,
+ "skipped": 0,
+ "functions": 4,
+ "address_taken": 2,
+ "sites": [
+  {
+   "file": "b4_uninitialised.c",
+   "line": 13,
+   "col": 19,
+   "caller": "b4_use",
+   "sig": "ptr(ptr,ptr)",
+   "key": "%struct.ops#0",
+   "flta": [
+    "blob_open@b4_uninitialised.c",
+    "disk_open@b4_uninitialised.c"
+   ],
+   "field": [
+    "blob_open@b4_uninitialised.c",
+    "disk_open@b4_uninitialised.c"
+   ]
+  }
+ ]
+}

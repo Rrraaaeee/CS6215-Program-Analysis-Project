@@ -1,0 +1,723 @@
+[
+ {
+  "file": "src/libjasper/base/jas_cm.c",
+  "line": 551,
+  "col": 8,
+  "targets": [
+   "jas_cmshapmat_apply"
+  ],
+  "evidence": {
+   "jas_cmshapmat_apply": "src/libjasper/base/jas_cm.c:137 shapmat_ops initialiser (apply slot); pxform->ops = &shapmat_ops at jas_cm.c:758 is the only non-null write of the field"
+  },
+  "complete": true,
+  "notes": "jas_cmpxformops_t has a single instance (shapmat_ops). pxform->ops is written only at jas_cm.c:728 (NULL in create0) and :758 (createshapmat); all pxforms are made via jas_cmpxform_createshapmat (jas_cm.c:189,210,1082,1154).",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_cm.c",
+  "line": 735,
+  "col": 3,
+  "targets": [
+   "jas_cmshapmat_destroy"
+  ],
+  "evidence": {
+   "jas_cmshapmat_destroy": "src/libjasper/base/jas_cm.c:137 shapmat_ops initialiser (destroy slot); assigned to pxform->ops at jas_cm.c:758"
+  },
+  "complete": true,
+  "notes": "Only one ops table exists for jas_cmpxform_t.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 339,
+  "col": 7,
+  "targets": [
+   "jas_icccurv_input",
+   "jas_iccxyz_input",
+   "jas_icctxtdesc_input",
+   "jas_icctxt_input",
+   "jas_icclut8_input",
+   "jas_icclut16_input"
+  ],
+  "evidence": {
+   "jas_icccurv_input": "src/libjasper/base/jas_icc.c:176-178 jas_iccattrvalinfos[] CURV entry, input slot",
+   "jas_iccxyz_input": "src/libjasper/base/jas_icc.c:179-180 jas_iccattrvalinfos[] XYZ entry, input slot",
+   "jas_icctxtdesc_input": "src/libjasper/base/jas_icc.c:181-183 jas_iccattrvalinfos[] TXTDESC entry, input slot",
+   "jas_icctxt_input": "src/libjasper/base/jas_icc.c:184-186 jas_iccattrvalinfos[] TXT entry, input slot",
+   "jas_icclut8_input": "src/libjasper/base/jas_icc.c:187-189 jas_iccattrvalinfos[] LUT8 entry, input slot",
+   "jas_icclut16_input": "src/libjasper/base/jas_icc.c:190-192 jas_iccattrvalinfos[] LUT16 entry, input slot"
+  },
+  "complete": true,
+  "notes": "attrval comes from jas_iccattrval_create(type) at jas_icc.c:335, which sets attrval->ops = &info->ops (jas_icc.c:855) with info from jas_iccattrvalinfo_lookup over jas_iccattrvalinfos[] (jas_icc.c:613-622); type is read from the input file so any table entry is possible. The terminating sentinel entry is never returned by lookup.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 877,
+  "col": 4,
+  "targets": [
+   "jas_icccurv_destroy",
+   "jas_icctxtdesc_destroy",
+   "jas_icctxt_destroy",
+   "jas_icclut8_destroy",
+   "jas_icclut16_destroy"
+  ],
+  "evidence": {
+   "jas_icccurv_destroy": "src/libjasper/base/jas_icc.c:176 jas_iccattrvalinfos[] CURV entry, destroy slot",
+   "jas_icctxtdesc_destroy": "src/libjasper/base/jas_icc.c:181 jas_iccattrvalinfos[] TXTDESC entry, destroy slot",
+   "jas_icctxt_destroy": "src/libjasper/base/jas_icc.c:184 jas_iccattrvalinfos[] TXT entry, destroy slot",
+   "jas_icclut8_destroy": "src/libjasper/base/jas_icc.c:187 jas_iccattrvalinfos[] LUT8 entry, destroy slot",
+   "jas_icclut16_destroy": "src/libjasper/base/jas_icc.c:190 jas_iccattrvalinfos[] LUT16 entry, destroy slot"
+  },
+  "complete": true,
+  "notes": "attrval->ops is written at jas_icc.c:855 (&info->ops from the table), :901 (pointer copy from another attrval) and :928 (NULL). XYZ entry has a null destroy slot (guarded by the if at :876).",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 402,
+  "col": 21,
+  "targets": [
+   "jas_icccurv_getsize",
+   "jas_iccxyz_getsize",
+   "jas_icctxtdesc_getsize",
+   "jas_icctxt_getsize",
+   "jas_icclut8_getsize",
+   "jas_icclut16_getsize"
+  ],
+  "evidence": {
+   "jas_icccurv_getsize": "src/libjasper/base/jas_icc.c:176-178 jas_iccattrvalinfos[] CURV entry, getsize slot",
+   "jas_iccxyz_getsize": "src/libjasper/base/jas_icc.c:179-180 jas_iccattrvalinfos[] XYZ entry, getsize slot",
+   "jas_icctxtdesc_getsize": "src/libjasper/base/jas_icc.c:181-183 jas_iccattrvalinfos[] TXTDESC entry, getsize slot",
+   "jas_icctxt_getsize": "src/libjasper/base/jas_icc.c:184-186 jas_iccattrvalinfos[] TXT entry, getsize slot",
+   "jas_icclut8_getsize": "src/libjasper/base/jas_icc.c:187-189 jas_iccattrvalinfos[] LUT8 entry, getsize slot",
+   "jas_icclut16_getsize": "src/libjasper/base/jas_icc.c:190-192 jas_iccattrvalinfos[] LUT16 entry, getsize slot"
+  },
+  "complete": true,
+  "notes": "Attribute values in a profile's attrtab all originate from jas_iccattrval_create (ops = &info->ops, jas_icc.c:855) or the pointer copy at :901; any of the six table entries is possible.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 426,
+  "col": 7,
+  "targets": [
+   "jas_icccurv_output",
+   "jas_iccxyz_output",
+   "jas_icctxtdesc_output",
+   "jas_icctxt_output",
+   "jas_icclut8_output",
+   "jas_icclut16_output"
+  ],
+  "evidence": {
+   "jas_icccurv_output": "src/libjasper/base/jas_icc.c:176-178 jas_iccattrvalinfos[] CURV entry, output slot",
+   "jas_iccxyz_output": "src/libjasper/base/jas_icc.c:179-180 jas_iccattrvalinfos[] XYZ entry, output slot",
+   "jas_icctxtdesc_output": "src/libjasper/base/jas_icc.c:181-183 jas_iccattrvalinfos[] TXTDESC entry, output slot",
+   "jas_icctxt_output": "src/libjasper/base/jas_icc.c:184-186 jas_iccattrvalinfos[] TXT entry, output slot",
+   "jas_icclut8_output": "src/libjasper/base/jas_icc.c:187-189 jas_iccattrvalinfos[] LUT8 entry, output slot",
+   "jas_icclut16_output": "src/libjasper/base/jas_icc.c:190-192 jas_iccattrvalinfos[] LUT16 entry, output slot"
+  },
+  "complete": true,
+  "notes": "Same table as the other jas_icc.c sites; ops reaches attrval via jas_icc.c:855 / :901.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 889,
+  "col": 3,
+  "targets": [
+   "jas_icccurv_dump",
+   "jas_iccxyz_dump",
+   "jas_icctxtdesc_dump",
+   "jas_icctxt_dump",
+   "jas_icclut8_dump",
+   "jas_icclut16_dump"
+  ],
+  "evidence": {
+   "jas_icccurv_dump": "src/libjasper/base/jas_icc.c:176-178 jas_iccattrvalinfos[] CURV entry, dump slot",
+   "jas_iccxyz_dump": "src/libjasper/base/jas_icc.c:179-180 jas_iccattrvalinfos[] XYZ entry, dump slot",
+   "jas_icctxtdesc_dump": "src/libjasper/base/jas_icc.c:181-183 jas_iccattrvalinfos[] TXTDESC entry, dump slot",
+   "jas_icctxt_dump": "src/libjasper/base/jas_icc.c:184-186 jas_iccattrvalinfos[] TXT entry, dump slot",
+   "jas_icclut8_dump": "src/libjasper/base/jas_icc.c:187-189 jas_iccattrvalinfos[] LUT8 entry, dump slot",
+   "jas_icclut16_dump": "src/libjasper/base/jas_icc.c:190-192 jas_iccattrvalinfos[] LUT16 entry, dump slot"
+  },
+  "complete": true,
+  "notes": "Same table as the other jas_icc.c sites; ops reaches attrval via jas_icc.c:855 / :901.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 905,
+  "col": 8,
+  "targets": [
+   "jas_icccurv_copy",
+   "jas_icctxtdesc_copy",
+   "jas_icctxt_copy",
+   "jas_icclut8_copy",
+   "jas_icclut16_copy"
+  ],
+  "evidence": {
+   "jas_icccurv_copy": "src/libjasper/base/jas_icc.c:176 jas_iccattrvalinfos[] CURV entry, copy slot",
+   "jas_icctxtdesc_copy": "src/libjasper/base/jas_icc.c:181-182 jas_iccattrvalinfos[] TXTDESC entry, copy slot",
+   "jas_icctxt_copy": "src/libjasper/base/jas_icc.c:184 jas_iccattrvalinfos[] TXT entry, copy slot",
+   "jas_icclut8_copy": "src/libjasper/base/jas_icc.c:187 jas_iccattrvalinfos[] LUT8 entry, copy slot",
+   "jas_icclut16_copy": "src/libjasper/base/jas_icc.c:190 jas_iccattrvalinfos[] LUT16 entry, copy slot"
+  },
+  "complete": true,
+  "notes": "newattrval->ops = attrval->ops at jas_icc.c:901, which in turn came from the table (jas_icc.c:855). XYZ entry has a null copy slot (guarded at :904, memcpy path used instead).",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 372,
+  "col": 16,
+  "targets": [
+   "mif_decode",
+   "pnm_decode",
+   "bmp_decode",
+   "ras_decode",
+   "jp2_decode",
+   "jpc_decode",
+   "jpg_decode",
+   "pgx_decode"
+  ],
+  "evidence": {
+   "mif_decode": "src/libjasper/base/jas_init.c:83 fmtops.decode = mif_decode; registered by jas_image_addfmt at jas_init.c:86",
+   "pnm_decode": "src/libjasper/base/jas_init.c:91 fmtops.decode = pnm_decode; registered at jas_init.c:94-99",
+   "bmp_decode": "src/libjasper/base/jas_init.c:104 fmtops.decode = bmp_decode; registered at jas_init.c:107",
+   "ras_decode": "src/libjasper/base/jas_init.c:112 fmtops.decode = ras_decode; registered at jas_init.c:115",
+   "jp2_decode": "src/libjasper/base/jas_init.c:120 fmtops.decode = jp2_decode; registered at jas_init.c:123",
+   "jpc_decode": "src/libjasper/base/jas_init.c:126 fmtops.decode = jpc_decode; registered at jas_init.c:129",
+   "jpg_decode": "src/libjasper/base/jas_init.c:135 fmtops.decode = jpg_decode; registered at jas_init.c:138",
+   "pgx_decode": "src/libjasper/base/jas_init.c:143 fmtops.decode = pgx_decode; registered at jas_init.c:146"
+  },
+  "complete": true,
+  "notes": "fmtinfo points into jas_image_fmtinfos[] (jas_image.c:121); its ops is written only by the struct copy fmtinfo->ops = *ops in jas_image_addfmt (jas_image.c:566), whose only callers are in jas_init(). Each member is conditional on its !defined(EXCLUDE_<FMT>_SUPPORT) block (MIF, PNM, BMP, RAS, JP2 [covers both jp2 and jpc], JPG, PGX); none are excluded by default. jpg_decode is defined in jpg/jpg_dec.c (when libjpeg is available) or jpg/jpg_dummy.c (otherwise) - same symbol name either way. jas_image_addfmt is a public API, so an application could register further formats, but no in-tree code does.",
+  "rejected_by_check": [],
+  "llm": [
+   "mif_decode",
+   "pnm_decode",
+   "bmp_decode",
+   "ras_decode",
+   "jp2_decode",
+   "jpc_decode",
+   "jpg_decode",
+   "pgx_decode"
+  ]
+ },
+ {
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 601,
+  "col": 9,
+  "targets": [
+   "mif_validate",
+   "pnm_validate",
+   "bmp_validate",
+   "ras_validate",
+   "jp2_validate",
+   "jpc_validate",
+   "jpg_validate",
+   "pgx_validate"
+  ],
+  "evidence": {
+   "mif_validate": "src/libjasper/base/jas_init.c:85 fmtops.validate = mif_validate; registered at jas_init.c:86",
+   "pnm_validate": "src/libjasper/base/jas_init.c:93 fmtops.validate = pnm_validate; registered at jas_init.c:94-99",
+   "bmp_validate": "src/libjasper/base/jas_init.c:106 fmtops.validate = bmp_validate; registered at jas_init.c:107",
+   "ras_validate": "src/libjasper/base/jas_init.c:114 fmtops.validate = ras_validate; registered at jas_init.c:115",
+   "jp2_validate": "src/libjasper/base/jas_init.c:122 fmtops.validate = jp2_validate; registered at jas_init.c:123",
+   "jpc_validate": "src/libjasper/base/jas_init.c:128 fmtops.validate = jpc_validate; registered at jas_init.c:129",
+   "jpg_validate": "src/libjasper/base/jas_init.c:137 fmtops.validate = jpg_validate; registered at jas_init.c:138",
+   "pgx_validate": "src/libjasper/base/jas_init.c:145 fmtops.validate = pgx_validate; registered at jas_init.c:146"
+  },
+  "complete": true,
+  "notes": "Loop over jas_image_fmtinfos[] (jas_image.c:597); ops copied in by jas_image_addfmt (jas_image.c:566). Members conditional on the EXCLUDE_<FMT>_SUPPORT macros as for the decode site; all present by default.",
+  "rejected_by_check": [],
+  "llm": [
+   "mif_validate",
+   "pnm_validate",
+   "bmp_validate",
+   "ras_validate",
+   "jp2_validate",
+   "jpc_validate",
+   "jpg_validate",
+   "pgx_validate"
+  ]
+ },
+ {
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 396,
+  "col": 33,
+  "targets": [
+   "mif_encode",
+   "pnm_encode",
+   "bmp_encode",
+   "ras_encode",
+   "jp2_encode",
+   "jpc_encode",
+   "jpg_encode",
+   "pgx_encode"
+  ],
+  "evidence": {
+   "mif_encode": "src/libjasper/base/jas_init.c:84 fmtops.encode = mif_encode; registered at jas_init.c:86",
+   "pnm_encode": "src/libjasper/base/jas_init.c:92 fmtops.encode = pnm_encode; registered at jas_init.c:94-99",
+   "bmp_encode": "src/libjasper/base/jas_init.c:105 fmtops.encode = bmp_encode; registered at jas_init.c:107",
+   "ras_encode": "src/libjasper/base/jas_init.c:113 fmtops.encode = ras_encode; registered at jas_init.c:115",
+   "jp2_encode": "src/libjasper/base/jas_init.c:121 fmtops.encode = jp2_encode; registered at jas_init.c:123",
+   "jpc_encode": "src/libjasper/base/jas_init.c:127 fmtops.encode = jpc_encode; registered at jas_init.c:129",
+   "jpg_encode": "src/libjasper/base/jas_init.c:136 fmtops.encode = jpg_encode; registered at jas_init.c:138",
+   "pgx_encode": "src/libjasper/base/jas_init.c:144 fmtops.encode = pgx_encode; registered at jas_init.c:146"
+  },
+  "complete": true,
+  "notes": "Same registration path as the decode site. Members conditional on the EXCLUDE_<FMT>_SUPPORT macros; all present by default. jpg_encode comes from jpg/jpg_enc.c or jpg/jpg_dummy.c depending on HAVE_LIBJPEG (same name).",
+  "rejected_by_check": [],
+  "llm": [
+   "mif_encode",
+   "pnm_encode",
+   "bmp_encode",
+   "ras_encode",
+   "jp2_encode",
+   "jpc_encode",
+   "jpg_encode",
+   "pgx_encode"
+  ]
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 466,
+  "col": 2,
+  "targets": [
+   "file_close",
+   "sfile_close",
+   "mem_close"
+  ],
+  "evidence": {
+   "file_close": "src/libjasper/base/jas_stream.c:123-128 jas_stream_fileops initialiser; assigned to stream->ops_ at jas_stream.c:282, 391, 444",
+   "sfile_close": "src/libjasper/base/jas_stream.c:130-135 jas_stream_sfileops initialiser; assigned to stream->ops_ at jas_stream.c:336",
+   "mem_close": "src/libjasper/base/jas_stream.c:137-142 jas_stream_memops initialiser; assigned to stream->ops_ at jas_stream.c:190"
+  },
+  "complete": true,
+  "notes": "stream->ops_ is written only in jas_stream.c: :163 (NULL in jas_stream_create), :190 (memopen), :282 (fopen), :336 (freopen), :391 (tmpfile), :444 (fdopen). The three ops tables are static to jas_stream.c.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 778,
+  "col": 22,
+  "targets": [
+   "file_read",
+   "sfile_read",
+   "mem_read"
+  ],
+  "evidence": {
+   "file_read": "src/libjasper/base/jas_stream.c:123-128 jas_stream_fileops initialiser; ops_ assigned at jas_stream.c:282, 391, 444",
+   "sfile_read": "src/libjasper/base/jas_stream.c:130-135 jas_stream_sfileops initialiser; ops_ assigned at jas_stream.c:336",
+   "mem_read": "src/libjasper/base/jas_stream.c:137-142 jas_stream_memops initialiser; ops_ assigned at jas_stream.c:190"
+  },
+  "complete": true,
+  "notes": "Generic stream path; any of the three stream kinds can reach jas_stream_fillbuf.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 819,
+  "col": 7,
+  "targets": [
+   "file_write",
+   "sfile_write",
+   "mem_write"
+  ],
+  "evidence": {
+   "file_write": "src/libjasper/base/jas_stream.c:123-128 jas_stream_fileops initialiser; ops_ assigned at jas_stream.c:282, 391, 444",
+   "sfile_write": "src/libjasper/base/jas_stream.c:130-135 jas_stream_sfileops initialiser; ops_ assigned at jas_stream.c:336",
+   "mem_write": "src/libjasper/base/jas_stream.c:137-142 jas_stream_memops initialiser; ops_ assigned at jas_stream.c:190"
+  },
+  "complete": true,
+  "notes": "Generic stream path; any of the three stream kinds can reach jas_stream_flushbuf.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 626,
+  "col": 7,
+  "targets": [
+   "file_seek"
+  ],
+  "evidence": {
+   "file_seek": "src/libjasper/base/jas_stream.c:123-128 jas_stream_fileops initialiser (seek_ slot); the call is inside 'else if (stream->ops_ == &jas_stream_fileops)' at jas_stream.c:625"
+  },
+  "complete": true,
+  "notes": "Site-specific subset: the enclosing branch tests stream->ops_ == &jas_stream_fileops, so mem_seek and sfile_seek cannot be reached here (memops returns earlier at :623-624, anything else falls to the final else).",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 664,
+  "col": 16,
+  "targets": [
+   "file_seek",
+   "sfile_seek",
+   "mem_seek"
+  ],
+  "evidence": {
+   "file_seek": "src/libjasper/base/jas_stream.c:123-128 jas_stream_fileops initialiser; ops_ assigned at jas_stream.c:282, 391, 444",
+   "sfile_seek": "src/libjasper/base/jas_stream.c:130-135 jas_stream_sfileops initialiser; ops_ assigned at jas_stream.c:336",
+   "mem_seek": "src/libjasper/base/jas_stream.c:137-142 jas_stream_memops initialiser; ops_ assigned at jas_stream.c:190"
+  },
+  "complete": true,
+  "notes": "jas_stream_seek is a generic public entry; no ops check before the call.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 685,
+  "col": 16,
+  "targets": [
+   "file_seek",
+   "sfile_seek",
+   "mem_seek"
+  ],
+  "evidence": {
+   "file_seek": "src/libjasper/base/jas_stream.c:123-128 jas_stream_fileops initialiser; ops_ assigned at jas_stream.c:282, 391, 444",
+   "sfile_seek": "src/libjasper/base/jas_stream.c:130-135 jas_stream_sfileops initialiser; ops_ assigned at jas_stream.c:336",
+   "mem_seek": "src/libjasper/base/jas_stream.c:137-142 jas_stream_memops initialiser; ops_ assigned at jas_stream.c:190"
+  },
+  "complete": true,
+  "notes": "jas_stream_tell is a generic public entry; no ops check before the call.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 211,
+  "col": 3,
+  "targets": [
+   "jp2_bpcc_destroy",
+   "jp2_colr_destroy",
+   "jp2_pclr_destroy",
+   "jp2_cmap_destroy",
+   "jp2_cdef_destroy"
+  ],
+  "evidence": {
+   "jp2_bpcc_destroy": "src/libjasper/jp2/jp2_cod.c:144-145 jp2_boxinfos[] BPCC entry, destroy slot",
+   "jp2_colr_destroy": "src/libjasper/jp2/jp2_cod.c:146-147 jp2_boxinfos[] COLR entry, destroy slot",
+   "jp2_pclr_destroy": "src/libjasper/jp2/jp2_cod.c:148-149 jp2_boxinfos[] PCLR entry, destroy slot",
+   "jp2_cmap_destroy": "src/libjasper/jp2/jp2_cod.c:150-151 jp2_boxinfos[] CMAP entry, destroy slot",
+   "jp2_cdef_destroy": "src/libjasper/jp2/jp2_cod.c:152-153 jp2_boxinfos[] CDEF entry, destroy slot"
+  },
+  "complete": true,
+  "notes": "box->ops is written at jp2_cod.c:200 (jp2_box_create, &boxinfo->ops), :253 (&jp2_boxinfo_unk.ops, all-null) and :259 (jp2_box_get, &boxinfo->ops); boxinfo comes from jp2_boxinfolookup over jp2_boxinfos[] (jp2_cod.c:737-746) or jp2_boxinfo_unk (:177, all null). Boxes read from a file can be any type, so all non-null destroy slots are reachable.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 291,
+  "col": 8,
+  "targets": [
+   "jp2_jp_getdata",
+   "jp2_ftyp_getdata",
+   "jp2_ihdr_getdata",
+   "jp2_bpcc_getdata",
+   "jp2_colr_getdata",
+   "jp2_pclr_getdata",
+   "jp2_cmap_getdata",
+   "jp2_cdef_getdata"
+  ],
+  "evidence": {
+   "jp2_jp_getdata": "src/libjasper/jp2/jp2_cod.c:136-137 jp2_boxinfos[] JP entry, getdata slot",
+   "jp2_ftyp_getdata": "src/libjasper/jp2/jp2_cod.c:138-139 jp2_boxinfos[] FTYP entry, getdata slot",
+   "jp2_ihdr_getdata": "src/libjasper/jp2/jp2_cod.c:142-143 jp2_boxinfos[] IHDR entry, getdata slot",
+   "jp2_bpcc_getdata": "src/libjasper/jp2/jp2_cod.c:144-145 jp2_boxinfos[] BPCC entry, getdata slot",
+   "jp2_colr_getdata": "src/libjasper/jp2/jp2_cod.c:146-147 jp2_boxinfos[] COLR entry, getdata slot",
+   "jp2_pclr_getdata": "src/libjasper/jp2/jp2_cod.c:148-149 jp2_boxinfos[] PCLR entry, getdata slot",
+   "jp2_cmap_getdata": "src/libjasper/jp2/jp2_cod.c:150-151 jp2_boxinfos[] CMAP entry, getdata slot",
+   "jp2_cdef_getdata": "src/libjasper/jp2/jp2_cod.c:152-153 jp2_boxinfos[] CDEF entry, getdata slot"
+  },
+  "complete": true,
+  "notes": "In jp2_box_get, box->ops = &boxinfo->ops (jp2_cod.c:259) with boxinfo = jp2_boxinfolookup(box->type) for a type read from the stream; all non-null getdata slots of jp2_boxinfos[] are reachable (none of these entries has the SUPER/NODATA flag that would skip the call).",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 325,
+  "col": 3,
+  "targets": [
+   "jp2_colr_dumpdata",
+   "jp2_pclr_dumpdata",
+   "jp2_cmap_dumpdata",
+   "jp2_cdef_dumpdata"
+  ],
+  "evidence": {
+   "jp2_colr_dumpdata": "src/libjasper/jp2/jp2_cod.c:146-147 jp2_boxinfos[] COLR entry, dumpdata slot",
+   "jp2_pclr_dumpdata": "src/libjasper/jp2/jp2_cod.c:148-149 jp2_boxinfos[] PCLR entry, dumpdata slot",
+   "jp2_cmap_dumpdata": "src/libjasper/jp2/jp2_cod.c:150-151 jp2_boxinfos[] CMAP entry, dumpdata slot",
+   "jp2_cdef_dumpdata": "src/libjasper/jp2/jp2_cod.c:152-153 jp2_boxinfos[] CDEF entry, dumpdata slot"
+  },
+  "complete": true,
+  "notes": "jp2_box_dump is called in-tree only from jp2_box_get (jp2_cod.c:300, when debug level >= 1) on a box of any type read from the stream; these are all the non-null dumpdata slots in the table.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "col": 8,
+  "targets": [
+   "jp2_jp_putdata",
+   "jp2_ftyp_putdata",
+   "jp2_ihdr_putdata",
+   "jp2_bpcc_putdata",
+   "jp2_colr_putdata",
+   "jp2_cdef_putdata"
+  ],
+  "evidence": {
+   "jp2_jp_putdata": "src/libjasper/jp2/jp2_cod.c:136-137 jp2_boxinfos[] JP entry; box made by jp2_box_create(JP2_BOX_JP) at jp2_enc.c:129 and put at jp2_enc.c:133",
+   "jp2_ftyp_putdata": "src/libjasper/jp2/jp2_cod.c:138-139 FTYP entry; jp2_box_create(JP2_BOX_FTYP) at jp2_enc.c:141, put at :149",
+   "jp2_ihdr_putdata": "src/libjasper/jp2/jp2_cod.c:142-143 IHDR entry; jp2_box_create(JP2_BOX_IHDR) at jp2_enc.c:168, put at :180",
+   "jp2_bpcc_putdata": "src/libjasper/jp2/jp2_cod.c:144-145 BPCC entry; jp2_box_create(JP2_BOX_BPCC) at jp2_enc.c:189, put at :202",
+   "jp2_colr_putdata": "src/libjasper/jp2/jp2_cod.c:146-147 COLR entry; jp2_box_create(JP2_BOX_COLR) at jp2_enc.c:211, put at :246",
+   "jp2_cdef_putdata": "src/libjasper/jp2/jp2_cod.c:152-153 CDEF entry; jp2_box_create(JP2_BOX_CDEF) at jp2_enc.c:283, put at :296"
+  },
+  "complete": true,
+  "notes": "Site-specific subset. jp2_box_put is called in-tree only from jp2_enc.c (lines 133,149,180,202,246,296,316,337), always on boxes freshly built by jp2_box_create with a constant type: JP, FTYP, IHDR, BPCC, COLR, CDEF, JP2H, JP2C. JP2H (SUPER) and JP2C (NODATA) skip the call and have null putdata anyway. The table also holds jp2_pclr_putdata (jp2_cod.c:148-149) and jp2_cmap_putdata (:150-151), but no in-tree caller ever passes a PCLR or CMAP box to jp2_box_put; they would only be reachable if an external user of this non-static function did so.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 280,
+  "col": 7,
+  "targets": [
+   "jpc_sot_getparms",
+   "jpc_siz_getparms",
+   "jpc_cod_getparms",
+   "jpc_coc_getparms",
+   "jpc_rgn_getparms",
+   "jpc_qcd_getparms",
+   "jpc_qcc_getparms",
+   "jpc_poc_getparms",
+   "jpc_unk_getparms",
+   "jpc_ppm_getparms",
+   "jpc_ppt_getparms",
+   "jpc_sop_getparms",
+   "jpc_crg_getparms",
+   "jpc_com_getparms"
+  ],
+  "evidence": {
+   "jpc_sot_getparms": "src/libjasper/jpc/jpc_cs.c:175 jpc_mstab[] SOT entry, getparms slot",
+   "jpc_siz_getparms": "src/libjasper/jpc/jpc_cs.c:179 jpc_mstab[] SIZ entry",
+   "jpc_cod_getparms": "src/libjasper/jpc/jpc_cs.c:181 jpc_mstab[] COD entry",
+   "jpc_coc_getparms": "src/libjasper/jpc/jpc_cs.c:183 jpc_mstab[] COC entry",
+   "jpc_rgn_getparms": "src/libjasper/jpc/jpc_cs.c:185 jpc_mstab[] RGN entry",
+   "jpc_qcd_getparms": "src/libjasper/jpc/jpc_cs.c:187 jpc_mstab[] QCD entry",
+   "jpc_qcc_getparms": "src/libjasper/jpc/jpc_cs.c:189 jpc_mstab[] QCC entry",
+   "jpc_poc_getparms": "src/libjasper/jpc/jpc_cs.c:191 jpc_mstab[] POC entry",
+   "jpc_unk_getparms": "src/libjasper/jpc/jpc_cs.c:193 (TLM), :194 (PLM), :206 (UNKNOWN fallback) jpc_mstab[] entries",
+   "jpc_ppm_getparms": "src/libjasper/jpc/jpc_cs.c:195 jpc_mstab[] PPM entry",
+   "jpc_ppt_getparms": "src/libjasper/jpc/jpc_cs.c:197 jpc_mstab[] PPT entry",
+   "jpc_sop_getparms": "src/libjasper/jpc/jpc_cs.c:199 jpc_mstab[] SOP entry",
+   "jpc_crg_getparms": "src/libjasper/jpc/jpc_cs.c:202 jpc_mstab[] CRG entry",
+   "jpc_com_getparms": "src/libjasper/jpc/jpc_cs.c:204 jpc_mstab[] COM entry"
+  },
+  "complete": true,
+  "notes": "In jpc_getms, ms->ops = &mstabent->ops (jpc_cs.c:250) with mstabent = jpc_mstab_lookup(ms->id) (jpc_cs.c:1627-1637) for an id read from the stream; unknown ids fall to the last (UNKNOWN) entry. These are all the non-null getparms slots of jpc_mstab[]. The entries with null getparms (SOC, SOD, EOC, EPH) are expected to be excluded by the JPC_MS_HASPARMS(ms->id) guard at :256; I did not read that macro's definition.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 397,
+  "col": 3,
+  "targets": [
+   "jpc_siz_destroyparms",
+   "jpc_cod_destroyparms",
+   "jpc_coc_destroyparms",
+   "jpc_qcd_destroyparms",
+   "jpc_qcc_destroyparms",
+   "jpc_poc_destroyparms",
+   "jpc_ppm_destroyparms",
+   "jpc_ppt_destroyparms",
+   "jpc_com_destroyparms",
+   "jpc_unk_destroyparms"
+  ],
+  "evidence": {
+   "jpc_siz_destroyparms": "src/libjasper/jpc/jpc_cs.c:179 jpc_mstab[] SIZ entry, destroyparms slot",
+   "jpc_cod_destroyparms": "src/libjasper/jpc/jpc_cs.c:181 jpc_mstab[] COD entry",
+   "jpc_coc_destroyparms": "src/libjasper/jpc/jpc_cs.c:183 jpc_mstab[] COC entry",
+   "jpc_qcd_destroyparms": "src/libjasper/jpc/jpc_cs.c:187 jpc_mstab[] QCD entry",
+   "jpc_qcc_destroyparms": "src/libjasper/jpc/jpc_cs.c:189 jpc_mstab[] QCC entry",
+   "jpc_poc_destroyparms": "src/libjasper/jpc/jpc_cs.c:191 jpc_mstab[] POC entry",
+   "jpc_ppm_destroyparms": "src/libjasper/jpc/jpc_cs.c:195 jpc_mstab[] PPM entry",
+   "jpc_ppt_destroyparms": "src/libjasper/jpc/jpc_cs.c:197 jpc_mstab[] PPT entry",
+   "jpc_com_destroyparms": "src/libjasper/jpc/jpc_cs.c:204 jpc_mstab[] COM entry",
+   "jpc_unk_destroyparms": "src/libjasper/jpc/jpc_cs.c:206 jpc_mstab[] UNKNOWN fallback entry"
+  },
+  "complete": true,
+  "notes": "ms->ops is written at jpc_cs.c:250 (jpc_getms), :281 (NULL) and :388 (jpc_ms_create), always &mstabent->ops from jpc_mstab[]. Marker segments destroyed here come from both the decoder (any type read from the stream, including unknown) and the encoder. Note that jpc_ms_create(0) at :238 temporarily points ops at the UNKNOWN entry, so jpc_unk_destroyparms is also reachable on the early-error destroys at :244/:258/:268/:274.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 411,
+  "col": 4,
+  "targets": [
+   "jpc_sot_dumpparms",
+   "jpc_siz_dumpparms",
+   "jpc_cod_dumpparms",
+   "jpc_coc_dumpparms",
+   "jpc_rgn_dumpparms",
+   "jpc_qcd_dumpparms",
+   "jpc_qcc_dumpparms",
+   "jpc_poc_dumpparms",
+   "jpc_ppm_dumpparms",
+   "jpc_ppt_dumpparms",
+   "jpc_sop_dumpparms",
+   "jpc_crg_dumpparms",
+   "jpc_com_dumpparms",
+   "jpc_unk_dumpparms"
+  ],
+  "evidence": {
+   "jpc_sot_dumpparms": "src/libjasper/jpc/jpc_cs.c:175-176 jpc_mstab[] SOT entry, dumpparms slot",
+   "jpc_siz_dumpparms": "src/libjasper/jpc/jpc_cs.c:179-180 jpc_mstab[] SIZ entry",
+   "jpc_cod_dumpparms": "src/libjasper/jpc/jpc_cs.c:181-182 jpc_mstab[] COD entry",
+   "jpc_coc_dumpparms": "src/libjasper/jpc/jpc_cs.c:183-184 jpc_mstab[] COC entry",
+   "jpc_rgn_dumpparms": "src/libjasper/jpc/jpc_cs.c:185-186 jpc_mstab[] RGN entry",
+   "jpc_qcd_dumpparms": "src/libjasper/jpc/jpc_cs.c:187-188 jpc_mstab[] QCD entry",
+   "jpc_qcc_dumpparms": "src/libjasper/jpc/jpc_cs.c:189-190 jpc_mstab[] QCC entry",
+   "jpc_poc_dumpparms": "src/libjasper/jpc/jpc_cs.c:191-192 jpc_mstab[] POC entry",
+   "jpc_ppm_dumpparms": "src/libjasper/jpc/jpc_cs.c:195-196 jpc_mstab[] PPM entry",
+   "jpc_ppt_dumpparms": "src/libjasper/jpc/jpc_cs.c:197-198 jpc_mstab[] PPT entry",
+   "jpc_sop_dumpparms": "src/libjasper/jpc/jpc_cs.c:199-200 jpc_mstab[] SOP entry",
+   "jpc_crg_dumpparms": "src/libjasper/jpc/jpc_cs.c:202-203 jpc_mstab[] CRG entry",
+   "jpc_com_dumpparms": "src/libjasper/jpc/jpc_cs.c:204-205 jpc_mstab[] COM entry",
+   "jpc_unk_dumpparms": "src/libjasper/jpc/jpc_cs.c:206-207 jpc_mstab[] UNKNOWN fallback entry"
+  },
+  "complete": true,
+  "notes": "jpc_ms_dump is called from jpc_getms (jpc_cs.c:288, :303; any marker type read from the stream) and jpc_putms (:367), when debug level > 0. All non-null dumpparms slots of jpc_mstab[] are reachable via the decoder path. TLM/PLM have a null dumpparms slot (guarded at :410).",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 337,
+  "col": 7,
+  "targets": [
+   "jpc_sot_putparms",
+   "jpc_siz_putparms",
+   "jpc_cod_putparms",
+   "jpc_qcd_putparms",
+   "jpc_qcc_putparms",
+   "jpc_sop_putparms",
+   "jpc_crg_putparms",
+   "jpc_com_putparms"
+  ],
+  "evidence": {
+   "jpc_sot_putparms": "src/libjasper/jpc/jpc_cs.c:175 jpc_mstab[] SOT entry; jpc_ms_create(JPC_MS_SOT) at jpc_enc.c:1282, jpc_putms at :1290",
+   "jpc_siz_putparms": "src/libjasper/jpc/jpc_cs.c:179-180 SIZ entry; jpc_ms_create(JPC_MS_SIZ) at jpc_enc.c:928, jpc_putms at :950",
+   "jpc_cod_putparms": "src/libjasper/jpc/jpc_cs.c:181-182 COD entry; jpc_ms_create(JPC_MS_COD) at jpc_enc.c:1015 and :1305, jpc_putms at :1036 and :1325",
+   "jpc_qcd_putparms": "src/libjasper/jpc/jpc_cs.c:187-188 QCD entry; jpc_ms_create(JPC_MS_QCD) at jpc_enc.c:1043, jpc_putms at :1052",
+   "jpc_qcc_putparms": "src/libjasper/jpc/jpc_cs.c:189-190 QCC entry; jpc_ms_create(JPC_MS_QCC) at jpc_enc.c:1062 and :1347, jpc_putms at :1072 and :1357",
+   "jpc_sop_putparms": "src/libjasper/jpc/jpc_cs.c:199 SOP entry; jpc_ms_create(JPC_MS_SOP) at jpc_t2enc.c:196, jpc_putms at :200",
+   "jpc_crg_putparms": "src/libjasper/jpc/jpc_cs.c:202 CRG entry; jpc_ms_create(JPC_MS_CRG) at jpc_enc.c:975, jpc_putms at :980",
+   "jpc_com_putparms": "src/libjasper/jpc/jpc_cs.c:204-205 COM entry; jpc_ms_create(JPC_MS_COM) at jpc_enc.c:957, jpc_putms at :967"
+  },
+  "complete": true,
+  "notes": "Site-specific subset. jpc_putms is called in-tree only from the encoder (jpc_enc.c, jpc_t2enc.c), always on a marker segment just built by jpc_ms_create with a constant type: SOC, SIZ, COM, CRG, COD, QCD, QCC, SOT, SOD, EOC, SOP, EPH. SOC/SOD/EOC/EPH have null putparms (guarded at jpc_cs.c:331). The table jpc_mstab[] additionally holds jpc_coc_putparms (:183-184), jpc_rgn_putparms (:185), jpc_poc_putparms (:191-192), jpc_unk_putparms (:193,:194,:206-207), jpc_ppm_putparms (:195-196) and jpc_ppt_putparms (:197-198); no in-tree caller passes those marker types to jpc_putms (established by text search of every jpc_ms_create and jpc_putms call). They would be reachable only through an external caller of this non-static function.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_dec.c",
+  "line": 390,
+  "col": 10,
+  "targets": [
+   "jpc_dec_process_soc",
+   "jpc_dec_process_sot",
+   "jpc_dec_process_sod",
+   "jpc_dec_process_eoc",
+   "jpc_dec_process_siz",
+   "jpc_dec_process_cod",
+   "jpc_dec_process_coc",
+   "jpc_dec_process_rgn",
+   "jpc_dec_process_qcd",
+   "jpc_dec_process_qcc",
+   "jpc_dec_process_poc",
+   "jpc_dec_process_ppm",
+   "jpc_dec_process_ppt",
+   "jpc_dec_process_crg",
+   "jpc_dec_process_com",
+   "jpc_dec_process_unk"
+  ],
+  "evidence": {
+   "jpc_dec_process_soc": "src/libjasper/jpc/jpc_dec.c:209 jpc_dec_mstab[] SOC entry",
+   "jpc_dec_process_sot": "src/libjasper/jpc/jpc_dec.c:210 jpc_dec_mstab[] SOT entry",
+   "jpc_dec_process_sod": "src/libjasper/jpc/jpc_dec.c:211 jpc_dec_mstab[] SOD entry",
+   "jpc_dec_process_eoc": "src/libjasper/jpc/jpc_dec.c:212 jpc_dec_mstab[] EOC entry",
+   "jpc_dec_process_siz": "src/libjasper/jpc/jpc_dec.c:213 jpc_dec_mstab[] SIZ entry",
+   "jpc_dec_process_cod": "src/libjasper/jpc/jpc_dec.c:214 jpc_dec_mstab[] COD entry",
+   "jpc_dec_process_coc": "src/libjasper/jpc/jpc_dec.c:215 jpc_dec_mstab[] COC entry",
+   "jpc_dec_process_rgn": "src/libjasper/jpc/jpc_dec.c:216 jpc_dec_mstab[] RGN entry",
+   "jpc_dec_process_qcd": "src/libjasper/jpc/jpc_dec.c:217 jpc_dec_mstab[] QCD entry",
+   "jpc_dec_process_qcc": "src/libjasper/jpc/jpc_dec.c:218 jpc_dec_mstab[] QCC entry",
+   "jpc_dec_process_poc": "src/libjasper/jpc/jpc_dec.c:219 jpc_dec_mstab[] POC entry",
+   "jpc_dec_process_ppm": "src/libjasper/jpc/jpc_dec.c:223 jpc_dec_mstab[] PPM entry",
+   "jpc_dec_process_ppt": "src/libjasper/jpc/jpc_dec.c:224 jpc_dec_mstab[] PPT entry",
+   "jpc_dec_process_crg": "src/libjasper/jpc/jpc_dec.c:226 jpc_dec_mstab[] CRG entry",
+   "jpc_dec_process_com": "src/libjasper/jpc/jpc_dec.c:227 jpc_dec_mstab[] COM entry",
+   "jpc_dec_process_unk": "src/libjasper/jpc/jpc_dec.c:228 jpc_dec_mstab[] terminating/default entry (id 0), returned by lookup for unknown ids"
+  },
+  "complete": true,
+  "notes": "mstabent = jpc_dec_mstab_lookup(ms->id) (jpc_dec.c:377, lookup at :343-352) over the static-initialised jpc_dec_mstab[] (:208-229); the table is never written at run time. The lookup falls through to the last entry for unmatched ids, so jpc_dec_process_unk is reachable. TLM, PLM, PLT, SOP entries have a null action (guarded at :389).",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_tsfb.c",
+  "line": 134,
+  "col": 7,
+  "targets": [
+   "jpc_ft_analyze",
+   "jpc_ns_analyze"
+  ],
+  "evidence": {
+   "jpc_ft_analyze": "src/libjasper/jpc/jpc_qmfb.c:287-292 jpc_ft_qmfb2d initialiser (analyze slot); tsfb->qmfb = &jpc_ft_qmfb2d at jpc_tsfb.c:107",
+   "jpc_ns_analyze": "src/libjasper/jpc/jpc_qmfb.c:294-299 jpc_ns_qmfb2d initialiser (analyze slot); tsfb->qmfb = &jpc_ns_qmfb2d at jpc_tsfb.c:103"
+  },
+  "complete": true,
+  "notes": "tsfb->qmfb is written only in jpc_cod_gettsfb (jpc_tsfb.c:103, :107, :111 NULL when numlvls == 0), selected by qmfbid (JPC_COX_INS -> ns, otherwise ft). jpc_tsfb_analyze only calls analyze2 when numlvls > 0, so the NULL case does not reach the site. Only two jpc_qmfb2d_t instances exist.",
+  "rejected_by_check": [],
+  "llm": []
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_tsfb.c",
+  "line": 170,
+  "col": 7,
+  "targets": [
+   "jpc_ft_synthesize",
+   "jpc_ns_synthesize"
+  ],
+  "evidence": {
+   "jpc_ft_synthesize": "src/libjasper/jpc/jpc_qmfb.c:287-292 jpc_ft_qmfb2d initialiser (synthesize slot); tsfb->qmfb = &jpc_ft_qmfb2d at jpc_tsfb.c:107",
+   "jpc_ns_synthesize": "src/libjasper/jpc/jpc_qmfb.c:294-299 jpc_ns_qmfb2d initialiser (synthesize slot); tsfb->qmfb = &jpc_ns_qmfb2d at jpc_tsfb.c:103"
+  },
+  "complete": true,
+  "notes": "Same selection as the analyze site: tsfb->qmfb written only in jpc_cod_gettsfb (jpc_tsfb.c:103/107/111).",
+  "rejected_by_check": [],
+  "llm": []
+ }
+]

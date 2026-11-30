@@ -1,0 +1,24 @@
+{
+ "translation_units": 1,
+ "skipped": 0,
+ "functions": 6,
+ "address_taken": 4,
+ "sites": [
+  {
+   "file": "b1_use_after_free.c",
+   "line": 14,
+   "col": 3,
+   "caller": "b1_use",
+   "sig": "void(ptr)",
+   "key": "%struct.ops#0",
+   "flta": [
+    "file_close@b1_use_after_free.c",
+    "mem_close@b1_use_after_free.c"
+   ],
+   "field": [
+    "file_close@b1_use_after_free.c",
+    "mem_close@b1_use_after_free.c"
+   ]
+  }
+ ]
+}

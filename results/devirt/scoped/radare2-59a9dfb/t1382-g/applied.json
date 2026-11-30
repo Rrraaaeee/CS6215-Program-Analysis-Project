@@ -1,0 +1,50 @@
+[
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 151,
+  "col": 8,
+  "proposed": [
+   "load_buffer@libr/bin/p/bin_ne.c"
+  ],
+  "applied": [
+   "load_buffer__dv0"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "load_buffer__dv0"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 309,
+  "col": 16,
+  "proposed": [
+   "entries@libr/bin/p/bin_ne.c"
+  ],
+  "applied": [
+   "entries__dv1"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "entries__dv1"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 343,
+  "col": 18,
+  "proposed": [
+   "sections@libr/bin/p/bin_ne.c"
+  ],
+  "applied": [
+   "sections__dv2"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "sections__dv2"
+  ]
+ }
+]

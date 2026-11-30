@@ -1,0 +1,29 @@
+#0
+nested.c:18: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `parse_root()` on line 18 is not freed after the last access at line 18, column 96. 
+  16. }
+  17. /* N2: leaf below one container, no recursion */
+  18. int n2_nested(int count) { struct box *b = parse_root(count); if (!b->child) return -1; return b->child->offsets[0]; }
+                                                                                                     ^
+
+#1
+nested.c:18: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `b->child->offsets` could be null (from the call to `parse_root()` on line 18) and is dereferenced. 
+  16. }
+  17. /* N2: leaf below one container, no recursion */
+  18. int n2_nested(int count) { struct box *b = parse_root(count); if (!b->child) return -1; return b->child->offsets[0]; }
+                                                                                                     ^
+
+#2
+nested.c:18: error: Uninitialized Value(PULSE_UNINITIALIZED_VALUE)
+  a value is read without initialization. 
+  16. }
+  17. /* N2: leaf below one container, no recursion */
+  18. int n2_nested(int count) { struct box *b = parse_root(count); if (!b->child) return -1; return b->child->offsets[0]; }
+                                                                                                     ^
+
+Found 3 issues
+                      Issue Type(ISSUED_TYPE_ID): #
+  Uninitialized Value(PULSE_UNINITIALIZED_VALUE): 1
+    Null Dereference(NULLPTR_DEREFERENCE_LATENT): 1
+                      Memory Leak(MEMORY_LEAK_C): 1

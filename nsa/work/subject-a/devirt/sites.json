@@ -1,0 +1,198 @@
+[
+ {
+  "file": "src/libjasper/base/jas_cm.c",
+  "line": 551,
+  "col": 8,
+  "caller": "jas_cmxform_apply",
+  "text": "if ((*pxform->ops->apply)(pxform, inbuf, outbuf, m))"
+ },
+ {
+  "file": "src/libjasper/base/jas_cm.c",
+  "line": 735,
+  "col": 3,
+  "caller": "jas_cmpxform_destroy",
+  "text": "(*pxform->ops->destroy)(pxform);"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 339,
+  "col": 7,
+  "caller": "jas_iccprof_load",
+  "text": "if ((*attrval->ops->input)(attrval, in, len)) {"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 877,
+  "col": 4,
+  "caller": "jas_iccattrval_destroy",
+  "text": "(*attrval->ops->destroy)(attrval);"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 402,
+  "col": 21,
+  "caller": "jas_iccprof_save",
+  "text": "tagtabent->len = (*attrval->ops->getsize)(attrval) + 8;"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 426,
+  "col": 7,
+  "caller": "jas_iccprof_save",
+  "text": "if ((*attrval->ops->output)(attrval, out))"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 889,
+  "col": 3,
+  "caller": "jas_iccattrval_dump",
+  "text": "(*attrval->ops->dump)(attrval, out);"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 905,
+  "col": 8,
+  "caller": "jas_iccattrval_allowmodify",
+  "text": "if ((*newattrval->ops->copy)(newattrval, attrval))"
+ },
+ {
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 372,
+  "col": 16,
+  "caller": "jas_image_decode",
+  "text": "if (!(image = (*fmtinfo->ops.decode)(in, optstr)))"
+ },
+ {
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 601,
+  "col": 9,
+  "caller": "jas_image_getfmt",
+  "text": "if (!(*fmtinfo->ops.validate)(in)) {"
+ },
+ {
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 396,
+  "col": 33,
+  "caller": "jas_image_encode",
+  "text": "return (fmtinfo->ops.encode) ? (*fmtinfo->ops.encode)(image, out,"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 466,
+  "col": 2,
+  "caller": "jas_stream_close",
+  "text": "(*stream->ops_->close_)(stream->obj_);"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 778,
+  "col": 22,
+  "caller": "jas_stream_fillbuf",
+  "text": "if ((stream->cnt_ = (*stream->ops_->read_)(stream->obj_,"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 819,
+  "col": 7,
+  "caller": "jas_stream_flushbuf",
+  "text": "n = (*stream->ops_->write_)(stream->obj_, (char *)"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 626,
+  "col": 7,
+  "caller": "jas_stream_isseekable",
+  "text": "if ((*stream->ops_->seek_)(stream->obj_, 0, SEEK_CUR) < 0) {"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 664,
+  "col": 16,
+  "caller": "jas_stream_seek",
+  "text": "if ((newpos = (*stream->ops_->seek_)(stream->obj_, offset, origin))"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 685,
+  "col": 16,
+  "caller": "jas_stream_tell",
+  "text": "if ((offset = (*stream->ops_->seek_)(stream->obj_, 0, SEEK_CUR)) < 0) {"
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 211,
+  "col": 3,
+  "caller": "jp2_box_destroy",
+  "text": "(*box->ops->destroy)(box);"
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 291,
+  "col": 8,
+  "caller": "jp2_box_get",
+  "text": "if ((*box->ops->getdata)(box, tmpstream)) {"
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 325,
+  "col": 3,
+  "caller": "jp2_box_dump",
+  "text": "(*box->ops->dumpdata)(box, out);"
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "col": 8,
+  "caller": "jp2_box_put",
+  "text": "if ((*box->ops->putdata)(box, tmpstream)) {"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 280,
+  "col": 7,
+  "caller": "jpc_getms",
+  "text": "if ((*ms->ops->getparms)(ms, cstate, tmpstream)) {"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 397,
+  "col": 3,
+  "caller": "jpc_ms_destroy",
+  "text": "(*ms->ops->destroyparms)(ms);"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 411,
+  "col": 4,
+  "caller": "jpc_ms_dump",
+  "text": "(*ms->ops->dumpparms)(ms, out);"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 337,
+  "col": 7,
+  "caller": "jpc_putms",
+  "text": "if ((*ms->ops->putparms)(ms, cstate, tmpstream)) {"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_dec.c",
+  "line": 390,
+  "col": 10,
+  "caller": "jpc_dec_decode",
+  "text": "ret = (*mstabent->action)(dec, ms);"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_tsfb.c",
+  "line": 134,
+  "col": 7,
+  "caller": "jpc_tsfb_analyze2",
+  "text": "if ((*tsfb->qmfb->analyze)(a, xstart, ystart, width, height, stride))"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_tsfb.c",
+  "line": 170,
+  "col": 7,
+  "caller": "jpc_tsfb_synthesize2",
+  "text": "if ((*tsfb->qmfb->synthesize)(a, xstart, ystart, width, height, stride)) {"
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "resolver": "Signature",
+  "sites": 476,
+  "observed_pairs": 837,
+  "found": 830,
+  "missed": 7,
+  "recall": 0.992,
+  "covers": 469,
+  "equal": 2,
+  "no_answer": 0,
+  "returned": 31077,
+  "unobserved": 30247,
+  "share_observed": 0.027
+ },
+ {
+  "resolver": "Field",
+  "sites": 476,
+  "observed_pairs": 837,
+  "found": 830,
+  "missed": 7,
+  "recall": 0.992,
+  "covers": 469,
+  "equal": 225,
+  "no_answer": 0,
+  "returned": 26576,
+  "unobserved": 25746,
+  "share_observed": 0.031
+ },
+ {
+  "resolver": "KallGraph",
+  "sites": 476,
+  "observed_pairs": 837,
+  "found": 482,
+  "missed": 355,
+  "recall": 0.576,
+  "covers": 122,
+  "equal": 20,
+  "no_answer": 347,
+  "returned": 863,
+  "unobserved": 381,
+  "share_observed": 0.559
+ },
+ {
+  "resolver": "LLMraw",
+  "sites": 476,
+  "observed_pairs": 837,
+  "found": 836,
+  "missed": 1,
+  "recall": 0.999,
+  "covers": 475,
+  "equal": 66,
+  "no_answer": 0,
+  "returned": 1422,
+  "unobserved": 586,
+  "share_observed": 0.588
+ },
+ {
+  "resolver": "LLM",
+  "sites": 476,
+  "observed_pairs": 837,
+  "found": 836,
+  "missed": 1,
+  "recall": 0.999,
+  "covers": 475,
+  "equal": 450,
+  "no_answer": 0,
+  "returned": 1037,
+  "unobserved": 201,
+  "share_observed": 0.806
+ }
+]

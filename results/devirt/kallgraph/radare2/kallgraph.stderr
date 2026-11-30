@@ -1,0 +1,41 @@
+pag built!
+blocked consts: 155544
+BlockedNodes: 155715
+gep2byteoffset: 602153
+variantGep: 18139
+additional shortcuts: 335
+shortcuts setup! 
+task size: 4545
+Real2Formal 4260
+Formal2Real 10490
+Ret2Call 588
+Call2Ret 201
+task size: 3478
+Real2Formal 4333
+Formal2Real 10603
+Ret2Call 588
+Call2Ret 201
+task size: 0
+	Command being timed: "/home/qingxuan/proj_cs6215/tools/kallgraph-src/build/bin/KallGraph @/home/qingxuan/proj_cs6215/results/devirt/kallgraph/radare2/bc.list -OutputDir=/home/qingxuan/proj_cs6215/results/devirt/kallgraph/radare2/kg -ThreadNum=32"
+	User time (seconds): 1833.14
+	System time (seconds): 8.39
+	Percent of CPU this job got: 1693%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:48.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9650588
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3374675
+	Voluntary context switches: 8507
+	Involuntary context switches: 3296
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 12784
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

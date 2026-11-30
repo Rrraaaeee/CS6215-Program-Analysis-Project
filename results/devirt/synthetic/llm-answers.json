@@ -1,0 +1,93 @@
+[
+ {
+  "file": "b1_use_after_free/b1_use_after_free.c", "line": 14, "col": 3,
+  "targets": ["file_close", "mem_close"],
+  "evidence": {
+   "file_close": "b1_use_after_free/b1_use_after_free.c:10 file_ops initialiser, .close slot; &file_ops stored into s->ops at :12 (stream_init)",
+   "mem_close": "b1_use_after_free/b1_use_after_free.c:11 mem_ops initialiser, .close slot; &mem_ops stored into s->ops at :12 (stream_init)"
+  },
+  "complete": true,
+  "notes": "The only write to stream.ops is stream_init (line 12), choosing between the two const tables. file_size/mem_size sit in the .size slot and are not reachable here. b1_use has no caller in the tree, so the struct comes from outside; the set assumes it was set up by stream_init, the only writer in the program."
+ },
+ {
+  "file": "b2_double_free/b2_double_free.c", "line": 14, "col": 3,
+  "targets": ["own_release", "borrow_release"],
+  "evidence": {
+   "own_release": "b2_double_free/b2_double_free.c:7 own_ops initialiser; &own_ops stored into c->ops at :9 (codec_init)",
+   "borrow_release": "b2_double_free/b2_double_free.c:8 borrow_ops initialiser; &borrow_ops stored into c->ops at :9 (codec_init)"
+  },
+  "complete": true,
+  "notes": "The only write to codec.ops is codec_init (line 9). b2_use has no caller in the tree; the set assumes the codec was set up by codec_init."
+ },
+ {
+  "file": "b3_memory_leak/b3_memory_leak.c", "line": 12, "col": 19,
+  "targets": ["simple_get", "cached_get"],
+  "evidence": {
+   "simple_get": "b3_memory_leak/b3_memory_leak.c:8 simple_ops initialiser; &simple_ops stored into t->ops at :10 (type_init)",
+   "cached_get": "b3_memory_leak/b3_memory_leak.c:9 cached_ops initialiser; &cached_ops stored into t->ops at :10 (type_init)"
+  },
+  "complete": true,
+  "notes": "The only write to type.ops is type_init (line 10). b3_use has no caller in the tree; the set assumes the object was set up by type_init."
+ },
+ {
+  "file": "b4_uninitialised/b4_uninitialised.c", "line": 13, "col": 19,
+  "targets": ["disk_open", "blob_open"],
+  "evidence": {
+   "disk_open": "b4_uninitialised/b4_uninitialised.c:8 disk_ops initialiser; &disk_ops stored into f->ops at :10 (file_init)",
+   "blob_open": "b4_uninitialised/b4_uninitialised.c:9 blob_ops initialiser; &blob_ops stored into f->ops at :10 (file_init)"
+  },
+  "complete": true,
+  "notes": "The only write to file.ops is file_init (line 10). b4_use has no caller in the tree; the set assumes the object was set up by file_init."
+ },
+ {
+  "file": "b5_buffer_overrun/b5_buffer_overrun.c", "line": 12, "col": 11,
+  "targets": ["wide_index", "safe_index"],
+  "evidence": {
+   "wide_index": "b5_buffer_overrun/b5_buffer_overrun.c:7 wide_ops initialiser; &wide_ops stored into t->ops at :9 (table_init)",
+   "safe_index": "b5_buffer_overrun/b5_buffer_overrun.c:8 safe_ops initialiser; &safe_ops stored into t->ops at :9 (table_init)"
+  },
+  "complete": true,
+  "notes": "The only write to table.ops is table_init (line 9). b5_use has no caller in the tree; the set assumes the object was set up by table_init."
+ },
+ {
+  "file": "p1_table/p1_table.c", "line": 9, "col": 19,
+  "targets": ["jpg_decode", "bmp_decode"],
+  "evidence": {
+   "jpg_decode": "p1_table/p1_table.c:6 formats[0].decode initialiser; f = &formats[tag & 1] at :8",
+   "bmp_decode": "p1_table/p1_table.c:6 formats[1].decode initialiser; f = &formats[tag & 1] at :8"
+  },
+  "complete": true,
+  "notes": "f always points into the static const two-entry table formats, indexed by tag & 1 (0 or 1), so both entries and nothing else are reachable."
+ },
+ {
+  "file": "p2_record/p2_record.c", "line": 14, "col": 19,
+  "targets": ["file_read", "mem_read"],
+  "evidence": {
+   "file_read": "p2_record/p2_record.c:10 file_ops initialiser, .read slot; &file_ops stored into s->ops at :12 (stream_init)",
+   "mem_read": "p2_record/p2_record.c:11 mem_ops initialiser, .read slot; &mem_ops stored into s->ops at :12 (stream_init)"
+  },
+  "complete": true,
+  "notes": "The only write to stream.ops is stream_init (line 12). file_close/mem_close sit in the .close slot and are not reachable here. p2_use has no caller in the tree; the set assumes the stream was set up by stream_init."
+ },
+ {
+  "file": "p3_callback/p3_callback.c", "line": 12, "col": 19,
+  "targets": ["on_open", "on_close"],
+  "evidence": {
+   "on_open": "p3_callback/p3_callback.c:9 reg(on_open) in init; reg stores cb into handlers[nhandlers++].on_event at :6",
+   "on_close": "p3_callback/p3_callback.c:9 reg(on_close) in init; reg stores cb into handlers[nhandlers++].on_event at :6"
+  },
+  "complete": true,
+  "notes": "handlers is a file-static array written only in reg (line 6); reg is called only from init (line 9). The guard k < nhandlers at line 11 keeps the call off unregistered (NULL) slots. reg has external linkage, but there is no other caller in this single-file program."
+ },
+ {
+  "file": "p4_interp/p4_interp.c", "line": 12, "col": 21,
+  "targets": ["op_load", "op_find", "op_dup"],
+  "evidence": {
+   "op_load": "p4_interp/p4_interp.c:8 optable[0] initialiser",
+   "op_find": "p4_interp/p4_interp.c:8 optable[1] initialiser",
+   "op_dup": "p4_interp/p4_interp.c:8 optable[2] initialiser"
+  },
+  "complete": true,
+  "notes": "optable is a static const three-entry array; the index code[pc] % 3 on an unsigned char covers 0..2, so all three entries are reachable and nothing else."
+ }
+]

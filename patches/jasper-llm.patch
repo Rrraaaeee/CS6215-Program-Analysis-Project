@@ -1,0 +1,275 @@
+diff --git a/src/libjasper/base/jas_cm.c b/src/libjasper/base/jas_cm.c
+--- a/src/libjasper/base/jas_cm.c
++++ b/src/libjasper/base/jas_cm.c
+@@ -548,7 +548,7 @@
+ 			} else {
+ 				outbuf = inbuf;
+ 			}
+-			if ((*pxform->ops->apply)(pxform, inbuf, outbuf, m))
++			if ((/*DEVIRT*/ (pxform->ops->apply) == jas_cmshapmat_apply ? jas_cmshapmat_apply(pxform, inbuf, outbuf, m) : (*pxform->ops->apply)(pxform, inbuf, outbuf, m)))
+ 				goto error;
+ 			inbuf = outbuf;
+ 		}
+@@ -732,7 +732,7 @@
+ static void jas_cmpxform_destroy(jas_cmpxform_t *pxform)
+ {
+ 	if (--pxform->refcnt <= 0) {
+-		(*pxform->ops->destroy)(pxform);
++		(/*DEVIRT*/ (pxform->ops->destroy) == jas_cmshapmat_destroy ? jas_cmshapmat_destroy(pxform) : (*pxform->ops->destroy)(pxform));
+ 		jas_free(pxform);
+ 	}
+ }
+diff --git a/src/libjasper/base/jas_icc.c b/src/libjasper/base/jas_icc.c
+--- a/src/libjasper/base/jas_icc.c
++++ b/src/libjasper/base/jas_icc.c
+@@ -336,7 +336,7 @@
+ 			goto error;
+ 		}
+ 		len = tagtabent->len - 8;
+-		if ((*attrval->ops->input)(attrval, in, len)) {
++		if ((/*DEVIRT*/ (attrval->ops->input) == jas_icccurv_input ? jas_icccurv_input(attrval, in, len) : (attrval->ops->input) == jas_iccxyz_input ? jas_iccxyz_input(attrval, in, len) : (attrval->ops->input) == jas_icctxtdesc_input ? jas_icctxtdesc_input(attrval, in, len) : (attrval->ops->input) == jas_icctxt_input ? jas_icctxt_input(attrval, in, len) : (attrval->ops->input) == jas_icclut8_input ? jas_icclut8_input(attrval, in, len) : (attrval->ops->input) == jas_icclut16_input ? jas_icclut16_input(attrval, in, len) : (*attrval->ops->input)(attrval, in, len))) {
+ 			goto error;
+ 		}
+ 		curoff += len;
+@@ -399,7 +399,7 @@
+ 			tagtabent->first = sharedtagtabent;
+ 		} else {
+ 			tagtabent->off = curoff;
+-			tagtabent->len = (*attrval->ops->getsize)(attrval) + 8;
++			tagtabent->len = (/*DEVIRT*/ (attrval->ops->getsize) == jas_icccurv_getsize ? jas_icccurv_getsize(attrval) : (attrval->ops->getsize) == jas_iccxyz_getsize ? jas_iccxyz_getsize(attrval) : (attrval->ops->getsize) == jas_icctxtdesc_getsize ? jas_icctxtdesc_getsize(attrval) : (attrval->ops->getsize) == jas_icctxt_getsize ? jas_icctxt_getsize(attrval) : (attrval->ops->getsize) == jas_icclut8_getsize ? jas_icclut8_getsize(attrval) : (attrval->ops->getsize) == jas_icclut16_getsize ? jas_icclut16_getsize(attrval) : (*attrval->ops->getsize)(attrval)) + 8;
+ 			tagtabent->first = 0;
+ 			if (i < JAS_CAST(int, tagtab->numents - 1)) {
+ 				curoff = jas_iccpadtomult(curoff + tagtabent->len, 4);
+@@ -423,7 +423,7 @@
+ 		if (jas_iccputuint32(out, attrval->type) || jas_stream_pad(out,
+ 		  4, 0) != 4)
+ 			goto error;
+-		if ((*attrval->ops->output)(attrval, out))
++		if ((/*DEVIRT*/ (attrval->ops->output) == jas_icccurv_output ? jas_icccurv_output(attrval, out) : (attrval->ops->output) == jas_iccxyz_output ? jas_iccxyz_output(attrval, out) : (attrval->ops->output) == jas_icctxtdesc_output ? jas_icctxtdesc_output(attrval, out) : (attrval->ops->output) == jas_icctxt_output ? jas_icctxt_output(attrval, out) : (attrval->ops->output) == jas_icclut8_output ? jas_icclut8_output(attrval, out) : (attrval->ops->output) == jas_icclut16_output ? jas_icclut16_output(attrval, out) : (*attrval->ops->output)(attrval, out)))
+ 			goto error;
+ 		jas_iccattrval_destroy(attrval);
+ 		curoff += tagtabent->len;
+@@ -874,7 +874,7 @@
+ #endif
+ 	if (--attrval->refcnt <= 0) {
+ 		if (attrval->ops->destroy)
+-			(*attrval->ops->destroy)(attrval);
++			(/*DEVIRT*/ (attrval->ops->destroy) == jas_icccurv_destroy ? jas_icccurv_destroy(attrval) : (attrval->ops->destroy) == jas_icctxtdesc_destroy ? jas_icctxtdesc_destroy(attrval) : (attrval->ops->destroy) == jas_icctxt_destroy ? jas_icctxt_destroy(attrval) : (attrval->ops->destroy) == jas_icclut8_destroy ? jas_icclut8_destroy(attrval) : (attrval->ops->destroy) == jas_icclut16_destroy ? jas_icclut16_destroy(attrval) : (*attrval->ops->destroy)(attrval));
+ 		jas_free(attrval);
+ 	}
+ }
+@@ -886,7 +886,7 @@
+ 	fprintf(out, "refcnt = %d; type = 0x%08x %s\n", attrval->refcnt,
+ 	  attrval->type, jas_iccsigtostr(attrval->type, &buf[0]));
+ 	if (attrval->ops->dump) {
+-		(*attrval->ops->dump)(attrval, out);
++		(/*DEVIRT*/ (attrval->ops->dump) == jas_icccurv_dump ? jas_icccurv_dump(attrval, out) : (attrval->ops->dump) == jas_iccxyz_dump ? jas_iccxyz_dump(attrval, out) : (attrval->ops->dump) == jas_icctxtdesc_dump ? jas_icctxtdesc_dump(attrval, out) : (attrval->ops->dump) == jas_icctxt_dump ? jas_icctxt_dump(attrval, out) : (attrval->ops->dump) == jas_icclut8_dump ? jas_icclut8_dump(attrval, out) : (attrval->ops->dump) == jas_icclut16_dump ? jas_icclut16_dump(attrval, out) : (*attrval->ops->dump)(attrval, out));
+ 	}
+ }
+ 
+@@ -902,7 +902,7 @@
+ 		newattrval->type = attrval->type;
+ 		++newattrval->refcnt;
+ 		if (newattrval->ops->copy) {
+-			if ((*newattrval->ops->copy)(newattrval, attrval))
++			if ((/*DEVIRT*/ (newattrval->ops->copy) == jas_icccurv_copy ? jas_icccurv_copy(newattrval, attrval) : (newattrval->ops->copy) == jas_icctxtdesc_copy ? jas_icctxtdesc_copy(newattrval, attrval) : (newattrval->ops->copy) == jas_icctxt_copy ? jas_icctxt_copy(newattrval, attrval) : (newattrval->ops->copy) == jas_icclut8_copy ? jas_icclut8_copy(newattrval, attrval) : (newattrval->ops->copy) == jas_icclut16_copy ? jas_icclut16_copy(newattrval, attrval) : (*newattrval->ops->copy)(newattrval, attrval)))
+ 				goto error;
+ 		} else {
+ 			memcpy(&newattrval->data, &attrval->data,
+diff --git a/src/libjasper/base/jas_image.c b/src/libjasper/base/jas_image.c
+--- a/src/libjasper/base/jas_image.c
++++ b/src/libjasper/base/jas_image.c
+@@ -369,7 +369,7 @@
+ 		goto error;
+ 
+ 	/* Decode the image. */
+-	if (!(image = (*fmtinfo->ops.decode)(in, optstr)))
++	if (!(image = (/*DEVIRT*/ (fmtinfo->ops.decode) == mif_decode ? mif_decode(in, optstr) : (fmtinfo->ops.decode) == pnm_decode ? pnm_decode(in, optstr) : (fmtinfo->ops.decode) == bmp_decode ? bmp_decode(in, optstr) : (fmtinfo->ops.decode) == ras_decode ? ras_decode(in, optstr) : (fmtinfo->ops.decode) == jp2_decode ? jp2_decode(in, optstr) : (fmtinfo->ops.decode) == jpc_decode ? jpc_decode(in, optstr) : (fmtinfo->ops.decode) == jpg_decode ? jpg_decode(in, optstr) : (fmtinfo->ops.decode) == pgx_decode ? pgx_decode(in, optstr) : (*fmtinfo->ops.decode)(in, optstr))))
+ 		goto error;
+ 
+ 	/* Create a color profile if needed. */
+@@ -393,8 +393,16 @@
+ 	if (!(fmtinfo = jas_image_lookupfmtbyid(fmt))) {
+ 		return -1;
+ 	}
+-	return (fmtinfo->ops.encode) ? (*fmtinfo->ops.encode)(image, out,
+-	  optstr) : (-1);
++	return (fmtinfo->ops.encode) ? (/*DEVIRT*/ (fmtinfo->ops.encode) == mif_encode ? mif_encode(image, out,
++	  optstr) : (fmtinfo->ops.encode) == pnm_encode ? pnm_encode(image, out,
++	  optstr) : (fmtinfo->ops.encode) == bmp_encode ? bmp_encode(image, out,
++	  optstr) : (fmtinfo->ops.encode) == ras_encode ? ras_encode(image, out,
++	  optstr) : (fmtinfo->ops.encode) == jp2_encode ? jp2_encode(image, out,
++	  optstr) : (fmtinfo->ops.encode) == jpc_encode ? jpc_encode(image, out,
++	  optstr) : (fmtinfo->ops.encode) == jpg_encode ? jpg_encode(image, out,
++	  optstr) : (fmtinfo->ops.encode) == pgx_encode ? pgx_encode(image, out,
++	  optstr) : (*fmtinfo->ops.encode)(image, out,
++	  optstr)) : (-1);
+ }
+ 
+ /******************************************************************************\
+@@ -598,7 +606,7 @@
+ 	  ++fmtinfo) {
+ 		if (fmtinfo->ops.validate) {
+ 			/* Is the input data valid for this format? */
+-			if (!(*fmtinfo->ops.validate)(in)) {
++			if (!(/*DEVIRT*/ (fmtinfo->ops.validate) == mif_validate ? mif_validate(in) : (fmtinfo->ops.validate) == pnm_validate ? pnm_validate(in) : (fmtinfo->ops.validate) == bmp_validate ? bmp_validate(in) : (fmtinfo->ops.validate) == ras_validate ? ras_validate(in) : (fmtinfo->ops.validate) == jp2_validate ? jp2_validate(in) : (fmtinfo->ops.validate) == jpc_validate ? jpc_validate(in) : (fmtinfo->ops.validate) == jpg_validate ? jpg_validate(in) : (fmtinfo->ops.validate) == pgx_validate ? pgx_validate(in) : (*fmtinfo->ops.validate)(in))) {
+ 				found = 1;
+ 				break;
+ 			}
+diff --git a/src/libjasper/base/jas_stream.c b/src/libjasper/base/jas_stream.c
+--- a/src/libjasper/base/jas_stream.c
++++ b/src/libjasper/base/jas_stream.c
+@@ -463,7 +463,7 @@
+ 	jas_stream_flush(stream);
+ 
+ 	/* Close the underlying stream object. */
+-	(*stream->ops_->close_)(stream->obj_);
++	(/*DEVIRT*/ (stream->ops_->close_) == file_close ? file_close(stream->obj_) : (stream->ops_->close_) == sfile_close ? sfile_close(stream->obj_) : (stream->ops_->close_) == mem_close ? mem_close(stream->obj_) : (*stream->ops_->close_)(stream->obj_));
+ 
+ 	jas_stream_destroy(stream);
+ 
+@@ -623,7 +623,7 @@
+ 	if (stream->ops_ == &jas_stream_memops) {
+ 		return 1;
+ 	} else if (stream->ops_ == &jas_stream_fileops) {
+-		if ((*stream->ops_->seek_)(stream->obj_, 0, SEEK_CUR) < 0) {
++		if ((/*DEVIRT*/ (stream->ops_->seek_) == file_seek ? file_seek(stream->obj_, 0, SEEK_CUR) : (*stream->ops_->seek_)(stream->obj_, 0, SEEK_CUR)) < 0) {
+ 			return 0;
+ 		}
+ 		return 1;
+@@ -661,7 +661,7 @@
+ 	stream->ptr_ = stream->bufstart_;
+ 	stream->bufmode_ &= ~(JAS_STREAM_RDBUF | JAS_STREAM_WRBUF);
+ 
+-	if ((newpos = (*stream->ops_->seek_)(stream->obj_, offset, origin))
++	if ((newpos = (/*DEVIRT*/ (stream->ops_->seek_) == file_seek ? file_seek(stream->obj_, offset, origin) : (stream->ops_->seek_) == sfile_seek ? sfile_seek(stream->obj_, offset, origin) : (stream->ops_->seek_) == mem_seek ? mem_seek(stream->obj_, offset, origin) : (*stream->ops_->seek_)(stream->obj_, offset, origin)))
+ 	  < 0) {
+ 		return -1;
+ 	}
+@@ -682,7 +682,7 @@
+ 		adjust = 0;
+ 	}
+ 
+-	if ((offset = (*stream->ops_->seek_)(stream->obj_, 0, SEEK_CUR)) < 0) {
++	if ((offset = (/*DEVIRT*/ (stream->ops_->seek_) == file_seek ? file_seek(stream->obj_, 0, SEEK_CUR) : (stream->ops_->seek_) == sfile_seek ? sfile_seek(stream->obj_, 0, SEEK_CUR) : (stream->ops_->seek_) == mem_seek ? mem_seek(stream->obj_, 0, SEEK_CUR) : (*stream->ops_->seek_)(stream->obj_, 0, SEEK_CUR))) < 0) {
+ 		return -1;
+ 	}
+ 
+@@ -775,8 +775,11 @@
+ 
+ 	/* Read new data into the buffer. */
+ 	stream->ptr_ = stream->bufstart_;
+-	if ((stream->cnt_ = (*stream->ops_->read_)(stream->obj_,
+-	  (char *) stream->bufstart_, stream->bufsize_)) <= 0) {
++	if ((stream->cnt_ = (/*DEVIRT*/ (stream->ops_->read_) == file_read ? file_read(stream->obj_,
++	  (char *) stream->bufstart_, stream->bufsize_) : (stream->ops_->read_) == sfile_read ? sfile_read(stream->obj_,
++	  (char *) stream->bufstart_, stream->bufsize_) : (stream->ops_->read_) == mem_read ? mem_read(stream->obj_,
++	  (char *) stream->bufstart_, stream->bufsize_) : (*stream->ops_->read_)(stream->obj_,
++	  (char *) stream->bufstart_, stream->bufsize_))) <= 0) {
+ 		if (stream->cnt_ < 0) {
+ 			stream->flags_ |= JAS_STREAM_ERR;
+ 		} else {
+@@ -816,8 +819,11 @@
+ 	called, the stream->cnt value may be "off-by-one". */
+ 	len = stream->ptr_ - stream->bufstart_;
+ 	if (len > 0) {
+-		n = (*stream->ops_->write_)(stream->obj_, (char *)
+-		  stream->bufstart_, len);
++		n = (/*DEVIRT*/ (stream->ops_->write_) == file_write ? file_write(stream->obj_, (char *)
++		  stream->bufstart_, len) : (stream->ops_->write_) == sfile_write ? sfile_write(stream->obj_, (char *)
++		  stream->bufstart_, len) : (stream->ops_->write_) == mem_write ? mem_write(stream->obj_, (char *)
++		  stream->bufstart_, len) : (*stream->ops_->write_)(stream->obj_, (char *)
++		  stream->bufstart_, len));
+ 		if (n != len) {
+ 			stream->flags_ |= JAS_STREAM_ERR;
+ 			return EOF;
+diff --git a/src/libjasper/jp2/jp2_cod.c b/src/libjasper/jp2/jp2_cod.c
+--- a/src/libjasper/jp2/jp2_cod.c
++++ b/src/libjasper/jp2/jp2_cod.c
+@@ -208,7 +208,7 @@
+ void jp2_box_destroy(jp2_box_t *box)
+ {
+ 	if (box->ops->destroy) {
+-		(*box->ops->destroy)(box);
++		(/*DEVIRT*/ (box->ops->destroy) == jp2_bpcc_destroy ? jp2_bpcc_destroy(box) : (box->ops->destroy) == jp2_colr_destroy ? jp2_colr_destroy(box) : (box->ops->destroy) == jp2_pclr_destroy ? jp2_pclr_destroy(box) : (box->ops->destroy) == jp2_cmap_destroy ? jp2_cmap_destroy(box) : (box->ops->destroy) == jp2_cdef_destroy ? jp2_cdef_destroy(box) : (*box->ops->destroy)(box));
+ 	}
+ 	jas_free(box);
+ }
+@@ -288,7 +288,7 @@
+ 		jas_stream_rewind(tmpstream);
+ 
+ 		if (box->ops->getdata) {
+-			if ((*box->ops->getdata)(box, tmpstream)) {
++			if ((/*DEVIRT*/ (box->ops->getdata) == jp2_jp_getdata ? jp2_jp_getdata(box, tmpstream) : (box->ops->getdata) == jp2_ftyp_getdata ? jp2_ftyp_getdata(box, tmpstream) : (box->ops->getdata) == jp2_ihdr_getdata ? jp2_ihdr_getdata(box, tmpstream) : (box->ops->getdata) == jp2_bpcc_getdata ? jp2_bpcc_getdata(box, tmpstream) : (box->ops->getdata) == jp2_colr_getdata ? jp2_colr_getdata(box, tmpstream) : (box->ops->getdata) == jp2_pclr_getdata ? jp2_pclr_getdata(box, tmpstream) : (box->ops->getdata) == jp2_cmap_getdata ? jp2_cmap_getdata(box, tmpstream) : (box->ops->getdata) == jp2_cdef_getdata ? jp2_cdef_getdata(box, tmpstream) : (*box->ops->getdata)(box, tmpstream))) {
+ 				jas_eprintf("cannot parse box data\n");
+ 				goto error;
+ 			}
+@@ -322,7 +322,7 @@
+ 	fprintf(out, "type=%c%s%c (0x%08x); length=%d\n", '"', boxinfo->name,
+ 	  '"', box->type, box->len);
+ 	if (box->ops->dumpdata) {
+-		(*box->ops->dumpdata)(box, out);
++		(/*DEVIRT*/ (box->ops->dumpdata) == jp2_colr_dumpdata ? jp2_colr_dumpdata(box, out) : (box->ops->dumpdata) == jp2_pclr_dumpdata ? jp2_pclr_dumpdata(box, out) : (box->ops->dumpdata) == jp2_cmap_dumpdata ? jp2_cmap_dumpdata(box, out) : (box->ops->dumpdata) == jp2_cdef_dumpdata ? jp2_cdef_dumpdata(box, out) : (*box->ops->dumpdata)(box, out));
+ 	}
+ }
+ 
+@@ -482,7 +482,7 @@
+ 	if (dataflag) {
+ 		tmpstream = jas_stream_memopen(0, 0);
+ 		if (box->ops->putdata) {
+-			if ((*box->ops->putdata)(box, tmpstream)) {
++			if ((/*DEVIRT*/ (box->ops->putdata) == jp2_jp_putdata ? jp2_jp_putdata(box, tmpstream) : (box->ops->putdata) == jp2_ftyp_putdata ? jp2_ftyp_putdata(box, tmpstream) : (box->ops->putdata) == jp2_ihdr_putdata ? jp2_ihdr_putdata(box, tmpstream) : (box->ops->putdata) == jp2_bpcc_putdata ? jp2_bpcc_putdata(box, tmpstream) : (box->ops->putdata) == jp2_colr_putdata ? jp2_colr_putdata(box, tmpstream) : (box->ops->putdata) == jp2_cdef_putdata ? jp2_cdef_putdata(box, tmpstream) : (*box->ops->putdata)(box, tmpstream))) {
+ 				goto error;
+ 			}
+ 		}
+diff --git a/src/libjasper/jpc/jpc_cs.c b/src/libjasper/jpc/jpc_cs.c
+--- a/src/libjasper/jpc/jpc_cs.c
++++ b/src/libjasper/jpc/jpc_cs.c
+@@ -277,7 +277,7 @@
+ 			return 0;
+ 		}
+ 		/* Get the marker segment parameters. */
+-		if ((*ms->ops->getparms)(ms, cstate, tmpstream)) {
++		if ((/*DEVIRT*/ (ms->ops->getparms) == jpc_sot_getparms ? jpc_sot_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_siz_getparms ? jpc_siz_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_cod_getparms ? jpc_cod_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_coc_getparms ? jpc_coc_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_rgn_getparms ? jpc_rgn_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_qcd_getparms ? jpc_qcd_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_qcc_getparms ? jpc_qcc_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_poc_getparms ? jpc_poc_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_unk_getparms ? jpc_unk_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_ppm_getparms ? jpc_ppm_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_ppt_getparms ? jpc_ppt_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_sop_getparms ? jpc_sop_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_crg_getparms ? jpc_crg_getparms(ms, cstate, tmpstream) : (ms->ops->getparms) == jpc_com_getparms ? jpc_com_getparms(ms, cstate, tmpstream) : (*ms->ops->getparms)(ms, cstate, tmpstream))) {
+ 			ms->ops = 0;
+ 			jpc_ms_destroy(ms);
+ 			jas_stream_close(tmpstream);
+@@ -334,7 +334,7 @@
+ 		if (!(tmpstream = jas_stream_memopen(0, 0))) {
+ 			return -1;
+ 		}
+-		if ((*ms->ops->putparms)(ms, cstate, tmpstream)) {
++		if ((/*DEVIRT*/ (ms->ops->putparms) == jpc_sot_putparms ? jpc_sot_putparms(ms, cstate, tmpstream) : (ms->ops->putparms) == jpc_siz_putparms ? jpc_siz_putparms(ms, cstate, tmpstream) : (ms->ops->putparms) == jpc_cod_putparms ? jpc_cod_putparms(ms, cstate, tmpstream) : (ms->ops->putparms) == jpc_qcd_putparms ? jpc_qcd_putparms(ms, cstate, tmpstream) : (ms->ops->putparms) == jpc_qcc_putparms ? jpc_qcc_putparms(ms, cstate, tmpstream) : (ms->ops->putparms) == jpc_sop_putparms ? jpc_sop_putparms(ms, cstate, tmpstream) : (ms->ops->putparms) == jpc_crg_putparms ? jpc_crg_putparms(ms, cstate, tmpstream) : (ms->ops->putparms) == jpc_com_putparms ? jpc_com_putparms(ms, cstate, tmpstream) : (*ms->ops->putparms)(ms, cstate, tmpstream))) {
+ 			jas_stream_close(tmpstream);
+ 			return -1;
+ 		}
+@@ -394,7 +394,7 @@
+ void jpc_ms_destroy(jpc_ms_t *ms)
+ {
+ 	if (ms->ops && ms->ops->destroyparms) {
+-		(*ms->ops->destroyparms)(ms);
++		(/*DEVIRT*/ (ms->ops->destroyparms) == jpc_siz_destroyparms ? jpc_siz_destroyparms(ms) : (ms->ops->destroyparms) == jpc_cod_destroyparms ? jpc_cod_destroyparms(ms) : (ms->ops->destroyparms) == jpc_coc_destroyparms ? jpc_coc_destroyparms(ms) : (ms->ops->destroyparms) == jpc_qcd_destroyparms ? jpc_qcd_destroyparms(ms) : (ms->ops->destroyparms) == jpc_qcc_destroyparms ? jpc_qcc_destroyparms(ms) : (ms->ops->destroyparms) == jpc_poc_destroyparms ? jpc_poc_destroyparms(ms) : (ms->ops->destroyparms) == jpc_ppm_destroyparms ? jpc_ppm_destroyparms(ms) : (ms->ops->destroyparms) == jpc_ppt_destroyparms ? jpc_ppt_destroyparms(ms) : (ms->ops->destroyparms) == jpc_com_destroyparms ? jpc_com_destroyparms(ms) : (ms->ops->destroyparms) == jpc_unk_destroyparms ? jpc_unk_destroyparms(ms) : (*ms->ops->destroyparms)(ms));
+ 	}
+ 	jas_free(ms);
+ }
+@@ -408,7 +408,7 @@
+ 	if (JPC_MS_HASPARMS(ms->id)) {
+ 		fprintf(out, " len = %d;", ms->len + 2);
+ 		if (ms->ops->dumpparms) {
+-			(*ms->ops->dumpparms)(ms, out);
++			(/*DEVIRT*/ (ms->ops->dumpparms) == jpc_sot_dumpparms ? jpc_sot_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_siz_dumpparms ? jpc_siz_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_cod_dumpparms ? jpc_cod_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_coc_dumpparms ? jpc_coc_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_rgn_dumpparms ? jpc_rgn_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_qcd_dumpparms ? jpc_qcd_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_qcc_dumpparms ? jpc_qcc_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_poc_dumpparms ? jpc_poc_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_ppm_dumpparms ? jpc_ppm_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_ppt_dumpparms ? jpc_ppt_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_sop_dumpparms ? jpc_sop_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_crg_dumpparms ? jpc_crg_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_com_dumpparms ? jpc_com_dumpparms(ms, out) : (ms->ops->dumpparms) == jpc_unk_dumpparms ? jpc_unk_dumpparms(ms, out) : (*ms->ops->dumpparms)(ms, out));
+ 		} else {
+ 			fprintf(out, "\n");
+ 		}
+diff --git a/src/libjasper/jpc/jpc_dec.c b/src/libjasper/jpc/jpc_dec.c
+--- a/src/libjasper/jpc/jpc_dec.c
++++ b/src/libjasper/jpc/jpc_dec.c
+@@ -387,7 +387,7 @@
+ 
+ 		/* Process the marker segment. */
+ 		if (mstabent->action) {
+-			ret = (*mstabent->action)(dec, ms);
++			ret = (/*DEVIRT*/ (mstabent->action) == jpc_dec_process_soc ? jpc_dec_process_soc(dec, ms) : (mstabent->action) == jpc_dec_process_sot ? jpc_dec_process_sot(dec, ms) : (mstabent->action) == jpc_dec_process_sod ? jpc_dec_process_sod(dec, ms) : (mstabent->action) == jpc_dec_process_eoc ? jpc_dec_process_eoc(dec, ms) : (mstabent->action) == jpc_dec_process_siz ? jpc_dec_process_siz(dec, ms) : (mstabent->action) == jpc_dec_process_cod ? jpc_dec_process_cod(dec, ms) : (mstabent->action) == jpc_dec_process_coc ? jpc_dec_process_coc(dec, ms) : (mstabent->action) == jpc_dec_process_rgn ? jpc_dec_process_rgn(dec, ms) : (mstabent->action) == jpc_dec_process_qcd ? jpc_dec_process_qcd(dec, ms) : (mstabent->action) == jpc_dec_process_qcc ? jpc_dec_process_qcc(dec, ms) : (mstabent->action) == jpc_dec_process_poc ? jpc_dec_process_poc(dec, ms) : (mstabent->action) == jpc_dec_process_ppm ? jpc_dec_process_ppm(dec, ms) : (mstabent->action) == jpc_dec_process_ppt ? jpc_dec_process_ppt(dec, ms) : (mstabent->action) == jpc_dec_process_crg ? jpc_dec_process_crg(dec, ms) : (mstabent->action) == jpc_dec_process_com ? jpc_dec_process_com(dec, ms) : (mstabent->action) == jpc_dec_process_unk ? jpc_dec_process_unk(dec, ms) : (*mstabent->action)(dec, ms));
+ 		} else {
+ 			/* No explicit action is required. */
+ 			ret = 0;

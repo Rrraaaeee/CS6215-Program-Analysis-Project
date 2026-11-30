@@ -1,0 +1,30 @@
+[
+ {
+  "resolver": "Signature",
+  "sites": 58,
+  "observed_pairs": 532,
+  "found": 455,
+  "missed": 77,
+  "recall": 0.855,
+  "covers": 57,
+  "equal": 9,
+  "no_answer": 1,
+  "returned": 9764,
+  "unobserved": 9309,
+  "share_observed": 0.047
+ },
+ {
+  "resolver": "Field",
+  "sites": 58,
+  "observed_pairs": 532,
+  "found": 453,
+  "missed": 79,
+  "recall": 0.852,
+  "covers": 56,
+  "equal": 13,
+  "no_answer": 1,
+  "returned": 5235,
+  "unobserved": 4782,
+  "share_observed": 0.087
+ }
+]

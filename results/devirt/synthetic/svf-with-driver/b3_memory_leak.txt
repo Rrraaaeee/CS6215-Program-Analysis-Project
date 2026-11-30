@@ -1,0 +1,7 @@
+==================Function Pointer Targets==================
+
+NodeID: 48
+CallSite: CallICFGNode33 {fun: b3_use{ "ln": 12, "cl": 19, "fl": "experiments/devirt/resolvers/src/b3_memory_leak/b3_memory_leak.c" }}
+   %call = call ptr %2(ptr noundef %3), !dbg !59 CallICFGNode: { "ln": 12, "cl": 19, "fl": "experiments/devirt/resolvers/src/b3_memory_leak/b3_memory_leak.c" }	Location: CallICFGNode: { "ln": 12, "cl": 19, "fl": "experiments/devirt/resolvers/src/b3_memory_leak/b3_memory_leak.c" }	 with Targets: 
+	cached_get
+	simple_get

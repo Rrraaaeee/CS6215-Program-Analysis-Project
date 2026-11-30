@@ -1,0 +1,3164 @@
+diff --git a/applications/mp4box/main.c b/applications/mp4box/main.c
+--- a/applications/mp4box/main.c
++++ b/applications/mp4box/main.c
+@@ -3012,7 +3012,7 @@
+ 			res = fun(arg_val, arg_desc->argv_val);
+ 		} else {
+ 			parse_arg_fun2 fun2 = (parse_arg_fun2) arg_desc->arg_ptr;
+-			res = fun2(arg, arg_val, arg_desc->argv_val);
++			res = (/*DEVIRT*/ (fun2) == parse_dashlive ? parse_dashlive(arg, arg_val, arg_desc->argv_val) : (*fun2)(arg, arg_val, arg_desc->argv_val));
+ 		}
+ 		//rewind, not our arg
+ 		if ((res==3) && argv) {
+diff --git a/src/compositor/compositor.c b/src/compositor/compositor.c
+--- a/src/compositor/compositor.c
++++ b/src/compositor/compositor.c
+@@ -88,9 +88,9 @@
+ 	        && !compositor->visual->type_3d
+ #endif
+ 	   ) {
+-		e = compositor->video_out->SetFullScreen(compositor->video_out, 2, &compositor->display_width, &compositor->display_height);
++		e = (/*DEVIRT*/ (compositor->video_out->SetFullScreen) == nullvout_fullscreen ? nullvout_fullscreen(compositor->video_out, 2, &compositor->display_width, &compositor->display_height) : (*compositor->video_out->SetFullScreen)(compositor->video_out, 2, &compositor->display_width, &compositor->display_height));
+ 	} else {
+-		e = compositor->video_out->SetFullScreen(compositor->video_out, compositor->fullscreen, &compositor->display_width, &compositor->display_height);
++		e = (/*DEVIRT*/ (compositor->video_out->SetFullScreen) == nullvout_fullscreen ? nullvout_fullscreen(compositor->video_out, compositor->fullscreen, &compositor->display_width, &compositor->display_height) : (*compositor->video_out->SetFullScreen)(compositor->video_out, compositor->fullscreen, &compositor->display_width, &compositor->display_height));
+ 	}
+ 	gf_mx_p(compositor->mx);
+ 
+@@ -104,7 +104,7 @@
+ 		evt.message.error = e;
+ 		gf_sc_send_event(compositor, &evt);
+ 		compositor->fullscreen = 0;
+-		compositor->video_out->SetFullScreen(compositor->video_out, 0, &compositor->display_width, &compositor->display_height);
++		(/*DEVIRT*/ (compositor->video_out->SetFullScreen) == nullvout_fullscreen ? nullvout_fullscreen(compositor->video_out, 0, &compositor->display_width, &compositor->display_height) : (*compositor->video_out->SetFullScreen)(compositor->video_out, 0, &compositor->display_width, &compositor->display_height));
+ 	}
+ 	GF_LOG(GF_LOG_INFO, GF_LOG_COMPOSE, ("[Compositor] recomputing aspect ratio\n"));
+ 	compositor->recompute_ar = 1;
+@@ -151,7 +151,7 @@
+ 			}
+ 
+ #endif
+-			compositor->video_out->ProcessEvent(compositor->video_out, &evt);
++			(/*DEVIRT*/ (compositor->video_out->ProcessEvent) == gl_vout_evt ? gl_vout_evt(compositor->video_out, &evt) : (compositor->video_out->ProcessEvent) == nullvout_evt ? nullvout_evt(compositor->video_out, &evt) : (compositor->video_out->ProcessEvent) == rawvout_evt ? rawvout_evt(compositor->video_out, &evt) : (*compositor->video_out->ProcessEvent)(compositor->video_out, &evt));
+ 
+ 			if (evt.setup.use_opengl) {
+ 				gf_opengl_init();
+@@ -199,7 +199,7 @@
+ 
+ 			/*send resize event*/
+ 			if ( !(compositor->msg_type & GF_SR_CFG_WINDOWSIZE_NOTIF)) {
+-				compositor->video_out->ProcessEvent(compositor->video_out, &evt);
++				(/*DEVIRT*/ (compositor->video_out->ProcessEvent) == gl_vout_evt ? gl_vout_evt(compositor->video_out, &evt) : (compositor->video_out->ProcessEvent) == nullvout_evt ? nullvout_evt(compositor->video_out, &evt) : (compositor->video_out->ProcessEvent) == rawvout_evt ? rawvout_evt(compositor->video_out, &evt) : (*compositor->video_out->ProcessEvent)(compositor->video_out, &evt));
+ 			}
+ 
+ 			compositor->msg_type &= ~GF_SR_CFG_WINDOWSIZE_NOTIF;
+@@ -252,7 +252,7 @@
+ #endif
+ 		gf_sc_lock(compositor, 0);
+ 		evt.type = GF_EVENT_SYS_COLORS;
+-		if (compositor->video_out->ProcessEvent(compositor->video_out, &evt) ) {
++		if ((/*DEVIRT*/ (compositor->video_out->ProcessEvent) == gl_vout_evt ? gl_vout_evt(compositor->video_out, &evt) : (compositor->video_out->ProcessEvent) == nullvout_evt ? nullvout_evt(compositor->video_out, &evt) : (compositor->video_out->ProcessEvent) == rawvout_evt ? rawvout_evt(compositor->video_out, &evt) : (*compositor->video_out->ProcessEvent)(compositor->video_out, &evt)) ) {
+ 			u32 i;
+ 			for (i=0; i<28; i++) {
+ 				compositor->sys_colors[i] = evt.sys_cols.sys_colors[i] & 0x00FFFFFF;
+@@ -316,7 +316,7 @@
+ 	rc.x = rc.y = 0;
+ 	rc.w = compositor->display_width;
+ 	rc.h = compositor->display_height;
+-	compositor->video_out->Flush(compositor->video_out, &rc);
++	(/*DEVIRT*/ (compositor->video_out->Flush) == nullvout_flush ? nullvout_flush(compositor->video_out, &rc) : (*compositor->video_out->Flush)(compositor->video_out, &rc));
+ 	compositor->flush_pending = GF_FALSE;
+ 	if (locked) gf_sc_lock(compositor, 1);
+ }
+@@ -671,7 +671,7 @@
+ 	compositor->video_out->evt_cbk_hdl = compositor;
+ 	compositor->video_out->on_event = gf_sc_on_event;
+ 	/*init hw*/
+-	e = compositor->video_out->Setup(compositor->video_out, compositor->os_wnd, os_disp, compositor->init_flags);
++	e = (/*DEVIRT*/ (compositor->video_out->Setup) == nullvout_setup ? nullvout_setup(compositor->video_out, compositor->os_wnd, os_disp, compositor->init_flags) : (*compositor->video_out->Setup)(compositor->video_out, compositor->os_wnd, os_disp, compositor->init_flags));
+ 	if (e != GF_OK) {
+ 		GF_LOG(GF_LOG_ERROR, GF_LOG_CORE, ("[Compositor] Error setuing up video output: %s\n", gf_error_to_string(e) ));
+ 		return e;
+@@ -955,7 +955,7 @@
+ 
+ 	if (compositor->video_out) {
+ 		GF_LOG(GF_LOG_DEBUG, GF_LOG_COMPOSE, ("[Compositor] Closing video output\n"));
+-		compositor->video_out->Shutdown(compositor->video_out);
++		(/*DEVIRT*/ (compositor->video_out->Shutdown) == nullvout_shutdown ? nullvout_shutdown(compositor->video_out) : (*compositor->video_out->Shutdown)(compositor->video_out));
+ 		gf_modules_close_interface((GF_BaseInterface *)compositor->video_out);
+ 	}
+ 	GF_LOG(GF_LOG_DEBUG, GF_LOG_COMPOSE, ("[Compositor] Closing visual compositor\n"));
+@@ -1700,7 +1700,7 @@
+ 			GF_Event evt;
+ 			evt.type = GF_EVENT_SHOWHIDE;
+ 			evt.show.show_type = value ? 1 : 0;
+-			e = compositor->video_out->ProcessEvent(compositor->video_out, &evt);
++			e = (/*DEVIRT*/ (compositor->video_out->ProcessEvent) == gl_vout_evt ? gl_vout_evt(compositor->video_out, &evt) : (compositor->video_out->ProcessEvent) == nullvout_evt ? nullvout_evt(compositor->video_out, &evt) : (compositor->video_out->ProcessEvent) == rawvout_evt ? rawvout_evt(compositor->video_out, &evt) : (*compositor->video_out->ProcessEvent)(compositor->video_out, &evt));
+ 		}
+ 		gf_sc_next_frame_state(compositor, GF_SC_DRAW_FRAME);
+ 		break;
+@@ -2023,7 +2023,7 @@
+ #endif
+ 		/*no depth dump in 2D mode*/
+ 		if (depth_dump_mode) e = GF_NOT_SUPPORTED;
+-		else e = compositor->video_out->LockBackBuffer(compositor->video_out, framebuffer, 1);
++		else e = (/*DEVIRT*/ (compositor->video_out->LockBackBuffer) == nullvout_lock ? nullvout_lock(compositor->video_out, framebuffer, 1) : (compositor->video_out->LockBackBuffer) == rawvout_lock ? rawvout_lock(compositor->video_out, framebuffer, 1) : (*compositor->video_out->LockBackBuffer)(compositor->video_out, framebuffer, 1));
+ 
+ 	if (e != GF_OK) gf_mx_v(compositor->mx);
+ 	return e;
+@@ -2056,7 +2056,7 @@
+ 		e = compositor_3d_release_screen_buffer(compositor, framebuffer);
+ 	else
+ #endif
+-		e = compositor->video_out->LockBackBuffer(compositor->video_out, framebuffer, 0);
++		e = (/*DEVIRT*/ (compositor->video_out->LockBackBuffer) == nullvout_lock ? nullvout_lock(compositor->video_out, framebuffer, 0) : (compositor->video_out->LockBackBuffer) == rawvout_lock ? rawvout_lock(compositor->video_out, framebuffer, 0) : (*compositor->video_out->LockBackBuffer)(compositor->video_out, framebuffer, 0));
+ 
+ 	gf_mx_v(compositor->mx);
+ 	return e;
+@@ -2470,7 +2470,7 @@
+ 
+ 	compositor->frame_was_produced = GF_FALSE;
+ 	/*first thing to do, let the video output handle user event if it is not threaded*/
+-	compositor->video_out->ProcessEvent(compositor->video_out, NULL);
++	(/*DEVIRT*/ (compositor->video_out->ProcessEvent) == gl_vout_evt ? gl_vout_evt(compositor->video_out, NULL) : (compositor->video_out->ProcessEvent) == nullvout_evt ? nullvout_evt(compositor->video_out, NULL) : (compositor->video_out->ProcessEvent) == rawvout_evt ? rawvout_evt(compositor->video_out, NULL) : (*compositor->video_out->ProcessEvent)(compositor->video_out, NULL));
+ 
+ 	//handle all unthreaded extensions
+ 	if (compositor->unthreaded_extensions) {
+@@ -3394,7 +3394,7 @@
+ 			}
+ 			break;
+ 		}
+-		compositor->video_out->ProcessEvent(compositor->video_out, event);
++		(/*DEVIRT*/ (compositor->video_out->ProcessEvent) == gl_vout_evt ? gl_vout_evt(compositor->video_out, event) : (compositor->video_out->ProcessEvent) == nullvout_evt ? nullvout_evt(compositor->video_out, event) : (compositor->video_out->ProcessEvent) == rawvout_evt ? rawvout_evt(compositor->video_out, event) : (*compositor->video_out->ProcessEvent)(compositor->video_out, event));
+ 		break;
+ 
+ 		break;
+@@ -3539,7 +3539,7 @@
+ 	case GF_EVENT_SHOWHIDE:
+ 	case GF_EVENT_MOVE:
+ 	case GF_EVENT_SET_CAPTION:
+-		compositor->video_out->ProcessEvent(compositor->video_out, event);
++		(/*DEVIRT*/ (compositor->video_out->ProcessEvent) == gl_vout_evt ? gl_vout_evt(compositor->video_out, event) : (compositor->video_out->ProcessEvent) == nullvout_evt ? nullvout_evt(compositor->video_out, event) : (compositor->video_out->ProcessEvent) == rawvout_evt ? rawvout_evt(compositor->video_out, event) : (*compositor->video_out->ProcessEvent)(compositor->video_out, event));
+ 		return GF_FALSE;
+ 	default:
+ 		return gf_sc_on_event_ex(compositor, event, GF_TRUE);
+diff --git a/src/compositor/compositor_2d.c b/src/compositor/compositor_2d.c
+--- a/src/compositor/compositor_2d.c
++++ b/src/compositor/compositor_2d.c
+@@ -719,10 +719,10 @@
+ 		u32 stride;
+ 		if (!txh->frame_ifce->get_plane) return GF_FALSE;
+ 
+-		e = txh->frame_ifce->get_plane(txh->frame_ifce, 0, (const u8 **) &video_src.video_buffer, &video_src.pitch_y);
++		e = (/*DEVIRT*/ (txh->frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(txh->frame_ifce, 0, (const u8 **) &video_src.video_buffer, &video_src.pitch_y) : (txh->frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(txh->frame_ifce, 0, (const u8 **) &video_src.video_buffer, &video_src.pitch_y) : (*txh->frame_ifce->get_plane)(txh->frame_ifce, 0, (const u8 **) &video_src.video_buffer, &video_src.pitch_y));
+ 		if (e) return GF_FALSE;
+-		txh->frame_ifce->get_plane(txh->frame_ifce, 1, (const u8 **) video_src.u_ptr, &stride);
+-		txh->frame_ifce->get_plane(txh->frame_ifce, 2, (const u8 **) video_src.v_ptr, &stride);
++		(/*DEVIRT*/ (txh->frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(txh->frame_ifce, 1, (const u8 **) video_src.u_ptr, &stride) : (txh->frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(txh->frame_ifce, 1, (const u8 **) video_src.u_ptr, &stride) : (*txh->frame_ifce->get_plane)(txh->frame_ifce, 1, (const u8 **) video_src.u_ptr, &stride));
++		(/*DEVIRT*/ (txh->frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(txh->frame_ifce, 2, (const u8 **) video_src.v_ptr, &stride) : (txh->frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(txh->frame_ifce, 2, (const u8 **) video_src.v_ptr, &stride) : (*txh->frame_ifce->get_plane)(txh->frame_ifce, 2, (const u8 **) video_src.v_ptr, &stride));
+ 	}
+ 	video_src.global_alpha = alpha;
+ 
+@@ -757,7 +757,7 @@
+ 
+ 		o_rc.width = dst_wnd.w;
+ 		o_rc.height = dst_wnd.h;
+-		visual->ClearSurface(visual, &o_rc, visual->compositor->video_out->overlay_color_key, GF_FALSE);
++		(/*DEVIRT*/ (visual->ClearSurface) == compositor_2d_clear_surface ? compositor_2d_clear_surface(visual, &o_rc, visual->compositor->video_out->overlay_color_key, GF_FALSE) : (visual->ClearSurface) == visual_2d_clear_surface ? visual_2d_clear_surface(visual, &o_rc, visual->compositor->video_out->overlay_color_key, GF_FALSE) : (*visual->ClearSurface)(visual, &o_rc, visual->compositor->video_out->overlay_color_key, GF_FALSE));
+ 		visual->has_overlays = GF_TRUE;
+ 		/*mark drawable as overlay*/
+ 		ctx->drawable->flags |= DRAWABLE_IS_OVERLAY;
+diff --git a/src/compositor/font_engine.c b/src/compositor/font_engine.c
+--- a/src/compositor/font_engine.c
++++ b/src/compositor/font_engine.c
+@@ -201,7 +201,7 @@
+ 		while (font) {
+ 			if (fm->wait_font_load && font->not_loaded && !check_only && !stricmp(font->name, font_name)) {
+ 				GF_Font *a_font = NULL;
+-				if (font->get_alias) a_font = font->get_alias(font->udta);
++				if (font->get_alias) a_font = (/*DEVIRT*/ (font->get_alias) == svg_font_uri_get_alias ? svg_font_uri_get_alias(font->udta) : (*font->get_alias)(font->udta));
+ 				if (!a_font || a_font->not_loaded)
+ 					return font;
+ 			}
+@@ -294,7 +294,7 @@
+ 
+ 	/*check for font alias*/
+ 	if (the_font && the_font->get_alias) {
+-		return the_font->get_alias(the_font->udta);
++		return (/*DEVIRT*/ (the_font->get_alias) == svg_font_uri_get_alias ? svg_font_uri_get_alias(the_font->udta) : (*the_font->get_alias)(the_font->udta));
+ 
+ 	}
+ 
+diff --git a/src/compositor/mpeg4_audio.c b/src/compositor/mpeg4_audio.c
+--- a/src/compositor/mpeg4_audio.c
++++ b/src/compositor/mpeg4_audio.c
+@@ -235,7 +235,7 @@
+ 	time = gf_node_get_scene_time((GF_Node*)tn->udta);
+ 	if ((time<st->start_time) || (st->start_time<0)) return;
+ 
+-	if (st->input.input_ifce.GetSpeed(st->input.input_ifce.callback) && st->is_active) {
++	if ((/*DEVIRT*/ (st->input.input_ifce.GetSpeed) == audiobuffer_get_speed ? audiobuffer_get_speed(st->input.input_ifce.callback) : (*st->input.input_ifce.GetSpeed)(st->input.input_ifce.callback)) && st->is_active) {
+ 		if ( (as->stopTime > st->start_time) && (time>=as->stopTime)) {
+ 			audiosource_deactivate(st, as);
+ 			return;
+diff --git a/src/compositor/mpeg4_background2d.c b/src/compositor/mpeg4_background2d.c
+--- a/src/compositor/mpeg4_background2d.c
++++ b/src/compositor/mpeg4_background2d.c
+@@ -131,7 +131,7 @@
+ 
+ 	if (use_texture) {
+ 
+-		if (!tr_state->visual->DrawBitmap(tr_state->visual, tr_state, ctx)) {
++		if (!(/*DEVIRT*/ (tr_state->visual->DrawBitmap) == compositor_2d_draw_bitmap ? compositor_2d_draw_bitmap(tr_state->visual, tr_state, ctx) : (*tr_state->visual->DrawBitmap)(tr_state->visual, tr_state, ctx))) {
+ 			/*set target rect*/
+ 			gf_path_reset(stack->drawable->path);
+ 			gf_path_add_rect_center(stack->drawable->path,
+@@ -185,7 +185,7 @@
+ 	   ) {
+ 		/*directly clear with specified color*/
+ 		if (clear_all)
+-			tr_state->visual->ClearSurface(tr_state->visual, &ctx->bi->clip, color, is_offscreen);
++			(/*DEVIRT*/ (tr_state->visual->ClearSurface) == compositor_2d_clear_surface ? compositor_2d_clear_surface(tr_state->visual, &ctx->bi->clip, color, is_offscreen) : (tr_state->visual->ClearSurface) == visual_2d_clear_surface ? visual_2d_clear_surface(tr_state->visual, &ctx->bi->clip, color, is_offscreen) : (*tr_state->visual->ClearSurface)(tr_state->visual, &ctx->bi->clip, color, is_offscreen));
+ 	} else {
+ 		u32 i;
+ 		GF_IRect clip;
+@@ -197,7 +197,7 @@
+ 			clip = ctx->bi->clip;
+ 			gf_irect_intersect(&clip, &tr_state->visual->to_redraw.list[i].rect);
+ 			if (clip.width && clip.height) {
+-				tr_state->visual->ClearSurface(tr_state->visual, &clip, color, is_offscreen ? 2 : 0);
++				(/*DEVIRT*/ (tr_state->visual->ClearSurface) == compositor_2d_clear_surface ? compositor_2d_clear_surface(tr_state->visual, &clip, color, is_offscreen ? 2 : 0) : (tr_state->visual->ClearSurface) == visual_2d_clear_surface ? visual_2d_clear_surface(tr_state->visual, &clip, color, is_offscreen ? 2 : 0) : (*tr_state->visual->ClearSurface)(tr_state->visual, &clip, color, is_offscreen ? 2 : 0));
+ 			}
+ 		}
+ 	}
+diff --git a/src/compositor/mpeg4_bitmap.c b/src/compositor/mpeg4_bitmap.c
+--- a/src/compositor/mpeg4_bitmap.c
++++ b/src/compositor/mpeg4_bitmap.c
+@@ -179,7 +179,7 @@
+ 	}
+ 
+ 	/*no HW, fall back to the graphics driver*/
+-	if (!tr_state->visual->DrawBitmap(tr_state->visual, tr_state, ctx)) {
++	if (!(/*DEVIRT*/ (tr_state->visual->DrawBitmap) == compositor_2d_draw_bitmap ? compositor_2d_draw_bitmap(tr_state->visual, tr_state, ctx) : (*tr_state->visual->DrawBitmap)(tr_state->visual, tr_state, ctx))) {
+ 		GF_Matrix2D _mat;
+ 		GF_Rect rc = gf_rect_center(ctx->bi->unclip.width, ctx->bi->unclip.height);
+ 		gf_mx2d_copy(_mat, ctx->transform);
+diff --git a/src/compositor/mpeg4_geometry_2d.c b/src/compositor/mpeg4_geometry_2d.c
+--- a/src/compositor/mpeg4_geometry_2d.c
++++ b/src/compositor/mpeg4_geometry_2d.c
+@@ -286,7 +286,7 @@
+ 			ctx->bi->clip = gf_rect_pixelize(&ctx->bi->unclip);
+ 			gf_irect_intersect(&ctx->bi->clip, &orig_clip);
+ 
+-			res = tr_state->visual->DrawBitmap(tr_state->visual, tr_state, ctx);
++			res = (/*DEVIRT*/ (tr_state->visual->DrawBitmap) == compositor_2d_draw_bitmap ? compositor_2d_draw_bitmap(tr_state->visual, tr_state, ctx) : (*tr_state->visual->DrawBitmap)(tr_state->visual, tr_state, ctx));
+ 
+ 			/*strike path*/
+ 			ctx->bi->unclip = orig_unclip;
+@@ -296,7 +296,7 @@
+ 				visual_2d_draw_path(tr_state->visual, ctx->drawable->path, ctx, NULL, NULL, tr_state);
+ 			}
+ 		} else {
+-			res = tr_state->visual->DrawBitmap(tr_state->visual, tr_state, ctx);
++			res = (/*DEVIRT*/ (tr_state->visual->DrawBitmap) == compositor_2d_draw_bitmap ? compositor_2d_draw_bitmap(tr_state->visual, tr_state, ctx) : (*tr_state->visual->DrawBitmap)(tr_state->visual, tr_state, ctx));
+ 		}
+ 		/*if failure retry with raster*/
+ 		if (res) return;
+diff --git a/src/compositor/mpeg4_sensors.c b/src/compositor/mpeg4_sensors.c
+--- a/src/compositor/mpeg4_sensors.c
++++ b/src/compositor/mpeg4_sensors.c
+@@ -1448,14 +1448,14 @@
+ 	default:
+ 		return NULL;
+ 	}
+-	if (hs && hs->IsEnabled(n)) return hs;
++	if (hs && (/*DEVIRT*/ (hs->IsEnabled) == anchor_is_enabled ? anchor_is_enabled(n) : (hs->IsEnabled) == ds_is_enabled ? ds_is_enabled(n) : (hs->IsEnabled) == prox2D_is_enabled ? prox2D_is_enabled(n) : (hs->IsEnabled) == ps2D_is_enabled ? ps2D_is_enabled(n) : (hs->IsEnabled) == ts_is_enabled ? ts_is_enabled(n) : (*hs->IsEnabled)(n))) return hs;
+ 	return NULL;
+ }
+ 
+ Bool compositor_mpeg4_is_sensor_node(GF_Node *node)
+ {
+ 	GF_SensorHandler *sh = compositor_mpeg4_get_sensor_handler(node);
+-	if (sh && sh->IsEnabled(node)) return 1;
++	if (sh && (/*DEVIRT*/ (sh->IsEnabled) == anchor_is_enabled ? anchor_is_enabled(node) : (sh->IsEnabled) == ds_is_enabled ? ds_is_enabled(node) : (sh->IsEnabled) == prox2D_is_enabled ? prox2D_is_enabled(node) : (sh->IsEnabled) == ps2D_is_enabled ? ps2D_is_enabled(node) : (sh->IsEnabled) == ts_is_enabled ? ts_is_enabled(node) : (*sh->IsEnabled)(node))) return 1;
+ 	return 0;
+ }
+ 
+diff --git a/src/compositor/offscreen_cache.c b/src/compositor/offscreen_cache.c
+--- a/src/compositor/offscreen_cache.c
++++ b/src/compositor/offscreen_cache.c
+@@ -54,7 +54,7 @@
+ 	}
+ #endif
+ 
+-	if (! tr_state->visual->DrawBitmap(tr_state->visual, tr_state, tr_state->ctx)) {
++	if (! (/*DEVIRT*/ (tr_state->visual->DrawBitmap) == compositor_2d_draw_bitmap ? compositor_2d_draw_bitmap(tr_state->visual, tr_state, tr_state->ctx) : (*tr_state->visual->DrawBitmap)(tr_state->visual, tr_state, tr_state->ctx))) {
+ 		visual_2d_texture_path(tr_state->visual, cache->drawable->path, tr_state->ctx, tr_state);
+ 	}
+ 	tr_state->ctx->aspect.fill_texture = old_txh;
+diff --git a/src/compositor/svg_geometry.c b/src/compositor/svg_geometry.c
+--- a/src/compositor/svg_geometry.c
++++ b/src/compositor/svg_geometry.c
+@@ -373,7 +373,7 @@
+ 	/* Recreates the path (i.e the shape) only if the node is dirty */
+ 	if (gf_node_dirty_get(node) & GF_SG_SVG_GEOMETRY_DIRTY) {
+ 		/*the rebuild function is responsible for cleaning the path*/
+-		rebuild_path(node, drawable, &all_atts);
++		(/*DEVIRT*/ (rebuild_path) == svg_circle_rebuild ? svg_circle_rebuild(node, drawable, &all_atts) : (rebuild_path) == svg_ellipse_rebuild ? svg_ellipse_rebuild(node, drawable, &all_atts) : (rebuild_path) == svg_line_rebuild ? svg_line_rebuild(node, drawable, &all_atts) : (rebuild_path) == svg_path_rebuild ? svg_path_rebuild(node, drawable, &all_atts) : (rebuild_path) == svg_polygon_rebuild ? svg_polygon_rebuild(node, drawable, &all_atts) : (rebuild_path) == svg_polyline_rebuild ? svg_polyline_rebuild(node, drawable, &all_atts) : (rebuild_path) == svg_rect_rebuild ? svg_rect_rebuild(node, drawable, &all_atts) : (*rebuild_path)(node, drawable, &all_atts));
+ 		gf_node_dirty_clear(node, GF_SG_SVG_GEOMETRY_DIRTY);
+ 		drawable_mark_modified(drawable, tr_state);
+ 	}
+diff --git a/src/compositor/svg_media.c b/src/compositor/svg_media.c
+--- a/src/compositor/svg_media.c
++++ b/src/compositor/svg_media.c
+@@ -67,7 +67,7 @@
+ static void SVG_Draw_bitmap(GF_TraverseState *tr_state)
+ {
+ 	DrawableContext *ctx = tr_state->ctx;
+-	if (!tr_state->visual->DrawBitmap(tr_state->visual, tr_state, ctx)) {
++	if (!(/*DEVIRT*/ (tr_state->visual->DrawBitmap) == compositor_2d_draw_bitmap ? compositor_2d_draw_bitmap(tr_state->visual, tr_state, ctx) : (*tr_state->visual->DrawBitmap)(tr_state->visual, tr_state, ctx))) {
+ 		visual_2d_texture_path(tr_state->visual, ctx->drawable->path, ctx, tr_state);
+ 	}
+ }
+diff --git a/src/compositor/svg_paint_servers.c b/src/compositor/svg_paint_servers.c
+--- a/src/compositor/svg_paint_servers.c
++++ b/src/compositor/svg_paint_servers.c
+@@ -426,7 +426,7 @@
+ 	gf_path_close(path);
+ 
+ 	gf_mx2d_init(mat);
+-	txh->compute_gradient_matrix(txh, NULL, &mat, GF_FALSE);
++	(/*DEVIRT*/ (txh->compute_gradient_matrix) == SVG_LG_ComputeMatrix ? SVG_LG_ComputeMatrix(txh, NULL, &mat, GF_FALSE) : (txh->compute_gradient_matrix) == SVG_RG_ComputeMatrix ? SVG_RG_ComputeMatrix(txh, NULL, &mat, GF_FALSE) : (*txh->compute_gradient_matrix)(txh, NULL, &mat, GF_FALSE));
+ 
+ 	gf_svg_flatten_attributes((SVG_Element*)txh->owner, &all_atts);
+ 
+diff --git a/src/compositor/texturing_gl.c b/src/compositor/texturing_gl.c
+--- a/src/compositor/texturing_gl.c
++++ b/src/compositor/texturing_gl.c
+@@ -777,13 +777,13 @@
+ 			if (txh->frame_ifce) {
+ 				pData=NULL;
+ 				if (txh->frame_ifce->get_plane) {
+-					e = txh->frame_ifce->get_plane(txh->frame_ifce, 0, &pData, &stride);
++					e = (/*DEVIRT*/ (txh->frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(txh->frame_ifce, 0, &pData, &stride) : (txh->frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(txh->frame_ifce, 0, &pData, &stride) : (*txh->frame_ifce->get_plane)(txh->frame_ifce, 0, &pData, &stride));
+ 					if (!e && txh->nb_planes>1)
+-						e = txh->frame_ifce->get_plane(txh->frame_ifce, 1, &pU, &stride_uv);
++						e = (/*DEVIRT*/ (txh->frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(txh->frame_ifce, 1, &pU, &stride_uv) : (txh->frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(txh->frame_ifce, 1, &pU, &stride_uv) : (*txh->frame_ifce->get_plane)(txh->frame_ifce, 1, &pU, &stride_uv));
+ 					if (!e && txh->nb_planes>2)
+-						e = txh->frame_ifce->get_plane(txh->frame_ifce, 2, &pV, &stride_uv);
++						e = (/*DEVIRT*/ (txh->frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(txh->frame_ifce, 2, &pV, &stride_uv) : (txh->frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(txh->frame_ifce, 2, &pV, &stride_uv) : (*txh->frame_ifce->get_plane)(txh->frame_ifce, 2, &pV, &stride_uv));
+ 					if (!e && txh->nb_planes>3)
+-						e = txh->frame_ifce->get_plane(txh->frame_ifce, 3, &pA, &stride_alpha);
++						e = (/*DEVIRT*/ (txh->frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(txh->frame_ifce, 3, &pA, &stride_alpha) : (txh->frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(txh->frame_ifce, 3, &pA, &stride_alpha) : (*txh->frame_ifce->get_plane)(txh->frame_ifce, 3, &pA, &stride_alpha));
+ 				}
+ 			}
+ 			if (!pData) {
+diff --git a/src/compositor/visual_manager_2d.c b/src/compositor/visual_manager_2d.c
+--- a/src/compositor/visual_manager_2d.c
++++ b/src/compositor/visual_manager_2d.c
+@@ -341,12 +341,12 @@
+ 			tr_state->traversing_mode = TRAVERSE_SORT;
+ 			ctx->flags &= ~CTX_BACKROUND_NOT_LAYER;
+ 		} else {
+-			visual->ClearSurface(visual, NULL, 0, 0);
++			(/*DEVIRT*/ (visual->ClearSurface) == compositor_2d_clear_surface ? compositor_2d_clear_surface(visual, NULL, 0, 0) : (visual->ClearSurface) == visual_2d_clear_surface ? visual_2d_clear_surface(visual, NULL, 0, 0) : (*visual->ClearSurface)(visual, NULL, 0, 0));
+ 		}
+ 	} else
+ #endif
+ 	{
+-		visual->ClearSurface(visual, NULL, 0, 0);
++		(/*DEVIRT*/ (visual->ClearSurface) == compositor_2d_clear_surface ? compositor_2d_clear_surface(visual, NULL, 0, 0) : (visual->ClearSurface) == visual_2d_clear_surface ? visual_2d_clear_surface(visual, NULL, 0, 0) : (*visual->ClearSurface)(visual, NULL, 0, 0));
+ #ifndef GPAC_DISABLE_3D
+ 		if (visual->compositor->hybrid_opengl) {
+ 			visual->ClearSurface(visual, NULL, 0, GF_TRUE);
+@@ -712,7 +712,7 @@
+ 		ra_refresh(&visual->to_redraw);
+ 
+ 		if (visual->compositor->debug_defer) {
+-			visual->ClearSurface(visual, &visual->top_clipper, 0, 0);
++			(/*DEVIRT*/ (visual->ClearSurface) == compositor_2d_clear_surface ? compositor_2d_clear_surface(visual, &visual->top_clipper, 0, 0) : (visual->ClearSurface) == visual_2d_clear_surface ? visual_2d_clear_surface(visual, &visual->top_clipper, 0, 0) : (*visual->ClearSurface)(visual, &visual->top_clipper, 0, 0));
+ 		}
+ 	}
+ 
+@@ -789,7 +789,7 @@
+ 			if (visual->to_redraw.list[k].opaque_node_index > 0) continue;
+ #endif
+ 			rc = visual->to_redraw.list[k].rect;
+-			visual->ClearSurface(visual, &rc, 0, 1);
++			(/*DEVIRT*/ (visual->ClearSurface) == compositor_2d_clear_surface ? compositor_2d_clear_surface(visual, &rc, 0, 1) : (visual->ClearSurface) == visual_2d_clear_surface ? visual_2d_clear_surface(visual, &rc, 0, 1) : (*visual->ClearSurface)(visual, &rc, 0, 1));
+ 		}
+ 	}
+ 	if (!visual->to_redraw.count) {
+diff --git a/src/compositor/visual_manager_2d_draw.c b/src/compositor/visual_manager_2d_draw.c
+--- a/src/compositor/visual_manager_2d_draw.c
++++ b/src/compositor/visual_manager_2d_draw.c
+@@ -37,13 +37,13 @@
+ 		visual->raster_surface = gf_evg_surface_new(visual->center_coords);
+ 		if (!visual->raster_surface) return GF_IO_ERR;
+ 	}
+-	return visual->GetSurfaceAccess(visual);
++	return (/*DEVIRT*/ (visual->GetSurfaceAccess) == composite_get_video_access ? composite_get_video_access(visual) : (visual->GetSurfaceAccess) == compositor_2d_get_video_access ? compositor_2d_get_video_access(visual) : (*visual->GetSurfaceAccess)(visual));
+ }
+ 
+ void visual_2d_release_raster(GF_VisualManager *visual)
+ {
+ 	if (visual->raster_surface) {
+-		visual->ReleaseSurfaceAccess(visual);
++		(/*DEVIRT*/ (visual->ReleaseSurfaceAccess) == composite_release_video_access ? composite_release_video_access(visual) : (visual->ReleaseSurfaceAccess) == compositor_2d_release_video_access ? compositor_2d_release_video_access(visual) : (*visual->ReleaseSurfaceAccess)(visual));
+ 	}
+ }
+ 
+@@ -53,7 +53,7 @@
+ #ifdef SKIP_DRAW
+ 	return;
+ #endif
+-	if (! visual->CheckAttached(visual) ) return;
++	if (! (/*DEVIRT*/ (visual->CheckAttached) == composite_check_visual_attached ? composite_check_visual_attached(visual) : (visual->CheckAttached) == compositor_2d_check_attached ? compositor_2d_check_attached(visual) : (*visual->CheckAttached)(visual)) ) return;
+ 
+ 	if (!BackColor && !visual->offscreen && !visual->compositor->dyn_filter_mode) {
+ 		if ( !(visual->compositor->init_flags & GF_TERM_WINDOW_TRANSPARENT)) {
+@@ -281,7 +281,7 @@
+ 	u8 alpha, r, g, b;
+ 	GF_ColorMatrix cmat;
+ 
+-	if (! visual->CheckAttached(visual) ) return;
++	if (! (/*DEVIRT*/ (visual->CheckAttached) == composite_check_visual_attached ? composite_check_visual_attached(visual) : (visual->CheckAttached) == compositor_2d_check_attached ? compositor_2d_check_attached(visual) : (*visual->CheckAttached)(visual)) ) return;
+ 
+ 
+ 	stencil = gf_sc_texture_get_stencil(txh);
+@@ -471,7 +471,7 @@
+ 	GF_Matrix2D mx_texture;
+ 	GF_Rect orig_rc;
+ 
+-	if (! visual->CheckAttached(visual) ) return;
++	if (! (/*DEVIRT*/ (visual->CheckAttached) == composite_check_visual_attached ? composite_check_visual_attached(visual) : (visual->CheckAttached) == compositor_2d_check_attached ? compositor_2d_check_attached(visual) : (*visual->CheckAttached)(visual)) ) return;
+ 
+ 	if (!txh) txh = ctx->aspect.fill_texture;
+ 	if (!txh) return;
+@@ -588,7 +588,7 @@
+ #ifdef SKIP_DRAW
+ 	return;
+ #endif
+-	if (! visual->CheckAttached(visual) ) return;
++	if (! (/*DEVIRT*/ (visual->CheckAttached) == composite_check_visual_attached ? composite_check_visual_attached(visual) : (visual->CheckAttached) == compositor_2d_check_attached ? compositor_2d_check_attached(visual) : (*visual->CheckAttached)(visual)) ) return;
+ 
+ 	if ((ctx->flags & CTX_PATH_FILLED) || !ctx->aspect.fill_texture || visual->compositor->is_hidden) return;
+ 
+@@ -613,7 +613,7 @@
+ #ifdef SKIP_DRAW
+ 	return;
+ #endif
+-	if (! visual->CheckAttached(visual) ) return;
++	if (! (/*DEVIRT*/ (visual->CheckAttached) == composite_check_visual_attached ? composite_check_visual_attached(visual) : (visual->CheckAttached) == compositor_2d_check_attached ? compositor_2d_check_attached(visual) : (*visual->CheckAttached)(visual)) ) return;
+ 
+ 	if ((ctx->flags & CTX_PATH_FILLED) && (ctx->flags & CTX_PATH_STROKE) ) {
+ 		if (visual->compositor->bvol) draw_clipper(visual, ctx);
+@@ -705,7 +705,7 @@
+ 	return;
+ #endif
+ 
+-	if (! visual->CheckAttached(visual) ) return;
++	if (! (/*DEVIRT*/ (visual->CheckAttached) == composite_check_visual_attached ? composite_check_visual_attached(visual) : (visual->CheckAttached) == compositor_2d_check_attached ? compositor_2d_check_attached(visual) : (*visual->CheckAttached)(visual)) ) return;
+ 
+ 	if (!color && !strike_color) return;
+ 
+diff --git a/src/crypto/g_crypt.c b/src/crypto/g_crypt.c
+--- a/src/crypto/g_crypt.c
++++ b/src/crypto/g_crypt.c
+@@ -51,7 +51,7 @@
+ void gf_crypt_close(GF_Crypt *td)
+ {
+ 	if (!td) return;
+-	td->_deinit_crypt(td);
++	(/*DEVIRT*/ (td->_deinit_crypt) == gf_crypt_deinit_tinyaes_cbc ? gf_crypt_deinit_tinyaes_cbc(td) : (td->_deinit_crypt) == gf_crypt_deinit_tinyaes_ctr ? gf_crypt_deinit_tinyaes_ctr(td) : (*td->_deinit_crypt)(td));
+ 	gf_free(td->context);
+ 	gf_free(td);
+ }
+@@ -59,7 +59,7 @@
+ GF_EXPORT
+ GF_Err gf_crypt_set_key(GF_Crypt *td, void *key)
+ {
+-	td->_set_key(td, key);
++	(/*DEVIRT*/ (td->_set_key) == gf_set_key_tinyaes_cbc ? gf_set_key_tinyaes_cbc(td, key) : (td->_set_key) == gf_set_key_tinyaes_ctr ? gf_set_key_tinyaes_ctr(td, key) : (*td->_set_key)(td, key));
+ 	return GF_OK;
+ }
+ 
+@@ -67,13 +67,13 @@
+ GF_Err gf_crypt_set_IV(GF_Crypt *td, const void *iv, u32 size)
+ {
+ 	if (!td) return GF_BAD_PARAM;
+-	return td->_set_state(td, (void *)iv, size);
++	return (/*DEVIRT*/ (td->_set_state) == gf_crypt_set_IV_tinyaes_cbc ? gf_crypt_set_IV_tinyaes_cbc(td, (void *)iv, size) : (td->_set_state) == gf_crypt_set_IV_tinyaes_ctr ? gf_crypt_set_IV_tinyaes_ctr(td, (void *)iv, size) : (*td->_set_state)(td, (void *)iv, size));
+ }
+ 
+ GF_Err gf_crypt_get_IV(GF_Crypt *td, void *iv, u32 *size)
+ {
+ 	if (!td) return GF_BAD_PARAM;
+-	return td->_get_state(td, iv, size);
++	return (/*DEVIRT*/ (td->_get_state) == gf_crypt_get_IV_tinyaes_cbc ? gf_crypt_get_IV_tinyaes_cbc(td, iv, size) : (td->_get_state) == gf_crypt_get_IV_tinyaes_ctr ? gf_crypt_get_IV_tinyaes_ctr(td, iv, size) : (*td->_get_state)(td, iv, size));
+ }
+ 
+ 
+@@ -82,10 +82,10 @@
+ {
+ 	GF_Err e;
+ 
+-	e = td->_init_crypt(td, key, IV);
++	e = (/*DEVIRT*/ (td->_init_crypt) == gf_crypt_init_tinyaes_cbc ? gf_crypt_init_tinyaes_cbc(td, key, IV) : (td->_init_crypt) == gf_crypt_init_tinyaes_ctr ? gf_crypt_init_tinyaes_ctr(td, key, IV) : (*td->_init_crypt)(td, key, IV));
+ 	if (e != GF_OK) gf_crypt_close(td);
+ 	//need for openssl we have 2 passes init
+-	td->_set_key(td, key);
++	(/*DEVIRT*/ (td->_set_key) == gf_set_key_tinyaes_cbc ? gf_set_key_tinyaes_cbc(td, key) : (td->_set_key) == gf_set_key_tinyaes_ctr ? gf_set_key_tinyaes_ctr(td, key) : (*td->_set_key)(td, key));
+ 	return e;
+ }
+ 
+@@ -93,7 +93,7 @@
+ GF_Err gf_crypt_encrypt(GF_Crypt *td, void *plaintext, u32 len)
+ {
+ 	if (!td) return GF_BAD_PARAM;
+-	return td->_crypt(td, plaintext, len);
++	return (/*DEVIRT*/ (td->_crypt) == gf_crypt_encrypt_tinyaes_cbc ? gf_crypt_encrypt_tinyaes_cbc(td, plaintext, len) : (td->_crypt) == gf_crypt_encrypt_tinyaes_ctr ? gf_crypt_encrypt_tinyaes_ctr(td, plaintext, len) : (*td->_crypt)(td, plaintext, len));
+ }
+ 
+ GF_EXPORT
+@@ -101,5 +101,5 @@
+ {
+ 	if (!td) return GF_BAD_PARAM;
+ 	if (!len) return GF_OK;
+-	return td->_decrypt(td, ciphertext, len);
++	return (/*DEVIRT*/ (td->_decrypt) == gf_crypt_decrypt_tinyaes_cbc ? gf_crypt_decrypt_tinyaes_cbc(td, ciphertext, len) : (td->_decrypt) == gf_crypt_decrypt_tinyaes_ctr ? gf_crypt_decrypt_tinyaes_ctr(td, ciphertext, len) : (*td->_decrypt)(td, ciphertext, len));
+ }
+diff --git a/src/evg/raster3d.c b/src/evg/raster3d.c
+--- a/src/evg/raster3d.c
++++ b/src/evg/raster3d.c
+@@ -543,7 +543,7 @@
+ 			edge_merge = GF_TRUE;
+ 		} else {
+ 			edge_merge = GF_FALSE;
+-			if (!s3d->depth_test(prev_partial->write_depth, depth_buf_val))
++			if (!(/*DEVIRT*/ (s3d->depth_test) == depth_test_always ? depth_test_always(prev_partial->write_depth, depth_buf_val) : (s3d->depth_test) == depth_test_equal ? depth_test_equal(prev_partial->write_depth, depth_buf_val) : (s3d->depth_test) == depth_test_greater ? depth_test_greater(prev_partial->write_depth, depth_buf_val) : (s3d->depth_test) == depth_test_greater_equal ? depth_test_greater_equal(prev_partial->write_depth, depth_buf_val) : (s3d->depth_test) == depth_test_less ? depth_test_less(prev_partial->write_depth, depth_buf_val) : (s3d->depth_test) == depth_test_less_equal ? depth_test_less_equal(prev_partial->write_depth, depth_buf_val) : (s3d->depth_test) == depth_test_never ? depth_test_never(prev_partial->write_depth, depth_buf_val) : (s3d->depth_test) == depth_test_not_equal ? depth_test_not_equal(prev_partial->write_depth, depth_buf_val) : (*s3d->depth_test)(prev_partial->write_depth, depth_buf_val)))
+ 				depth_buf_val = prev_partial->write_depth;
+ 		}
+ 	}
+@@ -551,7 +551,7 @@
+ 
+ 	//do depth test except for edges
+ 	if (! edge_merge && s3d->early_depth_test) {
+-		if (! s3d->depth_test(depth_buf_val, depth)) {
++		if (! (/*DEVIRT*/ (s3d->depth_test) == depth_test_always ? depth_test_always(depth_buf_val, depth) : (s3d->depth_test) == depth_test_equal ? depth_test_equal(depth_buf_val, depth) : (s3d->depth_test) == depth_test_greater ? depth_test_greater(depth_buf_val, depth) : (s3d->depth_test) == depth_test_greater_equal ? depth_test_greater_equal(depth_buf_val, depth) : (s3d->depth_test) == depth_test_less ? depth_test_less(depth_buf_val, depth) : (s3d->depth_test) == depth_test_less_equal ? depth_test_less_equal(depth_buf_val, depth) : (s3d->depth_test) == depth_test_never ? depth_test_never(depth_buf_val, depth) : (s3d->depth_test) == depth_test_not_equal ? depth_test_not_equal(depth_buf_val, depth) : (*s3d->depth_test)(depth_buf_val, depth))) {
+ 			spans[i].coverage=0;
+ 			continue;
+ 		}
+@@ -576,7 +576,7 @@
+ 		continue;
+ 	}
+ 	if (!s3d->early_depth_test) {
+-		if (! s3d->depth_test(depth_buf_val, frag_param->depth)) {
++		if (! (/*DEVIRT*/ (s3d->depth_test) == depth_test_always ? depth_test_always(depth_buf_val, frag_param->depth) : (s3d->depth_test) == depth_test_equal ? depth_test_equal(depth_buf_val, frag_param->depth) : (s3d->depth_test) == depth_test_greater ? depth_test_greater(depth_buf_val, frag_param->depth) : (s3d->depth_test) == depth_test_greater_equal ? depth_test_greater_equal(depth_buf_val, frag_param->depth) : (s3d->depth_test) == depth_test_less ? depth_test_less(depth_buf_val, frag_param->depth) : (s3d->depth_test) == depth_test_less_equal ? depth_test_less_equal(depth_buf_val, frag_param->depth) : (s3d->depth_test) == depth_test_never ? depth_test_never(depth_buf_val, frag_param->depth) : (s3d->depth_test) == depth_test_not_equal ? depth_test_not_equal(depth_buf_val, frag_param->depth) : (*s3d->depth_test)(depth_buf_val, frag_param->depth))) {
+ 			spans[i].coverage=0;
+ 			continue;
+ 		}
+@@ -587,7 +587,7 @@
+ 			u32 ncov = coverage;
+ 
+ 			ncov += prev_partial->cover;
+-			if (!s3d->depth_test(depth_buf_val, depth)) {
++			if (!(/*DEVIRT*/ (s3d->depth_test) == depth_test_always ? depth_test_always(depth_buf_val, depth) : (s3d->depth_test) == depth_test_equal ? depth_test_equal(depth_buf_val, depth) : (s3d->depth_test) == depth_test_greater ? depth_test_greater(depth_buf_val, depth) : (s3d->depth_test) == depth_test_greater_equal ? depth_test_greater_equal(depth_buf_val, depth) : (s3d->depth_test) == depth_test_less ? depth_test_less(depth_buf_val, depth) : (s3d->depth_test) == depth_test_less_equal ? depth_test_less_equal(depth_buf_val, depth) : (s3d->depth_test) == depth_test_never ? depth_test_never(depth_buf_val, depth) : (s3d->depth_test) == depth_test_not_equal ? depth_test_not_equal(depth_buf_val, depth) : (*s3d->depth_test)(depth_buf_val, depth))) {
+ 				remove_patch_pixel(sl, prev_partial->x);
+ 				spans[i].coverage=0;
+ 				continue;
+@@ -607,7 +607,7 @@
+ 				continue;
+ 			}
+ 		}
+-		else if (s3d->depth_test(prev_partial->write_depth, depth)) {
++		else if ((/*DEVIRT*/ (s3d->depth_test) == depth_test_always ? depth_test_always(prev_partial->write_depth, depth) : (s3d->depth_test) == depth_test_equal ? depth_test_equal(prev_partial->write_depth, depth) : (s3d->depth_test) == depth_test_greater ? depth_test_greater(prev_partial->write_depth, depth) : (s3d->depth_test) == depth_test_greater_equal ? depth_test_greater_equal(prev_partial->write_depth, depth) : (s3d->depth_test) == depth_test_less ? depth_test_less(prev_partial->write_depth, depth) : (s3d->depth_test) == depth_test_less_equal ? depth_test_less_equal(prev_partial->write_depth, depth) : (s3d->depth_test) == depth_test_never ? depth_test_never(prev_partial->write_depth, depth) : (s3d->depth_test) == depth_test_not_equal ? depth_test_not_equal(prev_partial->write_depth, depth) : (*s3d->depth_test)(prev_partial->write_depth, depth))) {
+ 			prev_partial->write_depth = depth;
+ 		}
+ 	}
+@@ -622,9 +622,9 @@
+ 	else {
+ 		if (surf->fill_single) {
+ 			if (transparent) {
+-				surf->fill_single_a(y, x, coverage, surf->fill_col, surf);
++				(/*DEVIRT*/ (surf->fill_single_a) == evg_444_fill_single_a ? evg_444_fill_single_a(y, x, coverage, surf->fill_col, surf) : (surf->fill_single_a) == evg_555_fill_single_a ? evg_555_fill_single_a(y, x, coverage, surf->fill_col, surf) : (surf->fill_single_a) == evg_565_fill_single_a ? evg_565_fill_single_a(y, x, coverage, surf->fill_col, surf) : (surf->fill_single_a) == evg_alphagrey_fill_single_a ? evg_alphagrey_fill_single_a(y, x, coverage, surf->fill_col, surf) : (surf->fill_single_a) == evg_argb_fill_single_a ? evg_argb_fill_single_a(y, x, coverage, surf->fill_col, surf) : (surf->fill_single_a) == evg_grey_fill_single_a ? evg_grey_fill_single_a(y, x, coverage, surf->fill_col, surf) : (surf->fill_single_a) == evg_rgb_fill_single_a ? evg_rgb_fill_single_a(y, x, coverage, surf->fill_col, surf) : (surf->fill_single_a) == evg_rgbx_fill_single_a ? evg_rgbx_fill_single_a(y, x, coverage, surf->fill_col, surf) : (*surf->fill_single_a)(y, x, coverage, surf->fill_col, surf));
+ 			} else {
+-				surf->fill_single(y, x, surf->fill_col, surf);
++				(/*DEVIRT*/ (surf->fill_single) == evg_444_fill_single ? evg_444_fill_single(y, x, surf->fill_col, surf) : (surf->fill_single) == evg_555_fill_single ? evg_555_fill_single(y, x, surf->fill_col, surf) : (surf->fill_single) == evg_565_fill_single ? evg_565_fill_single(y, x, surf->fill_col, surf) : (surf->fill_single) == evg_alphagrey_fill_single ? evg_alphagrey_fill_single(y, x, surf->fill_col, surf) : (surf->fill_single) == evg_argb_fill_single ? evg_argb_fill_single(y, x, surf->fill_col, surf) : (surf->fill_single) == evg_grey_fill_single ? evg_grey_fill_single(y, x, surf->fill_col, surf) : (surf->fill_single) == evg_rgb_fill_single ? evg_rgb_fill_single(y, x, surf->fill_col, surf) : (surf->fill_single) == evg_rgbx_fill_single ? evg_rgbx_fill_single(y, x, surf->fill_col, surf) : (*surf->fill_single)(y, x, surf->fill_col, surf));
+ 			}
+ 		} else {
+ 			spans[i].coverage = 0xFF;
+@@ -1054,10 +1054,10 @@
+ 			PatchPixel *pi = &sl->pixels[i];
+ 
+ 			if (pi->cover == 0xFF) continue;
+-			if (!surf->ext3d->depth_test(pi->write_depth, pi->depth)) continue;
++			if (!(/*DEVIRT*/ (surf->ext3d->depth_test) == depth_test_always ? depth_test_always(pi->write_depth, pi->depth) : (surf->ext3d->depth_test) == depth_test_equal ? depth_test_equal(pi->write_depth, pi->depth) : (surf->ext3d->depth_test) == depth_test_greater ? depth_test_greater(pi->write_depth, pi->depth) : (surf->ext3d->depth_test) == depth_test_greater_equal ? depth_test_greater_equal(pi->write_depth, pi->depth) : (surf->ext3d->depth_test) == depth_test_less ? depth_test_less(pi->write_depth, pi->depth) : (surf->ext3d->depth_test) == depth_test_less_equal ? depth_test_less_equal(pi->write_depth, pi->depth) : (surf->ext3d->depth_test) == depth_test_never ? depth_test_never(pi->write_depth, pi->depth) : (surf->ext3d->depth_test) == depth_test_not_equal ? depth_test_not_equal(pi->write_depth, pi->depth) : (*surf->ext3d->depth_test)(pi->write_depth, pi->depth))) continue;
+ 
+ 			if (surf->fill_single) {
+-				surf->fill_single_a(li, pi->x, pi->cover, pi->color, surf);
++				(/*DEVIRT*/ (surf->fill_single_a) == evg_444_fill_single_a ? evg_444_fill_single_a(li, pi->x, pi->cover, pi->color, surf) : (surf->fill_single_a) == evg_555_fill_single_a ? evg_555_fill_single_a(li, pi->x, pi->cover, pi->color, surf) : (surf->fill_single_a) == evg_565_fill_single_a ? evg_565_fill_single_a(li, pi->x, pi->cover, pi->color, surf) : (surf->fill_single_a) == evg_alphagrey_fill_single_a ? evg_alphagrey_fill_single_a(li, pi->x, pi->cover, pi->color, surf) : (surf->fill_single_a) == evg_argb_fill_single_a ? evg_argb_fill_single_a(li, pi->x, pi->cover, pi->color, surf) : (surf->fill_single_a) == evg_grey_fill_single_a ? evg_grey_fill_single_a(li, pi->x, pi->cover, pi->color, surf) : (surf->fill_single_a) == evg_rgb_fill_single_a ? evg_rgb_fill_single_a(li, pi->x, pi->cover, pi->color, surf) : (surf->fill_single_a) == evg_rgbx_fill_single_a ? evg_rgbx_fill_single_a(li, pi->x, pi->cover, pi->color, surf) : (*surf->fill_single_a)(li, pi->x, pi->cover, pi->color, surf));
+ 			} else {
+ 				span.coverage = pi->cover;
+ 				span.x = pi->x;
+diff --git a/src/evg/raster_565.c b/src/evg/raster_565.c
+--- a/src/evg/raster_565.c
++++ b/src/evg/raster_565.c
+@@ -174,7 +174,7 @@
+ 			u32 j;
+ 			for (j=0; j<spans[i].len; j++) {
+ 				s32 x = spans[i].x + j;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 				fin = (fin<<24) | col_no_a;
+ 				overmask_565_const_run(fin, dst + x * surf->pitch_x, surf->pitch_x, 1);
+@@ -384,7 +384,7 @@
+ 			u32 j;
+ 			for (j=0; j<spans[i].len; j++) {
+ 				s32 x = spans[i].x + j;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 				fin = (fin<<24) | col_no_a;
+ 				overmask_555_const_run(fin, dst + x*surf->pitch_x, surf->pitch_x, 1);
+@@ -582,7 +582,7 @@
+ 			u32 j;
+ 			for (j=0; j<spans[i].len; j++) {
+ 				s32 x = spans[i].x + j;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 				fin = (fin<<24) | col_no_a;
+ 				overmask_444_const_run(fin, dst + x*surf->pitch_x, surf->pitch_x, 1);
+diff --git a/src/evg/raster_argb.c b/src/evg/raster_argb.c
+--- a/src/evg/raster_argb.c
++++ b/src/evg/raster_argb.c
+@@ -260,7 +260,7 @@
+ 		for (i=0; i<count; i++) {
+ 			for (j=0; j<spans[i].len; j++) {
+ 				s32 x = spans[i].x+j;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 				fin = (fin<<24) | col_no_a;
+ 				overmask_argb_const_run(fin, dst + x * surf->pitch_x, surf->pitch_x, 1, surf);
+@@ -469,7 +469,7 @@
+ 			u32 j;
+ 			for (j=0; j<spans[i].len; j++) {
+ 				s32 x = spans[i].x + j;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 				fin = (fin<<24) | col_no_a;
+ 				overmask_rgbx_const_run(fin, dst + surf->pitch_x * x, surf->pitch_x, 1, surf);
+@@ -668,7 +668,7 @@
+ 			u32 j;
+ 			for (j=0; j<spans[i].len; i++) {
+ 				s32 x = spans[i].x+j;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 				overmask_alphagrey_const_run(fin, col_c, dst + surf->pitch_x * x, surf->pitch_x, 1, surf->idx_g, surf->idx_a);
+ 			}
+diff --git a/src/evg/raster_rgb.c b/src/evg/raster_rgb.c
+--- a/src/evg/raster_rgb.c
++++ b/src/evg/raster_rgb.c
+@@ -137,7 +137,7 @@
+ 			u32 j;
+ 			for (j=0; j<spans[i].len; j++) {
+ 				s32 x = spans[i].x + j;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 				fin = (fin<<24) | (col&0x00FFFFFF);
+ 				overmask_rgb_const_run(fin, dst + surf->pitch_x * x, surf->pitch_x, 1, surf);
+@@ -315,7 +315,7 @@
+ 			u32 j;
+ 			for (j=0; j<spans[i].len; j++) {
+ 				s32 x = spans[i].x + j;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 				overmask_grey_const_run(fin, c, dst + surf->pitch_x * x, surf->pitch_x, 1);
+ 			}
+diff --git a/src/evg/raster_yuv.c b/src/evg/raster_yuv.c
+--- a/src/evg/raster_yuv.c
++++ b/src/evg/raster_yuv.c
+@@ -398,7 +398,7 @@
+ 			for (j=0; j<spans[i].len; j++) {
+ 				s32 x = spans[i].x + j;
+ 				char *s_pY = pY + x;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 
+ 				overmask_yuv420p_const_run((u8)fin, cy, s_pY, 1, 0);
+@@ -962,7 +962,7 @@
+ 				s_pY = pY + x;
+ 				s_pU = pU + x;
+ 				s_pV = pV + x;
+-				u8 aa = surf->get_alpha(surf->get_alpha_udta, a, x, y);
++				u8 aa = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y));
+ 				fin = mul255(aa, spans[i].coverage);
+ 
+ 				overmask_yuv420p_const_run((u8)fin, cy, s_pY, 1, 0);
+@@ -1487,7 +1487,7 @@
+ 				u32 fin;
+ 				s32 x = spans[i].x + j;
+ 				s_pY = pY + x;
+-				fin = surf->get_alpha(surf->get_alpha_udta, a, x, y) * spans[i].coverage;
++				fin = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y)) * spans[i].coverage;
+ 				fin /= 0xFF;
+ 
+ 				overmask_yuv420p_10_const_run(fin, cy, s_pY, 1, 0);
+@@ -2112,7 +2112,7 @@
+ 				s_pU = pU + x;
+ 				s_pV = pV + x;
+ 
+-				fin = surf->get_alpha(surf->get_alpha_udta, a, x, y) * spans[i].coverage;
++				fin = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x, y)) * spans[i].coverage;
+ 				fin /= 0xFF;
+ 
+ 				overmask_yuv420p_10_const_run(fin, cy, s_pY, 1, 0);
+diff --git a/src/evg/stencil.c b/src/evg/stencil.c
+--- a/src/evg/stencil.c
++++ b/src/evg/stencil.c
+@@ -940,7 +940,7 @@
+ 		}
+ 
+ 		if (_this->tx_get_pixel_wide) {
+-			pix = _this->tx_get_pixel_wide(_this, x0, y0);
++			pix = (/*DEVIRT*/ (_this->tx_get_pixel_wide) == evg_paramtx_get_pixel_wide ? evg_paramtx_get_pixel_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv420p_10_wide ? get_pix_yuv420p_10_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv422p_10_wide ? get_pix_yuv422p_10_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv444p_10_wide ? get_pix_yuv444p_10_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv12_10_wide ? get_pix_yuv_nv12_10_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv21_10_wide ? get_pix_yuv_nv21_10_wide(_this, x0, y0) : (*_this->tx_get_pixel_wide)(_this, x0, y0));
+ 		} else {
+ 			pix = evg_col_to_wide( _this->tx_get_pixel(_this, x0, y0) );
+ 		}
+@@ -1098,7 +1098,7 @@
+ 		x += _this->inc_x;
+ 
+ 		if (_this->tx_get_pixel_wide) {
+-			pix = _this->tx_get_pixel_wide(_this, x0, y0);
++			pix = (/*DEVIRT*/ (_this->tx_get_pixel_wide) == evg_paramtx_get_pixel_wide ? evg_paramtx_get_pixel_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv420p_10_wide ? get_pix_yuv420p_10_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv422p_10_wide ? get_pix_yuv422p_10_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv444p_10_wide ? get_pix_yuv444p_10_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv12_10_wide ? get_pix_yuv_nv12_10_wide(_this, x0, y0) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv21_10_wide ? get_pix_yuv_nv21_10_wide(_this, x0, y0) : (*_this->tx_get_pixel_wide)(_this, x0, y0));
+ 		} else {
+ 			pix = evg_col_to_wide( _this->tx_get_pixel(_this, x0, y0) );
+ 		}
+@@ -1893,14 +1893,14 @@
+ 	if (_this->tx_get_pixel_wide) {
+ 		u64 colw;
+ 		if (_this->filter==GF_TEXTURE_FILTER_HIGH_SPEED) {
+-			colw = _this->tx_get_pixel_wide(_this, (s32) x, (s32) y);
++			colw = (/*DEVIRT*/ (_this->tx_get_pixel_wide) == evg_paramtx_get_pixel_wide ? evg_paramtx_get_pixel_wide(_this, (s32) x, (s32) y) : (_this->tx_get_pixel_wide) == get_pix_yuv420p_10_wide ? get_pix_yuv420p_10_wide(_this, (s32) x, (s32) y) : (_this->tx_get_pixel_wide) == get_pix_yuv422p_10_wide ? get_pix_yuv422p_10_wide(_this, (s32) x, (s32) y) : (_this->tx_get_pixel_wide) == get_pix_yuv444p_10_wide ? get_pix_yuv444p_10_wide(_this, (s32) x, (s32) y) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv12_10_wide ? get_pix_yuv_nv12_10_wide(_this, (s32) x, (s32) y) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv21_10_wide ? get_pix_yuv_nv21_10_wide(_this, (s32) x, (s32) y) : (*_this->tx_get_pixel_wide)(_this, (s32) x, (s32) y));
+ 		} else {
+ 			u32 _x = (u32) floor(x);
+ 			u32 _y = (u32) floor(y);
+ 			if (_this->filter==GF_TEXTURE_FILTER_MID) {
+ 				if ((x - _x > 0.5) && _x+1<_this->width) _x++;
+ 				if ((y - _y > 0.5) && _y+1<_this->height) _y++;
+-				colw = _this->tx_get_pixel_wide(_this, _x, _y);
++				colw = (/*DEVIRT*/ (_this->tx_get_pixel_wide) == evg_paramtx_get_pixel_wide ? evg_paramtx_get_pixel_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv420p_10_wide ? get_pix_yuv420p_10_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv422p_10_wide ? get_pix_yuv422p_10_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv444p_10_wide ? get_pix_yuv444p_10_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv12_10_wide ? get_pix_yuv_nv12_10_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv21_10_wide ? get_pix_yuv_nv21_10_wide(_this, _x, _y) : (*_this->tx_get_pixel_wide)(_this, _x, _y));
+ 			} else {
+ 				u64 col01, col11, col10;
+ 				s32 _x1 = _x+1;
+@@ -1910,10 +1910,10 @@
+ 
+ 				if ((u32)_x1>=_this->width) _x1 = _this->width-1;
+ 				if ((u32)_y1>=_this->height) _y1 = _this->height-1;
+-				colw = _this->tx_get_pixel_wide(_this, _x, _y);
+-				col10 = _this->tx_get_pixel_wide(_this, _x1, _y);
+-				col01 = _this->tx_get_pixel_wide(_this, _x, _y1);
+-				col11 = _this->tx_get_pixel_wide(_this, _x1, _y1);
++				colw = (/*DEVIRT*/ (_this->tx_get_pixel_wide) == evg_paramtx_get_pixel_wide ? evg_paramtx_get_pixel_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv420p_10_wide ? get_pix_yuv420p_10_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv422p_10_wide ? get_pix_yuv422p_10_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv444p_10_wide ? get_pix_yuv444p_10_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv12_10_wide ? get_pix_yuv_nv12_10_wide(_this, _x, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv21_10_wide ? get_pix_yuv_nv21_10_wide(_this, _x, _y) : (*_this->tx_get_pixel_wide)(_this, _x, _y));
++				col10 = (/*DEVIRT*/ (_this->tx_get_pixel_wide) == evg_paramtx_get_pixel_wide ? evg_paramtx_get_pixel_wide(_this, _x1, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv420p_10_wide ? get_pix_yuv420p_10_wide(_this, _x1, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv422p_10_wide ? get_pix_yuv422p_10_wide(_this, _x1, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv444p_10_wide ? get_pix_yuv444p_10_wide(_this, _x1, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv12_10_wide ? get_pix_yuv_nv12_10_wide(_this, _x1, _y) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv21_10_wide ? get_pix_yuv_nv21_10_wide(_this, _x1, _y) : (*_this->tx_get_pixel_wide)(_this, _x1, _y));
++				col01 = (/*DEVIRT*/ (_this->tx_get_pixel_wide) == evg_paramtx_get_pixel_wide ? evg_paramtx_get_pixel_wide(_this, _x, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv420p_10_wide ? get_pix_yuv420p_10_wide(_this, _x, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv422p_10_wide ? get_pix_yuv422p_10_wide(_this, _x, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv444p_10_wide ? get_pix_yuv444p_10_wide(_this, _x, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv12_10_wide ? get_pix_yuv_nv12_10_wide(_this, _x, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv21_10_wide ? get_pix_yuv_nv21_10_wide(_this, _x, _y1) : (*_this->tx_get_pixel_wide)(_this, _x, _y1));
++				col11 = (/*DEVIRT*/ (_this->tx_get_pixel_wide) == evg_paramtx_get_pixel_wide ? evg_paramtx_get_pixel_wide(_this, _x1, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv420p_10_wide ? get_pix_yuv420p_10_wide(_this, _x1, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv422p_10_wide ? get_pix_yuv422p_10_wide(_this, _x1, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv444p_10_wide ? get_pix_yuv444p_10_wide(_this, _x1, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv12_10_wide ? get_pix_yuv_nv12_10_wide(_this, _x1, _y1) : (_this->tx_get_pixel_wide) == get_pix_yuv_nv21_10_wide ? get_pix_yuv_nv21_10_wide(_this, _x1, _y1) : (*_this->tx_get_pixel_wide)(_this, _x1, _y1));
+ 				colw = EVG_LERP_WIDE(colw, col10, diff_x);
+ 				col11 = EVG_LERP_WIDE(col01, col11, diff_x);
+ 				colw = EVG_LERP_WIDE(colw, col11, diff_y);
+@@ -2007,7 +2007,7 @@
+ 
+ void evg_fill_run(GF_EVGStencil *p, GF_EVGSurface *surf, s32 x, s32 y, u32 count)
+ {
+-	p->fill_run(p, surf, x, y, count);
++	(/*DEVIRT*/ (p->fill_run) == lg_fill_run ? lg_fill_run(p, surf, x, y, count) : (p->fill_run) == rg_fill_run ? rg_fill_run(p, surf, x, y, count) : (p->fill_run) == tex_fill_run ? tex_fill_run(p, surf, x, y, count) : (p->fill_run) == tex_fill_run_straight ? tex_fill_run_straight(p, surf, x, y, count) : (p->fill_run) == tex_fill_run_straight_wide ? tex_fill_run_straight_wide(p, surf, x, y, count) : (p->fill_run) == tex_fill_run_wide ? tex_fill_run_wide(p, surf, x, y, count) : (*p->fill_run)(p, surf, x, y, count));
+ 	if (surf->get_alpha) {
+ 		u32 i;
+ 		EVG_Texture *_p = (EVG_Texture *)p;
+@@ -2015,7 +2015,7 @@
+ 			u64 *coll = (u64 *)surf->stencil_pix_run;
+ 			for (i=0; i<count; i++) {
+ 				u64 a = (*coll>>48)&0xFFFF;
+-				a = 0xFF * surf->get_alpha(surf->get_alpha_udta, (u8) (a/0xFF), x+i, y);
++				a = 0xFF * (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, (u8) (a/0xFF), x+i, y) : (*surf->get_alpha)(surf->get_alpha_udta, (u8) (a/0xFF), x+i, y));
+ 				*coll = (a<<48) | ((*coll) & 0x0000FFFFFFFFFFFFUL);
+ 				coll ++;
+ 			}
+@@ -2023,7 +2023,7 @@
+ 			u32 *col = (u32 *)surf->stencil_pix_run;
+ 			for (i=0; i<count; i++) {
+ 				u32 a = GF_COL_A(*col);
+-				a = surf->get_alpha(surf->get_alpha_udta, a, x+i, y);
++				a = (/*DEVIRT*/ (surf->get_alpha) == evg_get_alpha ? evg_get_alpha(surf->get_alpha_udta, a, x+i, y) : (*surf->get_alpha)(surf->get_alpha_udta, a, x+i, y));
+ 				*col = (a<<24) | ((*col) & 0x00FFFFFF);
+ 				col ++;
+ 			}
+diff --git a/src/filter_core/filter.c b/src/filter_core/filter.c
+--- a/src/filter_core/filter.c
++++ b/src/filter_core/filter.c
+@@ -2699,11 +2699,11 @@
+ 	gf_filter_del(f);
+ }
+ 
+-static void gf_filter_setup_failure_notify_task(GF_FSTask *task)
++/*DEVIRT-EXPORT*/ extern void on_import_setup_failure(GF_Filter *f, void *on_setup_error_udta, GF_Err e); static void gf_filter_setup_failure_notify_task(GF_FSTask *task)
+ {
+ 	struct _gf_filter_setup_failure *st = (struct _gf_filter_setup_failure *)task->udta;
+ 	if (st->notify_filter && st->filter->on_setup_error)
+-		st->filter->on_setup_error(st->filter, st->filter->on_setup_error_udta, st->e);
++		(/*DEVIRT*/ (st->filter->on_setup_error) == on_import_setup_failure ? on_import_setup_failure(st->filter, st->filter->on_setup_error_udta, st->e) : (st->filter->on_setup_error) == rtspout_on_filter_setup_error ? rtspout_on_filter_setup_error(st->filter, st->filter->on_setup_error_udta, st->e) : (st->filter->on_setup_error) == scene_ns_on_setup_error ? scene_ns_on_setup_error(st->filter, st->filter->on_setup_error_udta, st->e) : (*st->filter->on_setup_error)(st->filter, st->filter->on_setup_error_udta, st->e));
+ 
+ 	if (st->do_disconnect) {
+ 		gf_fs_post_task(st->filter->session, gf_filter_setup_failure_task, NULL, NULL, "setup_failure", st);
+diff --git a/src/filter_core/filter_pck.c b/src/filter_core/filter_pck.c
+--- a/src/filter_core/filter_pck.c
++++ b/src/filter_core/filter_pck.c
+@@ -214,7 +214,7 @@
+ 		u32 j, write_h, dst_stride;
+ 		const u8 *in_ptr;
+ 		u32 src_stride = i ? stride_uv : stride;
+-		GF_Err e = ref->frame_ifce->get_plane(ref->frame_ifce, i, &in_ptr, &src_stride);
++		GF_Err e = (/*DEVIRT*/ (ref->frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(ref->frame_ifce, i, &in_ptr, &src_stride) : (ref->frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(ref->frame_ifce, i, &in_ptr, &src_stride) : (*ref->frame_ifce->get_plane)(ref->frame_ifce, i, &in_ptr, &src_stride));
+ 		if (e) {
+ 			GF_LOG(GF_LOG_ERROR, GF_LOG_FILTER, ("Failed to fetch plane data from hardware frame, cannot clone\n"));
+ 			break;
+diff --git a/src/filter_core/filter_props.c b/src/filter_core/filter_props.c
+--- a/src/filter_core/filter_props.c
++++ b/src/filter_core/filter_props.c
+@@ -50,7 +50,7 @@
+ 	u32 i, count = GF_ARRAY_LENGTH(EnumProperties);
+ 	for (i=0; i<count; i++) {
+ 		if (EnumProperties[i].type==type)
+-			return EnumProperties[i].cst_parse(value);
++			return (/*DEVIRT*/ (EnumProperties[i].cst_parse) == gf_audio_fmt_parse ? gf_audio_fmt_parse(value) : (EnumProperties[i].cst_parse) == gf_cicp_parse_color_matrix ? gf_cicp_parse_color_matrix(value) : (EnumProperties[i].cst_parse) == gf_cicp_parse_color_primaries ? gf_cicp_parse_color_primaries(value) : (EnumProperties[i].cst_parse) == gf_cicp_parse_color_transfer ? gf_cicp_parse_color_transfer(value) : (EnumProperties[i].cst_parse) == gf_pixel_fmt_parse ? gf_pixel_fmt_parse(value) : (*EnumProperties[i].cst_parse)(value));
+ 	}
+ 	GF_LOG(GF_LOG_ERROR, GF_LOG_FILTER, ("Unrecognized constant type %d\n", type));
+ 	return 0;
+@@ -62,7 +62,7 @@
+ 	u32 i, count = GF_ARRAY_LENGTH(EnumProperties);
+ 	for (i=0; i<count; i++) {
+ 		if (EnumProperties[i].type==type)
+-			return EnumProperties[i].cst_name(value);
++			return (/*DEVIRT*/ (EnumProperties[i].cst_name) == gf_audio_fmt_name ? gf_audio_fmt_name(value) : (EnumProperties[i].cst_name) == gf_cicp_color_matrix_name ? gf_cicp_color_matrix_name(value) : (EnumProperties[i].cst_name) == gf_cicp_color_primaries_name ? gf_cicp_color_primaries_name(value) : (EnumProperties[i].cst_name) == gf_cicp_color_transfer_name ? gf_cicp_color_transfer_name(value) : (EnumProperties[i].cst_name) == gf_pixel_fmt_name ? gf_pixel_fmt_name(value) : (*EnumProperties[i].cst_name)(value));
+ 	}
+ 	GF_LOG(GF_LOG_ERROR, GF_LOG_FILTER, ("Unrecognized constant type %d\n", type));
+ 	return NULL;
+@@ -74,7 +74,7 @@
+ 	u32 i, count = GF_ARRAY_LENGTH(EnumProperties);
+ 	for (i=0; i<count; i++) {
+ 		if (EnumProperties[i].type==type)
+-			return EnumProperties[i].cst_all_names();
++			return (/*DEVIRT*/ (EnumProperties[i].cst_all_names) == gf_audio_fmt_all_names ? gf_audio_fmt_all_names() : (EnumProperties[i].cst_all_names) == gf_cicp_color_matrix_all_names ? gf_cicp_color_matrix_all_names() : (EnumProperties[i].cst_all_names) == gf_cicp_color_primaries_all_names ? gf_cicp_color_primaries_all_names() : (EnumProperties[i].cst_all_names) == gf_cicp_color_transfer_all_names ? gf_cicp_color_transfer_all_names() : (EnumProperties[i].cst_all_names) == gf_pixel_fmt_all_names ? gf_pixel_fmt_all_names() : (*EnumProperties[i].cst_all_names)());
+ 	}
+ 	GF_LOG(GF_LOG_ERROR, GF_LOG_FILTER, ("Unrecognized constant type %d\n", type));
+ 	return NULL;
+@@ -1129,7 +1129,7 @@
+ 			for (i=0; i<count; i++) {
+ 				GF_PropertyEntry *prop = gf_list_get(list, i);
+ 				assert(prop->reference_count);
+-				if (!filter_prop || filter_prop(cbk, prop->p4cc, prop->pname, &prop->prop)) {
++				if (!filter_prop || (/*DEVIRT*/ (filter_prop) == dashdmx_merge_prop ? dashdmx_merge_prop(cbk, prop->p4cc, prop->pname, &prop->prop) : (*filter_prop)(cbk, prop->p4cc, prop->pname, &prop->prop))) {
+ 					safe_int_inc(&prop->reference_count);
+ 
+ #if GF_PROPS_HASHTABLE_SIZE
+diff --git a/src/filter_core/filter_queue.c b/src/filter_core/filter_queue.c
+--- a/src/filter_core/filter_queue.c
++++ b/src/filter_core/filter_queue.c
+@@ -100,7 +100,7 @@
+ 	while (it) {
+ 		GF_LFQItem *ptr = it;
+ 		it = it->next;
+-		if (ptr->data && item_delete) item_delete(ptr->data);
++		if (ptr->data && item_delete) (/*DEVIRT*/ (item_delete) == gf_filterpacket_del ? gf_filterpacket_del(ptr->data) : (item_delete) == gf_propalloc_del ? gf_propalloc_del(ptr->data) : (item_delete) == gf_propmap_del ? gf_propmap_del(ptr->data) : (item_delete) == gf_void_del ? gf_void_del(ptr->data) : (item_delete) == task_del ? task_del(ptr->data) : (*item_delete)(ptr->data));
+ 		gf_free(ptr);
+ 	}
+ 
+diff --git a/src/filter_core/filter_session.c b/src/filter_core/filter_session.c
+--- a/src/filter_core/filter_session.c
++++ b/src/filter_core/filter_session.c
+@@ -2806,7 +2806,7 @@
+ 		filter->session->in_event_listener ++;
+ 		gf_mx_v(filter->session->evt_mx);
+ 		while ((el = gf_list_enum(filter->session->event_listeners, &i))) {
+-			if (el->on_event(el->udta, evt, consumed)) {
++			if ((/*DEVIRT*/ (el->on_event) == validator_on_event_play ? validator_on_event_play(el->udta, evt, consumed) : (el->on_event) == validator_on_event_record ? validator_on_event_record(el->udta, evt, consumed) : (*el->on_event)(el->udta, evt, consumed))) {
+ 				filter->session->in_event_listener --;
+ 				return GF_TRUE;
+ 			}
+@@ -2929,7 +2929,7 @@
+ 			}
+ 		}
+ 		if (print_fn)
+-			print_fn(stderr, 0, "\n");
++			(/*DEVIRT*/ (print_fn) == gf_sys_format_help ? gf_sys_format_help(stderr, 0, "\n") : (*print_fn)(stderr, 0, "\n"));
+ 		else {
+ 			GF_LOG(GF_LOG_INFO, GF_LOG_APP, ("\n"));
+ 		}
+@@ -2991,7 +2991,7 @@
+ 			}
+ 		}
+ 		if (print_fn)
+-			print_fn(stderr, 0, "\n");
++			(/*DEVIRT*/ (print_fn) == gf_sys_format_help ? gf_sys_format_help(stderr, 0, "\n") : (*print_fn)(stderr, 0, "\n"));
+ 		else {
+ 			GF_LOG(GF_LOG_INFO, GF_LOG_APP, ("\n"));
+ 		}
+@@ -3024,7 +3024,7 @@
+ 			gf_list_reset(done);
+ 		}
+ 		if (print_fn)
+-			print_fn(stderr, 1, " \n");
++			(/*DEVIRT*/ (print_fn) == gf_sys_format_help ? gf_sys_format_help(stderr, 1, " \n") : (*print_fn)(stderr, 1, " \n"));
+ 		else {
+ 			GF_LOG(GF_LOG_INFO, GF_LOG_APP, (" \n"));
+ 		}
+@@ -3161,9 +3161,9 @@
+ 	gf_rmt_begin_hash(task->log_name, GF_RMT_AGGREGATE, &utask->rmt_hash);
+ #endif
+ 	if (utask->task_execute) {
+-		task->requeue_request = utask->task_execute(utask->fsess, utask->callback, &reschedule_ms);
++		task->requeue_request = (/*DEVIRT*/ (utask->task_execute) == gf_dm_session_task ? gf_dm_session_task(utask->fsess, utask->callback, &reschedule_ms) : (*utask->task_execute)(utask->fsess, utask->callback, &reschedule_ms));
+ 	} else if (task->filter) {
+-		task->requeue_request = utask->task_execute_filter(task->filter, utask->callback, &reschedule_ms);
++		task->requeue_request = (/*DEVIRT*/ (utask->task_execute_filter) == jsf_task_exec ? jsf_task_exec(task->filter, utask->callback, &reschedule_ms) : (utask->task_execute_filter) == scene_ns_remove_object ? scene_ns_remove_object(task->filter, utask->callback, &reschedule_ms) : (*utask->task_execute_filter)(task->filter, utask->callback, &reschedule_ms));
+ 	} else {
+ 		task->requeue_request = 0;
+ 	}
+@@ -3367,11 +3367,11 @@
+ 	return gf_filter_get_stats(gf_list_get(session->filters, idx), stats);
+ }
+ 
+-Bool gf_fs_ui_event(GF_FilterSession *session, GF_Event *uievt)
++/*DEVIRT-EXPORT*/ extern Bool on_crypt_event(void *_udta, GF_Event *evt); extern Bool on_dasher_event(void *_udta, GF_Event *evt); extern Bool on_decrypt_event(void *_udta, GF_Event *evt); extern Bool on_frag_event(void *_udta, GF_Event *evt); Bool gf_fs_ui_event(GF_FilterSession *session, GF_Event *uievt)
+ {
+ 	Bool ret;
+ 	gf_mx_p(session->ui_mx);
+-	ret = session->ui_event_proc(session->ui_opaque, uievt);
++	ret = (/*DEVIRT*/ (session->ui_event_proc) == fs_default_event_proc ? fs_default_event_proc(session->ui_opaque, uievt) : (session->ui_event_proc) == on_crypt_event ? on_crypt_event(session->ui_opaque, uievt) : (session->ui_event_proc) == on_dasher_event ? on_dasher_event(session->ui_opaque, uievt) : (session->ui_event_proc) == on_decrypt_event ? on_decrypt_event(session->ui_opaque, uievt) : (session->ui_event_proc) == on_frag_event ? on_frag_event(session->ui_opaque, uievt) : (*session->ui_event_proc)(session->ui_opaque, uievt));
+ 	gf_mx_v(session->ui_mx);
+ 	return ret;
+ }
+diff --git a/src/filters/bsrw.c b/src/filters/bsrw.c
+--- a/src/filters/bsrw.c
++++ b/src/filters/bsrw.c
+@@ -350,7 +350,7 @@
+ 
+ static GF_Err rewrite_pid_config(GF_BSRWCtx *ctx, BSRWPid *pctx)
+ {
+-	GF_Err e = pctx->rewrite_pid_config(ctx, pctx);
++	GF_Err e = (/*DEVIRT*/ (pctx->rewrite_pid_config) == avc_rewrite_pid_config ? avc_rewrite_pid_config(ctx, pctx) : (pctx->rewrite_pid_config) == hevc_rewrite_pid_config ? hevc_rewrite_pid_config(ctx, pctx) : (pctx->rewrite_pid_config) == m4v_rewrite_pid_config ? m4v_rewrite_pid_config(ctx, pctx) : (pctx->rewrite_pid_config) == none_rewrite_pid_config ? none_rewrite_pid_config(ctx, pctx) : (*pctx->rewrite_pid_config)(ctx, pctx));
+ 	if (e) return e;
+ 	pctx->prev_cprim = pctx->prev_ctfc = pctx->prev_cmx = pctx->prev_sar = -1;
+ 	return GF_OK;
+@@ -548,7 +548,7 @@
+ 				gf_filter_pid_set_eos(pctx->opid);
+ 			continue;
+ 		}
+-		pctx->rewrite_packet(ctx, pctx, pck);
++		(/*DEVIRT*/ (pctx->rewrite_packet) == avc_rewrite_packet ? avc_rewrite_packet(ctx, pctx, pck) : (pctx->rewrite_packet) == hevc_rewrite_packet ? hevc_rewrite_packet(ctx, pctx, pck) : (pctx->rewrite_packet) == none_rewrite_packet ? none_rewrite_packet(ctx, pctx, pck) : (pctx->rewrite_packet) == prores_rewrite_packet ? prores_rewrite_packet(ctx, pctx, pck) : (*pctx->rewrite_packet)(ctx, pctx, pck));
+ 		gf_filter_pid_drop_packet(pid);
+ 	}
+ 	ctx->reconfigure = GF_FALSE;
+diff --git a/src/filters/inspect.c b/src/filters/inspect.c
+--- a/src/filters/inspect.c
++++ b/src/filters/inspect.c
+@@ -2528,7 +2528,7 @@
+ 			} else {
+ 				u32 stride;
+ 				const u8 *plane;
+-				if (fifce->get_plane(fifce, i, &plane, &stride) != GF_OK)
++				if ((/*DEVIRT*/ (fifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(fifce, i, &plane, &stride) : (fifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(fifce, i, &plane, &stride) : (*fifce->get_plane)(fifce, i, &plane, &stride)) != GF_OK)
+ 					break;
+ 			}
+ 		}
+diff --git a/src/filters/jsfilter.c b/src/filters/jsfilter.c
+--- a/src/filters/jsfilter.c
++++ b/src/filters/jsfilter.c
+@@ -452,11 +452,11 @@
+ 		*data = (u8 *) gf_filter_pck_get_data(pckc->pck, &size);
+ 	} else {
+ 		u32 st_o;
+-		frame_ifce->get_plane(frame_ifce, 0, data, stride);
+-		frame_ifce->get_plane(frame_ifce, 1, p_u, stride_uv);
++		(/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, 0, data, stride) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, 0, data, stride) : (*frame_ifce->get_plane)(frame_ifce, 0, data, stride));
++		(/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, 1, p_u, stride_uv) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, 1, p_u, stride_uv) : (*frame_ifce->get_plane)(frame_ifce, 1, p_u, stride_uv));
+ 		//todo we need to cleanup alpha frame fetch, how do we differentiate between NV12+alpha (3 planes) and YUV420 ?
+-		frame_ifce->get_plane(frame_ifce, 2, p_v, &st_o);
+-		frame_ifce->get_plane(frame_ifce, 3, p_a, &st_o);
++		(/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, 2, p_v, &st_o) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, 2, p_v, &st_o) : (*frame_ifce->get_plane)(frame_ifce, 2, p_v, &st_o));
++		(/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, 3, p_a, &st_o) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, 3, p_a, &st_o) : (*frame_ifce->get_plane)(frame_ifce, 3, p_a, &st_o));
+ 	}
+ 	return GF_OK;
+ }
+diff --git a/src/filters/load_text.c b/src/filters/load_text.c
+--- a/src/filters/load_text.c
++++ b/src/filters/load_text.c
+@@ -3329,7 +3329,7 @@
+ 	}
+ 	//file is loaded
+ 
+-	e = ctx->text_process(filter, ctx);
++	e = (/*DEVIRT*/ (ctx->text_process) == gf_text_process_sub ? gf_text_process_sub(filter, ctx) : (ctx->text_process) == gf_text_process_ttml ? gf_text_process_ttml(filter, ctx) : (ctx->text_process) == txtin_process_srt ? txtin_process_srt(filter, ctx) : (ctx->text_process) == txtin_process_texml ? txtin_process_texml(filter, ctx) : (ctx->text_process) == txtin_process_ttxt ? txtin_process_ttxt(filter, ctx) : (ctx->text_process) == txtin_process_webvtt ? txtin_process_webvtt(filter, ctx) : (*ctx->text_process)(filter, ctx));
+ 
+ 
+ 	if (e==GF_EOS) {
+diff --git a/src/filters/mux_avi.c b/src/filters/mux_avi.c
+--- a/src/filters/mux_avi.c
++++ b/src/filters/mux_avi.c
+@@ -440,7 +440,7 @@
+ 		if (!pck_data) {
+ 			GF_FilterFrameInterface *frame_ifce = gf_filter_pck_get_frame_interface(pck);
+ 			if (frame_ifce && frame_ifce->get_plane) {
+-				GF_Err e = frame_ifce->get_plane(frame_ifce, 0, (const u8 **) &pck_data, &out_stride);
++				GF_Err e = (/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, 0, (const u8 **) &pck_data, &out_stride) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, 0, (const u8 **) &pck_data, &out_stride) : (*frame_ifce->get_plane)(frame_ifce, 0, (const u8 **) &pck_data, &out_stride));
+ 				if (e!=GF_OK) {
+ 					pck_data = NULL;
+ 				} else {
+diff --git a/src/filters/mux_gsf.c b/src/filters/mux_gsf.c
+--- a/src/filters/mux_gsf.c
++++ b/src/filters/mux_gsf.c
+@@ -946,7 +946,7 @@
+ 			u32 j, write_h, lsize;
+ 			const u8 *out_ptr;
+ 			u32 out_stride = i ? stride_uv : stride;
+-			GF_Err e = frame_ifce->get_plane(frame_ifce, i, &out_ptr, &out_stride);
++			GF_Err e = (/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, i, &out_ptr, &out_stride) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, i, &out_ptr, &out_stride) : (*frame_ifce->get_plane)(frame_ifce, i, &out_ptr, &out_stride));
+ 			if (e) {
+ 				GF_LOG(GF_LOG_ERROR, GF_LOG_MMIO, ("[GSFMux] Failed to fetch plane data from hardware frame, cannot write\n"));
+ 				break;
+diff --git a/src/filters/mux_ts.c b/src/filters/mux_ts.c
+--- a/src/filters/mux_ts.c
++++ b/src/filters/mux_ts.c
+@@ -625,7 +625,7 @@
+ 		//for TTML we keep the entire payload as a PES packet
+ 
+ 		tspid->nb_pck++;
+-		ifce->output_ctrl(ifce, GF_ESI_OUTPUT_DATA_DISPATCH, &es_pck);
++		(/*DEVIRT*/ (ifce->output_ctrl) == gf_m2ts_output_ctrl ? gf_m2ts_output_ctrl(ifce, GF_ESI_OUTPUT_DATA_DISPATCH, &es_pck) : (*ifce->output_ctrl)(ifce, GF_ESI_OUTPUT_DATA_DISPATCH, &es_pck));
+ 		GF_LOG(GF_LOG_DEBUG, GF_LOG_CONTAINER, ("[M2TSMux] PID %d: packet %d CTS "LLU"\n", tspid->esi.stream_id, tspid->nb_pck, es_pck.cts));
+ 
+ 		//data is copied by muxer for now, should need rewrite to avoid un-needed allocations
+diff --git a/src/filters/out_audio.c b/src/filters/out_audio.c
+--- a/src/filters/out_audio.c
++++ b/src/filters/out_audio.c
+@@ -99,7 +99,7 @@
+ 
+ 	if (ctx->vol<=100) {
+ 		if (ctx->audio_out->SetVolume)
+-			ctx->audio_out->SetVolume(ctx->audio_out, ctx->vol);
++			(/*DEVIRT*/ (ctx->audio_out->SetVolume) == gf_sc_on_event ? gf_sc_on_event(ctx->audio_out, ctx->vol) : (*ctx->audio_out->SetVolume)(ctx->audio_out, ctx->vol));
+ 		ctx->vol = 101;
+ 	}
+ 	if (ctx->pan<=100) {
+@@ -395,7 +395,7 @@
+ 
+ 	if (ctx->audio_out->SetVolume) {
+ 		p = gf_filter_pid_get_info(pid, GF_PROP_PID_AUDIO_VOLUME, &pe);
+-		if (p) ctx->audio_out->SetVolume(ctx->audio_out, p->value.uint);
++		if (p) (/*DEVIRT*/ (ctx->audio_out->SetVolume) == gf_sc_on_event ? gf_sc_on_event(ctx->audio_out, p->value.uint) : (*ctx->audio_out->SetVolume)(ctx->audio_out, p->value.uint));
+ 	}
+ 	if (ctx->audio_out->SetPan) {
+ 		p = gf_filter_pid_get_info(pid, GF_PROP_PID_AUDIO_PAN, &pe);
+diff --git a/src/filters/out_file.c b/src/filters/out_file.c
+--- a/src/filters/out_file.c
++++ b/src/filters/out_file.c
+@@ -587,7 +587,7 @@
+ 					u32 j, write_h, lsize;
+ 					const u8 *out_ptr;
+ 					u32 out_stride = i ? stride_uv : stride;
+-					GF_Err e = hwf->get_plane(hwf, i, &out_ptr, &out_stride);
++					GF_Err e = (/*DEVIRT*/ (hwf->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(hwf, i, &out_ptr, &out_stride) : (hwf->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(hwf, i, &out_ptr, &out_stride) : (*hwf->get_plane)(hwf, i, &out_ptr, &out_stride));
+ 					if (e) {
+ 						GF_LOG(GF_LOG_ERROR, GF_LOG_MMIO, ("[FileOut] Failed to fetch plane data from hardware frame, cannot write\n"));
+ 						break;
+diff --git a/src/filters/out_http.c b/src/filters/out_http.c
+--- a/src/filters/out_http.c
++++ b/src/filters/out_http.c
+@@ -2880,7 +2880,7 @@
+ 						u32 j, write_h, lsize;
+ 						const u8 *out_ptr;
+ 						u32 out_stride = k ? stride_uv : stride;
+-						GF_Err e = hwf->get_plane(hwf, k, &out_ptr, &out_stride);
++						GF_Err e = (/*DEVIRT*/ (hwf->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(hwf, k, &out_ptr, &out_stride) : (hwf->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(hwf, k, &out_ptr, &out_stride) : (*hwf->get_plane)(hwf, k, &out_ptr, &out_stride));
+ 						if (e) {
+ 							GF_LOG(GF_LOG_ERROR, GF_LOG_HTTP, ("[HTTPOut] Failed to fetch plane #%d data from hardware frame, cannot write\n", k));
+ 							break;
+diff --git a/src/filters/out_pipe.c b/src/filters/out_pipe.c
+--- a/src/filters/out_pipe.c
++++ b/src/filters/out_pipe.c
+@@ -405,7 +405,7 @@
+ 					u32 j, write_h, lsize;
+ 					const u8 *out_ptr;
+ 					u32 out_stride = i ? stride_uv : stride;
+-					GF_Err e = hwf->get_plane(hwf, i, &out_ptr, &out_stride);
++					GF_Err e = (/*DEVIRT*/ (hwf->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(hwf, i, &out_ptr, &out_stride) : (hwf->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(hwf, i, &out_ptr, &out_stride) : (*hwf->get_plane)(hwf, i, &out_ptr, &out_stride));
+ 					if (e) {
+ 						GF_LOG(GF_LOG_ERROR, GF_LOG_MMIO, ("[PipeOut] Failed to fetch plane data from hardware frame, cannot write\n"));
+ 						break;
+diff --git a/src/filters/out_sock.c b/src/filters/out_sock.c
+--- a/src/filters/out_sock.c
++++ b/src/filters/out_sock.c
+@@ -287,7 +287,7 @@
+ 			u32 j, write_h, lsize;
+ 			const u8 *out_ptr;
+ 			u32 out_stride = i ? stride_uv : stride;
+-			e = hwf->get_plane(hwf, i, &out_ptr, &out_stride);
++			e = (/*DEVIRT*/ (hwf->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(hwf, i, &out_ptr, &out_stride) : (hwf->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(hwf, i, &out_ptr, &out_stride) : (*hwf->get_plane)(hwf, i, &out_ptr, &out_stride));
+ 			if (e) {
+ 				GF_LOG(GF_LOG_ERROR, GF_LOG_NETWORK, ("[SockOut] Failed to fetch plane data from hardware frame, cannot write\n"));
+ 				break;
+diff --git a/src/filters/out_video.c b/src/filters/out_video.c
+--- a/src/filters/out_video.c
++++ b/src/filters/out_video.c
+@@ -1283,19 +1283,19 @@
+ 			GF_LOG(GF_LOG_ERROR, GF_LOG_MMIO, ("[VideoOut] Hardware GL texture blit not supported with non-GL blitter\n"));
+ 			return;
+ 		}
+-		e = frame_ifce->get_plane(frame_ifce, 0, (const u8 **) &src_surf.video_buffer, &stride_luma);
++		e = (/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, 0, (const u8 **) &src_surf.video_buffer, &stride_luma) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, 0, (const u8 **) &src_surf.video_buffer, &stride_luma) : (*frame_ifce->get_plane)(frame_ifce, 0, (const u8 **) &src_surf.video_buffer, &stride_luma));
+ 		if (e) {
+ 			GF_LOG(GF_LOG_ERROR, GF_LOG_MMIO, ("[VideoOut] Error fetching chroma plane from hardware frame\n"));
+ 			return;
+ 		}
+ 		if (ctx->is_yuv && (ctx->num_textures>1)) {
+-			e = frame_ifce->get_plane(frame_ifce, 1, (const u8 **) &src_surf.u_ptr, &stride_chroma);
++			e = (/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, 1, (const u8 **) &src_surf.u_ptr, &stride_chroma) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, 1, (const u8 **) &src_surf.u_ptr, &stride_chroma) : (*frame_ifce->get_plane)(frame_ifce, 1, (const u8 **) &src_surf.u_ptr, &stride_chroma));
+ 			if (e) {
+ 				GF_LOG(GF_LOG_ERROR, GF_LOG_MMIO, ("[VideoOut] Error fetching luma U plane from hardware frame\n"));
+ 				return;
+ 			}
+ 			if ((ctx->pfmt!= GF_PIXEL_NV12) && (ctx->pfmt!= GF_PIXEL_NV21)) {
+-				e = frame_ifce->get_plane(frame_ifce, 2, (const u8 **) &src_surf.v_ptr, &stride_chroma);
++				e = (/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, 2, (const u8 **) &src_surf.v_ptr, &stride_chroma) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, 2, (const u8 **) &src_surf.v_ptr, &stride_chroma) : (*frame_ifce->get_plane)(frame_ifce, 2, (const u8 **) &src_surf.v_ptr, &stride_chroma));
+ 				if (e) {
+ 					GF_LOG(GF_LOG_ERROR, GF_LOG_MMIO, ("[VideoOut] Error fetching luma V plane from hardware frame\n"));
+ 					return;
+diff --git a/src/filters/reframe_ac3.c b/src/filters/reframe_ac3.c
+--- a/src/filters/reframe_ac3.c
++++ b/src/filters/reframe_ac3.c
+@@ -152,7 +152,7 @@
+ 	bs = gf_bs_from_file(stream, GF_BITSTREAM_READ);
+ 	duration = 0;
+ 	cur_dur = 0;
+-	while (	ctx->ac3_parser_bs(bs, &hdr, GF_FALSE) ) {
++	while (	(/*DEVIRT*/ (ctx->ac3_parser_bs) == gf_ac3_parser_bs ? gf_ac3_parser_bs(bs, &hdr, GF_FALSE) : (ctx->ac3_parser_bs) == gf_eac3_parser_bs ? gf_eac3_parser_bs(bs, &hdr, GF_FALSE) : (*ctx->ac3_parser_bs)(bs, &hdr, GF_FALSE)) ) {
+ 		if ((sr>=0) && (sr != hdr.sample_rate)) {
+ 			duration *= hdr.sample_rate;
+ 			duration /= sr;
+@@ -408,7 +408,7 @@
+ 		u32 sync_pos, bytes_to_drop=0;
+ 
+ 
+-		res = ctx->ac3_parser_bs(ctx->bs, &ctx->hdr, GF_TRUE);
++		res = (/*DEVIRT*/ (ctx->ac3_parser_bs) == gf_ac3_parser_bs ? gf_ac3_parser_bs(ctx->bs, &ctx->hdr, GF_TRUE) : (ctx->ac3_parser_bs) == gf_eac3_parser_bs ? gf_eac3_parser_bs(ctx->bs, &ctx->hdr, GF_TRUE) : (*ctx->ac3_parser_bs)(ctx->bs, &ctx->hdr, GF_TRUE));
+ 
+ 		sync_pos = (u32) gf_bs_get_position(ctx->bs);
+ 
+diff --git a/src/filters/vcrop.c b/src/filters/vcrop.c
+--- a/src/filters/vcrop.c
++++ b/src/filters/vcrop.c
+@@ -142,7 +142,7 @@
+ 		}
+ 	} else if (frame_ifce && frame_ifce->get_plane) {
+ 		for (i=0; i<4; i++) {
+-			if (frame_ifce->get_plane(frame_ifce, i, (const u8 **) &src_planes[i], &ctx->src_stride[i])!=GF_OK)
++			if ((/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, i, (const u8 **) &src_planes[i], &ctx->src_stride[i]) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, i, (const u8 **) &src_planes[i], &ctx->src_stride[i]) : (*frame_ifce->get_plane)(frame_ifce, i, (const u8 **) &src_planes[i], &ctx->src_stride[i]))!=GF_OK)
+ 				break;
+ 		}
+ 	} else {
+diff --git a/src/filters/vflip.c b/src/filters/vflip.c
+--- a/src/filters/vflip.c
++++ b/src/filters/vflip.c
+@@ -257,7 +257,7 @@
+ 		}
+ 	} else if (frame_ifce && frame_ifce->get_plane) {
+ 		for (i=0; i<4; i++) {
+-			if (frame_ifce->get_plane(frame_ifce, i, (const u8 **) &src_planes[i], &ctx->src_stride[i])!=GF_OK)
++			if ((/*DEVIRT*/ (frame_ifce->get_plane) == gf_sc_frame_ifce_get_plane ? gf_sc_frame_ifce_get_plane(frame_ifce, i, (const u8 **) &src_planes[i], &ctx->src_stride[i]) : (frame_ifce->get_plane) == vcrop_frame_get_plane ? vcrop_frame_get_plane(frame_ifce, i, (const u8 **) &src_planes[i], &ctx->src_stride[i]) : (*frame_ifce->get_plane)(frame_ifce, i, (const u8 **) &src_planes[i], &ctx->src_stride[i]))!=GF_OK)
+ 				break;
+ 		}
+ 	} else {
+diff --git a/src/ietf/rtp_pck_3gpp.c b/src/ietf/rtp_pck_3gpp.c
+--- a/src/ietf/rtp_pck_3gpp.c
++++ b/src/ietf/rtp_pck_3gpp.c
+@@ -39,9 +39,9 @@
+ 	builder->pck_hdr = NULL;
+ 	/*overwrite last frame F bit*/
+ 	hdr[builder->last_au_sn] &= 0x7F;
+-	builder->OnData(builder->cbk_obj, hdr, hdr_size, GF_TRUE);
++	(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, hdr, hdr_size, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, hdr, hdr_size, GF_TRUE));
+ 	gf_free(hdr);
+-	builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++	(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 	builder->bytesInPacket = 0;
+ 	builder->last_au_sn = 0;
+ }
+@@ -79,7 +79,7 @@
+ 			builder->rtp_header.TimeStamp = rtp_ts;
+ 			builder->rtp_header.Marker = 0;	/*never set*/
+ 			builder->rtp_header.SequenceNumber += 1;
+-			builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 			assert(builder->pck_hdr==NULL);
+ 
+ 			/*always have header and TOC*/
+@@ -104,9 +104,9 @@
+ 
+ 		/*add frame data without rate_type byte header*/
+ 		if (builder->OnDataReference) {
+-			builder->OnDataReference(builder->cbk_obj, size, offset);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, offset) : (*builder->OnDataReference)(builder->cbk_obj, size, offset));
+ 		} else {
+-			builder->OnData(builder->cbk_obj, data+offset, size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data+offset, size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data+offset, size, GF_FALSE));
+ 		}
+ 		builder->last_au_sn++;
+ 		builder->bytesInPacket += size;
+@@ -134,7 +134,7 @@
+ 	u8 hdr;
+ 
+ 	if (!data) {
+-		if (builder->bytesInPacket) builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		if (builder->bytesInPacket) (/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 		builder->bytesInPacket = 0;
+ 		builder->last_au_sn = 0;
+ 		return GF_OK;
+@@ -154,7 +154,7 @@
+ 		}
+ 		/*packet full or too long*/
+ 		if (builder->bytesInPacket + size > builder->Path_MTU) {
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 			builder->last_au_sn = 0;
+ 		}
+@@ -164,15 +164,15 @@
+ 			builder->rtp_header.TimeStamp = rtp_ts;
+ 			builder->rtp_header.Marker = 0;	/*never set*/
+ 			builder->rtp_header.SequenceNumber += 1;
+-			builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 			hdr = 0;/*no interleaving*/
+-			builder->OnData(builder->cbk_obj, (char*)&hdr, 1, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char*)&hdr, 1, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char*)&hdr, 1, GF_FALSE));
+ 			builder->bytesInPacket = 1;
+ 		}
+ 		if (builder->OnDataReference) {
+-			builder->OnDataReference(builder->cbk_obj, size, offset);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, offset) : (*builder->OnDataReference)(builder->cbk_obj, size, offset));
+ 		} else {
+-			builder->OnData(builder->cbk_obj, data+offset, size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data+offset, size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data+offset, size, GF_FALSE));
+ 		}
+ 		builder->bytesInPacket += size;
+ 		offset += size;
+@@ -182,7 +182,7 @@
+ 		/*take care of aggregation, flush if needed*/
+ 		builder->last_au_sn++;
+ 		if (builder->last_au_sn==builder->auh_size) {
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 			builder->last_au_sn = 0;
+ 		}
+@@ -204,10 +204,10 @@
+ 		/*overwrite count*/
+ 		hdr[0] = 0;
+ 		hdr[1] = builder->last_au_sn-1;/*MMM + frameCount-1*/
+-		builder->OnData(builder->cbk_obj, hdr, hdr_size, GF_TRUE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, hdr, hdr_size, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, hdr, hdr_size, GF_TRUE));
+ 		gf_free(hdr);
+ 	}
+-	builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++	(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 	builder->bytesInPacket = 0;
+ 	builder->last_au_sn = 0;
+ }
+@@ -242,7 +242,7 @@
+ 			builder->rtp_header.TimeStamp = rtp_ts;
+ 			builder->rtp_header.Marker = 0;	/*never set*/
+ 			builder->rtp_header.SequenceNumber += 1;
+-			builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 			assert(builder->pck_hdr==NULL);
+ 
+ 			if (builder->auh_size>1) {
+@@ -266,9 +266,9 @@
+ 
+ 		/*add frame data without rate_type byte header*/
+ 		if (builder->OnDataReference) {
+-			builder->OnDataReference(builder->cbk_obj, size, offset);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, offset) : (*builder->OnDataReference)(builder->cbk_obj, size, offset));
+ 		} else {
+-			builder->OnData(builder->cbk_obj, data+offset, size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data+offset, size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data+offset, size, GF_FALSE));
+ 		}
+ 		builder->last_au_sn++;
+ 		builder->bytesInPacket += size;
+@@ -313,7 +313,7 @@
+ 
+ 		/*create new RTP Packet */
+ 		builder->rtp_header.SequenceNumber += 1;
+-		builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 
+ 		bs = gf_bs_new(hdr, 2, GF_BITSTREAM_WRITE);
+ 		gf_bs_write_int(bs, 0, 5);
+@@ -322,14 +322,14 @@
+ 		gf_bs_del(bs);
+ 
+ 		/*add header*/
+-		builder->OnData(builder->cbk_obj, (char*) hdr, 2, GF_TRUE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char*) hdr, 2, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, (char*) hdr, 2, GF_TRUE));
+ 		/*add payload*/
+ 		if (builder->OnDataReference)
+-			builder->OnDataReference(builder->cbk_obj, size, offset);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, offset) : (*builder->OnDataReference)(builder->cbk_obj, size, offset));
+ 		else
+-			builder->OnData(builder->cbk_obj, data + offset, size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data + offset, size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data + offset, size, GF_FALSE));
+ 
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 
+ 		offset += size;
+ 		Pbit = GF_FALSE;
+@@ -359,15 +359,15 @@
+ 
+ 		/*create new RTP Packet */
+ 		builder->rtp_header.SequenceNumber += 1;
+-		builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 
+ 		/*add payload*/
+ 		if (builder->OnDataReference)
+-			builder->OnDataReference(builder->cbk_obj, size, offset);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, offset) : (*builder->OnDataReference)(builder->cbk_obj, size, offset));
+ 		else
+-			builder->OnData(builder->cbk_obj, data + offset, size, GF_TRUE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data + offset, size, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, data + offset, size, GF_TRUE));
+ 
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 
+ 		offset += size;
+ 	}
+@@ -383,7 +383,7 @@
+ 	if (!data) {
+ 		/*flush packet*/
+ 		if (builder->bytesInPacket) {
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 		}
+ 		return GF_OK;
+@@ -406,7 +406,7 @@
+ 
+ 	/*if TTU does not fit in packet flush packet*/
+ 	if (builder->bytesInPacket && (builder->bytesInPacket + 3 + 6 + samp_size > builder->Path_MTU)) {
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 		builder->bytesInPacket = 0;
+ 	}
+ 	//we only deal with static SIDX
+@@ -417,7 +417,7 @@
+ 		builder->rtp_header.TimeStamp = (u32) builder->sl_header.compositionTimeStamp;
+ 		builder->rtp_header.Marker = 1;
+ 		builder->rtp_header.SequenceNumber += 1;
+-		builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 	}
+ 	/*fits entirely*/
+ 	if (builder->bytesInPacket + 3 + 6 + samp_size <= builder->Path_MTU) {
+@@ -431,33 +431,33 @@
+ 		gf_bs_write_u16(bs, txt_size);
+ 		gf_bs_get_content(bs, &hdr, &hdr_size);
+ 		gf_bs_del(bs);
+-		builder->OnData(builder->cbk_obj, (char *) hdr, hdr_size, GF_FALSE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *) hdr, hdr_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char *) hdr, hdr_size, GF_FALSE));
+ 		builder->bytesInPacket += hdr_size;
+ 		gf_free(hdr);
+ 
+ 		if (txt_size) {
+ 			if (builder->OnDataReference) {
+-				builder->OnDataReference(builder->cbk_obj, samp_size, pay_start);
++				(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, samp_size, pay_start) : (*builder->OnDataReference)(builder->cbk_obj, samp_size, pay_start));
+ 			} else {
+-				builder->OnData(builder->cbk_obj, data + pay_start, samp_size, GF_FALSE);
++				(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data + pay_start, samp_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data + pay_start, samp_size, GF_FALSE));
+ 			}
+ 			builder->bytesInPacket += samp_size;
+ 		}
+ 		/*disable aggregation*/
+ 		if (!(builder->flags & GP_RTP_PCK_USE_MULTI)) {
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 		}
+ 		return GF_OK;
+ 	}
+ 	/*doesn't fit and already data, flush packet*/
+ 	if (builder->bytesInPacket) {
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 		builder->rtp_header.TimeStamp = (u32) builder->sl_header.compositionTimeStamp;
+ 		/*split unit*/
+ 		builder->rtp_header.Marker = 0;
+ 		builder->rtp_header.SequenceNumber += 1;
+-		builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 		builder->bytesInPacket = 0;
+ 	}
+ 	/*write all type2 units (text only) - FIXME: split at char boundaries, NOT SUPPORTED YET*/
+@@ -499,14 +499,14 @@
+ 		gf_bs_write_u16(bs, samp_size);
+ 		gf_bs_get_content(bs, &hdr, &hdr_size);
+ 		gf_bs_del(bs);
+-		builder->OnData(builder->cbk_obj, (char *) hdr, hdr_size, GF_FALSE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *) hdr, hdr_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char *) hdr, hdr_size, GF_FALSE));
+ 		builder->bytesInPacket += hdr_size;
+ 		gf_free(hdr);
+ 
+ 		if (builder->OnDataReference) {
+-			builder->OnDataReference(builder->cbk_obj, size, pay_start + txt_done);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, pay_start + txt_done) : (*builder->OnDataReference)(builder->cbk_obj, size, pay_start + txt_done));
+ 		} else {
+-			builder->OnData(builder->cbk_obj, data + pay_start + txt_done, size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data + pay_start + txt_done, size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data + pay_start + txt_done, size, GF_FALSE));
+ 		}
+ 		builder->bytesInPacket += size;
+ 		cur_frag++;
+@@ -516,15 +516,15 @@
+ 			txt_done = txt_size;
+ 			if (pay_start + txt_done == data_size) {
+ 				builder->rtp_header.Marker = 1;
+-				builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++				(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 				builder->bytesInPacket = 0;
+ 			}
+ 		} else {
+ 			txt_done += size;
+ 			builder->rtp_header.Marker = 0;
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->rtp_header.SequenceNumber += 1;
+-			builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 		}
+ 	}
+@@ -553,26 +553,26 @@
+ 
+ 		gf_bs_get_content(bs, &hdr, &hdr_size);
+ 		gf_bs_del(bs);
+-		builder->OnData(builder->cbk_obj, (char *) hdr, hdr_size, GF_FALSE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *) hdr, hdr_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char *) hdr, hdr_size, GF_FALSE));
+ 		builder->bytesInPacket += hdr_size;
+ 		gf_free(hdr);
+ 
+ 		if (builder->OnDataReference) {
+-			builder->OnDataReference(builder->cbk_obj, size, pay_start + txt_done);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, pay_start + txt_done) : (*builder->OnDataReference)(builder->cbk_obj, size, pay_start + txt_done));
+ 		} else {
+-			builder->OnData(builder->cbk_obj, data + pay_start + txt_done, size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data + pay_start + txt_done, size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data + pay_start + txt_done, size, GF_FALSE));
+ 		}
+ 		builder->bytesInPacket += size;
+ 		cur_frag++;
+ 		if (cur_frag==nb_frag) {
+ 			builder->rtp_header.Marker = 1;
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 		} else {
+ 			builder->rtp_header.Marker = 0;
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->rtp_header.SequenceNumber += 1;
+-			builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 		}
+ 		txt_done += size;
+@@ -716,9 +716,9 @@
+ 
+ 	hdr[0] = builder->ac3_ft;
+ 	hdr[1] = builder->last_au_sn;
+-	builder->OnData(builder->cbk_obj, hdr, 2, GF_TRUE);
++	(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, hdr, 2, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, hdr, 2, GF_TRUE));
+ 
+-	builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++	(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 	builder->bytesInPacket = 0;
+ 	builder->last_au_sn = 0;
+ 	builder->ac3_ft = 0;
+@@ -757,16 +757,16 @@
+ 			builder->ac3_ft = 0;
+ 			builder->rtp_header.Marker = 1;
+ 			builder->rtp_header.SequenceNumber += 1;
+-			builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 			/*2 bytes header*/
+ 			builder->bytesInPacket = 2;
+ 		}
+ 
+ 		/*add payload*/
+ 		if (builder->OnDataReference)
+-			builder->OnDataReference(builder->cbk_obj, data_size, 0);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, data_size, 0) : (*builder->OnDataReference)(builder->cbk_obj, data_size, 0));
+ 		else
+-			builder->OnData(builder->cbk_obj, data, data_size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data, data_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data, data_size, GF_FALSE));
+ 
+ 		builder->bytesInPacket += data_size;
+ 		builder->last_au_sn++;
+@@ -794,19 +794,19 @@
+ 			if (offset + pck_size == data_size)
+ 				builder->rtp_header.Marker = 1;
+ 		}
+-		builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 
+ 		hdr[0] = builder->ac3_ft;
+ 		hdr[1] = builder->last_au_sn;
+-		builder->OnData(builder->cbk_obj, hdr, 2, GF_TRUE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, hdr, 2, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, hdr, 2, GF_TRUE));
+ 
+ 		/*add payload*/
+ 		if (builder->OnDataReference)
+-			builder->OnDataReference(builder->cbk_obj, pck_size, offset);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, pck_size, offset) : (*builder->OnDataReference)(builder->cbk_obj, pck_size, offset));
+ 		else
+-			builder->OnData(builder->cbk_obj, data+offset, pck_size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data+offset, pck_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data+offset, pck_size, GF_FALSE));
+ 
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 		offset += pck_size;
+ 		builder->bytesInPacket = 0;
+ 	}
+diff --git a/src/ietf/rtp_pck_mpeg12.c b/src/ietf/rtp_pck_mpeg12.c
+--- a/src/ietf/rtp_pck_mpeg12.c
++++ b/src/ietf/rtp_pck_mpeg12.c
+@@ -37,16 +37,16 @@
+ 	/*flush*/
+ 	if (builder->pck_hdr) {
+ 		gf_bs_get_content(builder->pck_hdr, &tmp, &tmp_size);
+-		builder->OnData(builder->cbk_obj, tmp, tmp_size, GF_TRUE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, tmp, tmp_size, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, tmp, tmp_size, GF_TRUE));
+ 		gf_free(tmp);
+ 
+ 		if (gf_bs_get_size(builder->payload)) {
+ 			gf_bs_get_content(builder->payload, &tmp, &tmp_size);
+-			builder->OnData(builder->cbk_obj, tmp, tmp_size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, tmp, tmp_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, tmp, tmp_size, GF_FALSE));
+ 			gf_free(tmp);
+ 		}
+ 
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 		gf_bs_del(builder->pck_hdr);
+ 		gf_bs_del(builder->payload);
+ 		builder->pck_hdr = NULL;
+@@ -60,7 +60,7 @@
+ 	builder->payload = gf_bs_new(NULL, 0, GF_BITSTREAM_WRITE);
+ 	/*create new RTP Packet */
+ 	builder->rtp_header.SequenceNumber += 1;
+-	builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++	(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 	builder->first_sl_in_rtp = GF_TRUE;
+ 	builder->bytesInPacket = 0;
+ }
+@@ -91,7 +91,7 @@
+ 		}
+ 		/*add reference*/
+ 		if (builder->OnDataReference)
+-			builder->OnDataReference(builder->cbk_obj, pck_size, offset);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, pck_size, offset) : (*builder->OnDataReference)(builder->cbk_obj, pck_size, offset));
+ 		else
+ 			gf_bs_write_data(builder->payload, data + offset, pck_size);
+ 
+@@ -161,7 +161,7 @@
+ 	builder->rtp_header.TimeStamp = (u32) builder->sl_header.compositionTimeStamp;
+ 	builder->rtp_header.Marker = 1;
+ 	builder->rtp_header.SequenceNumber += 1;
+-	builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++	(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 
+ 	buffer = data;
+ 	prev_slice = 0;
+@@ -211,15 +211,15 @@
+ //			start_with_slice = GF_FALSE;
+ 		}
+ 
+-		builder->OnData(builder->cbk_obj, mpv_hdr, 4, GF_FALSE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, mpv_hdr, 4, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, mpv_hdr, 4, GF_FALSE));
+ 		if (builder->OnDataReference) {
+-			builder->OnDataReference(builder->cbk_obj, len_to_write, offset);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, len_to_write, offset) : (*builder->OnDataReference)(builder->cbk_obj, len_to_write, offset));
+ 		} else {
+-			builder->OnData(builder->cbk_obj, data + offset, len_to_write, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data + offset, len_to_write, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data + offset, len_to_write, GF_FALSE));
+ 		}
+ 
+ 		builder->rtp_header.Marker = last_pck ? 1 : 0;
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 
+ 		offset += len_to_write;
+ 		data_size -= len_to_write;
+@@ -230,7 +230,7 @@
+ 		if (!last_pck) {
+ 			builder->rtp_header.Marker = 0;
+ 			builder->rtp_header.SequenceNumber += 1;
+-			builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 		}
+ 	}
+ 	return GF_OK;
+diff --git a/src/ietf/rtp_pck_mpeg4.c b/src/ietf/rtp_pck_mpeg4.c
+--- a/src/ietf/rtp_pck_mpeg4.c
++++ b/src/ietf/rtp_pck_mpeg4.c
+@@ -270,7 +270,7 @@
+ 			}
+ 			flush_pck = 0;
+ 			/*and create packet*/
+-			builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 		}
+ 
+ 		//make sure we are not interleaving too much - this should never happen actually
+@@ -318,7 +318,7 @@
+ 
+ 		//notify the user of our data structure
+ 		if (builder->OnDataReference)
+-			builder->OnDataReference(builder->cbk_obj, pckSize, data_size - bytesLeftInPacket);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, pckSize, data_size - bytesLeftInPacket) : (*builder->OnDataReference)(builder->cbk_obj, pckSize, data_size - bytesLeftInPacket));
+ 		else
+ 			gf_bs_write_data(builder->payload, data + (data_size - bytesLeftInPacket), pckSize);
+ 
+@@ -380,14 +380,14 @@
+ 		builder->payload = NULL;
+ 
+ 		/*notify header*/
+-		builder->OnData(builder->cbk_obj, sl_buffer, sl_buffer_size, GF_TRUE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, sl_buffer, sl_buffer_size, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, sl_buffer, sl_buffer_size, GF_TRUE));
+ 		/*notify payload*/
+ 		if (payl_buffer) {
+-			builder->OnData(builder->cbk_obj, payl_buffer, payl_buffer_size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, payl_buffer, payl_buffer_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, payl_buffer, payl_buffer_size, GF_FALSE));
+ 			gf_free(payl_buffer);
+ 		}
+ 		/*flush packet*/
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 		gf_free(sl_buffer);
+ 	}
+ 	//packet is done, update AU markers
+@@ -416,7 +416,7 @@
+ 
+ 	if (builder->bytesInPacket && do_flush) {
+ 		builder->rtp_header.Marker = (do_flush==1) ? 1 : 0;
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 		builder->bytesInPacket = 0;
+ 	}
+ 
+@@ -428,7 +428,7 @@
+ 		builder->rtp_header.Marker = 0;
+ 		builder->rtp_header.TimeStamp = (u32) builder->sl_header.compositionTimeStamp;
+ 		builder->rtp_header.SequenceNumber += 1;
+-		builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 		builder->avc_non_idr = GF_TRUE;
+ 	}
+ 
+@@ -460,26 +460,26 @@
+ 			if (!builder->bytesInPacket) {
+ 				/*copy over F and NRI from first nal in packet and assign type*/
+ 				stap_hdr = (nalu[0] & 0xE0) | 24;
+-				builder->OnData(builder->cbk_obj, (char *) &stap_hdr, 1, GF_FALSE);
++				(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *) &stap_hdr, 1, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char *) &stap_hdr, 1, GF_FALSE));
+ 				builder->bytesInPacket = 1;
+ 			}
+ 			/*add NALU size*/
+ 			shdr[0] = nalu_size>>8;
+ 			shdr[1] = nalu_size&0x00ff;
+-			builder->OnData(builder->cbk_obj, (char *)shdr, 2, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *)shdr, 2, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char *)shdr, 2, GF_FALSE));
+ 			builder->bytesInPacket += 2;
+ 		}
+ 		/*add data*/
+ 		if (builder->OnDataReference)
+-			builder->OnDataReference(builder->cbk_obj, nalu_size, 0);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, nalu_size, 0) : (*builder->OnDataReference)(builder->cbk_obj, nalu_size, 0));
+ 		else
+-			builder->OnData(builder->cbk_obj, nalu, nalu_size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, nalu, nalu_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, nalu, nalu_size, GF_FALSE));
+ 
+ 		builder->bytesInPacket += nalu_size;
+ 
+ 		if (IsAUEnd) {
+ 			builder->rtp_header.Marker = 1;
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 		}
+ 	}
+@@ -507,27 +507,27 @@
+ 			/*end bit*/
+ 			else if (size == bytesLeft) shdr[1] |= 0x40;
+ 
+-			builder->OnData(builder->cbk_obj, (char *)shdr, 2, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *)shdr, 2, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char *)shdr, 2, GF_FALSE));
+ 
+ 			/*add data*/
+ 			if (builder->OnDataReference)
+-				builder->OnDataReference(builder->cbk_obj, size, offset);
++				(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, offset) : (*builder->OnDataReference)(builder->cbk_obj, size, offset));
+ 			else
+-				builder->OnData(builder->cbk_obj, nalu+offset, size, GF_FALSE);
++				(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, nalu+offset, size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, nalu+offset, size, GF_FALSE));
+ 
+ 			offset += size;
+ 			bytesLeft -= size;
+ 
+ 			/*flush no matter what (FUs cannot be agreggated)*/
+ 			builder->rtp_header.Marker = (IsAUEnd && !bytesLeft) ? 1 : 0;
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 
+ 			if (bytesLeft) {
+ 				builder->rtp_header.PayloadType = builder->PayloadType;
+ 				builder->rtp_header.TimeStamp = (u32) builder->sl_header.compositionTimeStamp;
+ 				builder->rtp_header.SequenceNumber += 1;
+-				builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++				(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 			}
+ 		}
+ 	}
+@@ -551,10 +551,10 @@
+ 		builder->rtp_header.Marker = (do_flush==1) ? 1 : 0;
+ 		/*insert payload_hdr in case of AP*/
+ 		if (strlen(builder->hevc_payload_hdr)) {
+-			builder->OnData(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE));
+ 			memset(builder->hevc_payload_hdr, 0, 2);
+ 		}
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 		builder->bytesInPacket = 0;
+ 	}
+ 
+@@ -565,7 +565,7 @@
+ 		builder->rtp_header.PayloadType = builder->PayloadType;
+ 		builder->rtp_header.TimeStamp = (u32) builder->sl_header.compositionTimeStamp;
+ 		builder->rtp_header.SequenceNumber += 1;
+-		builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 	}
+ 
+ 	/*at this point we're sure the NALU fits in current packet OR must be splitted*/
+@@ -606,24 +606,24 @@
+ 			/*add NALU size*/
+ 			nal_s[0] = nalu_size>>8;
+ 			nal_s[1] = nalu_size&0x00ff;
+-			builder->OnData(builder->cbk_obj, (char *)nal_s, 2, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *)nal_s, 2, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char *)nal_s, 2, GF_FALSE));
+ 			builder->bytesInPacket += 2;
+ 		}
+ 		/*add data*/
+ 		if (builder->OnDataReference)
+-			builder->OnDataReference(builder->cbk_obj, nalu_size, 0);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, nalu_size, 0) : (*builder->OnDataReference)(builder->cbk_obj, nalu_size, 0));
+ 		else
+-			builder->OnData(builder->cbk_obj, nalu, nalu_size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, nalu, nalu_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, nalu, nalu_size, GF_FALSE));
+ 
+ 		builder->bytesInPacket += nalu_size;
+ 
+ 		if (IsAUEnd) {
+ 			builder->rtp_header.Marker = 1;
+ 			if (strlen(builder->hevc_payload_hdr)) {
+-				builder->OnData(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE);
++				(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE) : (*builder->OnData)(builder->cbk_obj, (char *)builder->hevc_payload_hdr, 2, GF_TRUE));
+ 				memset(builder->hevc_payload_hdr, 0, 2);
+ 			}
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 		}
+ 	}
+@@ -652,7 +652,7 @@
+ 			payload_hdr[0] = (nalu[0] & 0x81) | (49 << 1);
+ 			/*copy LayerId and TID*/
+ 			payload_hdr[1] = nalu[1];
+-			builder->OnData(builder->cbk_obj, (char *)payload_hdr, 2, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char *)payload_hdr, 2, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char *)payload_hdr, 2, GF_FALSE));
+ 
+ 			/*declare FU header*/
+ 			shdr = 0;
+@@ -663,27 +663,27 @@
+ 			/*end bit*/
+ 			else if (size == bytesLeft) shdr |= 0x40;
+ 
+-			builder->OnData(builder->cbk_obj, &shdr, 1, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, &shdr, 1, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, &shdr, 1, GF_FALSE));
+ 
+ 			/*add data*/
+ 			if (builder->OnDataReference)
+-				builder->OnDataReference(builder->cbk_obj, size, offset);
++				(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, offset) : (*builder->OnDataReference)(builder->cbk_obj, size, offset));
+ 			else
+-				builder->OnData(builder->cbk_obj, nalu+offset, size, GF_FALSE);
++				(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, nalu+offset, size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, nalu+offset, size, GF_FALSE));
+ 
+ 			offset += size;
+ 			bytesLeft -= size;
+ 
+ 			/*flush no matter what (FUs cannot be agreggated)*/
+ 			builder->rtp_header.Marker = (IsAUEnd && !bytesLeft) ? 1 : 0;
+-			builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 			builder->bytesInPacket = 0;
+ 
+ 			if (bytesLeft) {
+ 				builder->rtp_header.PayloadType = builder->PayloadType;
+ 				builder->rtp_header.TimeStamp = (u32) builder->sl_header.compositionTimeStamp;
+ 				builder->rtp_header.SequenceNumber += 1;
+-				builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++				(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 			}
+ 		}
+ 	}
+@@ -693,7 +693,7 @@
+ void latm_flush(GP_RTPPacketizer *builder)
+ {
+ 	if (builder->bytesInPacket) {
+-		builder->OnPacketDone(builder->cbk_obj, &builder->rtp_header);
++		(/*DEVIRT*/ (builder->OnPacketDone) == MP4T_OnPacketDone ? MP4T_OnPacketDone(builder->cbk_obj, &builder->rtp_header) : (*builder->OnPacketDone)(builder->cbk_obj, &builder->rtp_header));
+ 		builder->bytesInPacket = 0;
+ 	}
+ 	builder->rtp_header.TimeStamp = (u32) builder->sl_header.compositionTimeStamp;
+@@ -744,7 +744,7 @@
+ 		if (!builder->bytesInPacket) {
+ 			builder->rtp_header.SequenceNumber += 1;
+ 			builder->rtp_header.TimeStamp = (u32) builder->sl_header.compositionTimeStamp;
+-			builder->OnNewPacket(builder->cbk_obj, &builder->rtp_header);
++			(/*DEVIRT*/ (builder->OnNewPacket) == MP4T_OnNewPacket ? MP4T_OnNewPacket(builder->cbk_obj, &builder->rtp_header) : (*builder->OnNewPacket)(builder->cbk_obj, &builder->rtp_header));
+ 		}
+ 
+ 		/* compute AudioMuxUnit header */
+@@ -754,15 +754,15 @@
+ 		latm_hdr[latm_hdr_size-1] = size % 255;
+ 
+ 		/*add LATM header IN ORDER in case we aggregate audioMuxElements in RTP*/
+-		builder->OnData(builder->cbk_obj, (char*) latm_hdr, latm_hdr_size, GF_FALSE);
++		(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, (char*) latm_hdr, latm_hdr_size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, (char*) latm_hdr, latm_hdr_size, GF_FALSE));
+ 		builder->bytesInPacket += latm_hdr_size;
+ 		gf_free(latm_hdr);
+ 
+ 		/*add payload*/
+ 		if (builder->OnDataReference) {
+-			builder->OnDataReference(builder->cbk_obj, size, data_offset);
++			(/*DEVIRT*/ (builder->OnDataReference) == MP4T_OnDataRef ? MP4T_OnDataRef(builder->cbk_obj, size, data_offset) : (*builder->OnDataReference)(builder->cbk_obj, size, data_offset));
+ 		} else
+-			builder->OnData(builder->cbk_obj, data, size, GF_FALSE);
++			(/*DEVIRT*/ (builder->OnData) == MP4T_OnData ? MP4T_OnData(builder->cbk_obj, data, size, GF_FALSE) : (*builder->OnData)(builder->cbk_obj, data, size, GF_FALSE));
+ 
+ 		builder->bytesInPacket += size;
+ 
+diff --git a/src/ietf/rtsp_session.c b/src/ietf/rtsp_session.c
+--- a/src/ietf/rtsp_session.c
++++ b/src/ietf/rtsp_session.c
+@@ -371,7 +371,7 @@
+ 		if (paySize <= Size-4) {
+ 			if (ch) {
+ 				IsRTCP = (ch->rtcpID == InterID) ? GF_TRUE : GF_FALSE;
+-				sess->RTSP_SignalData(sess, ch->ch_ptr, buffer+4, paySize, IsRTCP);
++				(/*DEVIRT*/ (sess->RTSP_SignalData) == rtpin_rtsp_data_cbk ? rtpin_rtsp_data_cbk(sess, ch->ch_ptr, buffer+4, paySize, IsRTCP) : (*sess->RTSP_SignalData)(sess, ch->ch_ptr, buffer+4, paySize, IsRTCP));
+ 			}
+ 			sess->CurrentPos += paySize+4;
+ 			assert(sess->CurrentPos <= sess->CurrentSize);
+@@ -382,7 +382,7 @@
+ 				ch = GetTCPChannel(sess, sess->InterID, sess->InterID, GF_FALSE);
+ 				if (ch) {
+ 					IsRTCP = (ch->rtcpID == sess->InterID) ? GF_TRUE : GF_FALSE;
+-					sess->RTSP_SignalData(sess, ch->ch_ptr, sess->rtsp_pck_buf, sess->payloadSize, IsRTCP);
++					(/*DEVIRT*/ (sess->RTSP_SignalData) == rtpin_rtsp_data_cbk ? rtpin_rtsp_data_cbk(sess, ch->ch_ptr, sess->rtsp_pck_buf, sess->payloadSize, IsRTCP) : (*sess->RTSP_SignalData)(sess, ch->ch_ptr, sess->rtsp_pck_buf, sess->payloadSize, IsRTCP));
+ 				}
+ 			}
+ 			sess->InterID = InterID;
+@@ -407,7 +407,7 @@
+ 		ch = GetTCPChannel(sess, sess->InterID, sess->InterID, GF_FALSE);
+ 		if (ch) {
+ 			IsRTCP = (ch->rtcpID == sess->InterID) ? GF_TRUE : GF_FALSE;
+-			sess->RTSP_SignalData(sess, ch->ch_ptr, sess->rtsp_pck_buf, sess->payloadSize, IsRTCP);
++			(/*DEVIRT*/ (sess->RTSP_SignalData) == rtpin_rtsp_data_cbk ? rtpin_rtsp_data_cbk(sess, ch->ch_ptr, sess->rtsp_pck_buf, sess->payloadSize, IsRTCP) : (*sess->RTSP_SignalData)(sess, ch->ch_ptr, sess->rtsp_pck_buf, sess->payloadSize, IsRTCP));
+ 		}
+ 		sess->payloadSize = 0;
+ 		sess->pck_start = 0;
+diff --git a/src/media_tools/av_parsers.c b/src/media_tools/av_parsers.c
+--- a/src/media_tools/av_parsers.c
++++ b/src/media_tools/av_parsers.c
+@@ -4091,7 +4091,7 @@
+ 	return av1_parse_tile_group(bs, state, obu_start, obu_size);
+ }
+ 
+-static void on_aom_av1_eos(void *_state)
++void on_aom_av1_eos(void *_state)
+ {
+ 	AV1State *state = (AV1State *)_state;
+ 	state->bs_overread = GF_TRUE;
+diff --git a/src/media_tools/crypt_tools.c b/src/media_tools/crypt_tools.c
+--- a/src/media_tools/crypt_tools.c
++++ b/src/media_tools/crypt_tools.c
+@@ -58,7 +58,7 @@
+ 	return 0;
+ }
+ 
+-static void cryptinfo_node_start(void *sax_cbck, const char *node_name, const char *name_space, const GF_XMLAttribute *attributes, u32 nb_attributes)
++void cryptinfo_node_start(void *sax_cbck, const char *node_name, const char *name_space, const GF_XMLAttribute *attributes, u32 nb_attributes)
+ {
+ 	GF_XMLAttribute *att;
+ 	GF_TrackCryptInfo *tkc;
+@@ -450,7 +450,7 @@
+ 	}
+ }
+ 
+-static void cryptinfo_node_end(void *sax_cbck, const char *node_name, const char *name_space)
++void cryptinfo_node_end(void *sax_cbck, const char *node_name, const char *name_space)
+ {
+ 	GF_CryptInfo *info = (GF_CryptInfo *)sax_cbck;
+ 	if (!strcmp(node_name, "OMATextHeader")) {
+@@ -459,7 +459,7 @@
+ 	}
+ }
+ 
+-static void cryptinfo_text(void *sax_cbck, const char *text, Bool is_cdata)
++void cryptinfo_text(void *sax_cbck, const char *text, Bool is_cdata)
+ {
+ 	u32 len, len2;
+ 	GF_TrackCryptInfo *tkc;
+@@ -530,7 +530,7 @@
+ 
+ extern char gf_prog_lf;
+ 
+-static Bool on_decrypt_event(void *_udta, GF_Event *evt)
++Bool on_decrypt_event(void *_udta, GF_Event *evt)
+ {
+ 	Double progress;
+ 	u32 *prev_progress = (u32 *)_udta;
+@@ -659,7 +659,7 @@
+ {
+ 	return gf_decrypt_file_ex(mp4, drm_file, dst_file, interleave_time, NULL, fs_dump_flags);
+ }
+-static Bool on_crypt_event(void *_udta, GF_Event *evt)
++Bool on_crypt_event(void *_udta, GF_Event *evt)
+ {
+ 	Double progress;
+ 	u32 *prev_progress = (u32 *)_udta;
+diff --git a/src/media_tools/dash_client.c b/src/media_tools/dash_client.c
+--- a/src/media_tools/dash_client.c
++++ b/src/media_tools/dash_client.c
+@@ -3583,7 +3583,7 @@
+ #endif
+ }
+ 
+-static s32 dash_do_rate_monitor_default(GF_DashClient *dash, GF_DASH_Group *group, u32 bits_per_sec, u64 total_bytes, u64 bytes_done, u64 us_since_start, u32 buffer_dur_ms, u32 current_seg_dur)
++s32 dash_do_rate_monitor_default(GF_DashClient *dash, GF_DASH_Group *group, u32 bits_per_sec, u64 total_bytes, u64 bytes_done, u64 us_since_start, u32 buffer_dur_ms, u32 current_seg_dur)
+ {
+ 	Bool default_switch_mode;
+ 	u32 set_idx, time_until_end;
+@@ -7483,7 +7483,7 @@
+ }
+ 
+ 
+-static GF_Err http_ifce_get(GF_FileDownload *getter, char *url)
++GF_Err http_ifce_get(GF_FileDownload *getter, char *url)
+ {
+ 	GF_Err e;
+ 	Bool owns_sess = GF_FALSE;
+@@ -7538,7 +7538,7 @@
+ 	getter->session = NULL;
+ }
+ 
+-static const char *http_ifce_cache_name(GF_FileDownload *getter)
++const char *http_ifce_cache_name(GF_FileDownload *getter)
+ {
+ 	GF_DashClient *dash = (GF_DashClient*) getter->udta;
+ 	if (getter->session) return dash->dash_io->get_cache_name(dash->dash_io, getter->session);
+@@ -7838,7 +7838,7 @@
+ 	}
+ }
+ 
+-static s32 dash_do_rate_adaptation_custom(GF_DashClient *dash, GF_DASH_Group *group, GF_DASH_Group *base_group,
++s32 dash_do_rate_adaptation_custom(GF_DashClient *dash, GF_DASH_Group *group, GF_DASH_Group *base_group,
+ 		  	  	  	  	  	  	  	  	  u32 dl_rate, Double speed, Double max_available_speed, Bool force_lower_complexity,
+ 										  	  GF_MPD_Representation *rep, Bool go_up_bitrate)
+ {
+@@ -7863,7 +7863,7 @@
+ 
+ }
+ 
+-static s32 dash_do_rate_monitor_custom(GF_DashClient *dash, GF_DASH_Group *group, u32 bits_per_sec, u64 total_bytes, u64 bytes_done, u64 us_since_start, u32 buffer_dur_ms, u32 current_seg_dur)
++s32 dash_do_rate_monitor_custom(GF_DashClient *dash, GF_DASH_Group *group, u32 bits_per_sec, u64 total_bytes, u64 bytes_done, u64 us_since_start, u32 buffer_dur_ms, u32 current_seg_dur)
+ {
+ 	u32 g_idx = gf_list_find(dash->groups, group);
+ 	return dash->rate_adaptation_download_monitor_custom(dash->udta_custom_algo, g_idx, bits_per_sec, total_bytes, bytes_done, us_since_start, buffer_dur_ms, current_seg_dur);
+diff --git a/src/media_tools/dash_segmenter.c b/src/media_tools/dash_segmenter.c
+--- a/src/media_tools/dash_segmenter.c
++++ b/src/media_tools/dash_segmenter.c
+@@ -487,7 +487,7 @@
+ 
+ extern char gf_prog_lf;
+ 
+-static Bool on_dasher_event(void *_udta, GF_Event *evt)
++Bool on_dasher_event(void *_udta, GF_Event *evt)
+ {
+ 	u32 i, count;
+ 	GF_FilterStats stats;
+diff --git a/src/media_tools/isom_tools.c b/src/media_tools/isom_tools.c
+--- a/src/media_tools/isom_tools.c
++++ b/src/media_tools/isom_tools.c
+@@ -3637,7 +3637,7 @@
+ 
+ extern char gf_prog_lf;
+ 
+-static Bool on_frag_event(void *_udta, GF_Event *evt)
++Bool on_frag_event(void *_udta, GF_Event *evt)
+ {
+ 	u32 i, count;
+ 	GF_FilterStats stats;
+diff --git a/src/media_tools/m2ts_mux.c b/src/media_tools/m2ts_mux.c
+--- a/src/media_tools/m2ts_mux.c
++++ b/src/media_tools/m2ts_mux.c
+@@ -1051,7 +1051,7 @@
+ 	return 1;
+ }
+ 
+-static u32 gf_m2ts_stream_process_pes(GF_M2TS_Mux *muxer, GF_M2TS_Mux_Stream *stream)
++u32 gf_m2ts_stream_process_pes(GF_M2TS_Mux *muxer, GF_M2TS_Mux_Stream *stream)
+ {
+ 	u64 time_inc;
+ 	Bool ret = GF_FALSE;
+diff --git a/src/media_tools/media_import.c b/src/media_tools/media_import.c
+--- a/src/media_tools/media_import.c
++++ b/src/media_tools/media_import.c
+@@ -1077,7 +1077,7 @@
+ 	return GF_OK;
+ }
+ 
+-static void on_import_setup_failure(GF_Filter *f, void *on_setup_error_udta, GF_Err e)
++void on_import_setup_failure(GF_Filter *f, void *on_setup_error_udta, GF_Err e)
+ {
+ 	GF_MediaImporter *importer = (GF_MediaImporter *)on_setup_error_udta;
+ 	if (importer)
+diff --git a/src/media_tools/mpd.c b/src/media_tools/mpd.c
+--- a/src/media_tools/mpd.c
++++ b/src/media_tools/mpd.c
+@@ -2062,7 +2062,7 @@
+ }
+ 
+ GF_EXPORT
+-GF_Err gf_m3u8_to_mpd(const char *m3u8_file, const char *base_url,
++/*DEVIRT-EXPORT*/ extern const char *http_ifce_cache_name(GF_FileDownload *getter); extern GF_Err http_ifce_get(GF_FileDownload *getter, char *url); GF_Err gf_m3u8_to_mpd(const char *m3u8_file, const char *base_url,
+                       const char *mpd_file,
+                       u32 reload_count, char *mimeTypeForM3U8Segments, Bool do_import, Bool use_mpd_templates, Bool use_segment_timeline, GF_FileDownload *getter,
+                       GF_MPD *mpd, Bool parse_sub_playlist, Bool keep_files)
+@@ -2131,14 +2131,14 @@
+ 			}
+ 
+ 			if (getter && getter->new_session && getter->del_session && getter->get_cache_name) {
+-				e = getter->new_session(getter, suburl);
++				e = (/*DEVIRT*/ (getter->new_session) == http_ifce_get ? http_ifce_get(getter, suburl) : (*getter->new_session)(getter, suburl));
+ 				if (e) {
+ 					gf_free(suburl);
+ 					pe->load_error = e;
+ 					continue;
+ 				}
+ 				if (e == GF_OK) {
+-					pe->load_error = gf_m3u8_parse_sub_playlist(getter->get_cache_name(getter), &pl, suburl, stream, pe);
++					pe->load_error = gf_m3u8_parse_sub_playlist((/*DEVIRT*/ (getter->get_cache_name) == http_ifce_cache_name ? http_ifce_cache_name(getter) : (*getter->get_cache_name)(getter)), &pl, suburl, stream, pe);
+ 				}
+ 				//getter->del_session(getter);
+ 			} else { /* for use in MP4Box */
+@@ -2212,7 +2212,7 @@
+ }
+ 
+ GF_EXPORT
+-GF_Err gf_m3u8_solve_representation_xlink(GF_MPD_Representation *rep, GF_FileDownload *getter, Bool *is_static, u64 *duration, u8 last_sig[GF_SHA1_DIGEST_SIZE])
++/*DEVIRT-EXPORT*/ extern const char *http_ifce_cache_name(GF_FileDownload *getter); extern GF_Err http_ifce_get(GF_FileDownload *getter, char *url); GF_Err gf_m3u8_solve_representation_xlink(GF_MPD_Representation *rep, GF_FileDownload *getter, Bool *is_static, u64 *duration, u8 last_sig[GF_SHA1_DIGEST_SIZE])
+ {
+ 	GF_Err e;
+ 	MasterPlaylist *pl = NULL;
+@@ -2252,12 +2252,12 @@
+ 			gf_sha1_file(loc_file, signature);
+ 		}
+ 	} else {
+-		e = getter->new_session(getter, rep->segment_list->xlink_href);
++		e = (/*DEVIRT*/ (getter->new_session) == http_ifce_get ? http_ifce_get(getter, rep->segment_list->xlink_href) : (*getter->new_session)(getter, rep->segment_list->xlink_href));
+ 		if (e) {
+ 			GF_LOG(GF_LOG_ERROR, GF_LOG_DASH, ("[M3U8] Download failed for %s: %s\n", rep->segment_list->xlink_href, gf_error_to_string(e) ));
+ 			return e;
+ 		}
+-		loc_file = getter->get_cache_name(getter);
++		loc_file = (/*DEVIRT*/ (getter->get_cache_name) == http_ifce_cache_name ? http_ifce_cache_name(getter) : (*getter->get_cache_name)(getter));
+ 		gf_sha1_file(loc_file, signature);
+ 
+ 	}
+diff --git a/src/media_tools/mpegts.c b/src/media_tools/mpegts.c
+--- a/src/media_tools/mpegts.c
++++ b/src/media_tools/mpegts.c
+@@ -762,7 +762,7 @@
+ 	}
+ }
+ 
+-static void gf_m2ts_process_sdt(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_sdt(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	u32 pos, evt_type;
+ 	u32 nb_sections;
+@@ -857,7 +857,7 @@
+ 	if (ts->on_event) ts->on_event(ts, evt_type, NULL);
+ }
+ 
+-static void gf_m2ts_process_mpeg4section(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_mpeg4section(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	GF_M2TS_SL_PCK sl_pck;
+ 	u32 nb_sections, i;
+@@ -881,7 +881,7 @@
+ 	}
+ }
+ 
+-static void gf_m2ts_process_nit(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *nit_es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_nit(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *nit_es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	GF_LOG(GF_LOG_DEBUG, GF_LOG_CONTAINER, ("[MPEG-2 TS] NIT table processing (not yet implemented)"));
+ }
+@@ -889,7 +889,7 @@
+ 
+ 
+ 
+-static void gf_m2ts_process_tdt_tot(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *tdt_tot_es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_tdt_tot(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *tdt_tot_es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	unsigned char *data;
+ 	u32 data_size, nb_sections;
+@@ -1126,7 +1126,7 @@
+ }
+ 
+ 
+-static void gf_m2ts_process_pmt(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *pmt, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_pmt(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *pmt, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	u32 info_length, pos, desc_len, evt_type, nb_es,i;
+ 	u32 nb_sections;
+@@ -1714,7 +1714,7 @@
+ 	}
+ }
+ 
+-static void gf_m2ts_process_pat(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_pat(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	GF_M2TS_Program *prog;
+ 	GF_M2TS_SECTION_ES *pmt;
+@@ -1803,7 +1803,7 @@
+ 	}
+ }
+ 
+-static void gf_m2ts_process_cat(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_cat(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	u32 evt_type;
+ 	/*
+diff --git a/src/media_tools/webvtt.c b/src/media_tools/webvtt.c
+--- a/src/media_tools/webvtt.c
++++ b/src/media_tools/webvtt.c
+@@ -1412,7 +1412,7 @@
+ }
+ 
+ #ifndef GPAC_DISABLE_MEDIA_IMPORT
+-static void gf_webvtt_dump_cue(void *user, GF_WebVTTCue *cue)
++void gf_webvtt_dump_cue(void *user, GF_WebVTTCue *cue)
+ {
+ 	FILE *dump = (FILE *)user;
+ 	if (!cue || !dump) return;
+diff --git a/src/quickjs/cutils.c b/src/quickjs/cutils.c
+--- a/src/quickjs/cutils.c
++++ b/src/quickjs/cutils.c
+@@ -111,7 +111,7 @@
+         size = s->allocated_size * 3 / 2;
+         if (size > new_size)
+             new_size = size;
+-        new_buf = s->realloc_func(s->opaque, s->buf, new_size);
++        new_buf = (/*DEVIRT*/ (s->realloc_func) == dbuf_default_realloc ? dbuf_default_realloc(s->opaque, s->buf, new_size) : (s->realloc_func) == js_realloc_rt ? js_realloc_rt(s->opaque, s->buf, new_size) : (s->realloc_func) == lre_realloc ? lre_realloc(s->opaque, s->buf, new_size) : (*s->realloc_func)(s->opaque, s->buf, new_size));
+         if (!new_buf) {
+             s->error = TRUE;
+             return -1;
+@@ -200,7 +200,7 @@
+     /* we test s->buf as a fail safe to avoid crashing if dbuf_free()
+        is called twice */
+     if (s->buf) {
+-        s->realloc_func(s->opaque, s->buf, 0);
++        (/*DEVIRT*/ (s->realloc_func) == dbuf_default_realloc ? dbuf_default_realloc(s->opaque, s->buf, 0) : (s->realloc_func) == js_realloc_rt ? js_realloc_rt(s->opaque, s->buf, 0) : (s->realloc_func) == lre_realloc ? lre_realloc(s->opaque, s->buf, 0) : (*s->realloc_func)(s->opaque, s->buf, 0));
+     }
+     memset(s, 0, sizeof(*s));
+ }
+diff --git a/src/quickjs/libbf.c b/src/quickjs/libbf.c
+--- a/src/quickjs/libbf.c
++++ b/src/quickjs/libbf.c
+@@ -2195,10 +2195,10 @@
+     
+     if (r == a || r == b) {
+         bf_init(r->ctx, &tmp);
+-        ret = func(&tmp, a, b, prec, flags);
++        ret = (/*DEVIRT*/ (func) == __bf_add ? __bf_add(&tmp, a, b, prec, flags) : (func) == __bf_div ? __bf_div(&tmp, a, b, prec, flags) : (func) == __bf_sub ? __bf_sub(&tmp, a, b, prec, flags) : (func) == __bfdec_add ? __bfdec_add(&tmp, a, b, prec, flags) : (func) == __bfdec_div ? __bfdec_div(&tmp, a, b, prec, flags) : (func) == __bfdec_sub ? __bfdec_sub(&tmp, a, b, prec, flags) : (*func)(&tmp, a, b, prec, flags));
+         bf_move(r, &tmp);
+     } else {
+-        ret = func(r, a, b, prec, flags);
++        ret = (/*DEVIRT*/ (func) == __bf_add ? __bf_add(r, a, b, prec, flags) : (func) == __bf_div ? __bf_div(r, a, b, prec, flags) : (func) == __bf_sub ? __bf_sub(r, a, b, prec, flags) : (func) == __bfdec_add ? __bfdec_add(r, a, b, prec, flags) : (func) == __bfdec_div ? __bfdec_div(r, a, b, prec, flags) : (func) == __bfdec_sub ? __bfdec_sub(r, a, b, prec, flags) : (*func)(r, a, b, prec, flags));
+     }
+     return ret;
+ }
+@@ -4161,7 +4161,7 @@
+         if (c->prec < prec1) {
+             if (c->val.len == 0)
+                 bf_init(T->ctx, &c->val);
+-            func(&c->val, prec1);
++            (/*DEVIRT*/ (func) == bf_const_log2_internal ? bf_const_log2_internal(&c->val, prec1) : (func) == bf_const_pi_internal ? bf_const_pi_internal(&c->val, prec1) : (*func)(&c->val, prec1));
+             c->prec = prec1;
+         } else {
+             prec1 = c->prec;
+diff --git a/src/quickjs/libunicode.c b/src/quickjs/libunicode.c
+--- a/src/quickjs/libunicode.c
++++ b/src/quickjs/libunicode.c
+@@ -293,7 +293,7 @@
+ 
+ void cr_free(CharRange *cr)
+ {
+-    cr->realloc_func(cr->mem_opaque, cr->points, 0);
++    (/*DEVIRT*/ (cr->realloc_func) == cr_default_realloc ? cr_default_realloc(cr->mem_opaque, cr->points, 0) : (cr->realloc_func) == lre_realloc ? lre_realloc(cr->mem_opaque, cr->points, 0) : (*cr->realloc_func)(cr->mem_opaque, cr->points, 0));
+ }
+ 
+ int cr_realloc(CharRange *cr, int size)
+@@ -303,8 +303,8 @@
+     
+     if (size > cr->size) {
+         new_size = max_int(size, cr->size * 3 / 2);
+-        new_buf = cr->realloc_func(cr->mem_opaque, cr->points,
+-                                   new_size * sizeof(cr->points[0]));
++        new_buf = (/*DEVIRT*/ (cr->realloc_func) == cr_default_realloc ? cr_default_realloc(cr->mem_opaque, cr->points, new_size * sizeof(cr->points[0])) : (cr->realloc_func) == lre_realloc ? lre_realloc(cr->mem_opaque, cr->points, new_size * sizeof(cr->points[0])) : (*cr->realloc_func)(cr->mem_opaque, cr->points,
++                                   new_size * sizeof(cr->points[0])));
+         if (!new_buf)
+             return -1;
+         cr->points = new_buf;
+diff --git a/src/quickjs/quickjs.c b/src/quickjs/quickjs.c
+--- a/src/quickjs/quickjs.c
++++ b/src/quickjs/quickjs.c
+@@ -1299,22 +1299,22 @@
+ 
+ void *js_malloc_rt(JSRuntime *rt, size_t size)
+ {
+-    return rt->mf.js_malloc(&rt->malloc_state, size);
++    return (/*DEVIRT*/ (rt->mf.js_malloc) == js_def_malloc ? js_def_malloc(&rt->malloc_state, size) : (*rt->mf.js_malloc)(&rt->malloc_state, size));
+ }
+ 
+ void js_free_rt(JSRuntime *rt, void *ptr)
+ {
+-    rt->mf.js_free(&rt->malloc_state, ptr);
++    (/*DEVIRT*/ (rt->mf.js_free) == js_def_free ? js_def_free(&rt->malloc_state, ptr) : (*rt->mf.js_free)(&rt->malloc_state, ptr));
+ }
+ 
+ void *js_realloc_rt(JSRuntime *rt, void *ptr, size_t size)
+ {
+-    return rt->mf.js_realloc(&rt->malloc_state, ptr, size);
++    return (/*DEVIRT*/ (rt->mf.js_realloc) == js_def_realloc ? js_def_realloc(&rt->malloc_state, ptr, size) : (*rt->mf.js_realloc)(&rt->malloc_state, ptr, size));
+ }
+ 
+ size_t js_malloc_usable_size_rt(JSRuntime *rt, const void *ptr)
+ {
+-    return rt->mf.js_malloc_usable_size(ptr);
++    return (/*DEVIRT*/ (rt->mf.js_malloc_usable_size) == js_malloc_usable_size_unknown ? js_malloc_usable_size_unknown(ptr) : (rt->mf.js_malloc_usable_size) == malloc_usable_size ? malloc_usable_size(ptr) : (*rt->mf.js_malloc_usable_size)(ptr));
+ }
+ 
+ void *js_mallocz_rt(JSRuntime *rt, size_t size)
+@@ -1624,7 +1624,7 @@
+     ms.opaque = opaque;
+     ms.malloc_limit = -1;
+ 
+-    rt = mf->js_malloc(&ms, sizeof(JSRuntime));
++    rt = (/*DEVIRT*/ (mf->js_malloc) == js_def_malloc ? js_def_malloc(&ms, sizeof(JSRuntime)) : (*mf->js_malloc)(&ms, sizeof(JSRuntime)));
+     if (!rt)
+         return NULL;
+     memset(rt, 0, sizeof(*rt));
+@@ -1863,7 +1863,7 @@
+     e = list_entry(rt->job_list.next, JSJobEntry, link);
+     list_del(&e->link);
+     ctx = e->ctx;
+-    res = e->job_func(e->ctx, e->argc, (JSValueConst *)e->argv);
++    res = (/*DEVIRT*/ (e->job_func) == js_dynamic_import_job ? js_dynamic_import_job(e->ctx, e->argc, (JSValueConst *)e->argv) : (e->job_func) == js_promise_resolve_thenable_job ? js_promise_resolve_thenable_job(e->ctx, e->argc, (JSValueConst *)e->argv) : (e->job_func) == promise_reaction_job ? promise_reaction_job(e->ctx, e->argc, (JSValueConst *)e->argv) : (*e->job_func)(e->ctx, e->argc, (JSValueConst *)e->argv));
+     for(i = 0; i < e->argc; i++)
+         JS_FreeValue(ctx, e->argv[i]);
+     if (JS_IsException(res))
+@@ -2126,7 +2126,7 @@
+ 
+     {
+         JSMallocState ms = rt->malloc_state;
+-        rt->mf.js_free(&ms, rt);
++        (/*DEVIRT*/ (rt->mf.js_free) == js_def_free ? js_def_free(&ms, rt) : (*rt->mf.js_free)(&ms, rt));
+     }
+ }
+ 
+@@ -2289,7 +2289,7 @@
+     JS_MarkValue(rt, ctx->function_proto, mark_func);
+ 
+     if (ctx->array_shape)
+-        mark_func(rt, &ctx->array_shape->header);
++        (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &ctx->array_shape->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &ctx->array_shape->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &ctx->array_shape->header) : (*mark_func)(rt, &ctx->array_shape->header));
+ }
+ 
+ void JS_FreeContext(JSContext *ctx)
+@@ -5114,7 +5114,7 @@
+         arg_buf = argv;
+     }
+ 
+-    return s->func(ctx, this_val, argc, arg_buf, s->magic, s->data);
++    return (/*DEVIRT*/ (s->func) == js_async_from_sync_iterator_unwrap ? js_async_from_sync_iterator_unwrap(ctx, this_val, argc, arg_buf, s->magic, s->data) : (s->func) == js_async_generator_resolve_function ? js_async_generator_resolve_function(ctx, this_val, argc, arg_buf, s->magic, s->data) : (s->func) == js_promise_all_resolve_element ? js_promise_all_resolve_element(ctx, this_val, argc, arg_buf, s->magic, s->data) : (s->func) == js_promise_executor ? js_promise_executor(ctx, this_val, argc, arg_buf, s->magic, s->data) : (s->func) == js_promise_finally_thrower ? js_promise_finally_thrower(ctx, this_val, argc, arg_buf, s->magic, s->data) : (s->func) == js_promise_finally_value_thunk ? js_promise_finally_value_thunk(ctx, this_val, argc, arg_buf, s->magic, s->data) : (s->func) == js_promise_then_finally_func ? js_promise_then_finally_func(ctx, this_val, argc, arg_buf, s->magic, s->data) : (s->func) == js_proxy_revoke ? js_proxy_revoke(ctx, this_val, argc, arg_buf, s->magic, s->data) : (*s->func)(ctx, this_val, argc, arg_buf, s->magic, s->data));
+ }
+ 
+ JSValue JS_NewCFunctionData(JSContext *ctx, JSCFunctionData *func,
+@@ -5164,7 +5164,7 @@
+ static void js_autoinit_mark(JSRuntime *rt, JSProperty *pr,
+                              JS_MarkFunc *mark_func)
+ {
+-    mark_func(rt, &js_autoinit_get_realm(pr)->header);
++    (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &js_autoinit_get_realm(pr)->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &js_autoinit_get_realm(pr)->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &js_autoinit_get_realm(pr)->header) : (*mark_func)(rt, &js_autoinit_get_realm(pr)->header));
+ }
+ 
+ static void free_property(JSRuntime *rt, JSProperty *pr, int prop_flags)
+@@ -5300,7 +5300,7 @@
+     JSObject *p = JS_VALUE_GET_OBJ(val);
+ 
+     if (p->u.cfunc.realm)
+-        mark_func(rt, &p->u.cfunc.realm->header);
++        (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &p->u.cfunc.realm->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &p->u.cfunc.realm->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &p->u.cfunc.realm->header) : (*mark_func)(rt, &p->u.cfunc.realm->header));
+ }
+ 
+ static void js_bytecode_function_finalizer(JSRuntime *rt, JSValue val)
+@@ -5343,7 +5343,7 @@
+             for(i = 0; i < b->closure_var_count; i++) {
+                 JSVarRef *var_ref = var_refs[i];
+                 if (var_ref && var_ref->is_detached) {
+-                    mark_func(rt, &var_ref->header);
++                    (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &var_ref->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &var_ref->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &var_ref->header) : (*mark_func)(rt, &var_ref->header));
+                 }
+             }
+         }
+@@ -5576,7 +5576,7 @@
+         switch(JS_VALUE_GET_TAG(val)) {
+         case JS_TAG_OBJECT:
+         case JS_TAG_FUNCTION_BYTECODE:
+-            mark_func(rt, JS_VALUE_GET_PTR(val));
++            (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, JS_VALUE_GET_PTR(val)) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, JS_VALUE_GET_PTR(val)) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, JS_VALUE_GET_PTR(val)) : (*mark_func)(rt, JS_VALUE_GET_PTR(val)));
+             break;
+         default:
+             break;
+@@ -5595,7 +5595,7 @@
+             JSShape *sh;
+             int i;
+             sh = p->shape;
+-            mark_func(rt, &sh->header);
++            (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &sh->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &sh->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &sh->header) : (*mark_func)(rt, &sh->header));
+             /* mark all the fields */
+             prs = get_shape_prop(sh);
+             for(i = 0; i < sh->prop_count; i++) {
+@@ -5604,14 +5604,14 @@
+                     if (prs->flags & JS_PROP_TMASK) {
+                         if ((prs->flags & JS_PROP_TMASK) == JS_PROP_GETSET) {
+                             if (pr->u.getset.getter)
+-                                mark_func(rt, &pr->u.getset.getter->header);
++                                (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &pr->u.getset.getter->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &pr->u.getset.getter->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &pr->u.getset.getter->header) : (*mark_func)(rt, &pr->u.getset.getter->header));
+                             if (pr->u.getset.setter)
+-                                mark_func(rt, &pr->u.getset.setter->header);
++                                (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &pr->u.getset.setter->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &pr->u.getset.setter->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &pr->u.getset.setter->header) : (*mark_func)(rt, &pr->u.getset.setter->header));
+                         } else if ((prs->flags & JS_PROP_TMASK) == JS_PROP_VARREF) {
+                             if (pr->u.var_ref->is_detached) {
+                                 /* Note: the tag does not matter
+                                    provided it is a GC object */
+-                                mark_func(rt, &pr->u.var_ref->header);
++                                (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &pr->u.var_ref->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &pr->u.var_ref->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &pr->u.var_ref->header) : (*mark_func)(rt, &pr->u.var_ref->header));
+                             }
+                         } else if ((prs->flags & JS_PROP_TMASK) == JS_PROP_AUTOINIT) {
+                             js_autoinit_mark(rt, pr, mark_func);
+@@ -5640,7 +5640,7 @@
+                 JS_MarkValue(rt, b->cpool[i], mark_func);
+             }
+             if (b->realm)
+-                mark_func(rt, &b->realm->header);
++                (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &b->realm->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &b->realm->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &b->realm->header) : (*mark_func)(rt, &b->realm->header));
+         }
+         break;
+     case JS_GC_OBJ_TYPE_VAR_REF:
+@@ -5664,7 +5664,7 @@
+         {
+             JSShape *sh = (JSShape *)gp;
+             if (sh->proto != NULL) {
+-                mark_func(rt, &sh->proto->header);
++                (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &sh->proto->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &sh->proto->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &sh->proto->header) : (*mark_func)(rt, &sh->proto->header));
+             }
+         }
+         break;
+@@ -7097,7 +7097,7 @@
+     realm = js_autoinit_get_realm(pr);
+     func = js_autoinit_func_table[js_autoinit_get_id(pr)];
+     /* 'func' shall not modify the object properties 'pr' */
+-    val = func(realm, p, prop, pr->u.init.opaque);
++    val = (/*DEVIRT*/ (func) == JS_InstantiateFunctionListItem2 ? JS_InstantiateFunctionListItem2(realm, p, prop, pr->u.init.opaque) : (func) == js_instantiate_prototype ? js_instantiate_prototype(realm, p, prop, pr->u.init.opaque) : (func) == js_module_ns_autoinit ? js_module_ns_autoinit(realm, p, prop, pr->u.init.opaque) : (*func)(realm, p, prop, pr->u.init.opaque));
+     js_autoinit_free(ctx->rt, pr);
+     prs->flags &= ~JS_PROP_TMASK;
+     pr->u.value = JS_UNDEFINED;
+@@ -7214,7 +7214,7 @@
+                         /* Note: if 'p' is a prototype, it can be
+                            freed in the called function */
+                         obj1 = JS_DupValue(ctx, JS_MKPTR(JS_TAG_OBJECT, p));
+-                        retval = em->get_property(ctx, obj1, prop, this_obj);
++                        retval = (/*DEVIRT*/ (em->get_property) == js_proxy_get ? js_proxy_get(ctx, obj1, prop, this_obj) : (*em->get_property)(ctx, obj1, prop, this_obj));
+                         JS_FreeValue(ctx, obj1);
+                         return retval;
+                     }
+@@ -7226,7 +7226,7 @@
+                         /* Note: if 'p' is a prototype, it can be
+                            freed in the called function */
+                         obj1 = JS_DupValue(ctx, JS_MKPTR(JS_TAG_OBJECT, p));
+-                        ret = em->get_own_property(ctx, &desc, obj1, prop);
++                        ret = (/*DEVIRT*/ (em->get_own_property) == js_proxy_get_own_property ? js_proxy_get_own_property(ctx, &desc, obj1, prop) : (em->get_own_property) == js_string_get_own_property ? js_string_get_own_property(ctx, &desc, obj1, prop) : (*em->get_own_property)(ctx, &desc, obj1, prop));
+                         JS_FreeValue(ctx, obj1);
+                         if (ret < 0)
+                             return JS_EXCEPTION;
+@@ -7570,8 +7570,8 @@
+         } else {
+             const JSClassExoticMethods *em = ctx->rt->class_array[p->class_id].exotic;
+             if (em && em->get_own_property_names) {
+-                if (em->get_own_property_names(ctx, &tab_exotic, &exotic_count,
+-                                               JS_MKPTR(JS_TAG_OBJECT, p)))
++                if ((/*DEVIRT*/ (em->get_own_property_names) == js_proxy_get_own_property_names ? js_proxy_get_own_property_names(ctx, &tab_exotic, &exotic_count, JS_MKPTR(JS_TAG_OBJECT, p)) : (*em->get_own_property_names)(ctx, &tab_exotic, &exotic_count,
++                                               JS_MKPTR(JS_TAG_OBJECT, p))))
+                     return -1;
+                 for(i = 0; i < exotic_count; i++) {
+                     atom = tab_exotic[i].atom;
+@@ -7777,8 +7777,8 @@
+         } else {
+             const JSClassExoticMethods *em = ctx->rt->class_array[p->class_id].exotic;
+             if (em && em->get_own_property) {
+-                return em->get_own_property(ctx, desc,
+-                                            JS_MKPTR(JS_TAG_OBJECT, p), prop);
++                return (/*DEVIRT*/ (em->get_own_property) == js_proxy_get_own_property ? js_proxy_get_own_property(ctx, desc, JS_MKPTR(JS_TAG_OBJECT, p), prop) : (em->get_own_property) == js_string_get_own_property ? js_string_get_own_property(ctx, desc, JS_MKPTR(JS_TAG_OBJECT, p), prop) : (*em->get_own_property)(ctx, desc,
++                                            JS_MKPTR(JS_TAG_OBJECT, p), prop));
+             }
+         }
+     }
+@@ -7839,7 +7839,7 @@
+             if (em && em->has_property) {
+                 /* has_property can free the prototype */
+                 obj1 = JS_DupValue(ctx, JS_MKPTR(JS_TAG_OBJECT, p));
+-                ret = em->has_property(ctx, obj1, prop);
++                ret = (/*DEVIRT*/ (em->has_property) == js_module_ns_has ? js_module_ns_has(ctx, obj1, prop) : (em->has_property) == js_proxy_has ? js_proxy_has(ctx, obj1, prop) : (*em->has_property)(ctx, obj1, prop));
+                 JS_FreeValue(ctx, obj1);
+                 return ret;
+             }
+@@ -8186,7 +8186,7 @@
+         } else {
+             const JSClassExoticMethods *em = ctx->rt->class_array[p->class_id].exotic;
+             if (em && em->delete_property) {
+-                return em->delete_property(ctx, JS_MKPTR(JS_TAG_OBJECT, p), atom);
++                return (/*DEVIRT*/ (em->delete_property) == js_proxy_delete_property ? js_proxy_delete_property(ctx, JS_MKPTR(JS_TAG_OBJECT, p), atom) : (em->delete_property) == js_string_delete_property ? js_string_delete_property(ctx, JS_MKPTR(JS_TAG_OBJECT, p), atom) : (*em->delete_property)(ctx, JS_MKPTR(JS_TAG_OBJECT, p), atom));
+             }
+         }
+     }
+@@ -8374,8 +8374,8 @@
+                 JSValue obj1;
+                 /* set_property can free the prototype */
+                 obj1 = JS_DupValue(ctx, JS_MKPTR(JS_TAG_OBJECT, p));
+-                ret = em->set_property(ctx, obj1, prop,
+-                                       val, this_obj, flags);
++                ret = (/*DEVIRT*/ (em->set_property) == js_proxy_set ? js_proxy_set(ctx, obj1, prop, val, this_obj, flags) : (*em->set_property)(ctx, obj1, prop,
++                                       val, this_obj, flags));
+                 JS_FreeValue(ctx, obj1);
+                 JS_FreeValue(ctx, val);
+                 return ret;
+@@ -8556,8 +8556,8 @@
+                     if (em->set_property) {
+                         /* set_property can free the prototype */
+                         obj1 = JS_DupValue(ctx, JS_MKPTR(JS_TAG_OBJECT, p1));
+-                        ret = em->set_property(ctx, obj1, prop,
+-                                               val, this_obj, flags);
++                        ret = (/*DEVIRT*/ (em->set_property) == js_proxy_set ? js_proxy_set(ctx, obj1, prop, val, this_obj, flags) : (*em->set_property)(ctx, obj1, prop,
++                                               val, this_obj, flags));
+                         JS_FreeValue(ctx, obj1);
+                         JS_FreeValue(ctx, val);
+                         return ret;
+@@ -8565,8 +8565,8 @@
+                     if (em->get_own_property) {
+                         /* get_own_property can free the prototype */
+                         obj1 = JS_DupValue(ctx, JS_MKPTR(JS_TAG_OBJECT, p1));
+-                        ret = em->get_own_property(ctx, &desc,
+-                                                   obj1, prop);
++                        ret = (/*DEVIRT*/ (em->get_own_property) == js_proxy_get_own_property ? js_proxy_get_own_property(ctx, &desc, obj1, prop) : (em->get_own_property) == js_string_get_own_property ? js_string_get_own_property(ctx, &desc, obj1, prop) : (*em->get_own_property)(ctx, &desc,
++                                                   obj1, prop));
+                         JS_FreeValue(ctx, obj1);
+                         if (ret < 0) {
+                             JS_FreeValue(ctx, val);
+@@ -8921,8 +8921,8 @@
+             const JSClassExoticMethods *em = ctx->rt->class_array[p->class_id].exotic;
+             if (em) {
+                 if (em->define_own_property) {
+-                    return em->define_own_property(ctx, JS_MKPTR(JS_TAG_OBJECT, p),
+-                                                   prop, val, getter, setter, flags);
++                    return (/*DEVIRT*/ (em->define_own_property) == js_arguments_define_own_property ? js_arguments_define_own_property(ctx, JS_MKPTR(JS_TAG_OBJECT, p), prop, val, getter, setter, flags) : (em->define_own_property) == js_proxy_define_own_property ? js_proxy_define_own_property(ctx, JS_MKPTR(JS_TAG_OBJECT, p), prop, val, getter, setter, flags) : (em->define_own_property) == js_string_define_own_property ? js_string_define_own_property(ctx, JS_MKPTR(JS_TAG_OBJECT, p), prop, val, getter, setter, flags) : (*em->define_own_property)(ctx, JS_MKPTR(JS_TAG_OBJECT, p),
++                                                   prop, val, getter, setter, flags));
+                 }
+                 ret = JS_IsExtensible(ctx, JS_MKPTR(JS_TAG_OBJECT, p));
+                 if (ret < 0)
+@@ -15344,8 +15344,8 @@
+                 argv = args;
+             }
+             func = p->u.cfunc.c_function;
+-            return func.iterator_next(ctx, enum_obj, argc, argv,
+-                                      pdone, p->u.cfunc.magic);
++            return (/*DEVIRT*/ (func.iterator_next) == js_array_iterator_next ? js_array_iterator_next(ctx, enum_obj, argc, argv, pdone, p->u.cfunc.magic) : (func.iterator_next) == js_generator_next ? js_generator_next(ctx, enum_obj, argc, argv, pdone, p->u.cfunc.magic) : (func.iterator_next) == js_regexp_string_iterator_next ? js_regexp_string_iterator_next(ctx, enum_obj, argc, argv, pdone, p->u.cfunc.magic) : (func.iterator_next) == js_string_iterator_next ? js_string_iterator_next(ctx, enum_obj, argc, argv, pdone, p->u.cfunc.magic) : (*func.iterator_next)(ctx, enum_obj, argc, argv,
++                                      pdone, p->u.cfunc.magic));
+         }
+     }
+     obj = JS_Call(ctx, method, enum_obj, argc, argv);
+@@ -16098,7 +16098,7 @@
+                                      p->u.cfunc.magic);
+         break;
+     case JS_CFUNC_getter:
+-        ret_val = func.getter(ctx, this_obj);
++        ret_val = (/*DEVIRT*/ (func.getter) == js_get_this ? js_get_this(ctx, this_obj) : (func.getter) == js_regexp_get_flags ? js_regexp_get_flags(ctx, this_obj) : (func.getter) == js_typed_array_get_length ? js_typed_array_get_length(ctx, this_obj) : (*func.getter)(ctx, this_obj));
+         break;
+     case JS_CFUNC_setter:
+         ret_val = func.setter(ctx, this_obj, arg_buf[0]);
+@@ -16138,8 +16138,8 @@
+     case JS_CFUNC_iterator_next:
+         {
+             int done;
+-            ret_val = func.iterator_next(ctx, this_obj, argc, arg_buf,
+-                                         &done, p->u.cfunc.magic);
++            ret_val = (/*DEVIRT*/ (func.iterator_next) == js_array_iterator_next ? js_array_iterator_next(ctx, this_obj, argc, arg_buf, &done, p->u.cfunc.magic) : (func.iterator_next) == js_generator_next ? js_generator_next(ctx, this_obj, argc, arg_buf, &done, p->u.cfunc.magic) : (func.iterator_next) == js_regexp_string_iterator_next ? js_regexp_string_iterator_next(ctx, this_obj, argc, arg_buf, &done, p->u.cfunc.magic) : (func.iterator_next) == js_string_iterator_next ? js_string_iterator_next(ctx, this_obj, argc, arg_buf, &done, p->u.cfunc.magic) : (*func.iterator_next)(ctx, this_obj, argc, arg_buf,
++                                         &done, p->u.cfunc.magic));
+             if (!JS_IsException(ret_val) && done != 2) {
+                 ret_val = js_create_iterator_result(ctx, ret_val, done);
+             }
+@@ -19202,7 +19202,7 @@
+     JSObject *p = JS_VALUE_GET_OBJ(val);
+     JSAsyncFunctionData *s = p->u.async_function_data;
+     if (s) {
+-        mark_func(rt, &s->header);
++        (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &s->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &s->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &s->header) : (*mark_func)(rt, &s->header));
+     }
+ }
+ 
+@@ -24419,8 +24419,8 @@
+             if (js_parse_regexp(s))
+                 return -1;
+             ret = emit_push_const(s, s->token.u.regexp.body, 0);
+-            str = s->ctx->compile_regexp(s->ctx, s->token.u.regexp.body,
+-                                         s->token.u.regexp.flags);
++            str = (/*DEVIRT*/ (s->ctx->compile_regexp) == js_compile_regexp ? js_compile_regexp(s->ctx, s->token.u.regexp.body, s->token.u.regexp.flags) : (*s->ctx->compile_regexp)(s->ctx, s->token.u.regexp.body,
++                                         s->token.u.regexp.flags));
+             if (JS_IsException(str)) {
+                 /* add the line number info */
+                 backtrace_flags = 0;
+@@ -27069,7 +27069,7 @@
+         JSExportEntry *me = &m->export_entries[i];
+         if (me->export_type == JS_EXPORT_TYPE_LOCAL &&
+             me->u.local.var_ref) {
+-            mark_func(rt, &me->u.local.var_ref->header);
++            (/*DEVIRT*/ (mark_func) == gc_decref_child ? gc_decref_child(rt, &me->u.local.var_ref->header) : (mark_func) == gc_scan_incref_child2 ? gc_scan_incref_child2(rt, &me->u.local.var_ref->header) : (mark_func) == gc_scan_incref_child ? gc_scan_incref_child(rt, &me->u.local.var_ref->header) : (*mark_func)(rt, &me->u.local.var_ref->header));
+         }
+     }
+ 
+@@ -27381,7 +27381,7 @@
+         return NULL;
+     }
+ 
+-    m = rt->module_loader_func(ctx, cname, rt->module_loader_opaque);
++    m = (/*DEVIRT*/ (rt->module_loader_func) == qjs_module_loader ? qjs_module_loader(ctx, cname, rt->module_loader_opaque) : (*rt->module_loader_func)(ctx, cname, rt->module_loader_opaque));
+     js_free(ctx, cname);
+     return m;
+ }
+@@ -33712,8 +33712,8 @@
+     if (unlikely(!ctx->eval_internal)) {
+         return JS_ThrowTypeError(ctx, "eval is not supported");
+     }
+-    return ctx->eval_internal(ctx, this_obj, input, input_len, filename,
+-                              flags, scope_idx);
++    return (/*DEVIRT*/ (ctx->eval_internal) == __JS_EvalInternal ? __JS_EvalInternal(ctx, this_obj, input, input_len, filename, flags, scope_idx) : (*ctx->eval_internal)(ctx, this_obj, input, input_len, filename,
++                              flags, scope_idx));
+ }
+ 
+ static JSValue JS_EvalObject(JSContext *ctx, JSValueConst this_obj,
+@@ -51190,7 +51190,7 @@
+             rt->sab_funcs.sab_free(rt->sab_funcs.sab_opaque, abuf->data);
+         } else {
+             if (abuf->free_func)
+-                abuf->free_func(rt, abuf->opaque, abuf->data);
++                (/*DEVIRT*/ (abuf->free_func) == js_array_buffer_free ? js_array_buffer_free(rt, abuf->opaque, abuf->data) : (*abuf->free_func)(rt, abuf->opaque, abuf->data));
+         }
+         js_free_rt(rt, abuf);
+     }
+@@ -51242,7 +51242,7 @@
+     if (!abuf || abuf->detached)
+         return;
+     if (abuf->free_func)
+-        abuf->free_func(ctx->rt, abuf->opaque, abuf->data);
++        (/*DEVIRT*/ (abuf->free_func) == js_array_buffer_free ? js_array_buffer_free(ctx->rt, abuf->opaque, abuf->data) : (*abuf->free_func)(ctx->rt, abuf->opaque, abuf->data));
+     abuf->data = NULL;
+     abuf->byte_length = 0;
+     abuf->detached = TRUE;
+@@ -52613,10 +52613,10 @@
+     if (!psc->exception) {
+         a_idx = *(uint32_t *)a;
+         b_idx = *(uint32_t *)b;
+-        argv[0] = psc->getfun(ctx, psc->array_ptr +
+-                              a_idx * (size_t)psc->elt_size);
+-        argv[1] = psc->getfun(ctx, psc->array_ptr +
+-                              b_idx * (size_t)(psc->elt_size));
++        argv[0] = (/*DEVIRT*/ (psc->getfun) == js_TA_get_float32 ? js_TA_get_float32(ctx, psc->array_ptr + a_idx * (size_t)psc->elt_size) : (psc->getfun) == js_TA_get_float64 ? js_TA_get_float64(ctx, psc->array_ptr + a_idx * (size_t)psc->elt_size) : (psc->getfun) == js_TA_get_int16 ? js_TA_get_int16(ctx, psc->array_ptr + a_idx * (size_t)psc->elt_size) : (psc->getfun) == js_TA_get_int32 ? js_TA_get_int32(ctx, psc->array_ptr + a_idx * (size_t)psc->elt_size) : (psc->getfun) == js_TA_get_int8 ? js_TA_get_int8(ctx, psc->array_ptr + a_idx * (size_t)psc->elt_size) : (psc->getfun) == js_TA_get_uint16 ? js_TA_get_uint16(ctx, psc->array_ptr + a_idx * (size_t)psc->elt_size) : (psc->getfun) == js_TA_get_uint32 ? js_TA_get_uint32(ctx, psc->array_ptr + a_idx * (size_t)psc->elt_size) : (psc->getfun) == js_TA_get_uint8 ? js_TA_get_uint8(ctx, psc->array_ptr + a_idx * (size_t)psc->elt_size) : (*psc->getfun)(ctx, psc->array_ptr +
++                              a_idx * (size_t)psc->elt_size));
++        argv[1] = (/*DEVIRT*/ (psc->getfun) == js_TA_get_float32 ? js_TA_get_float32(ctx, psc->array_ptr + b_idx * (size_t)(psc->elt_size)) : (psc->getfun) == js_TA_get_float64 ? js_TA_get_float64(ctx, psc->array_ptr + b_idx * (size_t)(psc->elt_size)) : (psc->getfun) == js_TA_get_int16 ? js_TA_get_int16(ctx, psc->array_ptr + b_idx * (size_t)(psc->elt_size)) : (psc->getfun) == js_TA_get_int32 ? js_TA_get_int32(ctx, psc->array_ptr + b_idx * (size_t)(psc->elt_size)) : (psc->getfun) == js_TA_get_int8 ? js_TA_get_int8(ctx, psc->array_ptr + b_idx * (size_t)(psc->elt_size)) : (psc->getfun) == js_TA_get_uint16 ? js_TA_get_uint16(ctx, psc->array_ptr + b_idx * (size_t)(psc->elt_size)) : (psc->getfun) == js_TA_get_uint32 ? js_TA_get_uint32(ctx, psc->array_ptr + b_idx * (size_t)(psc->elt_size)) : (psc->getfun) == js_TA_get_uint8 ? js_TA_get_uint8(ctx, psc->array_ptr + b_idx * (size_t)(psc->elt_size)) : (*psc->getfun)(ctx, psc->array_ptr +
++                              b_idx * (size_t)(psc->elt_size)));
+         res = JS_Call(ctx, psc->cmp, JS_UNDEFINED, 2, argv);
+         if (JS_IsException(res)) {
+             psc->exception = 1;
+diff --git a/src/scene_manager/loader_svg.c b/src/scene_manager/loader_svg.c
+--- a/src/scene_manager/loader_svg.c
++++ b/src/scene_manager/loader_svg.c
+@@ -1032,7 +1032,7 @@
+ 		gf_node_dirty_set((GF_Node *)parent->node, GF_SG_CHILD_DIRTY, GF_TRUE);
+ 		/*request scene redraw*/
+ 		if (parser->load->scene_graph->NodeCallback) {
+-			parser->load->scene_graph->NodeCallback(parser->load->scene_graph->userpriv, GF_SG_CALLBACK_MODIFIED, NULL, NULL);
++			(/*DEVIRT*/ (parser->load->scene_graph->NodeCallback) == CTXLoad_NodeCallback ? CTXLoad_NodeCallback(parser->load->scene_graph->userpriv, GF_SG_CALLBACK_MODIFIED, NULL, NULL) : (parser->load->scene_graph->NodeCallback) == gf_scene_node_callback ? gf_scene_node_callback(parser->load->scene_graph->userpriv, GF_SG_CALLBACK_MODIFIED, NULL, NULL) : (*parser->load->scene_graph->NodeCallback)(parser->load->scene_graph->userpriv, GF_SG_CALLBACK_MODIFIED, NULL, NULL));
+ 		}
+ 	}
+ 
+diff --git a/src/scene_manager/scene_manager.c b/src/scene_manager/scene_manager.c
+--- a/src/scene_manager/scene_manager.c
++++ b/src/scene_manager/scene_manager.c
+@@ -601,7 +601,7 @@
+ {
+ 	GF_Err e;
+ 	if (!load->type) e = GF_BAD_PARAM;
+-	else if (load->parse_string) e = load->parse_string(load, str);
++	else if (load->parse_string) e = (/*DEVIRT*/ (load->parse_string) == load_svg_parse_string ? load_svg_parse_string(load, str) : (*load->parse_string)(load, str));
+ 	else {
+ 		GF_LOG(GF_LOG_ERROR, GF_LOG_SCENE, ("[Scene Manager] string parsing not supported by loader\n"));
+ 		e = GF_NOT_SUPPORTED;
+@@ -716,7 +716,7 @@
+ GF_EXPORT
+ GF_Err gf_sm_load_run(GF_SceneLoader *load)
+ {
+-	if (load->process) return load->process(load);
++	if (load->process) return (/*DEVIRT*/ (load->process) == load_svg_run ? load_svg_run(load) : (*load->process)(load));
+ 	return GF_OK;
+ }
+ 
+diff --git a/src/scenegraph/base_scenegraph.c b/src/scenegraph/base_scenegraph.c
+--- a/src/scenegraph/base_scenegraph.c
++++ b/src/scenegraph/base_scenegraph.c
+@@ -143,7 +143,7 @@
+ Double gf_node_get_scene_time(GF_Node *node)
+ {
+ 	if (!node || !node->sgprivate->scenegraph->GetSceneTime) return 0.0;
+-	return node->sgprivate->scenegraph->GetSceneTime(node->sgprivate->scenegraph->userpriv);
++	return (/*DEVIRT*/ (node->sgprivate->scenegraph->GetSceneTime) == CTXLoad_GetVRMLTime ? CTXLoad_GetVRMLTime(node->sgprivate->scenegraph->userpriv) : (node->sgprivate->scenegraph->GetSceneTime) == gf_scene_get_time ? gf_scene_get_time(node->sgprivate->scenegraph->userpriv) : (*node->sgprivate->scenegraph->GetSceneTime)(node->sgprivate->scenegraph->userpriv));
+ }
+ 
+ 
+@@ -400,7 +400,7 @@
+ 	sg->RootNode = NULL;
+ 
+ 	if (!sg->pOwningProto && gf_list_count(sg->protos) && sg->GetExternProtoLib)
+-		sg->GetExternProtoLib(sg->userpriv, NULL);
++		(/*DEVIRT*/ (sg->GetExternProtoLib) == gf_inline_get_proto_lib ? gf_inline_get_proto_lib(sg->userpriv, NULL) : (*sg->GetExternProtoLib)(sg->userpriv, NULL));
+ 
+ 	/*WATCHOUT: we may have cyclic dependencies due to
+ 	1- a node referencing itself (forbidden in VRML)
+@@ -714,7 +714,7 @@
+ #ifdef GPAC_HAS_QJS
+ 		if (pNode->sgprivate->num_instances==1) detach=1;
+ 		if (pSG && pNode->sgprivate->scenegraph->on_node_modified && detach && pNode->sgprivate->interact && pNode->sgprivate->interact->js_binding) {
+-			pNode->sgprivate->scenegraph->on_node_modified(pNode->sgprivate->scenegraph, pNode, NULL, NULL);
++			(/*DEVIRT*/ (pNode->sgprivate->scenegraph->on_node_modified) == node_modif_stub ? node_modif_stub(pNode->sgprivate->scenegraph, pNode, NULL, NULL) : (*pNode->sgprivate->scenegraph->on_node_modified)(pNode->sgprivate->scenegraph, pNode, NULL, NULL));
+ 		}
+ #endif
+ 		return GF_OK;
+@@ -859,7 +859,7 @@
+ 	case TAG_X3D_Script:
+ #endif
+ 		if (FromNode->sgprivate->scenegraph->on_node_modified)
+-			FromNode->sgprivate->scenegraph->on_node_modified(FromNode->sgprivate->scenegraph, node, NULL, FromNode);
++			(/*DEVIRT*/ (FromNode->sgprivate->scenegraph->on_node_modified) == node_modif_stub ? node_modif_stub(FromNode->sgprivate->scenegraph, node, NULL, FromNode) : (*FromNode->sgprivate->scenegraph->on_node_modified)(FromNode->sgprivate->scenegraph, node, NULL, FromNode));
+ 		break;
+ 	}
+ #endif
+@@ -1112,7 +1112,7 @@
+ 					return;
+ 				}
+ 				/*signal we have been loaded*/
+-				node->sgprivate->scenegraph->NodeCallback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_MODIFIED, node, NULL);
++				(/*DEVIRT*/ (node->sgprivate->scenegraph->NodeCallback) == CTXLoad_NodeCallback ? CTXLoad_NodeCallback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_MODIFIED, node, NULL) : (node->sgprivate->scenegraph->NodeCallback) == gf_scene_node_callback ? gf_scene_node_callback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_MODIFIED, node, NULL) : (*node->sgprivate->scenegraph->NodeCallback)(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_MODIFIED, node, NULL));
+ 			}
+ 		}
+ 	}
+@@ -1585,7 +1585,7 @@
+ 	if (node->sgprivate->UserCallback) node->sgprivate->UserCallback(node, NULL, 1);
+ 
+ 	if (node->sgprivate->scenegraph && node->sgprivate->scenegraph->NodeCallback)
+-		node->sgprivate->scenegraph->NodeCallback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_NODE_DESTROY, node, NULL);
++		(/*DEVIRT*/ (node->sgprivate->scenegraph->NodeCallback) == CTXLoad_NodeCallback ? CTXLoad_NodeCallback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_NODE_DESTROY, node, NULL) : (node->sgprivate->scenegraph->NodeCallback) == gf_scene_node_callback ? gf_scene_node_callback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_NODE_DESTROY, node, NULL) : (*node->sgprivate->scenegraph->NodeCallback)(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_NODE_DESTROY, node, NULL));
+ 
+ 	if (node->sgprivate->interact) {
+ 		if (node->sgprivate->interact->routes) {
+@@ -1603,7 +1603,7 @@
+ #ifdef GPAC_HAS_QJS
+ 		if (node->sgprivate->interact->js_binding) {
+ 			if (node->sgprivate->scenegraph && node->sgprivate->scenegraph->on_node_modified)
+-				node->sgprivate->scenegraph->on_node_modified(node->sgprivate->scenegraph, node, NULL, NULL);
++				(/*DEVIRT*/ (node->sgprivate->scenegraph->on_node_modified) == node_modif_stub ? node_modif_stub(node->sgprivate->scenegraph, node, NULL, NULL) : (*node->sgprivate->scenegraph->on_node_modified)(node->sgprivate->scenegraph, node, NULL, NULL));
+ 			gf_list_del(node->sgprivate->interact->js_binding->fields);
+ 			gf_free(node->sgprivate->interact->js_binding);
+ 		}
+@@ -1702,7 +1702,7 @@
+ #endif
+ 		/*if root node of the scenegraph*/
+ 		if (node->sgprivate->scenegraph->NodeCallback && (node==node->sgprivate->scenegraph->RootNode) ) {
+-			node->sgprivate->scenegraph->NodeCallback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_GRAPH_DIRTY, NULL, NULL);
++			(/*DEVIRT*/ (node->sgprivate->scenegraph->NodeCallback) == CTXLoad_NodeCallback ? CTXLoad_NodeCallback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_GRAPH_DIRTY, NULL, NULL) : (node->sgprivate->scenegraph->NodeCallback) == gf_scene_node_callback ? gf_scene_node_callback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_GRAPH_DIRTY, NULL, NULL) : (*node->sgprivate->scenegraph->NodeCallback)(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_GRAPH_DIRTY, NULL, NULL));
+ 		}
+ #ifndef GPAC_DISABLE_VRML
+ 		/*or if parent graph is a protoinstance but the node is not this proto*/
+@@ -1718,7 +1718,7 @@
+ {
+ 	/*if root node of the scenegraph*/
+ 	if (node->sgprivate->scenegraph->NodeCallback ) {
+-		node->sgprivate->scenegraph->NodeCallback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_GRAPH_DIRTY, NULL, NULL);
++		(/*DEVIRT*/ (node->sgprivate->scenegraph->NodeCallback) == CTXLoad_NodeCallback ? CTXLoad_NodeCallback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_GRAPH_DIRTY, NULL, NULL) : (node->sgprivate->scenegraph->NodeCallback) == gf_scene_node_callback ? gf_scene_node_callback(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_GRAPH_DIRTY, NULL, NULL) : (*node->sgprivate->scenegraph->NodeCallback)(node->sgprivate->scenegraph->userpriv, GF_SG_CALLBACK_GRAPH_DIRTY, NULL, NULL));
+ 	}
+ }
+ 
+@@ -1791,7 +1791,7 @@
+ #endif
+ 
+ 	/*user defined init*/
+-	pSG->NodeCallback(pSG->userpriv, GF_SG_CALLBACK_INIT, node, NULL);
++	(/*DEVIRT*/ (pSG->NodeCallback) == CTXLoad_NodeCallback ? CTXLoad_NodeCallback(pSG->userpriv, GF_SG_CALLBACK_INIT, node, NULL) : (pSG->NodeCallback) == gf_scene_node_callback ? gf_scene_node_callback(pSG->userpriv, GF_SG_CALLBACK_INIT, node, NULL) : (*pSG->NodeCallback)(pSG->userpriv, GF_SG_CALLBACK_INIT, node, NULL));
+ }
+ 
+ 
+@@ -1806,7 +1806,7 @@
+ #ifndef GPAC_DISABLE_VRML
+ 	/*signal changes in node to JS for MFFields*/
+ 	if (field && notify_scripts && (node->sgprivate->flags & GF_NODE_HAS_BINDING) && !gf_sg_vrml_is_sf_field(field->fieldType) ) {
+-		sg->on_node_modified(sg, node, field, NULL);
++		(/*DEVIRT*/ (sg->on_node_modified) == node_modif_stub ? node_modif_stub(sg, node, field, NULL) : (*sg->on_node_modified)(sg, node, field, NULL));
+ 	}
+ #endif
+ 
+@@ -1836,7 +1836,7 @@
+ 	if (field && ( (field->fieldType==GF_SG_VRML_SFNODE) || (field->fieldType==GF_SG_VRML_MFNODE)) )
+ 		node->sgprivate->flags |= GF_SG_CHILD_DIRTY;
+ 
+-	if (sg->NodeCallback) sg->NodeCallback(sg->userpriv, GF_SG_CALLBACK_MODIFIED, node, field);
++	if (sg->NodeCallback) (/*DEVIRT*/ (sg->NodeCallback) == CTXLoad_NodeCallback ? CTXLoad_NodeCallback(sg->userpriv, GF_SG_CALLBACK_MODIFIED, node, field) : (sg->NodeCallback) == gf_scene_node_callback ? gf_scene_node_callback(sg->userpriv, GF_SG_CALLBACK_MODIFIED, node, field) : (*sg->NodeCallback)(sg->userpriv, GF_SG_CALLBACK_MODIFIED, node, field));
+ }
+ 
+ GF_EXPORT
+diff --git a/src/scenegraph/dom_events.c b/src/scenegraph/dom_events.c
+--- a/src/scenegraph/dom_events.c
++++ b/src/scenegraph/dom_events.c
+@@ -335,7 +335,7 @@
+ 			handler->handle_event(hdl_node, event, observer);
+ 		}
+ #else
+-		handler->handle_event(hdl_node, event, observer);
++		(/*DEVIRT*/ (handler->handle_event) == gf_sg_handle_dom_event ? gf_sg_handle_dom_event(hdl_node, event, observer) : (handler->handle_event) == gf_sg_handle_dom_event_for_vrml ? gf_sg_handle_dom_event_for_vrml(hdl_node, event, observer) : (handler->handle_event) == gf_smil_handle_event_begin ? gf_smil_handle_event_begin(hdl_node, event, observer) : (handler->handle_event) == gf_smil_handle_event_end ? gf_smil_handle_event_end(hdl_node, event, observer) : (*handler->handle_event)(hdl_node, event, observer));
+ #endif
+ 	}
+ 	break;
+diff --git a/src/scenegraph/dom_js.c b/src/scenegraph/dom_js.c
+--- a/src/scenegraph/dom_js.c
++++ b/src/scenegraph/dom_js.c
+@@ -298,7 +298,7 @@
+ 		par_sg = par_sg->parent_scene;
+ 
+ 	if (par_sg && par_sg->get_document_class)
+-		__class = par_sg->get_document_class(doc);
++		__class = (/*DEVIRT*/ (par_sg->get_document_class) == svg_get_document_class ? svg_get_document_class(doc) : (*par_sg->get_document_class)(doc));
+ 
+ 	if (!__class)
+ 		__class = domDocumentClass.class_id;
+@@ -336,7 +336,7 @@
+ 	}
+ 
+ 	if (par_sg && par_sg->get_document_class)
+-		__class = par_sg->get_document_class(sg);
++		__class = (/*DEVIRT*/ (par_sg->get_document_class) == svg_get_document_class ? svg_get_document_class(sg) : (*par_sg->get_document_class)(sg));
+ 
+ 	if (!__class)
+ 		__class = domDocumentClass.class_id;
+@@ -408,7 +408,7 @@
+ 		par_sg = par_sg->parent_scene;
+ 
+ 	if (par_sg && par_sg->get_element_class)
+-		__class = par_sg->get_element_class(n);
++		__class = (/*DEVIRT*/ (par_sg->get_element_class) == svg_get_element_class ? svg_get_element_class(n) : (*par_sg->get_element_class)(n));
+ 
+ 	if (!__class)
+ 		__class = domElementClass.class_id;
+@@ -428,7 +428,7 @@
+ 		par_sg = par_sg->parent_scene;
+ 
+ 	if (par_sg && par_sg->get_element_class)
+-		__class = par_sg->get_element_class(n);
++		__class = (/*DEVIRT*/ (par_sg->get_element_class) == svg_get_element_class ? svg_get_element_class(n) : (*par_sg->get_element_class)(n));
+ 
+ 	if (!__class)
+ 		__class = domElementClass.class_id;
+diff --git a/src/scenegraph/smil_anim.c b/src/scenegraph/smil_anim.c
+--- a/src/scenegraph/smil_anim.c
++++ b/src/scenegraph/smil_anim.c
+@@ -1009,7 +1009,7 @@
+ 			   i.e. before the scene tree traversal */
+ 			if (rti->evaluate_status) {
+ 				rai->change_detection_mode = 1;
+-				rti->evaluate(rti, rti->normalized_simple_time, rti->evaluate_status);
++				(/*DEVIRT*/ (rti->evaluate) == gf_smil_anim_evaluate ? gf_smil_anim_evaluate(rti, rti->normalized_simple_time, rti->evaluate_status) : (*rti->evaluate)(rti, rti->normalized_simple_time, rti->evaluate_status));
+ 				aa->presentation_value_changed += rai->interpolated_value_changed;
+ 				if (!rai->animp->additive || *rai->animp->additive == SMIL_ADDITIVE_REPLACE) {
+ 					/* we don't need to check previous animations since this one will overwrite it */
+@@ -1033,7 +1033,7 @@
+ 
+ 				if (rti->evaluate_status) {
+ 					rai->change_detection_mode = 0;
+-					rti->evaluate(rti, rti->normalized_simple_time, rti->evaluate_status);
++					(/*DEVIRT*/ (rti->evaluate) == gf_smil_anim_evaluate ? gf_smil_anim_evaluate(rti, rti->normalized_simple_time, rti->evaluate_status) : (*rti->evaluate)(rti, rti->normalized_simple_time, rti->evaluate_status));
+ 					active_anim++;
+ 				}
+ 			}
+diff --git a/src/scenegraph/smil_timing.c b/src/scenegraph/smil_timing.c
+--- a/src/scenegraph/smil_timing.c
++++ b/src/scenegraph/smil_timing.c
+@@ -672,14 +672,14 @@
+ 				rti->evaluate_status = SMIL_TIMING_EVAL_FREEZE;
+ 				GF_LOG(GF_LOG_DEBUG, GF_LOG_SMIL, ("[SMIL Timing   ] Time %f - Timed element %s - Preparing to freeze\n", gf_node_get_scene_time((GF_Node *)rti->timed_elt), gf_node_get_log_name((GF_Node *)rti->timed_elt)));
+ 				if (!rti->postpone) {
+-					rti->evaluate(rti, rti->normalized_simple_time, rti->evaluate_status);
++					(/*DEVIRT*/ (rti->evaluate) == gf_smil_timing_null_timed_function ? gf_smil_timing_null_timed_function(rti, rti->normalized_simple_time, rti->evaluate_status) : (*rti->evaluate)(rti, rti->normalized_simple_time, rti->evaluate_status));
+ 				}
+ 			} else {
+ 				rti->status = SMIL_STATUS_DONE;
+ 				rti->evaluate_status = SMIL_TIMING_EVAL_REMOVE;
+ 				GF_LOG(GF_LOG_DEBUG, GF_LOG_SMIL, ("[SMIL Timing   ] Time %f - Timed element %s - Preparing to remove\n", gf_node_get_scene_time((GF_Node *)rti->timed_elt), gf_node_get_log_name((GF_Node *)rti->timed_elt)));
+ 				if (!rti->postpone) {
+-					rti->evaluate(rti, rti->normalized_simple_time, rti->evaluate_status);
++					(/*DEVIRT*/ (rti->evaluate) == gf_smil_timing_null_timed_function ? gf_smil_timing_null_timed_function(rti, rti->normalized_simple_time, rti->evaluate_status) : (*rti->evaluate)(rti, rti->normalized_simple_time, rti->evaluate_status));
+ 				}
+ 			}
+ 
+@@ -736,7 +736,7 @@
+ 			}
+ 
+ 			if (!rti->postpone) {
+-				rti->evaluate(rti, rti->normalized_simple_time, rti->evaluate_status);
++				(/*DEVIRT*/ (rti->evaluate) == gf_smil_timing_null_timed_function ? gf_smil_timing_null_timed_function(rti, rti->normalized_simple_time, rti->evaluate_status) : (*rti->evaluate)(rti, rti->normalized_simple_time, rti->evaluate_status));
+ 			}
+ 
+ 			/* special case for animations with unspecified simpleDur (not with media timed elements)
+diff --git a/src/scenegraph/svg_js.c b/src/scenegraph/svg_js.c
+--- a/src/scenegraph/svg_js.c
++++ b/src/scenegraph/svg_js.c
+@@ -115,13 +115,13 @@
+ 
+ GF_Err svg_exec_script(struct __tag_svg_script_ctx *svg_js, GF_SceneGraph *sg, const char *com)
+ {
+-	Bool ret = sg->svg_js->script_execute(sg, (char *)com, NULL);
++	Bool ret = (/*DEVIRT*/ (sg->svg_js->script_execute) == svg_script_execute ? svg_script_execute(sg, (char *)com, NULL) : (*sg->svg_js->script_execute)(sg, (char *)com, NULL));
+ 	return (ret == GF_TRUE ? GF_OK : GF_BAD_PARAM);
+ }
+ 
+ void svgjs_handler_execute(struct __tag_svg_script_ctx *svg_js, GF_Node *hdl, GF_DOM_Event *event, GF_Node *observer, const char *iri)
+ {
+-	if (svg_js->handler_execute(hdl, event, observer, (char *) iri)) {
++	if ((/*DEVIRT*/ (svg_js->handler_execute) == svg_script_execute_handler ? svg_script_execute_handler(hdl, event, observer, (char *) iri) : (*svg_js->handler_execute)(hdl, event, observer, (char *) iri))) {
+ 		return;
+ 	} else {
+ 		GF_LOG(GF_LOG_WARNING, GF_LOG_INTERACT, ("[DOM Events] Error executing JavaScript event handler\n"));
+diff --git a/src/scenegraph/vrml_proto.c b/src/scenegraph/vrml_proto.c
+--- a/src/scenegraph/vrml_proto.c
++++ b/src/scenegraph/vrml_proto.c
+@@ -464,9 +464,9 @@
+ 			/*update SFTime that must be updated when cloning the node*/
+ 			if (orig->sgprivate->tag == TAG_ProtoNode) {
+ 				if (gf_sg_proto_field_is_sftime_offset(orig, &field_orig))
+-					*((SFTime *)field.far_ptr) += inScene->GetSceneTime(inScene->userpriv);
++					*((SFTime *)field.far_ptr) += (/*DEVIRT*/ (inScene->GetSceneTime) == CTXLoad_GetVRMLTime ? CTXLoad_GetVRMLTime(inScene->userpriv) : (inScene->GetSceneTime) == gf_scene_get_time ? gf_scene_get_time(inScene->userpriv) : (*inScene->GetSceneTime)(inScene->userpriv));
+ 			} else if (!stricmp(field.name, "startTime") || !stricmp(field_orig.name, "startTime") ) {
+-				*((SFTime *)field.far_ptr) += inScene->GetSceneTime(inScene->userpriv);
++				*((SFTime *)field.far_ptr) += (/*DEVIRT*/ (inScene->GetSceneTime) == CTXLoad_GetVRMLTime ? CTXLoad_GetVRMLTime(inScene->userpriv) : (inScene->GetSceneTime) == gf_scene_get_time ? gf_scene_get_time(inScene->userpriv) : (*inScene->GetSceneTime)(inScene->userpriv));
+ 			}
+ 			break;
+ 		default:
+@@ -581,7 +581,7 @@
+ 		GF_ProtoFieldInterface *pfi;
+ 		GF_SceneGraph *extern_lib;
+ 		if (!owner->parent_graph->GetExternProtoLib) return;
+-		extern_lib = owner->parent_graph->GetExternProtoLib(proto->parent_graph->userpriv, &owner->ExternProto);
++		extern_lib = (/*DEVIRT*/ (owner->parent_graph->GetExternProtoLib) == gf_inline_get_proto_lib ? gf_inline_get_proto_lib(proto->parent_graph->userpriv, &owner->ExternProto) : (*owner->parent_graph->GetExternProtoLib)(proto->parent_graph->userpriv, &owner->ExternProto));
+ 		if (!extern_lib) return;
+ 
+ 		/*this is an hardcoded proto - all routes, node modifications and co are handled internally*/
+@@ -596,7 +596,7 @@
+ 					gf_sg_vrml_field_copy(pf->field_pointer, pfi->def_value, pfi->FieldType);
+ 				}
+ 			}
+-			owner->parent_graph->NodeCallback(owner->parent_graph->userpriv, GF_SG_CALLBACK_INIT, (GF_Node *) proto_node, NULL);
++			(/*DEVIRT*/ (owner->parent_graph->NodeCallback) == CTXLoad_NodeCallback ? CTXLoad_NodeCallback(owner->parent_graph->userpriv, GF_SG_CALLBACK_INIT, (GF_Node *) proto_node, NULL) : (owner->parent_graph->NodeCallback) == gf_scene_node_callback ? gf_scene_node_callback(owner->parent_graph->userpriv, GF_SG_CALLBACK_INIT, (GF_Node *) proto_node, NULL) : (*owner->parent_graph->NodeCallback)(owner->parent_graph->userpriv, GF_SG_CALLBACK_INIT, (GF_Node *) proto_node, NULL));
+ 			proto_node->flags |= GF_SG_PROTO_LOADED | GF_SG_PROTO_HARDCODED;
+ 			return;
+ 		}
+diff --git a/src/utils/bitstream.c b/src/utils/bitstream.c
+--- a/src/utils/bitstream.c
++++ b/src/utils/bitstream.c
+@@ -345,13 +345,13 @@
+ }
+ 
+ /*fetch a new byte in the bitstream switch between packets*/
+-static u8 BS_ReadByte(GF_BitStream *bs)
++/*DEVIRT-EXPORT*/ extern void on_aom_av1_eos(void *_state); static u8 BS_ReadByte(GF_BitStream *bs)
+ {
+ 	Bool is_eos;
+ 	if (bs->bsmode == GF_BITSTREAM_READ) {
+ 		u8 res;
+ 		if (bs->position >= bs->size) {
+-			if (bs->EndOfStream) bs->EndOfStream(bs->par);
++			if (bs->EndOfStream) (/*DEVIRT*/ (bs->EndOfStream) == on_aom_av1_eos ? on_aom_av1_eos(bs->par) : (*bs->EndOfStream)(bs->par));
+ 			return 0;
+ 		}
+ 		res = bs->original[bs->position++];
+@@ -400,7 +400,7 @@
+ 
+ bs_eof:
+ 	if (bs->EndOfStream) {
+-		bs->EndOfStream(bs->par);
++		(/*DEVIRT*/ (bs->EndOfStream) == on_aom_av1_eos ? on_aom_av1_eos(bs->par) : (*bs->EndOfStream)(bs->par));
+ 	} else {
+ 		GF_LOG(GF_LOG_ERROR, GF_LOG_CORE, ("[BS] Attempt to overread bitstream\n"));
+ 	}
+diff --git a/src/utils/downloader.c b/src/utils/downloader.c
+--- a/src/utils/downloader.c
++++ b/src/utils/downloader.c
+@@ -2378,7 +2378,7 @@
+ 	return GF_FALSE;
+ }
+ 
+-static u32 gf_dm_session_thread(void *par)
++u32 gf_dm_session_thread(void *par)
+ {
+ 	GF_DownloadSession *sess = (GF_DownloadSession *)par;
+ 	if (!sess) return 0;
+@@ -5670,7 +5670,7 @@
+ /**
+  * NET IO for MPD, we don't need this anymore since mime-type can be given by session
+  */
+-static void wget_NetIO(void *cbk, GF_NETIO_Parameter *param)
++void wget_NetIO(void *cbk, GF_NETIO_Parameter *param)
+ {
+ 	FILE * f = (FILE*) cbk;
+ 
+diff --git a/src/utils/error.c b/src/utils/error.c
+--- a/src/utils/error.c
++++ b/src/utils/error.c
+@@ -132,12 +132,12 @@
+ static Bool gpac_no_color_logs = GF_FALSE;
+ 
+ GF_EXPORT
+-void gf_set_progress(const char *title, u64 done, u64 total)
++/*DEVIRT-EXPORT*/ extern void progress_quiet(const void *cbck, const char *title, u64 done, u64 total); void gf_set_progress(const char *title, u64 done, u64 total)
+ {
+ 	if (done>=total)
+ 		done=total;
+ 	if (prog_cbk) {
+-		prog_cbk(user_cbk, title, done, total);
++		(/*DEVIRT*/ (prog_cbk) == progress_quiet ? progress_quiet(user_cbk, title, done, total) : (*prog_cbk)(user_cbk, title, done, total));
+ 	}
+ #ifndef _WIN32_WCE
+ 	else {
+@@ -716,7 +716,7 @@
+ 	va_list vl;
+ 	va_start(vl, fmt);
+ 	gf_mx_p(logs_mx);
+-	log_cbk(user_log_cbk, call_lev, call_tool, fmt, vl);
++	(/*DEVIRT*/ (log_cbk) == default_log_callback ? default_log_callback(user_log_cbk, call_lev, call_tool, fmt, vl) : (log_cbk) == default_log_callback_color ? default_log_callback_color(user_log_cbk, call_lev, call_tool, fmt, vl) : (*log_cbk)(user_log_cbk, call_lev, call_tool, fmt, vl));
+ 	gf_mx_v(logs_mx);
+ 	va_end(vl);
+ 	if (log_exit_on_error && (call_lev==GF_LOG_ERROR) && (call_tool != GF_LOG_MEMORY)) {
+@@ -727,7 +727,7 @@
+ GF_EXPORT
+ void gf_log_va_list(GF_LOG_Level level, GF_LOG_Tool tool, const char *fmt, va_list vl)
+ {
+-	log_cbk(user_log_cbk, call_lev, call_tool, fmt, vl);
++	(/*DEVIRT*/ (log_cbk) == default_log_callback ? default_log_callback(user_log_cbk, call_lev, call_tool, fmt, vl) : (log_cbk) == default_log_callback_color ? default_log_callback_color(user_log_cbk, call_lev, call_tool, fmt, vl) : (*log_cbk)(user_log_cbk, call_lev, call_tool, fmt, vl));
+ 	if (log_exit_on_error && (call_lev==GF_LOG_ERROR) && (call_tool != GF_LOG_MEMORY)) {
+ 		exit(1);
+ 	}
+diff --git a/src/utils/os_divers.c b/src/utils/os_divers.c
+--- a/src/utils/os_divers.c
++++ b/src/utils/os_divers.c
+@@ -838,7 +838,7 @@
+ #endif
+ }
+ 
+-static void progress_quiet(const void *cbck, const char *title, u64 done, u64 total) { }
++void progress_quiet(const void *cbck, const char *title, u64 done, u64 total) { }
+ 
+ void gpac_disable_progress()
+ {
+diff --git a/src/utils/os_file.c b/src/utils/os_file.c
+--- a/src/utils/os_file.c
++++ b/src/utils/os_file.c
+@@ -1083,14 +1083,14 @@
+ 		*out_err = url ? GF_NOT_SUPPORTED : GF_OK;
+ 		return NULL;
+ 	}
+-	return gfio_ref->open(gfio_ref, url, mode, out_err);
++	return (/*DEVIRT*/ (gfio_ref->open) == gfio_blob_open ? gfio_blob_open(gfio_ref, url, mode, out_err) : (*gfio_ref->open)(gfio_ref, url, mode, out_err));
+ }
+ 
+ static u32 gf_fileio_read(GF_FileIO *gfio, u8 *buffer, u32 nb_bytes)
+ {
+ 	if (!gfio) return GF_BAD_PARAM;
+ 	if (gfio->read)
+-		return gfio->read(gfio, buffer, nb_bytes);
++		return (/*DEVIRT*/ (gfio->read) == gfio_blob_read ? gfio_blob_read(gfio, buffer, nb_bytes) : (*gfio->read)(gfio, buffer, nb_bytes));
+ 	return 0;
+ }
+ 
+@@ -1162,7 +1162,7 @@
+ Bool gf_fileio_eof(GF_FileIO *fileio)
+ {
+ 	if (!fileio || !fileio->tell) return GF_TRUE;
+-	return fileio->eof(fileio);
++	return (/*DEVIRT*/ (fileio->eof) == gfio_blob_eof ? gfio_blob_eof(fileio) : (*fileio->eof)(fileio));
+ }
+ 
+ int gf_fileio_flush(GF_FileIO *fileio)
+@@ -1177,7 +1177,7 @@
+ {
+ 	GF_Err e;
+ 	if (!gfio || !gfio->open) return NULL;
+-	GF_FileIO *new_res = gfio->open(gfio, new_res_url, "url", &e);
++	GF_FileIO *new_res = (/*DEVIRT*/ (gfio->open) == gfio_blob_open ? gfio_blob_open(gfio, new_res_url, "url", &e) : (*gfio->open)(gfio, new_res_url, "url", &e));
+ 	if (e) return NULL;
+ 	return gf_fileio_url(new_res);
+ }
+@@ -1214,7 +1214,7 @@
+ 	if (gf_fileio_check(fp)) {
+ 		GF_FileIO *gfio = (GF_FileIO *)fp;
+ 		if (!gfio->tell) return -1;
+-		return gfio->tell(gfio);
++		return (/*DEVIRT*/ (gfio->tell) == gfio_blob_tell ? gfio_blob_tell(gfio) : (*gfio->tell)(gfio));
+ 	}
+ 
+ #if defined(_WIN32_WCE)
+@@ -1243,7 +1243,7 @@
+ 	if (gf_fileio_check(fp)) {
+ 		GF_FileIO *gfio = (GF_FileIO *)fp;
+ 		if (gfio->seek) {
+-			GF_Err e = gfio->seek(gfio, offset, whence);
++			GF_Err e = (/*DEVIRT*/ (gfio->seek) == gfio_blob_seek ? gfio_blob_seek(gfio, offset, whence) : (*gfio->seek)(gfio, offset, whence));
+ 			if (e) return -1;
+ 			return 0;
+ 		}
+diff --git a/src/utils/os_thread.c b/src/utils/os_thread.c
+--- a/src/utils/os_thread.c
++++ b/src/utils/os_thread.c
+@@ -166,7 +166,7 @@
+ {
+ 	DWORD ret = 0;
+ #else
+-void * RunThread(void *ptr)
++/*DEVIRT-EXPORT*/ extern u32 gf_dm_session_thread(void *par); void * RunThread(void *ptr)
+ {
+ 	long int ret = 0;
+ #endif
+@@ -190,7 +190,7 @@
+ 	gf_rand_init(GF_FALSE);
+ 
+ 	/* Run our thread */
+-	ret = t->Run(t->args);
++	ret = (/*DEVIRT*/ (t->Run) == gf_dm_session_thread ? gf_dm_session_thread(t->args) : (*t->Run)(t->args));
+ 
+ exit:
+ #ifndef GPAC_DISABLE_LOG
+diff --git a/src/utils/xml_parser.c b/src/utils/xml_parser.c
+--- a/src/utils/xml_parser.c
++++ b/src/utils/xml_parser.c
+@@ -1570,7 +1570,7 @@
+ 	char *res;
+ };
+ 
+-static void on_peek_node_start(void *cbk, const char *name, const char *ns, const GF_XMLAttribute *attributes, u32 nb_attributes)
++void on_peek_node_start(void *cbk, const char *name, const char *ns, const GF_XMLAttribute *attributes, u32 nb_attributes)
+ {
+ 	struct _peek_type *pt = (struct _peek_type*)cbk;
+ 	pt->res = gf_strdup(name);
+@@ -1653,7 +1653,7 @@
+ 	gf_free(node);
+ }
+ 
+-static void on_dom_node_start(void *cbk, const char *name, const char *ns, const GF_XMLAttribute *attributes, u32 nb_attributes)
++void on_dom_node_start(void *cbk, const char *name, const char *ns, const GF_XMLAttribute *attributes, u32 nb_attributes)
+ {
+ 	u32 i;
+ 	GF_DOMParser *par = (GF_DOMParser *) cbk;
+@@ -1693,7 +1693,7 @@
+ 	}
+ }
+ 
+-static void on_dom_node_end(void *cbk, const char *name, const char *ns)
++void on_dom_node_end(void *cbk, const char *name, const char *ns)
+ {
+ 	GF_DOMParser *par = (GF_DOMParser *)cbk;
+ 	GF_XMLNode *last = (GF_XMLNode *)gf_list_last(par->stack);
+@@ -1720,7 +1720,7 @@
+ 	}
+ }
+ 
+-static void on_dom_text_content(void *cbk, const char *content, Bool is_cdata)
++void on_dom_text_content(void *cbk, const char *content, Bool is_cdata)
+ {
+ 	GF_DOMParser *par = (GF_DOMParser *)cbk;
+ 	GF_XMLNode *node;
+@@ -1803,7 +1803,7 @@
+ 	return root;
+ }
+ 
+-static void dom_on_progress(void *cbck, u64 done, u64 tot)
++void dom_on_progress(void *cbck, u64 done, u64 tot)
+ {
+ 	GF_DOMParser *dom = (GF_DOMParser *)cbck;
+ 	dom->OnProgress(dom->cbk, done, tot);

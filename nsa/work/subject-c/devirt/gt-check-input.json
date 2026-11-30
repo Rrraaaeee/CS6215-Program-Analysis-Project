@@ -1,0 +1,359 @@
+[
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 8568,
+  "col": 31,
+  "candidates": [
+   "js_string_get_own_property",
+   "js_string_get_own_property@src/quickjs/quickjs.c",
+   "js_proxy_get_own_property@src/quickjs/quickjs.c"
+  ]
+ },
+ {
+  "file": "src/filters/out_file.c",
+  "line": 590,
+  "col": 17,
+  "candidates": [
+   "vcrop_frame_get_plane",
+   "mcdec_hw_get_plane",
+   "nvframe_get_frame",
+   "vtbframe_get_plane",
+   "ut_source_ifce_get_plane@src/filters/unit_test_filter.c",
+   "ohevcframe_get_plane",
+   "gf_sc_frame_ifce_get_plane",
+   "ut_source_ifce_get_plane"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1011,
+  "col": 20,
+  "candidates": [
+   "on_m2ts_event@applications/testapps/mpeg2ts/main.c",
+   "mpedemux_on_event@applications/testapps/mpedemux/main.c",
+   "m2tsdmx_on_event_duration_probe",
+   "m2tssplit_on_event",
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event",
+   "on_m2ts_event@applications/testapps/ts2udp/main.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/compositor/compositor.c",
+  "line": 908,
+  "col": 9,
+  "candidates": [
+   "validator_process@modules/validator/validator.c"
+  ]
+ },
+ {
+  "file": "src/scenegraph/smil_anim.c",
+  "line": 1012,
+  "col": 5,
+  "candidates": [
+   "gf_smil_anim_evaluate",
+   "gf_smil_anim_evaluate@src/scenegraph/smil_anim.c",
+   "gf_smil_timing_null_timed_function@src/scenegraph/smil_timing.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7058,
+  "col": 3,
+  "candidates": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5223,
+  "col": 20,
+  "candidates": [
+   "dashdmx_io_get_cache_name"
+  ]
+ },
+ {
+  "file": "src/crypto/g_crypt.c",
+  "line": 88,
+  "col": 2,
+  "candidates": [
+   "gf_set_key_tinyaes_cbc",
+   "gf_set_key_tinyaes_ctr"
+  ]
+ },
+ {
+  "file": "src/filters/out_video.c",
+  "line": 1286,
+  "col": 7,
+  "candidates": [
+   "mcdec_hw_get_plane",
+   "vcrop_frame_get_plane",
+   "vtbframe_get_plane",
+   "ut_source_ifce_get_plane@src/filters/unit_test_filter.c",
+   "nvframe_get_frame",
+   "gf_sc_frame_ifce_get_plane",
+   "ut_source_ifce_get_plane",
+   "ohevcframe_get_plane"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1392,
+  "col": 4,
+  "candidates": [
+   "dashdmx_io_del"
+  ]
+ },
+ {
+  "file": "src/scene_manager/loader_svg.c",
+  "line": 155,
+  "col": 4,
+  "candidates": [
+   "inline_on_media_event@src/compositor/scene.c",
+   "inline_on_media_event"
+  ]
+ },
+ {
+  "file": "src/compositor/audio_mixer.c",
+  "line": 927,
+  "col": 11,
+  "candidates": [
+   "resample_get_speed",
+   "audiobuffer_get_speed",
+   "gf_audio_input_get_speed",
+   "resample_get_speed@src/filters/resample_audio.c",
+   "audiobuffer_get_speed@src/compositor/mpeg4_audio.c",
+   "gf_audio_input_get_speed@src/compositor/audio_input.c"
+  ]
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 3072,
+  "col": 4,
+  "candidates": [
+   "http_do_requests"
+  ]
+ },
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 52618,
+  "col": 19,
+  "candidates": [
+   "js_TA_get_int16",
+   "js_TA_get_int8@src/quickjs/quickjs.c",
+   "js_TA_get_float32@src/quickjs/quickjs.c",
+   "js_TA_get_float32",
+   "js_TA_get_float64",
+   "js_TA_get_uint8",
+   "js_TA_get_int32",
+   "js_TA_get_uint16@src/quickjs/quickjs.c",
+   "js_TA_get_uint16",
+   "js_TA_get_int16@src/quickjs/quickjs.c",
+   "js_TA_get_float64@src/quickjs/quickjs.c",
+   "js_TA_get_int8",
+   "js_TA_get_uint32@src/quickjs/quickjs.c",
+   "js_TA_get_uint8@src/quickjs/quickjs.c",
+   "js_TA_get_uint32",
+   "js_TA_get_int32@src/quickjs/quickjs.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7224,
+  "col": 6,
+  "candidates": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/scenegraph/base_scenegraph.c",
+  "line": 146,
+  "col": 9,
+  "candidates": [
+   "gf_scene_get_time",
+   "get_scene_time@applications/deprecated/old_arch/mp42avi/main.c",
+   "CTXLoad_GetVRMLTime"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c",
+  "line": 721,
+  "col": 2,
+  "candidates": [
+   "rtp_stream_on_packet_done",
+   "OnPacketDone@applications/testapps/broadcaster/RTP_serv_packetizer.c",
+   "MP4T_OnPacketDone"
+  ]
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1122,
+  "col": 9,
+  "candidates": [
+   "fio_write@applications/gpac/main.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 1974,
+  "col": 6,
+  "candidates": [
+   "compose_reconfig_output",
+   "ffsws_reconfigure_output",
+   "resample_reconfigure_output"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 2706,
+  "col": 3,
+  "candidates": [
+   "cryptfile_on_filter_setup_error",
+   "jsf_on_setup_error",
+   "scene_ns_on_setup_error",
+   "filelist_on_filter_setup_error",
+   "dashdmx_on_filter_setup_error",
+   "rtspout_on_filter_setup_error",
+   "on_import_setup_failure"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c",
+  "line": 519,
+  "col": 5,
+  "candidates": [
+   "MP4T_OnPacketDone",
+   "OnPacketDone@applications/testapps/broadcaster/RTP_serv_packetizer.c",
+   "rtp_stream_on_packet_done"
+  ]
+ },
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 1866,
+  "col": 11,
+  "candidates": [
+   "js_promise_resolve_thenable_job",
+   "js_dynamic_import_job@src/quickjs/quickjs.c",
+   "promise_reaction_job@src/quickjs/quickjs.c",
+   "js_promise_resolve_thenable_job@src/quickjs/quickjs.c",
+   "js_dynamic_import_job",
+   "promise_reaction_job"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 293,
+  "col": 3,
+  "candidates": [
+   "mp4_mux_on_data"
+  ]
+ },
+ {
+  "file": "src/quickjs/cutils.c",
+  "line": 491,
+  "col": 17,
+  "candidates": [
+   "exchange_one_int64",
+   "exchange_int32s",
+   "exchange_int128s",
+   "exchange_bytes",
+   "exchange_one_int32",
+   "exchange_one_int16",
+   "exchange_int64s",
+   "exchange_one_byte",
+   "exchange_int16s",
+   "exchange_one_int128"
+  ]
+ },
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 18839,
+  "col": 16,
+  "candidates": [
+   "js_call_bound_function",
+   "js_proxy_call@src/quickjs/quickjs.c",
+   "js_async_function_resolve_call@src/quickjs/quickjs.c",
+   "js_promise_resolve_function_call@src/quickjs/quickjs.c",
+   "js_c_function_data_call@src/quickjs/quickjs.c",
+   "js_async_function_call@src/quickjs/quickjs.c",
+   "js_proxy_call",
+   "js_call_c_function@src/quickjs/quickjs.c",
+   "js_call_bound_function@src/quickjs/quickjs.c",
+   "js_call_c_function",
+   "js_generator_function_call@src/quickjs/quickjs.c",
+   "js_async_generator_function_call@src/quickjs/quickjs.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 2919,
+  "col": 4,
+  "candidates": [
+   "gf_sys_format_help"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 2926,
+  "col": 5,
+  "candidates": [
+   "gf_sys_format_help"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 2986,
+  "col": 6,
+  "candidates": [
+   "gf_sys_format_help"
+  ]
+ },
+ {
+  "file": "src/quickjs/quickjs.c",
+  "line": 16101,
+  "col": 19,
+  "candidates": [
+   "js_typed_array_get_length@src/quickjs/quickjs.c",
+   "js_typed_array_get_length",
+   "js_function_proto_fileName@src/quickjs/quickjs.c",
+   "js_regexp_get_flags@src/quickjs/quickjs.c",
+   "js_function_proto_lineNumber",
+   "js_get_this",
+   "js_regexp_get_source",
+   "js_typed_array_get_toStringTag",
+   "js_object_get___proto__",
+   "js_symbol_get_description@src/quickjs/quickjs.c",
+   "js_regexp_get_source@src/quickjs/quickjs.c",
+   "js_regexp_get_flags",
+   "js_function_proto_lineNumber@src/quickjs/quickjs.c",
+   "js_symbol_get_description",
+   "js_function_proto_fileName",
+   "js_object_get___proto__@src/quickjs/quickjs.c",
+   "js_typed_array_get_toStringTag@src/quickjs/quickjs.c",
+   "js_get_this@src/quickjs/quickjs.c"
+  ]
+ },
+ {
+  "file": "src/quickjs/libbf.c",
+  "line": 2201,
+  "col": 15,
+  "candidates": [
+   "__bf_add@src/quickjs/libbf.c",
+   "__bf_sub@src/quickjs/libbf.c",
+   "__bf_sub",
+   "__bfdec_div@src/quickjs/libbf.c",
+   "js_string_get_own_property@src/quickjs/quickjs.c",
+   "__bf_add",
+   "__bfdec_add@src/quickjs/libbf.c",
+   "__bf_div@src/quickjs/libbf.c",
+   "__bfdec_sub",
+   "__bf_div",
+   "__bfdec_div",
+   "__bfdec_sub@src/quickjs/libbf.c",
+   "js_proxy_get_own_property@src/quickjs/quickjs.c",
+   "__bfdec_add"
+  ]
+ }
+]

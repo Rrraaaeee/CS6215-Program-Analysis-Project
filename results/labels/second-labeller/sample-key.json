@@ -1,0 +1,1033 @@
+[
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 10,
+   "file": "src/isomedia/track.c",
+   "function": "Track_SetStreamDescriptor",
+   "line": 1439,
+   "null_source": "local 'tref' is initialised to NULL (1371) and only assigned at 1394 when esd->dependsOnESID or a non-default esd->OCRESID is set",
+   "dereference": "&tref->child_boxes passed to gf_isom_box_new_parent, which reads/writes through that pointer",
+   "path": "Track_SetStreamDescriptor with an ESD that has ipiPtr but no stream dependency and no explicit OCR -> Track_FindRef(IPI) returns no reference -> new reference box created under the NULL tref",
+   "trigger": "setting or adding an MPEG-4 stream description whose ESD contains an IPI pointer descriptor but no dependsOn/OCR ES id, on a track without an existing 'ipir' reference",
+   "category": "input-triggered",
+   "confidence": "medium",
+   "notes": "ESD content typically comes from an imported file. The faulting access is inside gf_isom_box_new_parent with a near-NULL address computed here."
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 10,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 1
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "clangsa",
+   "bug_type": "core.NullDereference",
+   "file": "src/libjasper/jpc/jpc_mqenc.c",
+   "line": 257,
+   "procedure": "jpc_mqenc_setctxs"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 2
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 19,
+   "file": "libr/core/canal.c",
+   "function": "r_core_anal_esil",
+   "line": 5220,
+   "null_source": "core->anal->cur (current analysis plugin) and its arch string; other places in the same file guard them ('core->anal->cur && core->anal->cur->arch' at 907, 954, 5602; 'core->anal->cur &&' at 5384, 5403).",
+   "dereference": "strcmp (core->anal->cur->arch, \"arm\") at 5220 and strcmp (core->anal->cur->arch, \"mips\") at 5231",
+   "path": "aae-style commands -> r_core_anal_esil; unguarded use after ESIL setup.",
+   "trigger": "Running ESIL reference analysis when no analysis plugin is selected or the selected plugin has no arch string.",
+   "category": "other",
+   "confidence": "low",
+   "notes": "Inconsistent guarding only; every in-tree analysis plugin I checked defines .arch and the core normally always selects a plugin, so I could not show a concrete reachable state."
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 19,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 3
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 10,
+   "file": "libr/core/canal.c",
+   "function": "core_anal_graph_construct_nodes",
+   "line": 1716,
+   "null_source": "Lines 1711 and 1714: str = r_core_cmd_strf (core, ...), str2 = r_core_cmd_strf (c, ...). r_core_cmd_str (libr/core/cmd.c:5572-5584) returns NULL when r_core_cmd returns -1, and strdup can fail.",
+   "dereference": "strlen (str) and strlen (str2) in the r_diff_buffers_to_string call",
+   "path": "r_core_anal_graph with R_CORE_ANAL_GRAPHDIFF -> core_anal_graph_nodes -> core_anal_graph_construct_nodes, block has a non-matching diff and core->c2 is set; results of the two command captures are used unchecked (r_core_print_bb_custom at 2087-2089 does check the same call).",
+   "trigger": "Diff graph mode with a second core attached, when the captured disassembly command fails or its output cannot be allocated.",
+   "category": "other",
+   "confidence": "low",
+   "notes": "The inner 'str' shadows the outer label string. Failure of the 'pdb' command itself is unusual, so realistic trigger is mostly OOM."
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 10,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 4
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 17,
+   "file": "libr/core/canal.c",
+   "function": "fcn_print_verbose",
+   "line": 2662,
+   "null_source": "r_core_anal_fcn_name line 2642: name = strdup (r_str_get (fcn->name)) unchecked; returned NULL when strdup fails and demangling does not replace it.",
+   "dereference": "strstr (name, \"sym.imp.\") (and the following strstr calls)",
+   "path": "r_core_anal_fcn_list -> fcn_list_verbose -> fcn_print_verbose with colour enabled.",
+   "trigger": "Allocation failure while duplicating a function name for the verbose listing.",
+   "category": "allocation-failure",
+   "confidence": "medium",
+   "notes": ""
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 17,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 5
+ },
+ {
+  "subject": "a",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 17,
+   "file": "src/libjasper/base/jas_seq.c",
+   "function": "jas_matrix_copy",
+   "line": 186,
+   "null_source": "y = jas_matrix_create(...) at line 183 is not checked.",
+   "dereference": "*jas_matrix_getref(y, i, j) = ... (y->rows_)",
+   "path": "Direct.",
+   "trigger": "Allocation failure.",
+   "category": "allocation-failure",
+   "confidence": "high",
+   "notes": "No caller inside the library was examined; public API function."
+  },
+  "_src": "llm-findings.json",
+  "_id": 17,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 6
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 15,
+   "file": "libr/core/canal.c",
+   "function": "r_core_anal_propagate_noreturn",
+   "line": 6047,
+   "null_source": "Line 6046: ut64 *n = malloc (sizeof (ut64)) unchecked. Also line 5980: n = ut64_new (f->addr) may be NULL and is appended to 'todo', then popped and dereferenced at 5987.",
+   "dereference": "*n = f->addr (6047), ht_uu_insert (done, *n, 1) (6049); *paddr (5987)",
+   "path": "r_core_anal_propagate_noreturn: seeding loop (5978-5983) / propagation loop (6041-6051).",
+   "trigger": "Allocation failure while queueing a noreturn function address.",
+   "category": "allocation-failure",
+   "confidence": "high",
+   "notes": ""
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 15,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 7
+ },
+ {
+  "subject": "a",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 18,
+   "file": "src/libjasper/jpc/jpc_enc.c",
+   "function": "jpc_enc_encodemainhdr",
+   "line": 992,
+   "null_source": "tsfb = jpc_cod_gettsfb(...) at line 991 returns 0 when malloc fails (jpc_tsfb.c:97-98) and is not checked.",
+   "dereference": "jpc_tsfb_getbands(tsfb, ...) reads tsfb->numlvls; jpc_tsfb_destroy(tsfb) follows",
+   "path": "jpc_encode -> jpc_enc_encodemainhdr.",
+   "trigger": "Allocation failure.",
+   "category": "allocation-failure",
+   "confidence": "high",
+   "notes": ""
+  },
+  "_src": "llm-findings.json",
+  "_id": 18,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 8
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "libr/bin/p/bin_p9.c",
+   "line": 166,
+   "procedure": "info"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 20,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 9
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "bug_type": "NULLPTR_DEREFERENCE",
+   "file": "src/libjasper/base/jas_seq.c",
+   "line": 186,
+   "procedure": "jas_matrix_copy"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 10
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "bug_type": "NULLPTR_DEREFERENCE",
+   "file": "src/libjasper/base/jas_image.c",
+   "line": 227,
+   "procedure": "jas_image_copy"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 11
+ },
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 48,
+   "file": "applications/mp4box/main.c",
+   "function": "check_media_profile",
+   "line": 3467,
+   "null_source": "ESD from gf_isom_get_esd (3459): decoderConfig and decoderConfig->decoderSpecificInfo are optional in a parsed ESD; only 'esd' is tested at 3460",
+   "dereference": "esd->decoderConfig->streamType (3462); esd->decoderConfig->decoderSpecificInfo->data (3467 for MPEG-4 Part 2, 3484 for AAC)",
+   "path": "check_media_profile(file, track) on each track when profile/level indications are recomputed",
+   "trigger": "an MPEG-4 Part 2 video or AAC audio track whose ESD has no decoder-specific info (or no decoder config)",
+   "category": "input-triggered",
+   "confidence": "high",
+   "notes": "Not recognised from memory."
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 48,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 12
+ },
+ {
+  "subject": "c",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "src/quickjs/quickjs.c",
+   "line": 7100,
+   "procedure": "JS_AutoInitProperty"
+  },
+  "_src": "devirt-gpac-gained-vs-none.json",
+  "_id": 6,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 13
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+   "file": "src/libjasper/base/jas_image.c",
+   "line": 218,
+   "procedure": "jas_image_copy"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 14
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 3,
+   "file": "libr/bin/format/ne/ne.c",
+   "function": "r_bin_ne_get_entrypoints",
+   "line": 370,
+   "null_source": "libr/bin/format/ne/ne.c __init: bin->segment_entries = calloc (1, size) at line 568 where size is a ut16 computed as SegCount * sizeof (NE_image_segment_entry) (line 567) and is therefore zero when the header declares zero segments (or a count whose product wraps to zero). If calloc returns NULL (allowed for a zero-size request, or on OOM) __init returns at line 570 before bin->entry_table is assigned (line 573), leaving it NULL from R_NEW0. Independently, the calloc at line 573 is never checked. r_bin_ne_new_buf (588-595) returns the object regardless of how far __init got.",
+   "dereference": "*(ut8 *)(bin->entry_table + off)  (also lines 375, 391, 393, 396)",
+   "path": "bin_ne.c load_buffer -> r_bin_ne_new_buf -> __init (early return, entry_table NULL, object still returned) ; later bin_ne.c entries()/symbols() -> r_bin_ne_get_entrypoints: segments list is non-NULL, EntryTableLength from the header is non-zero so the while loop at 369 is entered and reads through the NULL entry_table.",
+   "trigger": "A header that declares zero segments (or a segment count that makes the 16-bit table size wrap to zero) together with a non-zero entry table length, on a C library whose calloc returns NULL for zero-size requests; or any allocation failure of the entry table.",
+   "category": "input-triggered",
+   "confidence": "low",
+   "notes": "Platform dependent: glibc returns a non-NULL pointer for calloc(1,0), in which case the same input leads to out-of-bounds access of segment_entries rather than a NULL dereference. Unconditional as an allocation-failure bug (line 573 unchecked). Not recognised from memory."
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 3,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 15
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "libr/bin/p/bin_mach0.c",
+   "line": 627,
+   "procedure": "patch_relocs"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 3,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 16
+ },
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 51,
+   "file": "src/isomedia/avc_ext.c",
+   "function": "AV1_DuplicateConfig",
+   "line": 1345,
+   "null_source": "av1c_box_read (avc_ext.c:3066-3075) stores the result of gf_odf_av1_cfg_read_bs_size into ptr->config and returns GF_OK unconditionally; that reader returns NULL for an empty payload or a bad marker/version/reserved field (src/odf/descriptors.c ~1538/1560). The box is therefore accepted with config == NULL.",
+   "dereference": "cfg->marker (first field copy; AV1_DuplicateConfig has no NULL check, unlike the AVC/HEVC/VVC duplicators)",
+   "path": "sample entry parse: video_sample_entry_box_read (box_code_base.c:4251) -> AV1_RewriteESDescriptor -> AV1_RewriteESDescriptorEx line 1386 AV1_DuplicateConfig(av1->av1_config->config). Also gf_isom_av1_config_get line 2410.",
+   "trigger": "a visual sample entry containing an AV1 configuration box whose payload is empty or has an invalid marker/version",
+   "category": "input-triggered",
+   "confidence": "high",
+   "notes": "Reached while parsing the file. The gf_malloc result 'out' at 1343 is also unchecked. Not recognised from memory."
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 51,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 17
+ },
+ {
+  "subject": "a",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 15,
+   "file": "src/libjasper/mif/mif_cod.c",
+   "function": "mif_makehdrfromimage",
+   "line": 743,
+   "null_source": "hdr->cmpts[cmptno] = jas_malloc(sizeof(mif_cmpt_t)) at line 741 is not checked.",
+   "dereference": "cmpt->tlx = ...",
+   "path": "mif_encode -> mif_makehdrfromimage.",
+   "trigger": "Allocation failure while encoding MIF.",
+   "category": "allocation-failure",
+   "confidence": "high",
+   "notes": ""
+  },
+  "_src": "llm-findings.json",
+  "_id": 15,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 18
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+   "file": "src/libjasper/base/jas_image.c",
+   "line": 214,
+   "procedure": "jas_image_copy"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 19
+ },
+ {
+  "subject": "c",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "src/scenegraph/vrml_js.c",
+   "line": 1219,
+   "procedure": "Script_FieldChanged"
+  },
+  "_src": "devirt-gpac-gained-vs-none.json",
+  "_id": 7,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 20
+ },
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 43,
+   "file": "applications/mp4box/filedump.c",
+   "function": "DumpTrackInfo",
+   "line": 2835,
+   "null_source": "gf_isom_av1_config_get at 2834 returns NULL when the AV1 sample entry has no av1C configuration box (or the description cannot be fetched)",
+   "dereference": "av1c->version (and following fields)",
+   "path": "DumpTrackInfo, AV1 subtype branch: result printed without a NULL test (the AVC/HEVC/VVC branches do test theirs)",
+   "trigger": "printing track info for a track whose sample entry is typed AV1 but carries no AV1 configuration box",
+   "category": "input-triggered",
+   "confidence": "high",
+   "notes": "Not recognised from memory."
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 43,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 21
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "clangsa",
+   "file": "libr/bin/pdb/tpi.c",
+   "line": 2029,
+   "procedure": "get_nesttype_print_type"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 37,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 22
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "clangsa",
+   "file": "libr/bin/pdb/tpi.c",
+   "line": 1790,
+   "procedure": "get_bitfield_print_type"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 36,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 23
+ },
+ {
+  "subject": "a",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 16,
+   "file": "src/libjasper/base/jas_seq.c",
+   "function": "jas_matrix_bindsub",
+   "line": 225,
+   "null_source": "mat0->rows_ = jas_alloc2(mat0->maxrows_, sizeof(jas_seqent_t *)) at line 223 is not checked.",
+   "dereference": "mat0->rows_[i] = ...",
+   "path": "jas_seq2d_bindsub, used for every band and code block in the JPEG-2000 decoder and encoder (e.g. jpc_dec.c:795, 865).",
+   "trigger": "Allocation failure.",
+   "category": "allocation-failure",
+   "confidence": "high",
+   "notes": ""
+  },
+  "_src": "llm-findings.json",
+  "_id": 16,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 24
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "clangsa",
+   "file": "libr/util/buf_file.c",
+   "line": 29,
+   "procedure": "buf_file_init"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 30,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 25
+ },
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 17,
+   "file": "src/isomedia/drm_sample.c",
+   "function": "gf_isom_change_ismacryp_protection",
+   "line": 405,
+   "null_source": "isom_get_sinf_entry (line 146) only guarantees original_format, scheme_type and info are present; sinf->info->ikms is NULL when the scheme information box has no iKMS child",
+   "dereference": "sinf->info->ikms->URI",
+   "path": "applications/mp4box/main.c:5033 -> gf_isom_change_ismacryp_protection(file, track, 1, NULL, kms) -> ikms dereferenced when kms_uri is given",
+   "trigger": "changing the KMS URI of a track whose ISMACryp-scheme protection info lacks the KMS box",
+   "category": "input-triggered",
+   "confidence": "low",
+   "notes": "Follow-up: the only in-tree caller (applications/mp4box/main.c:5031-5033) first calls gf_isom_is_ismacryp_media, which rejects a missing iKMS box, so this is not reachable through that caller; it remains an unguarded dereference for any other user of this exported function."
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 17,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 26
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "libr/core/cmd_print.c",
+   "line": 2601,
+   "procedure": "disasm_strings"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 25,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 27
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "libr/debug/trace.c",
+   "line": 173,
+   "procedure": "r_debug_trace_pc"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 15,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 28
+ },
+ {
+  "subject": "c",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "src/quickjs/libbf.c",
+   "line": 2198,
+   "procedure": "bf_op2"
+  },
+  "_src": "devirt-gpac-gained-vs-none.json",
+  "_id": 2,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 29
+ },
+ {
+  "subject": "c",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "src/quickjs/quickjs.c",
+   "line": 7100,
+   "procedure": "JS_AutoInitProperty"
+  },
+  "_src": "devirt-gpac-gained-vs-none.json",
+  "_id": 4,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 30
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "bug_type": "NULLPTR_DEREFERENCE",
+   "file": "src/libjasper/jp2/jp2_cod.c",
+   "line": 489,
+   "procedure": "jp2_box_put"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 31
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+   "file": "src/libjasper/mif/mif_cod.c",
+   "line": 743,
+   "procedure": "mif_makehdrfromimage"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 32
+ },
+ {
+  "subject": "c",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "src/quickjs/libbf.c",
+   "line": 2198,
+   "procedure": "bf_op2"
+  },
+  "_src": "devirt-gpac-gained-vs-none.json",
+  "_id": 1,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 33
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "clangsa",
+   "file": "libr/bin/bfile.c",
+   "line": 317,
+   "procedure": "string_scan_range"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 28,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 34
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 11,
+   "file": "libr/core/canal.c",
+   "function": "r_core_anal_fcn_list",
+   "line": 3276,
+   "null_source": "Parameter 'rad' of the public API; the function itself treats it as nullable ('if (rad && ...)' at 3288 and 'if (!rad)' at 3312).",
+   "dereference": "*rad == '.' at 3276 (and *rad == 'j' at 3271 when the function list is empty)",
+   "path": "Any caller passing rad == NULL: the dereferences at 3271/3276 precede the NULL checks at 3288/3312.",
+   "trigger": "Calling r_core_anal_fcn_list with a NULL mode string.",
+   "category": "api-misuse",
+   "confidence": "low",
+   "notes": "All in-tree callers I found (libr/core/cmd_anal.c:4055, 4067, 4120, 4126) pass a non-NULL string, so this is only reachable through the exported API / bindings."
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 11,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 35
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 4,
+   "file": "libr/bin/format/ne/ne.c",
+   "function": "r_bin_ne_get_segments",
+   "line": 83,
+   "null_source": "libr/bin/format/ne/ne.c __init line 568: bin->segment_entries = calloc (1, size); on NULL __init just returns (569-571) but r_bin_ne_new_buf still hands the half-initialised object to the plugin.",
+   "dereference": "se->length where se = &bin->segment_entries[i]  (also se->minAllocSz, se->flags, se->offset on 84-89)",
+   "path": "load_buffer -> r_bin_ne_new_buf -> __init (calloc fails, returns) ; later sections()/entries()/symbols() -> r_bin_ne_get_segments loops i < ne_header->SegCount and dereferences segment_entries. Same NULL also reaches r_bin_ne_get_entrypoints lines 394/396 and r_bin_ne_get_relocs line 438.",
+   "trigger": "Allocation failure of the segment table for a file with a non-zero segment count; or a segment count whose 16-bit byte size wraps to zero on a libc where calloc(1,0) returns NULL.",
+   "category": "allocation-failure",
+   "confidence": "medium",
+   "notes": "Root cause shared with finding 3 and 5: __init reports no error and r_bin_ne_new_buf never validates the object."
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 4,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 36
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+   "file": "src/libjasper/pnm/pnm_dec.c",
+   "line": 294,
+   "procedure": "pnm_getdata"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 37
+ },
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 58,
+   "file": "src/filters/reframe_nalu.c",
+   "function": "naludmx_process",
+   "line": 2635,
+   "null_source": "gf_filter_pid_get_packet at 2594 may return NULL; the early-exit block at 2595 is skipped when ctx->resume_from is non-zero",
+   "dereference": "naldmx_switch_timestamps(ctx, pck) -> gf_filter_pck_get_cts(pck) at 2505 dereferences the packet when ctx->timescale is set",
+   "path": "naludmx_process re-entered after a 'would block' pause (resume_from set) while the input packet is no longer available, with no bytes in the NAL store",
+   "trigger": "framed input (with a timescale) where the pending input packet disappears between a paused call and the resumed call",
+   "category": "other",
+   "confidence": "low",
+   "notes": "Later uses of pck in the same function are guarded with 'pck &&', this one is not. Reachability of the state combination not established."
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 58,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 38
+ },
+ {
+  "subject": "a",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 3,
+   "file": "src/libjasper/jpc/jpc_tsfb.c",
+   "function": "jpc_tsfb_synthesize",
+   "line": 151,
+   "null_source": "jas_matrix_create (jas_seq.c:111-122) leaves matrix->rows_ == NULL when numrows == 0. jpc_dec_tileinit (jpc_dec.c:699-702) creates tcomp->data with jas_seq2d_create from the tile-component bounds, which can have zero rows for a tile that contains no sample row of a subsampled component.",
+   "dereference": "jas_seq2d_getref(a, jas_seq2d_xstart(a), jas_seq2d_ystart(a)) expands to &a->rows_[0][0], which loads a->rows_[0] with rows_ == NULL",
+   "path": "jpc_dec_process_sod / jpc_dec_process_eoc -> jpc_dec_tiledecode (jpc_dec.c:1065) -> jpc_tsfb_synthesize(tcomp->tsfb, tcomp->data). When tsfb->numlvls > 0 the argument expression is evaluated unconditionally, before the width/height > 0 check inside jpc_tsfb_synthesize2. All earlier loops in tileinit/tiledecode skip empty resolution levels, so nothing fails before this point.",
+   "trigger": "Crafted JPEG-2000 code stream with several tiles and a vertically subsampled component such that one tile-component has zero height (while the whole component is non-empty), with at least one decomposition level.",
+   "category": "input-triggered",
+   "confidence": "high",
+   "notes": "The analogous call in the encoder (jpc_enc.c:1189 -> jpc_tsfb_analyze, jpc_tsfb.c:124) is protected in practice because jas_image_readcmpt rejects empty matrices in tcmpt_create. Not recognised from memory."
+  },
+  "_src": "llm-findings.json",
+  "_id": 3,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 39
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "libr/core/canal.c",
+   "line": 2899,
+   "procedure": "fcn_print_json"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 23,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 40
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 6,
+   "file": "libr/bin/p/bin_ne.c",
+   "function": "info",
+   "line": 83,
+   "null_source": "Same as finding 5: ne.c __init returns early when the header allocation fails, leaving ne->ne_header and ne->os NULL (os is only assigned at ne.c:564).",
+   "dereference": "strdup (ne->os) at line 83 and ne->ne_header->FileLoadCRC at line 84; header() dereferences ne->ne_header->MajLinkerVersion at line 44 onward",
+   "path": "load_buffer (bin_ne.c:26) accepts any non-NULL object from r_bin_ne_new_buf; the bin core then calls info() (and header() on request) which use ne->os / ne->ne_header without checks.",
+   "trigger": "Out-of-memory while allocating the NE header structure during load.",
+   "category": "allocation-failure",
+   "confidence": "medium",
+   "notes": "Glue-side manifestation of finding 5."
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 6,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 41
+ },
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 62,
+   "file": "src/media_tools/av_parsers.c",
+   "function": "av1_add_obu_internal",
+   "line": 2478,
+   "null_source": "unchecked gf_malloc((size_t)obu_length) at 2477 and gf_malloc(obu_length + leb_size) at 2499; obu_length is the OBU size decoded from the bitstream",
+   "dereference": "gf_bs_read_data(bs, a->obu, ...) at 2478 copies into the NULL buffer; a->obu[i] = ... at 2502",
+   "path": "gf_av1_parse_obu -> av1_populate_state_from_obu -> av1_add_obu_internal (header OBUs and, outside mem mode, frame OBUs)",
+   "trigger": "allocation failure for the OBU copy; more likely when the stream declares a very large OBU size",
+   "category": "allocation-failure",
+   "confidence": "medium",
+   "notes": "Did not verify whether the caller bounds obu_length by the bytes actually available; if it does not, this is effectively input-triggered."
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 62,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 42
+ },
+ {
+  "subject": "a",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 1,
+   "file": "src/libjasper/base/jas_cm.c",
+   "function": "jas_iccprof_createfromcmprof",
+   "line": 1281,
+   "null_source": "image->cmprof_ is NULL. jas_image_create0 (jas_image.c:203) sets cmprof_ = 0 and jas_image_decode (jas_image.c:376-381) only creates a profile when the colour space is neither unknown nor generic. mif_decode (mif_cod.c:170) never sets a colour space, and jp2_decode (jp2_dec.c:289 via jp2_getcs, jp2_dec.c:579-595) sets JAS_CLRSPC_UNKNOWN for an unrecognised enumerated colour space.",
+   "dereference": "prof->iccprof (prof == NULL)",
+   "path": "jas_image_decode returns an image with clrspc_ unknown and cmprof_ == NULL -> jas_image_encode -> jp2_encode: switch on jas_image_clrspc(image) takes the default branch (jp2_enc.c:224-228) and calls jas_iccprof_createfromcmprof(jas_image_cmprof(image)) with NULL -> jas_cm.c:1281 reads prof->iccprof. The assert at jp2_enc.c:229 comes after the call and does not help.",
+   "trigger": "Input image whose decoded colour space is unknown (any MIF file with at least one component, or a JP2 file whose COLR box uses an unrecognised enumerated colour space) written out in JP2 format.",
+   "category": "input-triggered",
+   "confidence": "high",
+   "notes": "Same sink is reached with NDEBUG builds when jas_cmprof_createfromiccprof fails in jp2_decode (jp2_dec.c:301-302 is assert-only). Not recognised from memory; derived from the code."
+  },
+  "_src": "llm-findings.json",
+  "_id": 1,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 43
+ },
+ {
+  "subject": "a",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 8,
+   "file": "src/libjasper/jpc/jpc_dec.c",
+   "function": "jpc_dec_dump",
+   "line": 2002,
+   "null_source": "(a) tile->tcomps is set to 0 by jpc_dec_tilefini (jpc_dec.c:996) once a tile is finished; (b) band->data is left 0 for empty bands (jpc_dec.c:787-791); (c) rlvl->bands is 0 for empty resolution levels (jpc_dec.c:740).",
+   "dereference": "tcomp->rlvls with tcomp == NULL (line 2002); jas_seq2d_xstart(band->data) with band->data == NULL (line 2012); band = rlvl->bands NULL (2008-2012)",
+   "path": "jpc_dec_process_sod calls jpc_dec_dump when jas_getdbglevel() >= 10 (jpc_dec.c:586-587). The dump walks all tiles without any of the NULL guards used elsewhere (compare jpc_dec_tilefini).",
+   "trigger": "Decoder debug level >= 10 with a code stream that has a second tile-part after an earlier tile was completed, or any tile with an empty subband.",
+   "category": "input-triggered",
+   "confidence": "medium",
+   "notes": "Requires a debug option, so lower practical impact."
+  },
+  "_src": "llm-findings.json",
+  "_id": 8,
+  "_label": "TRUE",
+  "_trigger": "debug-only",
+  "item": 44
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "libr/core/disasm.c",
+   "line": 4412,
+   "procedure": "ds_print_relocs"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 12,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 45
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "clangsa",
+   "bug_type": "core.NullDereference",
+   "file": "src/libjasper/base/jas_seq.c",
+   "line": 424,
+   "procedure": "jas_seq2d_input"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 46
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "libr/core/cmd.c",
+   "line": 5602,
+   "procedure": "r_core_cmd_tobuf"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 5,
+  "_label": "TRUE",
+  "_trigger": "allocation-failure",
+  "item": 47
+ },
+ {
+  "subject": "a",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "bug_type": "NULLPTR_DEREFERENCE",
+   "file": "src/appl/imgcmp.c",
+   "line": 303,
+   "procedure": "main"
+  },
+  "_src": "static-reports.json",
+  "_id": null,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 48
+ },
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 4,
+   "file": "src/isomedia/track.c",
+   "function": "GetESD",
+   "line": 108,
+   "null_source": "src/isomedia/box_code_base.c reftype_box_read line 6992: a track reference type box with an empty payload returns early leaving trackIDs NULL and trackIDCount 0",
+   "dereference": "dpnd->trackIDs[0]",
+   "path": "GetESD loops over dpnd/sbas/scal references via Track_FindRef; the 'trackIDCount != 1' guard at line 106 only applies to k==0 (dpnd). For sbas and scal the first entry is read unconditionally.",
+   "trigger": "a track carrying a 'sbas' or 'scal' track reference box that declares zero track IDs, when its ESD is fetched",
+   "category": "input-triggered",
+   "confidence": "high",
+   "notes": "Not recognised from memory."
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 4,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 49
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 2,
+   "file": "libr/core/canal.c",
+   "function": "__core_anal_fcn",
+   "line": 834,
+   "null_source": "RBinSymbol.type is an optional field. Several bin plugins never set it; in particular libr/bin/format/ne/ne.c r_bin_ne_get_symbols (lines 133-150 and 158-166) allocates symbols with R_NEW0 and sets only name/bind/paddr/ordinal, so sym->type stays NULL. Other code treats it as nullable (canal.c isValidSymbol line 4161, cbin.c:2239).",
+   "dereference": "strcmp (sym->type, R_BIN_TYPE_FUNC_STR)",
+   "path": "r_core_anal_fcn -> __core_anal_fcn; when the analysed function ends (R_ANAL_RET_END) and r_core_flag_get_by_spaces returns a flag for which is_entry_flag() is true (flag in the symbols flagspace whose name starts with \"entry.\"), the code iterates r_bin_get_symbols(core->bin) and, for the symbol whose paddr+baddr equals the function address, calls strcmp on sym->type with no NULL check.",
+   "trigger": "Analysing a function at an address that carries an \"entry.*\" flag in the symbols flagspace while the loaded binary's plugin provides a symbol at that same address whose type string was never filled in.",
+   "category": "input-triggered",
+   "confidence": "low",
+   "notes": "The automatic entry.init/fini/preinit flags come from plugins (ELF, Mach-O, kernelcache) that I saw setting symbol types, so the realistic route needs either a manually created entry.* flag or a plugin with typed entries but untyped symbols; I did not enumerate all plugins. Not recognised from memory."
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 2,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 50
+ },
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 39,
+   "file": "src/media_tools/media_export.c",
+   "function": "gf_export_isom_copy_track",
+   "line": 468,
+   "null_source": "gf_isom_get_esd at 455 (encrypted MPEG-4 subtype branch) may return NULL; the '!esd' test at 464 is in a different else-if arm and is skipped for that subtype",
+   "dereference": "esd->decoderConfig->maxBitrate",
+   "path": "gf_export_isom_copy_track: msubtype == MPEG4_CRYP -> esd reassigned from gf_isom_get_esd -> used unchecked at 468-474",
+   "trigger": "single-track ISO export of an encrypted MPEG-4 track for which the ESD cannot be retrieved",
+   "category": "input-triggered",
+   "confidence": "medium",
+   "notes": ""
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 39,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 51
+ },
+ {
+  "subject": "b",
+  "kind": "analyzer-report",
+  "claim": {
+   "tool": "pulse",
+   "file": "libr/core/cmd.c",
+   "line": 2297,
+   "procedure": "cmd_rebase"
+  },
+  "_src": "devirt-radare2-gained-vs-none.json",
+  "_id": 10,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 52
+ },
+ {
+  "subject": "c",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 42,
+   "file": "src/media_tools/media_export.c",
+   "function": "gf_media_export_webvtt_metadata",
+   "line": 682,
+   "null_source": "ESD from gf_isom_get_esd (632 / 863) or gf_media_map_esd (1109) with no decoderConfig",
+   "dereference": "esd->decoderConfig->streamType (682), esd->decoderConfig->decoderSpecificInfo (704); same pattern in gf_media_export_six at 900 and gf_media_export_filters at 1112",
+   "path": "export entry points test 'esd' only",
+   "trigger": "WebVTT-metadata / SIX / generic export of a track whose ESD lacks a decoder configuration descriptor",
+   "category": "input-triggered",
+   "confidence": "medium",
+   "notes": "Depends on GetESD/Media_GetESD letting a decoderConfig-less ESD through, which the guards elsewhere (e.g. isom_hinter.c:296) suggest is possible."
+  },
+  "_src": "llm-findings-gpac.json",
+  "_id": 42,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 53
+ },
+ {
+  "subject": "b",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 12,
+   "file": "libr/core/canal.c",
+   "function": "recurse",
+   "line": 3400,
+   "null_source": "recurse_bb line 3409: bb = r_anal_bb_from_offset (core->anal, addr) returns NULL when no block contains addr (for instance jump/fail == UT64_MAX); it is passed to recurse() unless it equals dest.",
+   "dereference": "from->jump (and from->fail on 3401)",
+   "path": "recurse_bb -> recurse (from == NULL).",
+   "trigger": "Any call of recurse_bb for an address outside every basic block.",
+   "category": "other",
+   "confidence": "low",
+   "notes": "Dead code: both functions are static and I found no caller in the file, so this is not reachable at run time as the tree stands."
+  },
+  "_src": "llm-findings-radare2.json",
+  "_id": 12,
+  "_label": "FALSE",
+  "_trigger": "n/a",
+  "item": 54
+ },
+ {
+  "subject": "a",
+  "kind": "audit-finding",
+  "claim": {
+   "id": 5,
+   "file": "src/appl/imginfo.c",
+   "function": "main",
+   "line": 188,
+   "null_source": "Same as finding 4: zero-component image from mif_decode has image->cmpts_ == NULL (jas_image.c:201).",
+   "dereference": "jas_image_cmptwidth(image, 0) -> image->cmpts_[0]->width_ (also lines 189, 190)",
+   "path": "imginfo main: jas_image_decode succeeds with a zero-component image; numcmpts is read at line 187 but not checked; component 0 is accessed at 188-190.",
+   "trigger": "MIF input file with no component lines given to the imginfo tool.",
+   "category": "input-triggered",
+   "confidence": "high",
+   "notes": "Tool code, not library code."
+  },
+  "_src": "llm-findings.json",
+  "_id": 5,
+  "_label": "TRUE",
+  "_trigger": "input",
+  "item": 55
+ }
+]

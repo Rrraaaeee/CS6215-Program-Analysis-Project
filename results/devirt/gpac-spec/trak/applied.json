@@ -1,0 +1,50 @@
+[
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1664,
+  "col": 6,
+  "proposed": [
+   "trak_box_new"
+  ],
+  "applied": [
+   "trak_box_new"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "assumed": [
+   "trak_box_new"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1801,
+  "col": 9,
+  "proposed": [
+   "trak_box_read"
+  ],
+  "applied": [
+   "trak_box_read"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "assumed": [
+   "trak_box_read"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1894,
+  "col": 9,
+  "proposed": [
+   "trak_box_size"
+  ],
+  "applied": [
+   "trak_box_size"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "assumed": [
+   "trak_box_size"
+  ]
+ }
+]

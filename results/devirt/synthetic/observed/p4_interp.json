@@ -1,0 +1,12 @@
+[
+ {
+  "file": "p4_interp.c",
+  "line": 12,
+  "col": 21,
+  "targets": [
+   "op_dup@p4_interp.c",
+   "op_find@p4_interp.c",
+   "op_load@p4_interp.c"
+  ]
+ }
+]

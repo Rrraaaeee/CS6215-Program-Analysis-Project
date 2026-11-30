@@ -1,0 +1,158 @@
+[
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE", "file": "src/appl/imgcmp.c", "line": 303, "procedure": "main",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/base/jas_seq.c:113 (data_ = 0), :116-122 (rows_ allocated and NULL-checked when numrows > 0), :124-130 (data_ left NULL when datasize_ <= 0), :132-134 (rows_[i] = &data_[i * numcols_])",
+    "rationale": "The claimed NULL is matrix->data_ (line 113) and the claimed access is line 133. That statement only takes the address &matrix->data_[i*numcols_]; nothing is loaded from or stored through data_, and the store goes to rows_[i], where rows_ is non-NULL whenever the loop runs (numrows > 0 implies the checked allocation at 117). So there is no NULL dereference at the reported site. Note: the arithmetic on a NULL data_ does leave NULL row pointers behind, which is the precursor of the separate Clang report at jas_seq.c:424."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE", "file": "src/appl/imgcmp.c", "line": 311, "procedure": "main",
+    "label": "UNDECIDED", "trigger": "input", "duplicate_of": null,
+    "evidence": "src/appl/imgcmp.c:166-167 (width/height are int), :290-291, :303, :311; src/libjasper/base/jas_seq.c:111, :116; src/libjasper/base/jas_image.c:423-427, :429-431, :433-437, :439; src/libjasper/include/jasper/jas_image.h:121 (jas_image_coord_t = int_fast32_t)",
+    "rationale": "The claimed NULL is origdata->rows_, which is NULL only when the int height passed to jas_matrix_create is <= 0. If the component height is genuinely <= 0, jas_image_readcmpt returns at 423-427 (y >= cmpt->height_) and if it is 0 at 429-431, so line 439 is not reached. The residual case is a component height_ larger than INT_MAX (64-bit jas_image_coord_t) that truncates to a negative int in imgcmp: then the checks at 423-433 all pass and rows_[0] is read through a NULL rows_ at 439. Missing: whether any decoder can actually return an image with such a component height (the 32-bit unsigned size fields of the JPEG-2000 code stream make it conceivable, pnm/ras/bmp readers cannot); I could not settle that by reading alone."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/base/jas_image.c", "line": 214, "procedure": "jas_image_copy",
+    "label": "TRUE", "trigger": "allocation-failure", "duplicate_of": null,
+    "evidence": "src/libjasper/base/jas_image.c:190-192 (jas_image_create0 returns 0 on jas_malloc failure), :213-214 (no check), :785 (image->cmpts_ read unconditionally)",
+    "rationale": "jas_image_create0 returns NULL when jas_malloc fails. jas_image_copy passes the result straight to jas_image_growcmpts, whose first statement reads image->cmpts_. There is no NULL check between 213 and 785; the only check (line 233) is in the error label, after the dereference."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/base/jas_image.c", "line": 214, "procedure": "jas_image_copy",
+    "label": "TRUE", "trigger": "allocation-failure", "duplicate_of": "pulse#3 src/libjasper/base/jas_image.c:214 jas_image_copy",
+    "evidence": "src/libjasper/base/jas_image.c:190-192, :213-214, :785",
+    "rationale": "Identical source (jas_image_create0 at 213 returning NULL from line 191) and identical dereference (line 785 via the call at 214) as the previous report; only the wording of the qualifier differs. Same reasoning: unchecked allocation result dereferenced."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/base/jas_image.c", "line": 218, "procedure": "jas_image_copy",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/base/jas_image.c:213-218, :785",
+    "rationale": "For newimage to be NULL at line 218 the execution must first get through line 214, but jas_image_growcmpts dereferences its image argument unconditionally at 785, so a NULL newimage never reaches 218. The path to this particular dereference is infeasible. The underlying defect (unchecked jas_image_create0) is real but is the one already reported at line 214."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE", "file": "src/libjasper/base/jas_image.c", "line": 224, "procedure": "jas_image_copy",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/base/jas_image.c:213-224, :747, :785",
+    "rationale": "Same situation as the line-218 report: a NULL newimage is dereferenced unconditionally inside jas_image_growcmpts (785) at line 214, so execution cannot reach jas_image_setbbox(newimage) at 224 with newimage NULL. Infeasible path; same root cause as the line-214 report."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE", "file": "src/libjasper/base/jas_image.c", "line": 227, "procedure": "jas_image_copy",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/base/jas_image.c:213-227, :785",
+    "rationale": "Same situation as the 218 and 224 reports: the store to newimage->cmprof_ at 227 is only reached after line 214, where a NULL newimage would already have been dereferenced at 785. Infeasible path; same root cause as the line-214 report."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/base/jas_seq.c", "line": 133, "procedure": "jas_matrix_create",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": "pulse#1 src/appl/imgcmp.c:303 main",
+    "evidence": "src/libjasper/base/jas_seq.c:113, :116-122, :124-130, :132-134",
+    "rationale": "Same source (data_ = 0 at 113) and same claimed access (133) as the imgcmp.c:303 report, here reported in the callee itself. Line 133 computes &matrix->data_[i*numcols_] without accessing memory through data_, and the store target rows_ is non-NULL whenever the loop body executes. No NULL dereference at this site."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/base/jas_seq.c", "line": 172, "procedure": "jas_seq2d_copy",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/base/jas_seq.c:111, :116-122, :167-172, :143, :220-231, :354-369; src/libjasper/include/jasper/jas_seq.h:268-271",
+    "rationale": "The claimed NULL is y->rows_ (line 111), which stays NULL only if yend_-ystart_ of x is <= 0, while the dereference at 172 needs x->numrows_ > 0 and x->numcols_ > 0. Every writer of these fields keeps yend_-ystart_ >= numrows_ (create 141-143, bindsub 220-231, setshift macro; jas_matrix_resize at 360-365 can only shrink numrows_ to at most maxrows_), so when the loop body runs y has at least numrows_ rows and a checked non-NULL rows_. y itself being NULL after allocation failure is a different matter (guarded only by assert(y) at 169) and is not what this report claims."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE", "file": "src/libjasper/base/jas_seq.c", "line": 186, "procedure": "jas_matrix_copy",
+    "label": "TRUE", "trigger": "allocation-failure", "duplicate_of": null,
+    "evidence": "src/libjasper/base/jas_seq.c:105-107 (return 0 on jas_malloc failure), :183 (no check), :184-186; src/libjasper/include/jasper/jas_seq.h:176-177",
+    "rationale": "jas_matrix_create returns NULL when the jas_malloc of the matrix header fails. jas_matrix_copy does not test y and, for any x with numrows_ > 0 and numcols_ > 0, evaluates jas_matrix_getref(y, i, j), which reads y->rows_. No check or assert exists in the function."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/base/jas_seq.c", "line": 186, "procedure": "jas_matrix_copy",
+    "label": "TRUE", "trigger": "allocation-failure", "duplicate_of": "pulse#10 src/libjasper/base/jas_seq.c:186 jas_matrix_copy",
+    "evidence": "src/libjasper/base/jas_seq.c:117-121 (return 0 when the rows_ allocation fails), :183, :186",
+    "rationale": "Same unchecked call (line 183) and same dereference (line 186) as the previous report; the only difference is which failing allocation inside jas_matrix_create produces the NULL return (rows_ array at 117-120 instead of the header at 105-106). The result is still used without a check."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/base/jas_seq.c", "line": 225, "procedure": "jas_matrix_bindsub",
+    "label": "TRUE", "trigger": "allocation-failure", "duplicate_of": null,
+    "evidence": "src/libjasper/base/jas_seq.c:220-226; src/libjasper/base/jas_malloc.c:115-118, :135-142",
+    "rationale": "mat0->rows_ is assigned the result of jas_alloc2 at 223 with no NULL check, and the loop at 224-225 stores to mat0->rows_[i] whenever numrows_ > 0. A failing malloc therefore gives a NULL write at 225. The function returns void and has no check or assert."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE", "file": "src/libjasper/base/jas_seq.c", "line": 410, "procedure": "jas_seq2d_input",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": "pulse#1 src/appl/imgcmp.c:303 main",
+    "evidence": "src/libjasper/base/jas_seq.c:90, :113, :116-122, :132-134, :410",
+    "rationale": "Same source (data_ = 0 at 113) and same claimed access (133) as the imgcmp.c:303 report, reached through jas_seq2d_create. Line 133 only forms an address from data_ and stores into the non-NULL rows_ array, so nothing NULL is dereferenced there. The real consequence of a NULL data_ in this function is the later write at line 424, which is what the Clang report covers; this report does not point at that access."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE", "file": "src/libjasper/jp2/jp2_cod.c", "line": 489, "procedure": "jp2_box_put",
+    "label": "TRUE", "trigger": "allocation-failure", "duplicate_of": null,
+    "evidence": "src/libjasper/jp2/jp2_cod.c:480-489, :135-179 (box table: several data boxes and the unknown-box entry have flags 0 and putdata 0); src/libjasper/base/jas_stream.c:176-178, :193-196, :215-221 (jas_stream_memopen returns 0 on allocation failure), :677",
+    "rationale": "jas_stream_memopen(0, 0) at 483 can return NULL on allocation failure and the result is not checked. For a box type with data but no putdata callback (e.g. the unknown-box info and several table entries) control goes directly to jas_stream_tell(tmpstream) at 489, which reads stream->bufmode_ at 677. For box types that do have putdata the NULL stream would be dereferenced even earlier inside the callback, so the unchecked allocation is a defect on every data-box path."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/jp2/jp2_cod.c", "line": 489, "procedure": "jp2_box_put",
+    "label": "TRUE", "trigger": "allocation-failure", "duplicate_of": "pulse#14 src/libjasper/jp2/jp2_cod.c:489 jp2_box_put",
+    "evidence": "src/libjasper/jp2/jp2_cod.c:483-489; src/libjasper/base/jas_stream.c:215-221, :677",
+    "rationale": "Identical source (jas_stream_memopen at 483 returning NULL from jas_stream.c:220) and identical dereference (jas_stream_tell at 489 / jas_stream.c:677) as the previous report, emitted a second time as the latent variant. Same reasoning."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE", "file": "src/libjasper/jpc/jpc_util.c", "line": 144, "procedure": "jpc_seq_upsample",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": "pulse#1 src/appl/imgcmp.c:303 main",
+    "evidence": "src/libjasper/jpc/jpc_util.c:144; src/libjasper/include/jasper/jas_seq.h:280-281; src/libjasper/base/jas_seq.c:90, :113, :116-122, :132-134",
+    "rationale": "Same source (data_ = 0 at jas_seq.c:113) and same claimed access (jas_seq.c:133) as the imgcmp.c:303 report, reached via the jas_seq_create macro. The statement at 133 does not access memory through data_; it only computes an address and stores it into rows_, which is non-NULL when the loop runs."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE", "file": "src/libjasper/jpc/jpc_util.c", "line": 176, "procedure": "jpc_seq_conv",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": "pulse#1 src/appl/imgcmp.c:303 main",
+    "evidence": "src/libjasper/jpc/jpc_util.c:176; src/libjasper/include/jasper/jas_seq.h:280-281; src/libjasper/base/jas_seq.c:90, :113, :116-122, :132-134",
+    "rationale": "Same source (data_ = 0 at jas_seq.c:113) and same claimed access (jas_seq.c:133) as the imgcmp.c:303 report, reached via the jas_seq_create macro. No memory is accessed through the NULL data_ at line 133."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/mif/mif_cod.c", "line": 743, "procedure": "mif_makehdrfromimage",
+    "label": "TRUE", "trigger": "allocation-failure", "duplicate_of": null,
+    "evidence": "src/libjasper/mif/mif_cod.c:740-743; src/libjasper/base/jas_malloc.c:115-118",
+    "rationale": "hdr->cmpts[cmptno] receives the result of jas_malloc at 741 and is copied to cmpt at 742 with no NULL check; line 743 immediately stores to cmpt->tlx. Any image with at least one component reaches this on allocation failure."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/pnm/pnm_dec.c", "line": 294, "procedure": "pnm_getdata",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/pnm/pnm_dec.c:125, :159 (only caller, hdr from pnm_gethdr), :230-241 (numcmpts is 1 or 3, otherwise abort), :276, :279-283 (data[cmptno] created, goto done on NULL), :294",
+    "rationale": "The claimed NULL is the initial data[0] = 0 at 276. pnm_gethdr sets hdr->numcmpts to 1 or 3 (or aborts), so the loop at 279 always overwrites data[0] with the result of jas_matrix_create and leaves the function via goto done if that result is NULL. data[0] is therefore non-NULL at 294; the inner row pointer is also valid because the loop only runs for width > 0."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/pnm/pnm_dec.c", "line": 306, "procedure": "pnm_getdata",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/pnm/pnm_dec.c:230-241, :276, :279-283, :306",
+    "rationale": "Same claimed source as the line-294 report (data[0] = 0 at 276) with the dereference at 306. hdr->numcmpts >= 1 always holds, so data[0] is replaced by a NULL-checked jas_matrix_create result at 280-282 before the pixel loop. The initial NULL cannot reach line 306."
+  },
+  {
+    "tool": "pulse", "bug_type": "NULLPTR_DEREFERENCE_LATENT", "file": "src/libjasper/pnm/pnm_dec.c", "line": 306, "procedure": "pnm_getdata",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": "pulse#20 src/libjasper/pnm/pnm_dec.c:306 pnm_getdata",
+    "evidence": "src/libjasper/pnm/pnm_dec.c:230-241, :276, :279-283, :306",
+    "rationale": "Same source (line 276) and same dereference (line 306) as the previous report; only the expression named in the qualifier differs. data[0] is always replaced by a checked allocation before line 306 because numcmpts is 1 or 3."
+  },
+  {
+    "tool": "clangsa", "bug_type": "core.NullDereference", "file": "src/libjasper/base/jas_seq.c", "line": 424, "procedure": "jas_seq2d_input",
+    "label": "TRUE", "trigger": "input", "duplicate_of": null,
+    "evidence": "src/libjasper/base/jas_seq.c:406-410 (dimensions read with fscanf), :113-114 (data_ = 0; datasize_ = numrows * numcols as int), :116-122, :124-130 (data_ allocated only if datasize_ > 0), :132-134 (rows_[0] = &data_[0]), :413-415, :418-424; src/libjasper/include/jasper/jas_seq.h:162-163; caller src/appl/dummy2.c:45, :49",
+    "rationale": "The analyzer's path needs numrows > 0, numcols > 0 and datasize_ <= 0. That combination is reachable when the int product numrows * numcols computed at 114 does not fit in int and ends up <= 0 (signed overflow; wraps on the usual targets), with both values taken unchecked from the input stream. data_ then stays NULL, rows_[0] becomes NULL at 133, the sanity check at 413 passes, and the first jas_matrix_set at 424 writes through the NULL row pointer. No allocation has to fail; the label relies on the overflow wrapping rather than trapping."
+  },
+  {
+    "tool": "clangsa", "bug_type": "core.NullDereference", "file": "src/libjasper/jpc/jpc_mqenc.c", "line": 257, "procedure": "jpc_mqenc_setctxs",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/jpc/jpc_mqenc.c:200-202, :210 (called with numctxs = 0, ctxs = 0), :255-257; src/libjasper/jpc/jpc_t1enc.c:216 (only caller of jpc_mqenc_create, constant JPC_NUMCTXS); src/libjasper/base/jas_malloc.c:135-142",
+    "rationale": "On the reported path ctxs is NULL because jpc_mqenc_create calls jpc_mqenc_setctxs(mqenc, 0, 0). Then n = JAS_MIN(maxctxs, 0) <= 0 and the loop condition --n >= 0 at 256 is false, so line 257 is never executed. The analyzer's assumption that the loop is entered would need a wrapping decrement of a hugely negative maxctxs, which cannot survive the jas_alloc2 size check at 200 and is not what the only caller passes."
+  },
+  {
+    "tool": "clangsa", "bug_type": "core.NullDereference", "file": "src/libjasper/ras/ras_dec.c", "line": 291, "procedure": "ras_getdatastd",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/ras/ras_dec.c:134-140 (numcmpts is 3 or 1), :152-154, :263-266, :291; src/libjasper/base/jas_image.c:167-177 (numcmpts_ incremented once per successfully created component, otherwise the image is destroyed and 0 returned)",
+    "rationale": "The report claims data[0] is uninitialised because the loop at 263 runs zero times, i.e. jas_image_numcmpts(image) == 0. The image comes from jas_image_create(numcmpts, ...) with numcmpts 1 or 3, and a successful return has numcmpts_ equal to that value, so data[0] is always assigned. The claimed source cannot occur. Separately, the assigned value is only assert-checked at 265, so with NDEBUG an allocation failure would give a NULL data[0] at this line; that is a different source from the one reported."
+  },
+  {
+    "tool": "clangsa", "bug_type": "core.NullDereference", "file": "src/libjasper/ras/ras_enc.c", "line": 256, "procedure": "ras_putdatastd",
+    "label": "TRUE", "trigger": "input", "duplicate_of": null,
+    "evidence": "src/libjasper/ras/ras_enc.c:132-141 (gray image: numcmpts = 1), :150, :176-177 (no precision restriction for one component), :185 (hdr.depth = component precision), :230-236 (only data[0..numcmpts-1] initialised), :254-257; src/libjasper/ras/ras_cod.h:158-159 (RAS_ISRGB tests depth == 24 || depth == 32)",
+    "rationale": "For a single-component gray image whose precision is 24 or 32 bits, hdr.depth is that precision, RAS_ISRGB(hdr) is true, and the RGB branch at 255-257 reads data[1] and data[2] although only data[0] was created at 233-236. Nothing in ras_encode rejects that precision for the one-component case, and no allocation needs to fail. The pointer is an uninitialised stack value rather than a guaranteed NULL, which is exactly what the warning text says despite the checker name."
+  },
+  {
+    "tool": "clangsa", "bug_type": "core.NullDereference", "file": "src/libjasper/jpc/jpc_t1enc.c", "line": 250, "procedure": "jpc_enc_enccblk",
+    "label": "FALSE", "trigger": "n/a", "duplicate_of": null,
+    "evidence": "src/libjasper/jpc/jpc_t1enc.c:160 (numbps bounded by the bit length of a sample), :220-226, :246-250",
+    "rationale": "The reported path stores NULL to cblk->passes in the else branch at 225 (numpasses <= 0) and then enters the loop at 248, which requires numpasses > 0; these contradict each other, and the analyzer's combination numbps > 0 with 3*numbps-2 <= 0 would need an arithmetic overflow that the bounded numbps cannot produce. So the claimed NULL source cannot reach line 250. Separately, when numpasses > 0 the allocation at 222 is only assert-checked (223), so with NDEBUG an allocation failure would make pass NULL at 250; that is a different source from the one reported and would be ASSERT_ONLY."
+  }
+]

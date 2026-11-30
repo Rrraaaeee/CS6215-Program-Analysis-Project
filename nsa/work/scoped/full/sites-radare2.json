@@ -1,0 +1,44 @@
+[
+ {
+  "file": "libr/bin/bin.c",
+  "line": 373,
+  "col": 8,
+  "caller": "r_bin_get_binplugin_by_buffer",
+  "text": "if (plugin->check_buffer (bf, buf)) {"
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 639,
+  "col": 21,
+  "caller": "r_bin_set_baddr",
+  "text": "ut64 file_baddr = o->plugin->baddr (bf);"
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 151,
+  "col": 8,
+  "caller": "r_bin_object_new",
+  "text": "if (!plugin->load_buffer (bf, &o->bin_obj, bf->buf, loadaddr, sdb)) {"
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 309,
+  "col": 16,
+  "caller": "r_bin_object_set_items",
+  "text": "o->entries = p->entries (bf);"
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 336,
+  "col": 21,
+  "caller": "r_bin_object_set_items",
+  "text": "o->info = p->info? p->info (bf): NULL;"
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 343,
+  "col": 18,
+  "caller": "r_bin_object_set_items",
+  "text": "o->sections = p->sections (bf);"
+ }
+]

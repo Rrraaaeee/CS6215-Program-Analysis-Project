@@ -1,0 +1,28 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c48261f..5b0d0d4 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,8 +1,8 @@
+ cmake_minimum_required(VERSION 3.5.1)
+ project(KallGraph)
+ 
+-set(ENV{LLVM_DIR} /path/to/llvm-14.0.6.build/lib/cmake)
+-set(ENV{SVF_DIR} /path/to/KallGraph/SVF-2.5)
++set(ENV{LLVM_DIR} /home/qingxuan/proj_cs6215/tools/llvm14/lib/cmake)
++set(ENV{SVF_DIR} /home/qingxuan/proj_cs6215/tools/kallgraph-src/SVF-2.5)
+ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+ 
+ if (DEFINED ENV{LLVM_DIR})
+diff --git a/SVF-2.5/CMakeLists.txt b/SVF-2.5/CMakeLists.txt
+index ebbe4bc..267e323 100644
+--- a/SVF-2.5/CMakeLists.txt
++++ b/SVF-2.5/CMakeLists.txt
+@@ -21,7 +21,7 @@ if(NOT COMMAND add_llvm_library)
+         # add -std=gnu++14
+         set(CMAKE_CXX_EXTENSIONS ON)
+ 
+-        set(COMMON_FLAGS "-fPIC -Werror -Wall")
++        set(COMMON_FLAGS "-fPIC -Wall")
+ 
+         if(CMAKE_BUILD_TYPE MATCHES "Debug")
+             set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${COMMON_FLAGS} -O0 -fno-rtti")

@@ -1,0 +1,55 @@
+
+benchmarks/realworld/worktrees/devirt/gpac-24c0988-field8/applications/gpac/main.c:774: error: Null Dereference(NULLPTR_DEREFERENCE)
+  null (null value originating from line 774) is dereferenced. 
+  772. 	va_list vlist_tmp;
+  773. 	va_copy(vlist_tmp, vlist);
+  774. 	u32 len = vsnprintf(NULL, 0, fmt, vlist_tmp);
+                  ^
+  775. 	va_end(vlist_tmp);
+  776. 	if (log_buf_size < len+2) {
+
+benchmarks/realworld/worktrees/devirt/gpac-24c0988-field8/applications/gpac/main.c:832: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `static_logs` could be null (from the call to `gf_malloc()` on line 831) and is dereferenced. 
+  830. 			if (!nb_log_entries) nb_log_entries = 1;
+  831. 			static_logs = gf_malloc(sizeof(struct _logentry) * nb_log_entries);
+  832. 			memset(static_logs, 0, sizeof(struct _logentry) * nb_log_entries);
+          ^
+  833. 			gf_log_set_callback(fsess, gpac_on_logs);
+  834. 		}
+
+benchmarks/realworld/worktrees/devirt/gpac-24c0988-field8/applications/gpac/main.c:860: error: Uninitialized Value(PULSE_UNINITIALIZED_VALUE)
+  `_.done` is read without initialization. 
+  858. 		GF_FilterStats stats;
+  859. 		gf_fs_get_filter_stats(fsess, i, &stats);
+  860. 		if (stats.done || stats.filter_alias) {
+             ^
+  861. 			nb_active--;
+  862. 			continue;
+
+benchmarks/realworld/worktrees/devirt/gpac-24c0988-field8/applications/gpac/main.c:860: error: Uninitialized Value(PULSE_UNINITIALIZED_VALUE)
+  `_.filter_alias` is read without initialization. 
+  858. 		GF_FilterStats stats;
+  859. 		gf_fs_get_filter_stats(fsess, i, &stats);
+  860. 		if (stats.done || stats.filter_alias) {
+                           ^
+  861. 			nb_active--;
+  862. 			continue;
+
+benchmarks/realworld/worktrees/devirt/gpac-24c0988-field8/applications/gpac/main.c:864: error: Uninitialized Value(PULSE_UNINITIALIZED_VALUE)
+  `_.reg_name` is read without initialization. 
+  862. 			continue;
+  863. 		}
+  864. 		if (report_filter && (!strstr(report_filter, stats.reg_name)))
+                                                      ^
+  865. 			continue;
+  866. 
+
+
+Found 7067 issues (console output truncated to 5, see '/home/qingxuan/proj_cs6215/results/devirt/gpac-24c0988/large/infer-out-field8/report.txt' for the full list)
+                      Issue Type(ISSUED_TYPE_ID): #
+    Null Dereference(NULLPTR_DEREFERENCE_LATENT): 3488
+  Uninitialized Value(PULSE_UNINITIALIZED_VALUE): 2201
+                      Memory Leak(MEMORY_LEAK_C): 746
+           Null Dereference(NULLPTR_DEREFERENCE): 612
+                  Use After Free(USE_AFTER_FREE): 18
+          Use After Lifetime(USE_AFTER_LIFETIME): 2

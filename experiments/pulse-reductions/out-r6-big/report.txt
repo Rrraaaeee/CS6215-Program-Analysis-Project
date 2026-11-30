@@ -1,0 +1,13 @@
+#0
+r6_long_prefix.c:17: error: Null Dereference(NULLPTR_DEREFERENCE)
+  `i` could be null (null value originating from line 8) and is dereferenced. 
+  15.   n = l->chans * l->ents;
+  16.   for (i = 0; i < n; ++i)
+  17.     if (put(l->buf[i])) goto error;
+                  ^
+  18.   return 0;
+  19. error:
+
+Found 1 issue
+             Issue Type(ISSUED_TYPE_ID): #
+  Null Dereference(NULLPTR_DEREFERENCE): 1

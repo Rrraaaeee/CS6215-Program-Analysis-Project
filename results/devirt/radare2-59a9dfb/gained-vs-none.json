@@ -1,0 +1,324 @@
+[
+ {
+  "file": "libr/anal/fcn.c",
+  "line": 2254,
+  "procedure": "update_analysis",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `r_anal_block_recurse()` on line 2254) is dereferenced in the call to `r_anal_block_recurse()`."
+ },
+ {
+  "file": "libr/bin/format/mach0/mach0.c",
+  "line": 773,
+  "procedure": "parseCodeDirectory",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`ctx` could be null (from the call to `r_hash_new()` on line 764) and is dereferenced in the call to `r_hash_do_begin()`."
+ },
+ {
+  "file": "libr/bin/p/bin_coff.c",
+  "line": 494,
+  "procedure": "patch_relocs",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`bank` could be null (from the call to `r_io_bank_get()` on line 491) and is dereferenced."
+ },
+ {
+  "file": "libr/bin/p/bin_coff.c",
+  "line": 496,
+  "procedure": "patch_relocs",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`map` could be null (from the call to `r_io_map_get()` on line 495) and is dereferenced."
+ },
+ {
+  "file": "libr/bin/p/bin_dex.c",
+  "line": 1754,
+  "procedure": "dex_loadcode",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`imp->name` could be null (from the call to `r_str_newf()` on line 1741) and is dereferenced."
+ },
+ {
+  "file": "libr/bin/p/bin_mach0.c",
+  "line": 627,
+  "procedure": "patch_relocs",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`bank` could be null (from the call to `r_io_bank_get()` on line 624) and is dereferenced."
+ },
+ {
+  "file": "libr/bin/p/bin_mach0.c",
+  "line": 627,
+  "procedure": "patch_relocs",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`bank` could be null (from the call to `r_io_bank_get()` on line 624) and is dereferenced."
+ },
+ {
+  "file": "libr/bin/p/bin_mach0.c",
+  "line": 629,
+  "procedure": "patch_relocs",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`map` could be null (from the call to `r_io_map_get()` on line 628) and is dereferenced."
+ },
+ {
+  "file": "libr/core/agraph.c",
+  "line": 2093,
+  "procedure": "get_body",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `r_core_cmd_strf()` on line 2093) is dereferenced in the call to `r_core_cmd_strf()`."
+ },
+ {
+  "file": "libr/core/agraph.c",
+  "line": 2126,
+  "procedure": "get_body",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_config_set_i()` could be null (from the call to `r_core_cmd_strf()` on line 2126) and is dereferenced in the call to `r_core_cmd_strf()`."
+ },
+ {
+  "file": "libr/core/agraph.c",
+  "line": 2128,
+  "procedure": "get_body",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_config_set_i()` could be null (from the call to `r_core_cmd_strf()` on line 2128) and is dereferenced in the call to `r_core_cmd_strf()`."
+ },
+ {
+  "file": "libr/core/agraph.c",
+  "line": 3478,
+  "procedure": "agraph_print",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`g->can` could be null (from the call to `r_cons_canvas_new()` on line 3477) and is dereferenced."
+ },
+ {
+  "file": "libr/core/canal.c",
+  "line": 1427,
+  "procedure": "core_anal_graph_label",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `r_core_cmd_str()` on line 1427) is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/canal.c",
+  "line": 1434,
+  "procedure": "core_anal_graph_label",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_config_set()` could be null (from the call to `r_core_cmd_str()` on line 1434) and is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/canal.c",
+  "line": 2899,
+  "procedure": "fcn_print_json",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `r_core_cmd_strf()` on line 2899) is dereferenced in the call to `r_core_cmd_strf()`."
+ },
+ {
+  "file": "libr/core/canal.c",
+  "line": 3016,
+  "procedure": "fcn_list_json",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `fcn_print_json()` on line 3016) is dereferenced in the call to `fcn_print_json()`."
+ },
+ {
+  "file": "libr/core/cconfig.c",
+  "line": 528,
+  "procedure": "update_cmdpdc_options",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`node->options->head` could be null (from the call to `r_core_cmd_str()` on line 528) and is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/cmd.c",
+  "line": 3043,
+  "procedure": "r_core_cmd_pipe",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_config_set_i()` could be null (from the call to `r_core_cmd_str()` on line 3043) and is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/cmd.c",
+  "line": 5474,
+  "procedure": "r_core_disassemble_instr",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `r_core_cmd_str()` on line 5474) is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/cmd.c",
+  "line": 5484,
+  "procedure": "r_core_disassemble_bytes",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `r_core_cmd_str()` on line 5484) is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/cmd.c",
+  "line": 5576,
+  "procedure": "r_core_cmd_str",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.context->buffer` could be null (from the call to `r_cons_push()` on line 5573) and is dereferenced in the call to `r_core_cmd()`."
+ },
+ {
+  "file": "libr/core/cmd.c",
+  "line": 5602,
+  "procedure": "r_core_cmd_tobuf",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.context->buffer_len` could be null (from the call to `r_cons_push()` on line 5598) and is dereferenced in the call to `r_core_cmd0()`."
+ },
+ {
+  "file": "libr/core/cmd_log.c",
+  "line": 230,
+  "procedure": "cmd_log",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `r_cons_less_str()` on line 230) is dereferenced in the call to `r_cons_less_str()`."
+ },
+ {
+  "file": "libr/core/cmd_print.c",
+  "line": 599,
+  "procedure": "cmd_prc",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`i` could be null (from the call to `r_core_get_section_name()` on line 599) and is dereferenced in the call to `r_core_get_section_name()`."
+ },
+ {
+  "file": "libr/core/cmd_print.c",
+  "line": 2599,
+  "procedure": "disasm_strings",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_config_set_b()` could be null (from the call to `r_core_cmd_strf()` on line 2599) and is dereferenced in the call to `r_core_cmd_strf()`."
+ },
+ {
+  "file": "libr/core/cmd_print.c",
+  "line": 2601,
+  "procedure": "disasm_strings",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_config_set_b()` could be null (from the call to `r_core_cmd_str()` on line 2601) and is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/cmd_search.c",
+  "line": 3043,
+  "procedure": "__core_cmd_search_backward_prelude",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`core->search->kws->head->data->last` could be null (null value originating from line 3014) and is dereferenced in the call to `r_search_update()`."
+ },
+ {
+  "file": "libr/core/cmd_search.c",
+  "line": 3043,
+  "procedure": "__core_cmd_search_backward_prelude",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 3014) is dereferenced in the call to `r_search_update()`."
+ },
+ {
+  "file": "libr/core/core.c",
+  "line": 76,
+  "procedure": "r_core_debug_breakpoint_hit",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.context->buffer_len` could be null (from the call to `r_cons_push()` on line 73) and is dereferenced in the call to `r_core_cmd0()`."
+ },
+ {
+  "file": "libr/core/core.c",
+  "line": 79,
+  "procedure": "r_core_debug_breakpoint_hit",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.context->buffer_len` could be null (from the call to `r_cons_push()` on line 73) and is dereferenced in the call to `r_core_cmd0()`."
+ },
+ {
+  "file": "libr/core/core.c",
+  "line": 3233,
+  "procedure": "r_core_cmd_queue_wait",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.context->buffer_len` could be null (from the call to `r_cons_push()` on line 3228) and is dereferenced in the call to `r_core_cmd0()`."
+ },
+ {
+  "file": "libr/core/disasm.c",
+  "line": 1728,
+  "procedure": "ds_show_functions_argvar",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (from the call to `r_core_cmd_strf()` on line 1728) and is dereferenced in the call to `r_core_cmd_strf()`."
+ },
+ {
+  "file": "libr/core/panels.c",
+  "line": 1215,
+  "procedure": "__add_cmdf_panel",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `__load_cmdf()` on line 1215) is dereferenced in the call to `__load_cmdf()`."
+ },
+ {
+  "file": "libr/core/task.c",
+  "line": 411,
+  "procedure": "task_run",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`task->cons_context` could be null (from the call to `r_core_cmd_str()` on line 411) and is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/visual.c",
+  "line": 4203,
+  "procedure": "visual_refresh",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (from the call to `r_core_cmd_str()` on line 4203) and is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/vmenus.c",
+  "line": 2522,
+  "procedure": "r_core_visual_config",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (null value originating from line 2522) and is dereferenced in the call to `r_cons_any_key()`."
+ },
+ {
+  "file": "libr/core/vmenus.c",
+  "line": 2558,
+  "procedure": "r_core_visual_config",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (null value originating from line 2558) and is dereferenced in the call to `r_cons_any_key()`."
+ },
+ {
+  "file": "libr/core/vmenus.c",
+  "line": 2570,
+  "procedure": "r_core_visual_config",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (null value originating from line 2570) and is dereferenced in the call to `r_cons_any_key()`."
+ },
+ {
+  "file": "libr/core/vmenus.c",
+  "line": 2931,
+  "procedure": "variable_rename",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`addr` could be null (from the call to `r_core_cmd_strf()` on line 2931) and is dereferenced in the call to `r_core_cmd_strf()`."
+ },
+ {
+  "file": "libr/core/vmenus.c",
+  "line": 3119,
+  "procedure": "r_core_visual_anal_refresh_column",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.fix_columns` could be null (from the call to `r_core_cmd_str()` on line 3119) and is dereferenced in the call to `r_core_cmd_str()`."
+ },
+ {
+  "file": "libr/core/vmenus.c",
+  "line": 3285,
+  "procedure": "r_core_visual_debugtraces_help",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (null value originating from line 3285) and is dereferenced in the call to `r_cons_any_key()`."
+ },
+ {
+  "file": "libr/core/vmenus_graph.c",
+  "line": 378,
+  "procedure": "r_core_visual_view_graph",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (null value originating from line 378) and is dereferenced in the call to `r_cons_any_key()`."
+ },
+ {
+  "file": "libr/core/vmenus_graph.c",
+  "line": 414,
+  "procedure": "r_core_visual_view_graph",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (null value originating from line 414) and is dereferenced in the call to `r_cons_any_key()`."
+ },
+ {
+  "file": "libr/core/vmenus_zigns.c",
+  "line": 152,
+  "procedure": "r_core_visual_view_zigns",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (null value originating from line 152) and is dereferenced in the call to `r_cons_any_key()`."
+ },
+ {
+  "file": "libr/core/vmenus_zigns.c",
+  "line": 171,
+  "procedure": "r_core_visual_view_zigns",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`r_cons_instance.null` could be null (null value originating from line 171) and is dereferenced in the call to `r_cons_any_key()`."
+ },
+ {
+  "file": "libr/util/buf.c",
+  "line": 444,
+  "procedure": "r_buf_read_all",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`buf` could be null (null value originating from line 442) and is dereferenced in the call to `buf_read()`."
+ }
+]

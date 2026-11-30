@@ -1,0 +1,65 @@
+[
+ {
+  "file": "src/scene_manager/scene_manager.c",
+  "line": 719,
+  "col": 28,
+  "caller": "gf_sm_load_run",
+  "t": [
+   "load_xmt_run@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 258,
+  "col": 4,
+  "caller": "xml_sax_node_end@src/utils/xml_parser.c",
+  "t": [
+   "xmt_node_end@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 261,
+  "col": 4,
+  "caller": "xml_sax_node_end@src/utils/xml_parser.c",
+  "t": [
+   "xmt_node_end@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 301,
+  "col": 4,
+  "caller": "xml_sax_node_start@src/utils/xml_parser.c",
+  "t": [
+   "xmt_node_start@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 304,
+  "col": 4,
+  "caller": "xml_sax_node_start@src/utils/xml_parser.c",
+  "t": [
+   "xmt_node_start@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 559,
+  "col": 4,
+  "caller": "xml_sax_flush_text@src/utils/xml_parser.c",
+  "t": [
+   "xmt_text_content@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 563,
+  "col": 3,
+  "caller": "xml_sax_flush_text@src/utils/xml_parser.c",
+  "t": [
+   "xmt_text_content@src/scene_manager/loader_xmt.c"
+  ]
+ }
+]

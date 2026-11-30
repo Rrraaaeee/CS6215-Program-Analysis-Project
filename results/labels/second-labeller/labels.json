@@ -1,0 +1,442 @@
+[
+ {
+  "item": 1,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "src/isomedia/track.c:1371,1387-1395,1434-1439; src/isomedia/box_funcs.c:2119-2124; src/isomedia/track.c:174-183; src/media_tools/media_export.c:387-390,404,583; src/isomedia/isom_write.c:869-873",
+  "rationale": "tref is only assigned inside the dependsOnESID/OCRESID branch (1387-1394); with both zero and esd->ipiPtr set, and no existing IPI reference, line 1439 passes &tref->child_boxes computed from a NULL tref and gf_isom_box_new_parent reads *parent at that near-null address. A concrete route exists: gf_export_isom_copy_track gets an ESD whose ipiPtr survives GetESD when the source track has an 'ipir' reference, resets dependsOnESID/OCRESID (ResetDependencies=1 at 583) and calls gf_isom_new_mpeg4_description on a fresh track that has no references.",
+  "notes": "Near-null (field offset) address rather than exactly 0. The scene-encoder callers (encode_isom.c) are a second possible route that I did not trace."
+ },
+ {
+  "item": 2,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/libjasper/jpc/jpc_mqenc.c:199-201,210,254-258; src/libjasper/jpc/jpc_t1enc.c:218,311",
+  "rationale": "The only call with ctxs == NULL is jpc_mqenc_setctxs(mqenc, 0, 0) from jpc_mqenc_create, where n = JAS_MIN(maxctxs, 0) <= 0 so the loop containing line 257 is never entered. The other callers pass the global jpc_mqctxs array, and mqenc->ctxs was checked non-NULL at creation.",
+  "notes": "No message; judged ctxs (and ctx) at line 257."
+ },
+ {
+  "item": 3,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "libr/core/canal.c:5220,5231; libr/anal/anal.c:218-239; libr/core/core.c:2971; libr/core/cconfig.c:374,383; libr/anal/p/anal_*.c (.arch initialisers)",
+  "rationale": "anal->cur is written only by r_anal_use (anal.c:233), which never resets it to NULL, and r_core init selects the R_SYS_ARCH plugin (core.c:2971) and again through the asm.arch config callback. Every in-tree RAnalPlugin defines .arch (the only count mismatch, anal_riscv_cs.c, is an #else stub). I found no state in which cur or cur->arch is NULL at 5220.",
+  "notes": "Would not hold for an externally loaded plugin without .arch or a host whose R_SYS_ARCH has no matching plugin; neither applies to the tree as built here."
+ },
+ {
+  "item": 4,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "libr/core/canal.c:1708-1716; libr/core/cmd.c:5561-5594 (r_core_cmd_strf / r_core_cmd_str); libr/util/str.c:719-730",
+  "rationale": "r_core_cmd_str returns strdup(...) unchecked and returns NULL when r_core_cmd returns -1; str and str2 are passed straight to strlen at 1716 with no check. An allocation failure of the captured output is enough to make either NULL.",
+  "notes": "Needs diff-graph mode with core->c2 set; I did not trace how c2 is attached."
+ },
+ {
+  "item": 5,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "libr/core/canal.c:2638-2650,2654,2661-2662; libr/bin/demangle.c:67-69",
+  "rationale": "r_core_anal_fcn_name returns strdup(r_str_get(fcn->name)) unchecked; r_bin_demangle returns NULL for a NULL/empty string so the NULL name is kept. fcn_print_verbose then calls strstr(name, ...) at 2662 without a check when colour is enabled.",
+  "notes": ""
+ },
+ {
+  "item": 6,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/base/jas_seq.c:105-122,183-186; src/libjasper/include/jasper/jas_seq.h:176-177",
+  "rationale": "jas_matrix_create returns 0 when any of its allocations fails, and jas_matrix_copy uses y unchecked: jas_matrix_getref(y, i, j) loads y->rows_ at line 186 whenever x has at least one element. Compare jas_seq2d_copy, which at least asserts.",
+  "notes": "No in-tree caller of jas_matrix_copy (exported API only); judged the function in isolation. See the reply for the policy question."
+ },
+ {
+  "item": 7,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "libr/core/canal.c:6046-6049; also 5980-5987; libr/util/list.c:279-298",
+  "rationale": "n = malloc(sizeof(ut64)) at 6046 is written through at 6047 with no check. The seeding loop has the same shape: a NULL from ut64_new is appended to todo and r_list_pop returns it to be dereferenced at 5987.",
+  "notes": ""
+ },
+ {
+  "item": 8,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/jpc/jpc_enc.c:991-994; src/libjasper/jpc/jpc_tsfb.c:93-98,176-183",
+  "rationale": "jpc_cod_gettsfb returns 0 when malloc fails and the result is passed unchecked to jpc_tsfb_getbands, whose first statement of substance reads tsfb->numlvls.",
+  "notes": ""
+ },
+ {
+  "item": 9,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "libr/bin/p/bin_p9.c:165-166",
+  "rationale": "ret->arch = strdup(...) at 165 is unchecked and the next line calls strdup(ret->arch), which dereferences its argument. A failed strdup at 165 gives the NULL the report names.",
+  "notes": ""
+ },
+ {
+  "item": 10,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/base/jas_seq.c:183-186,105-122",
+  "rationale": "Same defect as item 6: y from jas_matrix_create is unchecked and y->rows_ is loaded at 186.",
+  "notes": "Same defect as item 6. No in-tree caller."
+ },
+ {
+  "item": 11,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/base/jas_image.c:193-196,213-214,227,780-785",
+  "rationale": "newimage = jas_image_create0() is unchecked and create0 returns 0 on malloc failure, so the defect the report names is real. However the first dereference is inside jas_image_growcmpts at line 214 (image->cmpts_ at 785), which dominates line 227; execution cannot actually reach 227 with newimage NULL.",
+  "notes": "Labelled on the defect (same NULL source, same pointer) with the reported line not being the first dereference; under a strict 'NULL at exactly this line' reading this would be FALSE. Same defect as items 14 and 19."
+ },
+ {
+  "item": 12,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "applications/mp4box/main.c:3459-3467,3484,3507-3516; src/isomedia/box_code_base.c:1251-1291; src/odf/odf_code.c:273-297,314,381,1207,1248; src/odf/odf_codec.c:371-396; src/isomedia/media.c:185-190,405-413",
+  "rationale": "esds_box_read accepts any ES descriptor and gf_odf_read_esd does not require a DecoderConfig descriptor, nor does the DCD reader require decoder-specific info; Media_GetESD copies the ESD through gf_odf_desc_copy, which tolerates both being absent. check_media_profile tests only esd, then reads esd->decoderConfig->streamType (3462) and decoderSpecificInfo->data (3467/3484).",
+  "notes": "Reached from remove_systems_tracks when the file has more than one track."
+ },
+ {
+  "item": 13,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/quickjs/quickjs.c:5151,7097-7100,9343-9350",
+  "rationale": "The realm is recovered by masking the low two bits of realm_and_id, which is set only in JS_DefineAutoInitProperty from JS_DupContext(ctx) with ctx non-NULL, then OR-ed with the id. A property flagged JS_PROP_AUTOINIT therefore always carries a valid context pointer, so realm is never NULL in the callees.",
+  "notes": "Identical to item 30."
+ },
+ {
+  "item": 14,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/base/jas_image.c:193-196,213-214,218,780-785",
+  "rationale": "Same defect as item 11: newimage from jas_image_create0 is unchecked. The first dereference is in jas_image_growcmpts at 214, which dominates line 218.",
+  "notes": "Reported line is not the first dereference; FALSE under a strict per-line reading. Same defect as items 11 and 19."
+ },
+ {
+  "item": 15,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "libr/bin/format/ne/ne.c:566-574,588-595,352,369-370; libr/bin/p/bin_ne.c:26-33,89-91; libr/util/buf.c:595-596",
+  "rationale": "bin->entry_table = calloc(1, EntryTableLength) at 573 is never checked, and __init has no way to report failure, so r_bin_ne_new_buf returns the object regardless. r_buf_read_at rejects the NULL buffer and returns, and r_bin_ne_get_entrypoints then reads *(bin->entry_table + off) at 370 when EntryTableLength is non-zero.",
+  "notes": "The claim's input-only variant depends on calloc(1,0) returning NULL, which glibc does not do, so I classify the trigger as allocation-failure rather than input."
+ },
+ {
+  "item": 16,
+  "label": "UNDECIDED",
+  "trigger": "n/a",
+  "evidence": "libr/bin/p/bin_mach0.c:624-627; libr/io/io_bank.c:78-81,891-896; libr/io/io.c:25-29; libr/core/cmd_open.c:787-794; libr/util/idpool.c:165-171",
+  "rationale": "bank is NULL only if io->bank is not a live bank id. r_io_init creates a default bank, so this needs either that allocation to fail at start-up or the last bank to be deleted (the 'omb-' command leaves io->bank pointing at no bank). I could not establish by reading that such a state survives to a later Mach-O load with io->cached set and external relocs.",
+  "notes": "Missing: whether file open / map creation still succeeds with no valid bank so that patch_relocs is reached."
+ },
+ {
+  "item": 17,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "src/isomedia/avc_ext.c:3057-3071,1341-1345,1385-1386; src/odf/descriptors.c:1537-1561; src/isomedia/box_code_base.c:4250-4252",
+  "rationale": "gf_odf_av1_cfg_read_bs_size returns NULL for a bad marker/version/reserved field, and av1c_box_read stores that into ptr->config without failing. video_sample_entry_box_read then calls AV1_RewriteESDescriptor because the box itself is present, and AV1_DuplicateConfig reads cfg->marker with no NULL check.",
+  "notes": "I think a NULL dereference in AV1_DuplicateConfig has been reported against this project, but I cannot recall an identifier with confidence; decided from the code."
+ },
+ {
+  "item": 18,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/mif/mif_cod.c:741-743",
+  "rationale": "hdr->cmpts[cmptno] = jas_malloc(...) is assigned to cmpt and written through on the next line with no check.",
+  "notes": "Same defect as item 32."
+ },
+ {
+  "item": 19,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/base/jas_image.c:193-196,213-214,780-785",
+  "rationale": "jas_image_create0 returns 0 on malloc failure and the result is passed unchecked to jas_image_growcmpts, which reads image->cmpts_ at 785. This is the first dereference of the NULL newimage.",
+  "notes": "Same defect as items 11 and 14; this is the line where it actually faults."
+ },
+ {
+  "item": 20,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/scenegraph/vrml_js.c:1202-1206,1219,843-857,987-1000",
+  "rationale": "parent is checked at 1206. The NULL route argument at 1219 would only matter if field->on_event_in were on_route_to_object, but that callee is stored only in the ToField of a GF_RouteToScript created at 997, a route-private descriptor that is never the node field (or GF_JSField field) passed to Script_FieldChanged. The function pointer cannot hold that callee at this call site.",
+  "notes": "Did not enumerate every other on_event_in handler for tolerance of a NULL route; the report names only on_route_to_object."
+ },
+ {
+  "item": 21,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "applications/mp4box/filedump.c:2828-2835; src/isomedia/avc_ext.c:2395-2410; src/isomedia/box_code_base.c:4250-4252",
+  "rationale": "gf_isom_av1_config_get returns NULL when the sample entry has no av1_config box, and nothing in the sample-entry parser rejects an 'av01' entry without one (the AV1 rewrite is simply skipped). DumpTrackInfo dereferences av1c->version immediately with no test.",
+  "notes": "I did not read all of DumpTrackInfo before line 2828 for an earlier rejection."
+ },
+ {
+  "item": 22,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "libr/bin/pdb/tpi.c:1109-1131,2021-2029,2512-2515; libr/util/list.c:461-473; libr/bin/pdb/pdb.c:957-975",
+  "rationale": "get_nesttype_print_type is installed only for eLF_NESTTYPE, whose get_index is get_nesttype_index; for a non-simple index that sets *ret_type = r_list_get_n(p_types_list, idx - base_idx), which is NULL when the index from the file is past the end of the type list. Line 2029 then reads t->type_data. It is reached when a struct/union member list containing a nested-type record is printed.",
+  "notes": "The get_member_index / get_onemethod_index messages pair this function with callees it can never have; the get_nesttype_index one is the feasible path. I did not find index validation at parse time but did not read the whole parser."
+ },
+ {
+  "item": 23,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "libr/bin/pdb/tpi.c:855-878,1781-1790,2495-2497,2094-2105; libr/util/list.c:461-473",
+  "rationale": "get_bitfield_base_type leaves *ret_type NULL when the base-type index is beyond the type list (r_list_get_n) or when R_NEW0 fails, and get_bitfield_print_type dereferences t at 1790 unconditionally. It is reached through get_member_print_type when a member's type resolves to a bitfield record.",
+  "notes": "Same caveat about parse-time validation as item 22."
+ },
+ {
+  "item": 24,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/base/jas_seq.c:223-226",
+  "rationale": "mat0->rows_ = jas_alloc2(...) is not checked and the following loop writes mat0->rows_[i] for every row.",
+  "notes": ""
+ },
+ {
+  "item": 25,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "libr/util/buf_file.c:24-29; libr/util/buf.c:87-118,186,220-225",
+  "rationale": "The file-buffer init method is selected only for R_BUFFER_FILE, and the only creator of that type, r_buf_new_file, passes the address of a local struct. The single new_buffer call with a NULL user is for R_BUFFER_SPARSE, which dispatches to a different init function.",
+  "notes": "No message; judged u at line 29."
+ },
+ {
+  "item": 26,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/isomedia/drm_sample.c:133-150,225-230,397-405; applications/mp4box/main.c:5031-5033",
+  "rationale": "The dereference at 405 is unguarded in the function itself, but its only in-tree caller first requires gf_isom_is_ismacryp_media, which resolves the same sinf through the same lookup and returns false when info->ikms is NULL. The path the claim describes through mp4box is therefore not feasible.",
+  "notes": "Exported function; an outside caller that skips the check would hit it. See the reply for the policy question."
+ },
+ {
+  "item": 27,
+  "label": "UNDECIDED",
+  "trigger": "n/a",
+  "evidence": "libr/core/cmd_print.c:2601; libr/core/cmd.c:5572-5594,5293-5366; libr/config/config.c:526-532",
+  "rationale": "The message names the return value of r_config_set_b as the null and places both source and dereference somewhere inside the 'pd' command run by r_core_cmd_str; it does not identify a pointer I can locate. Nothing in r_core_cmd_str's own body dereferences an unchecked pointer, and I found no caller that dereferences the result of r_config_set_b.",
+  "notes": "Cannot tell which pointer is meant. Leaning FALSE."
+ },
+ {
+  "item": 28,
+  "label": "UNDECIDED",
+  "trigger": "n/a",
+  "evidence": "libr/debug/trace.c:169-173,178-193; libr/anal/op.c:90-138; libr/anal/esil_trace.c:197-247; libr/util/strbuf.c:309-312",
+  "rationale": "The report does not say which null from r_anal_op is dereferenced. r_debug_trace_op itself uses only op->esil (through r_strbuf_get, which handles a NULL ptr), op->size and op->addr, and the ESIL code I checked guards anal->cur; the remaining candidates lie inside ESIL expression evaluation, which I could not exhaust by reading.",
+  "notes": "Cannot tell which pointer is meant. Leaning FALSE."
+ },
+ {
+  "item": 29,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/quickjs/libbf.c:184-191,194-206,285-297,592-606,868-1010,2196-2199",
+  "rationale": "tmp starts with len 0 and tab NULL. In bf_add_internal every write to r->tab follows bf_resize(r, r_len) with r_len >= 1 (both operands non-empty and precl >= 1), which either allocates or jumps to fail; the zero/NaN/inf branches only resize to 0, bf_set copies a->len == 0 bytes, and bf_normalize_and_round indexes tab only when len > 0.",
+  "notes": "Identical to item 33."
+ },
+ {
+  "item": 30,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/quickjs/quickjs.c:5151,7097-7100,9343-9350",
+  "rationale": "Same as item 13: the realm stored in an auto-init property always comes from JS_DupContext(ctx) with a non-NULL ctx, so the masked value is never NULL when the callees use it.",
+  "notes": "Identical to item 13."
+ },
+ {
+  "item": 31,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/jp2/jp2_cod.c:483-489,135-175; src/libjasper/base/jas_stream.c:176-177,193-195,672-690",
+  "rationale": "jas_stream_memopen returns 0 on allocation failure and tmpstream is never checked. For box types with no putdata handler line 489 is the first dereference; for the types the encoder actually writes, the putdata call at 485 writes to the NULL stream first.",
+  "notes": "Labelled on the defect; for encoder-written boxes the fault is two lines earlier, inside putdata."
+ },
+ {
+  "item": 32,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/libjasper/mif/mif_cod.c:741-743",
+  "rationale": "Same defect as item 18: the jas_malloc result is dereferenced on the next line without a check.",
+  "notes": "Same defect as item 18."
+ },
+ {
+  "item": 33,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/quickjs/libbf.c:184-191,194-206,285-297,592-606,868-1010,2196-2199",
+  "rationale": "Same as item 29: tmp.tab is NULL only while tmp.len is 0, and every access to r->tab in the add/sub path is preceded by a successful resize to a non-zero length or is guarded by the length.",
+  "notes": "Identical to item 29."
+ },
+ {
+  "item": 34,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "libr/bin/bfile.c:113,120,133-137,278-279,295-320,325-327; libr/util/utf8.c:734-754",
+  "rationale": "Line 317 is a bare 'continue' with no dereference. The nearest candidate is block_list[j] at 307, guarded by 'if (freq_list)': freq_list is re-initialised to NULL every iteration (279) and r_utf_block_list only sets *freq_list after the list allocation succeeded and then returns that non-NULL list, so freq_list non-NULL implies block_list non-NULL. buf, bs and s are all checked before use.",
+  "notes": "No message and the reported line has no dereference; I assumed block_list at 307 (the line number may be shifted in the analysed copy). If another pointer was meant this should be UNDECIDED."
+ },
+ {
+  "item": 35,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "libr/core/canal.c:3271,3276,3288; libr/core/cmd_anal.c:4055,4067,4120,4126",
+  "rationale": "The dereferences at 3271/3276 do precede the function's own NULL tests, but all four in-tree callers pass a non-NULL string (input + 2, &i, or a literal). No execution of the tree as it stands reaches the function with rad == NULL.",
+  "notes": "Inconsistent guarding in an exported function; reachable only by an external caller passing NULL."
+ },
+ {
+  "item": 36,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "libr/bin/format/ne/ne.c:566-571,588-595,77-83; libr/bin/p/bin_ne.c:26-33,101-103",
+  "rationale": "When calloc for segment_entries fails, __init just returns and r_bin_ne_new_buf still hands back the object, which load_buffer accepts. r_bin_ne_get_segments then loops to ne_header->SegCount and reads se->length from the NULL table at line 83.",
+  "notes": "The size-wraps-to-zero variant does not give NULL on glibc."
+ },
+ {
+  "item": 37,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/libjasper/pnm/pnm_dec.c:230-241,276-283,294",
+  "rationale": "data[0] stays NULL only if hdr->numcmpts is 0, but pnm_gethdr sets numcmpts to 1 or 3 or aborts, and a failed jas_matrix_create jumps to done. The row buffer inside the matrix is NULL only when width <= 0, in which case the loop containing line 294 does not run.",
+  "notes": ""
+ },
+ {
+  "item": 38,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/filters/reframe_nalu.c:2594-2595,2634-2635,2889-2896,3292-3298,3311,1586-1587,1623-1624,1637-1638",
+  "rationale": "pck can be NULL past line 2595 only when resume_from is non-zero. resume_from is set at 2890 and 3293 to an offset inside the NAL store (asserted <= nal_store_size) and the function returns immediately without shrinking the store, and every reset clears both fields together; so a non-zero resume_from implies a non-zero nal_store_size and the guard at 2634 skips naldmx_switch_timestamps.",
+  "notes": ""
+ },
+ {
+  "item": 39,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "src/libjasper/jpc/jpc_tsfb.c:149-155; src/libjasper/include/jasper/jas_seq.h:176-177,259; src/libjasper/base/jas_seq.c:86-90,105-122; src/libjasper/jpc/jpc_dec.c:699-705,1062-1066; src/libjasper/jpc/jpc_cs.c:501-502",
+  "rationale": "jas_matrix_create leaves rows_ NULL for zero rows, and jpc_dec_tileinit builds tcomp->data from ceil-divided tile bounds, which can give a zero-height tile-component for a subsampled component (jas_seq2d_create only asserts start <= end). With numlvls > 0, jpc_tsfb_synthesize evaluates jas_seq2d_getref(a, xstart, ystart), which loads a->rows_[0], before the width/height test in synthesize2. SIZ parsing rejects only zero image/tile sizes and nothing relates tile height to the subsampling factor.",
+  "notes": "I recognise this as a published vulnerability in this decoder (NULL dereference in jpc_tsfb_synthesize on an empty sequence; I believe CVE-2016-10248). Decided from the code. I did not trace the packet decoder for an earlier failure on an empty tile-component."
+ },
+ {
+  "item": 40,
+  "label": "UNDECIDED",
+  "trigger": "n/a",
+  "evidence": "libr/core/canal.c:2899-2900; libr/core/cmd.c:5561-5570,5296-5332; libr/util/str.c:719-730; libr/core/cmd_eval.c:73-78",
+  "rationale": "The message gives no pointer. The obvious candidate is cmd from r_str_newvf being NULL on allocation failure: r_core_cmd tests !cstr at 5332, and the earlier uses at 5299/5310 need cmdfilter or cmdremote to be set, states in which this listing code does not run locally. Any other null would be inside the 'afcf' command itself, which I could not exhaust.",
+  "notes": "Cannot tell which pointer is meant. Leaning FALSE."
+ },
+ {
+  "item": 41,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "libr/bin/format/ne/ne.c:554-557,564,588-595; libr/bin/p/bin_ne.c:26-33,44,83-84",
+  "rationale": "If R_NEW0 for the header fails, __init returns with ne_header and os both NULL, yet r_bin_ne_new_buf returns the object and load_buffer accepts it. info() then calls strdup(ne->os) at 83 and reads ne->ne_header->FileLoadCRC at 84; header() does the same from line 44.",
+  "notes": ""
+ },
+ {
+  "item": 42,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "src/media_tools/av_parsers.c:2477-2478,2499-2502; src/utils/bitstream.c:648-662",
+  "rationale": "Both gf_malloc results are stored in a->obu unchecked. In the no-size-field branch a->obu[i] is written directly at 2502; in the size-field branch gf_bs_read_data memcpy's into the NULL buffer whenever the bytes are available in the stream.",
+  "notes": "Left as allocation-failure: I did not establish whether obu_length can exceed the available data in the no-size-field branch, which would make it input-triggered."
+ },
+ {
+  "item": 43,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "src/libjasper/base/jas_cm.c:1279-1282; src/libjasper/jp2/jp2_enc.c:215-229; src/libjasper/base/jas_image.c:199-203,376-381; src/libjasper/mif/mif_cod.c:170-237; src/appl/jasper.c:229,270",
+  "rationale": "jas_image_create0 leaves clrspc_ unknown and cmprof_ NULL, mif_decode never sets a colour space, and jas_image_decode only creates a profile for known, non-generic spaces. jp2_encode's default branch then calls jas_iccprof_createfromcmprof(image->cmprof_), which reads prof->iccprof; the assert at 229 comes after the call.",
+  "notes": "Possibly a previously reported issue; I do not recall an identifier."
+ },
+ {
+  "item": 44,
+  "label": "TRUE",
+  "trigger": "debug-only",
+  "evidence": "src/libjasper/jpc/jpc_dec.c:586-587,623,994-996,1998-2002,2008-2014,787-791",
+  "rationale": "jpc_dec_dump walks every tile with no guards: after jpc_dec_tilefini sets tile->tcomps to 0 for a finished tile, a later tile-part's SOD makes the dump read tcomp->rlvls through a NULL tcomp at 2002. Empty bands keep band->data == 0 and are dereferenced in the BAND printout as well. The dump only runs when the debug level is at least 10.",
+  "notes": "Input-dependent as well, but it cannot occur without the non-default debug level, so the trigger class is debug-only."
+ },
+ {
+  "item": 45,
+  "label": "TRUE",
+  "trigger": "allocation-failure",
+  "evidence": "libr/core/disasm.c:4395,4412; libr/bin/demangle.c:65-139; libr/bin/mangling/cxx.c:21-24; libr/bin/blang.c:194-218; libr/core/cconfig.c:3478",
+  "rationale": "The named variables do not correspond to pointers (ansilen is an int; lang comes from the always-defined bin.lang key and is guarded in r_bin_lang_type). The third message, a null created and dereferenced inside r_bin_demangle, matches r_bin_demangle_cxx, which does tmpstr = strdup(str) and reads p[0] with no check; that path is taken for import names beginning with two underscores.",
+  "notes": "Low confidence in the mapping from report to pointer: if the tool meant lang, the answer is FALSE. The allocation-failure dereference itself is verified."
+ },
+ {
+  "item": 46,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "src/libjasper/base/jas_seq.c:406-424,86-90,105-136; src/libjasper/include/jasper/jas_seq.h:162-163; src/appl/dummy2.c:45,49",
+  "rationale": "numrows and numcols come from the file. When their int product is not positive although both are positive (overflow in 'numrows * numcols' at jas_seq.c:114), data_ stays NULL while rows_ is allocated, rows_[0] is set to &data_[0] == NULL, and line 424 writes through it at i = j = 0. With non-overflowing or non-positive dimensions the loops do not reach a NULL row.",
+  "notes": "No message; judged matrix->rows_[i] at 424. Relies on signed overflow wrapping, which is formally undefined behaviour; the only caller is the dummy2 test program. A reader who discounts the overflow would say FALSE."
+ },
+ {
+  "item": 47,
+  "label": "UNDECIDED",
+  "trigger": "n/a",
+  "evidence": "libr/core/cmd.c:5597-5602,3752,5296-5332; libr/cons/cons.c:51-78,826-839,672-705,1336-1343",
+  "rationale": "The named 'pointer' is an int field set to 0 in r_cons_push, so the message does not identify what is dereferenced inside r_core_cmd0. After the push C->buffer can indeed be NULL (cons.c:74), but the writers go through palloc and the one unguarded reader I found, r_cons_get_column, has no callers; the command string at the sole call site is non-NULL.",
+  "notes": "Cannot tell which pointer is meant. Leaning FALSE."
+ },
+ {
+  "item": 48,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "src/appl/imgcmp.c:303; src/libjasper/base/jas_seq.c:105-146",
+  "rationale": "Inside jas_matrix_create the matrix pointer is checked, rows_ is written only when numrows > 0 (where it was just allocated and checked), and data_ is written only when datasize_ > 0 (likewise). The 'rows_[i] = &data_[...]' line only forms an address. No null dereference occurs within the call.",
+  "notes": "The message's 'i' is not a pointer."
+ },
+ {
+  "item": 49,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "src/isomedia/track.c:97-109,330-350; src/isomedia/box_code_base.c:6991-6992",
+  "rationale": "reftype_box_read returns early for an empty payload, leaving trackIDs NULL and trackIDCount 0. In GetESD the 'trackIDCount != 1' test at 106 applies only to k == 0 (dpnd), so for an 'sbas' or 'scal' reference line 108 reads dpnd->trackIDs[0] from NULL.",
+  "notes": "Possibly a previously reported issue; I do not recall an identifier."
+ },
+ {
+  "item": 50,
+  "label": "UNDECIDED",
+  "trigger": "n/a",
+  "evidence": "libr/core/canal.c:740-742,824-834; libr/bin/format/ne/ne.c:133-166; libr/core/cbin.c:1409-1416; libr/bin/p/bin_elf.inc:363-367; libr/bin/p/bin_mach0.c:103-105,250,291,358",
+  "rationale": "The NULL field is real (NE symbols never get a type) and the strcmp at 834 is unguarded, but the branch needs an 'entry.*' flag in the symbols flagspace at the function address. Those flags are created automatically only for init/fini/preinit entries, which come from plugins whose symbols I saw being typed; the remaining route is a manually created flag, which I could not confirm end to end.",
+  "notes": "Missing: a plugin that yields typed init/fini entries together with an untyped symbol at the same address, or confirmation of the manual-flag route."
+ },
+ {
+  "item": 51,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "src/media_tools/media_export.c:454-468,583; src/isomedia/isom_read.c:1294-1305,1556; src/isomedia/track.c:82,87-89,106",
+  "rationale": "For the encrypted MPEG-4 subtype esd is reassigned from gf_isom_get_esd at 455, and the '!esd' test at 464 sits in a later else-if arm that is not evaluated. gf_isom_get_esd returns NULL whenever GetESD fails (for example no ES descriptor in the entry, or a dependency reference with a count other than one), and line 468 dereferences esd->decoderConfig.",
+  "notes": ""
+ },
+ {
+  "item": 52,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "libr/core/cmd.c:2296-2297,5309-5315,928-931,2797; libr/core/core.c:3173",
+  "rationale": "Every dereference of core->cmdremote (cmd.c:5314-5315) is inside 'if (core->cmdremote)' at 5309, and the one place that frees it within r_core_cmd jumps straight to the exit. The command strings passed at 2296-2297 are literals.",
+  "notes": ""
+ },
+ {
+  "item": 53,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "src/media_tools/media_export.c:632,680-682,704,863,899-900,1109-1113; src/isomedia/box_code_base.c:1251-1291; src/odf/odf_code.c:273-297,314,381; src/odf/odf_codec.c:371-396",
+  "rationale": "As in item 12, an ES descriptor without a DecoderConfig is accepted by the box reader and survives Media_GetESD/GetESD. These export paths test only esd and then read esd->decoderConfig->streamType (682), ->decoderSpecificInfo (900) and ->objectTypeIndication (1112).",
+  "notes": "I did not check gf_media_map_esd separately for the 1109 site."
+ },
+ {
+  "item": 54,
+  "label": "FALSE",
+  "trigger": "n/a",
+  "evidence": "libr/core/canal.c:3397-3415",
+  "rationale": "recurse and recurse_bb are static and call only each other; nothing else in the file references either. The NULL from r_anal_bb_from_offset would be dereferenced at 3400 if the code ran, but there is no execution that reaches it.",
+  "notes": "Dead code."
+ },
+ {
+  "item": 55,
+  "label": "TRUE",
+  "trigger": "input",
+  "evidence": "src/appl/imginfo.c:178,187-190; src/libjasper/mif/mif_cod.c:166-174,235-237,478-515; src/libjasper/base/jas_image.c:199-201,376-381; src/libjasper/include/jasper/jas_image.h:359-360; src/libjasper/base/jas_init.c:82-88",
+  "rationale": "A MIF header with no component lines makes mif_decode skip its loop and return the image from jas_image_create0, with numcmpts_ 0 and cmpts_ NULL; jas_image_decode accepts it because the colour space is unknown. imginfo reads numcmpts but does not test it and evaluates image->cmpts_[0]->width_ at 188.",
+  "notes": "Assumes malloc(0) returns non-NULL (glibc) in mif_hdr_create(0); otherwise decoding fails first."
+ }
+]

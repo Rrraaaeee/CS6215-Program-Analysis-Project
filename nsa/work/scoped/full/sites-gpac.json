@@ -1,0 +1,65 @@
+[
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1664,
+  "col": 6,
+  "caller": "gf_isom_box_new_ex",
+  "text": "a = box_registry[idx].new_fn();"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1757,
+  "col": 8,
+  "caller": "gf_isom_box_array_read_ex",
+  "text": "e = parent->registry->add_rem_fn(parent, a, GF_FALSE);"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1785,
+  "col": 3,
+  "caller": "gf_isom_box_del",
+  "text": "a_box_registry->del_fn(a);"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1801,
+  "col": 9,
+  "caller": "gf_isom_box_read",
+  "text": "return a->registry->read_fn(a, bs);"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1813,
+  "col": 9,
+  "caller": "gf_isom_box_write_listing",
+  "text": "return a->registry->write_fn(a, bs);"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1894,
+  "col": 9,
+  "caller": "gf_isom_box_size_listing@src/isomedia/box_funcs.c",
+  "text": "return a->registry->size_fn(a);"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1943,
+  "col": 15,
+  "caller": "gf_isom_dump_supported_box",
+  "text": "GF_Box *a = box_registry[idx].new_fn();"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 2043,
+  "col": 2,
+  "caller": "gf_isom_box_dump",
+  "text": "a->registry->dump_fn(a, trace);"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 2115,
+  "col": 3,
+  "caller": "gf_isom_box_remove_from_parent",
+  "text": "parent_box->registry->add_rem_fn(parent_box, box, GF_TRUE);"
+ }
+]

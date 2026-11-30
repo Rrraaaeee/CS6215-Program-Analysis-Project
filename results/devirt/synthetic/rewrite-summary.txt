@@ -1,0 +1,8 @@
+b1_use_after_free | pulse: ['USE_AFTER_FREE@b1_use:15'] | csa: ['unix.Malloc@15'] | csa, suppression off: ['unix.Malloc@15']
+b2_double_free | pulse: ['USE_AFTER_FREE@b2_use:15'] | csa: ['unix.Malloc@15'] | csa, suppression off: ['unix.Malloc@15']
+b3_memory_leak | pulse: ['MEMORY_LEAK_C@b3_use:14'] | csa: ['unix.Malloc@14'] | csa, suppression off: ['unix.Malloc@14']
+b4_uninitialised | pulse: ['PULSE_UNINITIALIZED_VALUE@b4_use:14'] | csa: ['core.uninitialized.Branch@14'] | csa, suppression off: ['core.uninitialized.Branch@14']
+p1_table | pulse: ['NULLPTR_DEREFERENCE_LATENT@p1_use:10'] | csa: - | csa, suppression off: ['core.NullDereference@10']
+p2_record | pulse: ['NULLPTR_DEREFERENCE_LATENT@p2_use:15'] | csa: - | csa, suppression off: ['core.NullDereference@15']
+p3_callback | pulse: ['NULLPTR_DEREFERENCE_LATENT@p3_fire:13'] | csa: - | csa, suppression off: ['core.NullDereference@13']
+p4_interp | pulse: ['NULLPTR_DEREFERENCE_LATENT@p4_run:13'] | csa: - | csa, suppression off: ['core.NullDereference@13']

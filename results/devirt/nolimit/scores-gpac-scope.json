@@ -1,0 +1,58 @@
+[
+ {
+  "resolver": "KallGraph",
+  "sites": 58,
+  "observed_pairs": 532,
+  "found": 527,
+  "missed": 5,
+  "recall": 0.991,
+  "covers": 53,
+  "equal": 23,
+  "no_answer": 5,
+  "returned": 1742,
+  "unobserved": 1215,
+  "share_observed": 0.303
+ },
+ {
+  "resolver": "LLMcap",
+  "sites": 58,
+  "observed_pairs": 532,
+  "found": 260,
+  "missed": 272,
+  "recall": 0.489,
+  "covers": 51,
+  "equal": 32,
+  "no_answer": 0,
+  "returned": 416,
+  "unobserved": 156,
+  "share_observed": 0.625
+ },
+ {
+  "resolver": "LLMnewraw",
+  "sites": 58,
+  "observed_pairs": 532,
+  "found": 531,
+  "missed": 1,
+  "recall": 0.998,
+  "covers": 57,
+  "equal": 32,
+  "no_answer": 0,
+  "returned": 1733,
+  "unobserved": 1202,
+  "share_observed": 0.306
+ },
+ {
+  "resolver": "LLMnew",
+  "sites": 58,
+  "observed_pairs": 532,
+  "found": 531,
+  "missed": 1,
+  "recall": 0.998,
+  "covers": 57,
+  "equal": 32,
+  "no_answer": 0,
+  "returned": 1725,
+  "unobserved": 1194,
+  "share_observed": 0.308
+ }
+]

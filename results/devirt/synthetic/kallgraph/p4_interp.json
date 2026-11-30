@@ -1,0 +1,32 @@
+{
+"translation_units": 1,
+"skipped": 0,
+"functions": 5,
+"address_taken": 4,
+"sites": [
+{
+"file": "p4_interp.c",
+"line": 12,
+"col": 21,
+"caller": "p4_run",
+"sig": "ptr(ptr,i32)",
+"key": null,
+"flta": [
+"op_dup@p4_interp.c",
+"op_find@p4_interp.c",
+"op_load@p4_interp.c"
+],
+"field": [
+"op_dup@p4_interp.c",
+"op_find@p4_interp.c",
+"op_load@p4_interp.c"
+],
+"field_fallback": true,
+"kallgraph": [
+"op_dup@p4_interp.c",
+"op_find@p4_interp.c",
+"op_load@p4_interp.c"
+]
+}
+]
+}

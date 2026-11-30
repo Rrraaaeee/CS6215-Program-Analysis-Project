@@ -1,0 +1,43 @@
+#0
+r3_empty_matrix.c:12: error: Null Dereference(NULLPTR_DEREFERENCE)
+  `i` could be null (null value originating from line 9) and is dereferenced. 
+  10.   if (numrows > 0 && !(m->rows = malloc(numrows * sizeof(int *)))) { free(m); return 0; }
+  11.   if (numrows * numcols > 0 && !(m->data = malloc(numrows * numcols * sizeof(int)))) { free(m->rows); free(m); return 0; }
+  12.   for (i = 0; i < numrows; ++i) m->rows[i] = &m->data[i * numcols];
+                                      ^
+  13.   return m;
+  14. }
+
+#1
+r3_empty_matrix.c:25: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `matrix_create()` on line 23 is not freed after the last access at line 25, column 10. 
+  23.   struct matrix *m = matrix_create(read_int(), read_int());
+  24.   if (!m) return -1;
+  25.   return synthesize(m, 1);
+               ^
+  26. }
+  27. /* caller that passes a constant empty size */
+
+#2
+r3_empty_matrix.c:25: error: Null Dereference(NULLPTR_DEREFERENCE)
+  null (from the call to `matrix_create()` on line 23) is dereferenced in the call to `synthesize()`. 
+  23.   struct matrix *m = matrix_create(read_int(), read_int());
+  24.   if (!m) return -1;
+  25.   return synthesize(m, 1);
+               ^
+  26. }
+  27. /* caller that passes a constant empty size */
+
+#3
+r3_empty_matrix.c:31: error: Null Dereference(NULLPTR_DEREFERENCE)
+  null (from the call to `matrix_create()` on line 29) is dereferenced in the call to `synthesize()`. 
+  29.   struct matrix *m = matrix_create(0, 8);
+  30.   if (!m) return -1;
+  31.   return synthesize(m, 1);
+               ^
+  32. }
+
+Found 4 issues
+             Issue Type(ISSUED_TYPE_ID): #
+  Null Dereference(NULLPTR_DEREFERENCE): 3
+             Memory Leak(MEMORY_LEAK_C): 1

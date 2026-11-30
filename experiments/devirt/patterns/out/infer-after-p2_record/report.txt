@@ -1,0 +1,13 @@
+#0
+experiments/devirt/patterns/out/after/p2_record.c:15: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `i` could be null (from the call to `file_read()` on line 14) and is dereferenced. 
+  13. int p2_use(struct stream *s, int x) {
+  14.   struct img *i = (/*DEVIRT*/ (s->ops->read) == file_read ? file_read(s, x) : (s->ops->read) == mem_read ? mem_read(s, x) : (*s->ops->read)(s, x));
+  15.   int n = i->n;
+                ^
+  16.   free(i);
+  17.   return n;
+
+Found 1 issue
+                    Issue Type(ISSUED_TYPE_ID): #
+  Null Dereference(NULLPTR_DEREFERENCE_LATENT): 1

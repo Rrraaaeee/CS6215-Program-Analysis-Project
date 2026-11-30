@@ -1,0 +1,11 @@
+[
+ {
+  "file": "b5_buffer_overrun.c",
+  "line": 12,
+  "col": 11,
+  "targets": [
+   "safe_index@b5_buffer_overrun.c",
+   "wide_index@b5_buffer_overrun.c"
+  ]
+ }
+]

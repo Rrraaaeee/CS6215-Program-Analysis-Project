@@ -1,0 +1,74 @@
+#0
+hf_memset.c:25: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `box_parse()` on line 25 is not freed after the last access at line 25, column 77. 
+  23. }
+  24. /* V1: sink right after the parse, same caller (adjacent) */
+  25. int v1_adjacent(int count) { struct box *b = box_parse(SAIO, count); return b->offsets[0]; }
+                                                                                  ^
+  26. /* V2: box stored in a child list and fetched back in the same caller */
+  27. int v2_list_same_caller(int count) {
+
+#1
+hf_memset.c:25: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `b->offsets` could be null (from the call to `box_parse()` on line 25) and is dereferenced. 
+  23. }
+  24. /* V1: sink right after the parse, same caller (adjacent) */
+  25. int v1_adjacent(int count) { struct box *b = box_parse(SAIO, count); return b->offsets[0]; }
+                                                                                  ^
+  26. /* V2: box stored in a child list and fetched back in the same caller */
+  27. int v2_list_same_caller(int count) {
+
+#2
+hf_memset.c:29: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `box_parse()` on line 28 is not freed after the last access at line 29, column 65. 
+  27. int v2_list_same_caller(int count) {
+  28.   struct list kids = {0}; list_add(&kids, box_parse(SAIO, count));
+  29.   struct box *b = list_get(&kids, 0); if (!b) return -1; return b->offsets[0];
+                                                                      ^
+  30. }
+  31. /* V3: parse and sink in separate functions that share the list through an object */
+
+#3
+hf_memset.c:29: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `b->offsets` could be null (from the call to `box_parse()` on line 28) and is dereferenced. 
+  27. int v2_list_same_caller(int count) {
+  28.   struct list kids = {0}; list_add(&kids, box_parse(SAIO, count));
+  29.   struct box *b = list_get(&kids, 0); if (!b) return -1; return b->offsets[0];
+                                                                      ^
+  30. }
+  31. /* V3: parse and sink in separate functions that share the list through an object */
+
+#4
+hf_memset.c:33: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `box_parse()` on line 33 is not freed after the last access at line 33, column 45. 
+  31. /* V3: parse and sink in separate functions that share the list through an object */
+  32. struct track { struct list kids; };
+  33. void v3_parse(struct track *t, int count) { list_add(&t->kids, box_parse(SAIO, count)); }
+                                                  ^
+  34. static int v3_merge(struct track *t) {
+  35.   for (int i = 0; i < t->kids.n; i++) { struct box *b = list_get(&t->kids, i);
+
+#5
+hf_memset.c:39: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `v3_parse()` on line 39 is not freed after the last access at line 39, column 87. 
+  37.   return -1;
+  38. }
+  39. int v3_open_then_merge(int count) { struct track t = {0}; v3_parse(&t, count); return v3_merge(&t); }
+                                                                                            ^
+  40. /* V4: the sink is a separate API entry point; no analysed caller links parse and merge */
+  41. int v4_merge_api(struct track *t) { return v3_merge(t); }
+
+#6
+hf_memset.c:39: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `t.kids.items[_]->offsets` could be null (from the call to `v3_parse()` on line 39) and is dereferenced in the call to `v3_merge()`. 
+  37.   return -1;
+  38. }
+  39. int v3_open_then_merge(int count) { struct track t = {0}; v3_parse(&t, count); return v3_merge(&t); }
+                                                                                            ^
+  40. /* V4: the sink is a separate API entry point; no analysed caller links parse and merge */
+  41. int v4_merge_api(struct track *t) { return v3_merge(t); }
+
+Found 7 issues
+                    Issue Type(ISSUED_TYPE_ID): #
+                    Memory Leak(MEMORY_LEAK_C): 4
+  Null Dereference(NULLPTR_DEREFERENCE_LATENT): 3

@@ -1,0 +1,516 @@
+diff --git a/src/media_tools/av_parsers.c b/src/media_tools/av_parsers.c
+--- a/src/media_tools/av_parsers.c
++++ b/src/media_tools/av_parsers.c
+@@ -4091,7 +4091,7 @@
+ 	return av1_parse_tile_group(bs, state, obu_start, obu_size);
+ }
+ 
+-static void on_aom_av1_eos(void *_state)
++void on_aom_av1_eos(void *_state)
+ {
+ 	AV1State *state = (AV1State *)_state;
+ 	state->bs_overread = GF_TRUE;
+diff --git a/src/media_tools/crypt_tools.c b/src/media_tools/crypt_tools.c
+--- a/src/media_tools/crypt_tools.c
++++ b/src/media_tools/crypt_tools.c
+@@ -58,7 +58,7 @@
+ 	return 0;
+ }
+ 
+-static void cryptinfo_node_start(void *sax_cbck, const char *node_name, const char *name_space, const GF_XMLAttribute *attributes, u32 nb_attributes)
++void cryptinfo_node_start(void *sax_cbck, const char *node_name, const char *name_space, const GF_XMLAttribute *attributes, u32 nb_attributes)
+ {
+ 	GF_XMLAttribute *att;
+ 	GF_TrackCryptInfo *tkc;
+@@ -450,7 +450,7 @@
+ 	}
+ }
+ 
+-static void cryptinfo_node_end(void *sax_cbck, const char *node_name, const char *name_space)
++void cryptinfo_node_end(void *sax_cbck, const char *node_name, const char *name_space)
+ {
+ 	GF_CryptInfo *info = (GF_CryptInfo *)sax_cbck;
+ 	if (!strcmp(node_name, "OMATextHeader")) {
+@@ -459,7 +459,7 @@
+ 	}
+ }
+ 
+-static void cryptinfo_text(void *sax_cbck, const char *text, Bool is_cdata)
++void cryptinfo_text(void *sax_cbck, const char *text, Bool is_cdata)
+ {
+ 	u32 len, len2;
+ 	GF_TrackCryptInfo *tkc;
+diff --git a/src/media_tools/dash_client.c b/src/media_tools/dash_client.c
+--- a/src/media_tools/dash_client.c
++++ b/src/media_tools/dash_client.c
+@@ -3583,7 +3583,7 @@
+ #endif
+ }
+ 
+-static s32 dash_do_rate_monitor_default(GF_DashClient *dash, GF_DASH_Group *group, u32 bits_per_sec, u64 total_bytes, u64 bytes_done, u64 us_since_start, u32 buffer_dur_ms, u32 current_seg_dur)
++s32 dash_do_rate_monitor_default(GF_DashClient *dash, GF_DASH_Group *group, u32 bits_per_sec, u64 total_bytes, u64 bytes_done, u64 us_since_start, u32 buffer_dur_ms, u32 current_seg_dur)
+ {
+ 	Bool default_switch_mode;
+ 	u32 set_idx, time_until_end;
+@@ -7483,7 +7483,7 @@
+ }
+ 
+ 
+-static GF_Err http_ifce_get(GF_FileDownload *getter, char *url)
++GF_Err http_ifce_get(GF_FileDownload *getter, char *url)
+ {
+ 	GF_Err e;
+ 	Bool owns_sess = GF_FALSE;
+@@ -7538,7 +7538,7 @@
+ 	getter->session = NULL;
+ }
+ 
+-static const char *http_ifce_cache_name(GF_FileDownload *getter)
++const char *http_ifce_cache_name(GF_FileDownload *getter)
+ {
+ 	GF_DashClient *dash = (GF_DashClient*) getter->udta;
+ 	if (getter->session) return dash->dash_io->get_cache_name(dash->dash_io, getter->session);
+@@ -7838,7 +7838,7 @@
+ 	}
+ }
+ 
+-static s32 dash_do_rate_adaptation_custom(GF_DashClient *dash, GF_DASH_Group *group, GF_DASH_Group *base_group,
++s32 dash_do_rate_adaptation_custom(GF_DashClient *dash, GF_DASH_Group *group, GF_DASH_Group *base_group,
+ 		  	  	  	  	  	  	  	  	  u32 dl_rate, Double speed, Double max_available_speed, Bool force_lower_complexity,
+ 										  	  GF_MPD_Representation *rep, Bool go_up_bitrate)
+ {
+@@ -7863,7 +7863,7 @@
+ 
+ }
+ 
+-static s32 dash_do_rate_monitor_custom(GF_DashClient *dash, GF_DASH_Group *group, u32 bits_per_sec, u64 total_bytes, u64 bytes_done, u64 us_since_start, u32 buffer_dur_ms, u32 current_seg_dur)
++s32 dash_do_rate_monitor_custom(GF_DashClient *dash, GF_DASH_Group *group, u32 bits_per_sec, u64 total_bytes, u64 bytes_done, u64 us_since_start, u32 buffer_dur_ms, u32 current_seg_dur)
+ {
+ 	u32 g_idx = gf_list_find(dash->groups, group);
+ 	return dash->rate_adaptation_download_monitor_custom(dash->udta_custom_algo, g_idx, bits_per_sec, total_bytes, bytes_done, us_since_start, buffer_dur_ms, current_seg_dur);
+diff --git a/src/media_tools/m2ts_mux.c b/src/media_tools/m2ts_mux.c
+--- a/src/media_tools/m2ts_mux.c
++++ b/src/media_tools/m2ts_mux.c
+@@ -261,13 +261,13 @@
+ 	GF_LOG(GF_LOG_DEBUG, GF_LOG_CONTAINER, ("[MPEG-2 TS Muxer] PID %d: Generating %d sections for table id %d - version number %d - extension ID %d\n", stream->pid, nb_sections, table_id, table->version_number, table_id_extension));
+ }
+ 
+-void gf_m2ts_mux_table_update_bitrate(GF_M2TS_Mux *mux, GF_M2TS_Mux_Stream *stream)
++/*DEVIRT-EXPORT*/ extern u32 gf_m2ts_stream_process_pat(GF_M2TS_Mux *muxer, GF_M2TS_Mux_Stream *stream); extern u32 gf_m2ts_stream_process_sdt(GF_M2TS_Mux *muxer, GF_M2TS_Mux_Stream *stream); extern u32 gf_m2ts_stream_process_pmt(GF_M2TS_Mux *muxer, GF_M2TS_Mux_Stream *stream); void gf_m2ts_mux_table_update_bitrate(GF_M2TS_Mux *mux, GF_M2TS_Mux_Stream *stream)
+ {
+ 	GF_M2TS_Mux_Table *table;
+ 
+ 	/*update PMT*/
+ 	if (stream->table_needs_update)
+-		stream->process(mux, stream);
++		(/*DEVIRT*/ (stream->process) == gf_m2ts_stream_process_pat ? gf_m2ts_stream_process_pat(mux, stream) : (stream->process) == gf_m2ts_stream_process_sdt ? gf_m2ts_stream_process_sdt(mux, stream) : (stream->process) == gf_m2ts_stream_process_pmt ? gf_m2ts_stream_process_pmt(mux, stream) : (*stream->process)(mux, stream));
+ 
+ 	stream->bit_rate = 0;
+ 	table = stream->tables;
+@@ -2037,7 +2037,7 @@
+ 			/*we might need a more than one*/
+ 			while (stream->pes_data_remain) {
+ 				u32 remain = 0;
+-				Bool res = stream->process(stream->program->mux, stream);
++				Bool res = (/*DEVIRT*/ (stream->process) == gf_m2ts_stream_process_pes ? gf_m2ts_stream_process_pes(stream->program->mux, stream) : (*stream->process)(stream->program->mux, stream));
+ 				if (!res) {
+ 					GF_LOG(GF_LOG_WARNING, GF_LOG_CONTAINER, ("[MPEG2-TS Muxer] Not enough data to fill current PES (PID %d) - filling with 0xFF\n", stream->pid) );
+ 					memset(packet+pos, 0xFF, copy_next);
+@@ -2871,7 +2871,7 @@
+ 
+ 
+ GF_EXPORT
+-const u8 *gf_m2ts_mux_process(GF_M2TS_Mux *muxer, GF_M2TSMuxState *status, u32 *usec_till_next)
++/*DEVIRT-EXPORT*/ extern u32 gf_m2ts_stream_process_pmt(GF_M2TS_Mux *muxer, GF_M2TS_Mux_Stream *stream); extern u32 gf_m2ts_stream_process_sdt(GF_M2TS_Mux *muxer, GF_M2TS_Mux_Stream *stream); extern u32 gf_m2ts_stream_process_pat(GF_M2TS_Mux *muxer, GF_M2TS_Mux_Stream *stream); const u8 *gf_m2ts_mux_process(GF_M2TS_Mux *muxer, GF_M2TSMuxState *status, u32 *usec_till_next)
+ {
+ 	GF_M2TS_Mux_Program *program;
+ 	GF_M2TS_Mux_Stream *stream, *stream_to_process;
+@@ -2951,7 +2951,7 @@
+ 		if min access unit duration from all streams is greater than the PSI refresh rate*/
+ 
+ 		/*PAT*/
+-		res = muxer->pat->process(muxer, muxer->pat);
++		res = (/*DEVIRT*/ (muxer->pat->process) == gf_m2ts_stream_process_pat ? gf_m2ts_stream_process_pat(muxer, muxer->pat) : (*muxer->pat->process)(muxer, muxer->pat));
+ 		if ((res && gf_m2ts_time_less_or_equal(&muxer->pat->time, &time)) || muxer->force_pat) {
+ 			time = muxer->pat->time;
+ 			stream_to_process = muxer->pat;
+@@ -2965,7 +2965,7 @@
+ 
+ 		/*SDT*/
+ 		if (muxer->sdt && !muxer->force_pat_pmt_state) {
+-			res = muxer->sdt->process(muxer, muxer->sdt);
++			res = (/*DEVIRT*/ (muxer->sdt->process) == gf_m2ts_stream_process_sdt ? gf_m2ts_stream_process_sdt(muxer, muxer->sdt) : (*muxer->sdt->process)(muxer, muxer->sdt));
+ 			if (res && gf_m2ts_time_less_or_equal(&muxer->sdt->time, &time) ) {
+ 				time = muxer->sdt->time;
+ 				stream_to_process = muxer->sdt;
+@@ -2976,7 +2976,7 @@
+ 		/*PMT, for each program*/
+ 		program = muxer->programs;
+ 		while (program) {
+-			res = program->pmt->process(muxer, program->pmt);
++			res = (/*DEVIRT*/ (program->pmt->process) == gf_m2ts_stream_process_pmt ? gf_m2ts_stream_process_pmt(muxer, program->pmt) : (*program->pmt->process)(muxer, program->pmt));
+ 			if ((res && gf_m2ts_time_less_or_equal(&program->pmt->time, &time)) || (muxer->force_pat_pmt_state==GF_SEG_BOUNDARY_FORCE_PMT)) {
+ 				time = program->pmt->time;
+ 				stream_to_process = program->pmt;
+@@ -3034,7 +3034,7 @@
+ 					continue;
+ 				}
+ 
+-				res = stream->process(muxer, stream);
++				res = (/*DEVIRT*/ (stream->process) == gf_m2ts_stream_process_pes ? gf_m2ts_stream_process_pes(muxer, stream) : (*stream->process)(muxer, stream));
+ 				/*next is rap on this stream, check flushing of other pes (we could use a goto)*/
+ 				if (!flush_all_pes && muxer->force_pat)
+ 					return gf_m2ts_mux_process(muxer, status, usec_till_next);
+diff --git a/src/media_tools/mpd.c b/src/media_tools/mpd.c
+--- a/src/media_tools/mpd.c
++++ b/src/media_tools/mpd.c
+@@ -2062,7 +2062,7 @@
+ }
+ 
+ GF_EXPORT
+-GF_Err gf_m3u8_to_mpd(const char *m3u8_file, const char *base_url,
++/*DEVIRT-EXPORT*/ extern const char *http_ifce_cache_name(GF_FileDownload *getter); extern GF_Err http_ifce_get(GF_FileDownload *getter, char *url); GF_Err gf_m3u8_to_mpd(const char *m3u8_file, const char *base_url,
+                       const char *mpd_file,
+                       u32 reload_count, char *mimeTypeForM3U8Segments, Bool do_import, Bool use_mpd_templates, Bool use_segment_timeline, GF_FileDownload *getter,
+                       GF_MPD *mpd, Bool parse_sub_playlist, Bool keep_files)
+@@ -2131,14 +2131,14 @@
+ 			}
+ 
+ 			if (getter && getter->new_session && getter->del_session && getter->get_cache_name) {
+-				e = getter->new_session(getter, suburl);
++				e = (/*DEVIRT*/ (getter->new_session) == http_ifce_get ? http_ifce_get(getter, suburl) : (*getter->new_session)(getter, suburl));
+ 				if (e) {
+ 					gf_free(suburl);
+ 					pe->load_error = e;
+ 					continue;
+ 				}
+ 				if (e == GF_OK) {
+-					pe->load_error = gf_m3u8_parse_sub_playlist(getter->get_cache_name(getter), &pl, suburl, stream, pe);
++					pe->load_error = gf_m3u8_parse_sub_playlist((/*DEVIRT*/ (getter->get_cache_name) == http_ifce_cache_name ? http_ifce_cache_name(getter) : (*getter->get_cache_name)(getter)), &pl, suburl, stream, pe);
+ 				}
+ 				//getter->del_session(getter);
+ 			} else { /* for use in MP4Box */
+@@ -2212,7 +2212,7 @@
+ }
+ 
+ GF_EXPORT
+-GF_Err gf_m3u8_solve_representation_xlink(GF_MPD_Representation *rep, GF_FileDownload *getter, Bool *is_static, u64 *duration, u8 last_sig[GF_SHA1_DIGEST_SIZE])
++/*DEVIRT-EXPORT*/ extern const char *http_ifce_cache_name(GF_FileDownload *getter); extern GF_Err http_ifce_get(GF_FileDownload *getter, char *url); GF_Err gf_m3u8_solve_representation_xlink(GF_MPD_Representation *rep, GF_FileDownload *getter, Bool *is_static, u64 *duration, u8 last_sig[GF_SHA1_DIGEST_SIZE])
+ {
+ 	GF_Err e;
+ 	MasterPlaylist *pl = NULL;
+@@ -2252,12 +2252,12 @@
+ 			gf_sha1_file(loc_file, signature);
+ 		}
+ 	} else {
+-		e = getter->new_session(getter, rep->segment_list->xlink_href);
++		e = (/*DEVIRT*/ (getter->new_session) == http_ifce_get ? http_ifce_get(getter, rep->segment_list->xlink_href) : (*getter->new_session)(getter, rep->segment_list->xlink_href));
+ 		if (e) {
+ 			GF_LOG(GF_LOG_ERROR, GF_LOG_DASH, ("[M3U8] Download failed for %s: %s\n", rep->segment_list->xlink_href, gf_error_to_string(e) ));
+ 			return e;
+ 		}
+-		loc_file = getter->get_cache_name(getter);
++		loc_file = (/*DEVIRT*/ (getter->get_cache_name) == http_ifce_cache_name ? http_ifce_cache_name(getter) : (*getter->get_cache_name)(getter));
+ 		gf_sha1_file(loc_file, signature);
+ 
+ 	}
+diff --git a/src/media_tools/mpegts.c b/src/media_tools/mpegts.c
+--- a/src/media_tools/mpegts.c
++++ b/src/media_tools/mpegts.c
+@@ -762,7 +762,7 @@
+ 	}
+ }
+ 
+-static void gf_m2ts_process_sdt(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_sdt(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	u32 pos, evt_type;
+ 	u32 nb_sections;
+@@ -857,7 +857,7 @@
+ 	if (ts->on_event) ts->on_event(ts, evt_type, NULL);
+ }
+ 
+-static void gf_m2ts_process_mpeg4section(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_mpeg4section(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	GF_M2TS_SL_PCK sl_pck;
+ 	u32 nb_sections, i;
+@@ -881,7 +881,7 @@
+ 	}
+ }
+ 
+-static void gf_m2ts_process_nit(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *nit_es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_nit(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *nit_es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	GF_LOG(GF_LOG_DEBUG, GF_LOG_CONTAINER, ("[MPEG-2 TS] NIT table processing (not yet implemented)"));
+ }
+@@ -889,7 +889,7 @@
+ 
+ 
+ 
+-static void gf_m2ts_process_tdt_tot(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *tdt_tot_es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_tdt_tot(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *tdt_tot_es, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	unsigned char *data;
+ 	u32 data_size, nb_sections;
+@@ -1126,7 +1126,7 @@
+ }
+ 
+ 
+-static void gf_m2ts_process_pmt(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *pmt, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_pmt(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *pmt, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	u32 info_length, pos, desc_len, evt_type, nb_es,i;
+ 	u32 nb_sections;
+@@ -1714,7 +1714,7 @@
+ 	}
+ }
+ 
+-static void gf_m2ts_process_pat(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_pat(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	GF_M2TS_Program *prog;
+ 	GF_M2TS_SECTION_ES *pmt;
+@@ -1803,7 +1803,7 @@
+ 	}
+ }
+ 
+-static void gf_m2ts_process_cat(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
++void gf_m2ts_process_cat(GF_M2TS_Demuxer *ts, GF_M2TS_SECTION_ES *ses, GF_List *sections, u8 table_id, u16 ex_table_id, u8 version_number, u8 last_section_number, u32 status)
+ {
+ 	u32 evt_type;
+ 	/*
+diff --git a/src/media_tools/webvtt.c b/src/media_tools/webvtt.c
+--- a/src/media_tools/webvtt.c
++++ b/src/media_tools/webvtt.c
+@@ -1412,7 +1412,7 @@
+ }
+ 
+ #ifndef GPAC_DISABLE_MEDIA_IMPORT
+-static void gf_webvtt_dump_cue(void *user, GF_WebVTTCue *cue)
++void gf_webvtt_dump_cue(void *user, GF_WebVTTCue *cue)
+ {
+ 	FILE *dump = (FILE *)user;
+ 	if (!cue || !dump) return;
+diff --git a/src/utils/bitstream.c b/src/utils/bitstream.c
+--- a/src/utils/bitstream.c
++++ b/src/utils/bitstream.c
+@@ -345,13 +345,13 @@
+ }
+ 
+ /*fetch a new byte in the bitstream switch between packets*/
+-static u8 BS_ReadByte(GF_BitStream *bs)
++/*DEVIRT-EXPORT*/ extern void on_aom_av1_eos(void *_state); static u8 BS_ReadByte(GF_BitStream *bs)
+ {
+ 	Bool is_eos;
+ 	if (bs->bsmode == GF_BITSTREAM_READ) {
+ 		u8 res;
+ 		if (bs->position >= bs->size) {
+-			if (bs->EndOfStream) bs->EndOfStream(bs->par);
++			if (bs->EndOfStream) (/*DEVIRT*/ (bs->EndOfStream) == on_aom_av1_eos ? on_aom_av1_eos(bs->par) : (*bs->EndOfStream)(bs->par));
+ 			return 0;
+ 		}
+ 		res = bs->original[bs->position++];
+@@ -400,7 +400,7 @@
+ 
+ bs_eof:
+ 	if (bs->EndOfStream) {
+-		bs->EndOfStream(bs->par);
++		(/*DEVIRT*/ (bs->EndOfStream) == on_aom_av1_eos ? on_aom_av1_eos(bs->par) : (*bs->EndOfStream)(bs->par));
+ 	} else {
+ 		GF_LOG(GF_LOG_ERROR, GF_LOG_CORE, ("[BS] Attempt to overread bitstream\n"));
+ 	}
+diff --git a/src/utils/downloader.c b/src/utils/downloader.c
+--- a/src/utils/downloader.c
++++ b/src/utils/downloader.c
+@@ -2378,7 +2378,7 @@
+ 	return GF_FALSE;
+ }
+ 
+-static u32 gf_dm_session_thread(void *par)
++u32 gf_dm_session_thread(void *par)
+ {
+ 	GF_DownloadSession *sess = (GF_DownloadSession *)par;
+ 	if (!sess) return 0;
+@@ -5670,7 +5670,7 @@
+ /**
+  * NET IO for MPD, we don't need this anymore since mime-type can be given by session
+  */
+-static void wget_NetIO(void *cbk, GF_NETIO_Parameter *param)
++void wget_NetIO(void *cbk, GF_NETIO_Parameter *param)
+ {
+ 	FILE * f = (FILE*) cbk;
+ 
+diff --git a/src/utils/error.c b/src/utils/error.c
+--- a/src/utils/error.c
++++ b/src/utils/error.c
+@@ -132,12 +132,12 @@
+ static Bool gpac_no_color_logs = GF_FALSE;
+ 
+ GF_EXPORT
+-void gf_set_progress(const char *title, u64 done, u64 total)
++/*DEVIRT-EXPORT*/ extern void progress_quiet(const void *cbck, const char *title, u64 done, u64 total); void gf_set_progress(const char *title, u64 done, u64 total)
+ {
+ 	if (done>=total)
+ 		done=total;
+ 	if (prog_cbk) {
+-		prog_cbk(user_cbk, title, done, total);
++		(/*DEVIRT*/ (prog_cbk) == progress_quiet ? progress_quiet(user_cbk, title, done, total) : (*prog_cbk)(user_cbk, title, done, total));
+ 	}
+ #ifndef _WIN32_WCE
+ 	else {
+@@ -716,7 +716,7 @@
+ 	va_list vl;
+ 	va_start(vl, fmt);
+ 	gf_mx_p(logs_mx);
+-	log_cbk(user_log_cbk, call_lev, call_tool, fmt, vl);
++	(/*DEVIRT*/ (log_cbk) == default_log_callback_color ? default_log_callback_color(user_log_cbk, call_lev, call_tool, fmt, vl) : (log_cbk) == default_log_callback ? default_log_callback(user_log_cbk, call_lev, call_tool, fmt, vl) : (*log_cbk)(user_log_cbk, call_lev, call_tool, fmt, vl));
+ 	gf_mx_v(logs_mx);
+ 	va_end(vl);
+ 	if (log_exit_on_error && (call_lev==GF_LOG_ERROR) && (call_tool != GF_LOG_MEMORY)) {
+@@ -727,7 +727,7 @@
+ GF_EXPORT
+ void gf_log_va_list(GF_LOG_Level level, GF_LOG_Tool tool, const char *fmt, va_list vl)
+ {
+-	log_cbk(user_log_cbk, call_lev, call_tool, fmt, vl);
++	(/*DEVIRT*/ (log_cbk) == default_log_callback_color ? default_log_callback_color(user_log_cbk, call_lev, call_tool, fmt, vl) : (log_cbk) == default_log_callback ? default_log_callback(user_log_cbk, call_lev, call_tool, fmt, vl) : (*log_cbk)(user_log_cbk, call_lev, call_tool, fmt, vl));
+ 	if (log_exit_on_error && (call_lev==GF_LOG_ERROR) && (call_tool != GF_LOG_MEMORY)) {
+ 		exit(1);
+ 	}
+diff --git a/src/utils/os_divers.c b/src/utils/os_divers.c
+--- a/src/utils/os_divers.c
++++ b/src/utils/os_divers.c
+@@ -838,7 +838,7 @@
+ #endif
+ }
+ 
+-static void progress_quiet(const void *cbck, const char *title, u64 done, u64 total) { }
++void progress_quiet(const void *cbck, const char *title, u64 done, u64 total) { }
+ 
+ void gpac_disable_progress()
+ {
+diff --git a/src/utils/os_file.c b/src/utils/os_file.c
+--- a/src/utils/os_file.c
++++ b/src/utils/os_file.c
+@@ -1083,14 +1083,14 @@
+ 		*out_err = url ? GF_NOT_SUPPORTED : GF_OK;
+ 		return NULL;
+ 	}
+-	return gfio_ref->open(gfio_ref, url, mode, out_err);
++	return (/*DEVIRT*/ (gfio_ref->open) == gfio_blob_open ? gfio_blob_open(gfio_ref, url, mode, out_err) : (*gfio_ref->open)(gfio_ref, url, mode, out_err));
+ }
+ 
+ static u32 gf_fileio_read(GF_FileIO *gfio, u8 *buffer, u32 nb_bytes)
+ {
+ 	if (!gfio) return GF_BAD_PARAM;
+ 	if (gfio->read)
+-		return gfio->read(gfio, buffer, nb_bytes);
++		return (/*DEVIRT*/ (gfio->read) == gfio_blob_read ? gfio_blob_read(gfio, buffer, nb_bytes) : (*gfio->read)(gfio, buffer, nb_bytes));
+ 	return 0;
+ }
+ 
+@@ -1162,7 +1162,7 @@
+ Bool gf_fileio_eof(GF_FileIO *fileio)
+ {
+ 	if (!fileio || !fileio->tell) return GF_TRUE;
+-	return fileio->eof(fileio);
++	return (/*DEVIRT*/ (fileio->eof) == gfio_blob_eof ? gfio_blob_eof(fileio) : (*fileio->eof)(fileio));
+ }
+ 
+ int gf_fileio_flush(GF_FileIO *fileio)
+@@ -1177,7 +1177,7 @@
+ {
+ 	GF_Err e;
+ 	if (!gfio || !gfio->open) return NULL;
+-	GF_FileIO *new_res = gfio->open(gfio, new_res_url, "url", &e);
++	GF_FileIO *new_res = (/*DEVIRT*/ (gfio->open) == gfio_blob_open ? gfio_blob_open(gfio, new_res_url, "url", &e) : (*gfio->open)(gfio, new_res_url, "url", &e));
+ 	if (e) return NULL;
+ 	return gf_fileio_url(new_res);
+ }
+@@ -1214,7 +1214,7 @@
+ 	if (gf_fileio_check(fp)) {
+ 		GF_FileIO *gfio = (GF_FileIO *)fp;
+ 		if (!gfio->tell) return -1;
+-		return gfio->tell(gfio);
++		return (/*DEVIRT*/ (gfio->tell) == gfio_blob_tell ? gfio_blob_tell(gfio) : (*gfio->tell)(gfio));
+ 	}
+ 
+ #if defined(_WIN32_WCE)
+@@ -1243,7 +1243,7 @@
+ 	if (gf_fileio_check(fp)) {
+ 		GF_FileIO *gfio = (GF_FileIO *)fp;
+ 		if (gfio->seek) {
+-			GF_Err e = gfio->seek(gfio, offset, whence);
++			GF_Err e = (/*DEVIRT*/ (gfio->seek) == gfio_blob_seek ? gfio_blob_seek(gfio, offset, whence) : (*gfio->seek)(gfio, offset, whence));
+ 			if (e) return -1;
+ 			return 0;
+ 		}
+diff --git a/src/utils/os_thread.c b/src/utils/os_thread.c
+--- a/src/utils/os_thread.c
++++ b/src/utils/os_thread.c
+@@ -166,7 +166,7 @@
+ {
+ 	DWORD ret = 0;
+ #else
+-void * RunThread(void *ptr)
++/*DEVIRT-EXPORT*/ extern u32 gf_dm_session_thread(void *par); void * RunThread(void *ptr)
+ {
+ 	long int ret = 0;
+ #endif
+@@ -190,7 +190,7 @@
+ 	gf_rand_init(GF_FALSE);
+ 
+ 	/* Run our thread */
+-	ret = t->Run(t->args);
++	ret = (/*DEVIRT*/ (t->Run) == gf_dm_session_thread ? gf_dm_session_thread(t->args) : (*t->Run)(t->args));
+ 
+ exit:
+ #ifndef GPAC_DISABLE_LOG
+diff --git a/src/utils/xml_parser.c b/src/utils/xml_parser.c
+--- a/src/utils/xml_parser.c
++++ b/src/utils/xml_parser.c
+@@ -1570,7 +1570,7 @@
+ 	char *res;
+ };
+ 
+-static void on_peek_node_start(void *cbk, const char *name, const char *ns, const GF_XMLAttribute *attributes, u32 nb_attributes)
++void on_peek_node_start(void *cbk, const char *name, const char *ns, const GF_XMLAttribute *attributes, u32 nb_attributes)
+ {
+ 	struct _peek_type *pt = (struct _peek_type*)cbk;
+ 	pt->res = gf_strdup(name);
+@@ -1653,7 +1653,7 @@
+ 	gf_free(node);
+ }
+ 
+-static void on_dom_node_start(void *cbk, const char *name, const char *ns, const GF_XMLAttribute *attributes, u32 nb_attributes)
++void on_dom_node_start(void *cbk, const char *name, const char *ns, const GF_XMLAttribute *attributes, u32 nb_attributes)
+ {
+ 	u32 i;
+ 	GF_DOMParser *par = (GF_DOMParser *) cbk;
+@@ -1693,7 +1693,7 @@
+ 	}
+ }
+ 
+-static void on_dom_node_end(void *cbk, const char *name, const char *ns)
++void on_dom_node_end(void *cbk, const char *name, const char *ns)
+ {
+ 	GF_DOMParser *par = (GF_DOMParser *)cbk;
+ 	GF_XMLNode *last = (GF_XMLNode *)gf_list_last(par->stack);
+@@ -1720,7 +1720,7 @@
+ 	}
+ }
+ 
+-static void on_dom_text_content(void *cbk, const char *content, Bool is_cdata)
++void on_dom_text_content(void *cbk, const char *content, Bool is_cdata)
+ {
+ 	GF_DOMParser *par = (GF_DOMParser *)cbk;
+ 	GF_XMLNode *node;
+@@ -1803,7 +1803,7 @@
+ 	return root;
+ }
+ 
+-static void dom_on_progress(void *cbck, u64 done, u64 tot)
++void dom_on_progress(void *cbck, u64 done, u64 tot)
+ {
+ 	GF_DOMParser *dom = (GF_DOMParser *)cbck;
+ 	dom->OnProgress(dom->cbk, done, tot);

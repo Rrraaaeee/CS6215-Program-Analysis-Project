@@ -1,0 +1,1421 @@
+{
+ "A": [
+  {
+   "item": 1,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:150-153 (gf_bs_new returns NULL when buffer gf_malloc fails); src/utils/alloc.c:148-151 (gf_malloc is plain malloc, no abort); src/isomedia/isom_read.c:5285-5291 (bs1 = gf_bs_new(...) unchecked, passed to sgpd_write_entry/gf_isom_box_write and gf_bs_get_content); src/utils/bitstream.c:1132-1135 (bs->bsmode dereferenced); src/isomedia/isom_write.c:7096 (call site)",
+   "rationale": "gf_isom_is_identical_sgpd creates a write bitstream with gf_bs_new and never checks the result; if the internal buffer allocation fails, gf_bs_new returns NULL and the bitstream is dereferenced in the writer and in gf_bs_get_content. The path needs only malloc failure and involves no promoted indirect call (promoted_calls_in_trace is empty). (Separately, isom_write.c:7095 indexes with i instead of k, but gf_isom_is_identical_sgpd guards NULL entries, so that is not the reported defect.)"
+  },
+  {
+   "item": 2,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/xml_parser.c:1746-1747 (gf_xml_dom_new returns NULL on GF_SAFEALLOC failure); src/media_tools/dash_client.c:5444-5445 (parser unchecked, passed to gf_xml_dom_parse); src/utils/xml_parser.c:1816,1755 (gf_xml_dom_reset dereferences dom->parser); src/media_tools/dash_client.c:7330-7332 (reached when a period has xlink_href and no duration)",
+   "rationale": "gf_dash_solve_period_xlink passes the result of gf_xml_dom_new to gf_xml_dom_parse without a NULL check, and gf_xml_dom_reset immediately reads dom->parser. Reaching the call needs an MPD period with an xlink, but the NULL itself needs an allocation failure. No promoted call is on the path."
+  },
+  {
+   "item": 3,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/dash_client.c:7374-7375 (gf_dash_seek_periods calls gf_dash_solve_period_xlink for a period with xlink_href); src/media_tools/dash_client.c:5444-5445; src/utils/xml_parser.c:1747,1816,1755",
+   "rationale": "This is the same unchecked gf_xml_dom_new result as item 2, reached through gf_dash_seek_periods. The DOM parser is NULL only when its allocation fails, and gf_xml_dom_reset then dereferences it. No promoted indirect call is involved."
+  },
+  {
+   "item": 4,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/dash_client.c:8733 (gf_dash_seek calls gf_dash_seek_periods); src/media_tools/dash_client.c:7375; src/media_tools/dash_client.c:5444-5445; src/utils/xml_parser.c:1747,1816,1755",
+   "rationale": "This is the same defect as items 2 and 3, reached one frame higher through gf_dash_seek. The sink is the unchecked gf_xml_dom_new result being dereferenced in gf_xml_dom_reset, which needs an allocation failure. No promoted call is on the path."
+  },
+  {
+   "item": 5,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:125-126 (gf_bs_new returns NULL if gf_malloc fails); src/media_tools/av_parsers.c:273 (tmp->bs = gf_bs_new(...) unchecked); av_parsers.c:914-915,636,599 (gf_m4v_get_config -> parse_config -> parse_config_mpeg4 -> M4V_LoadObject); av_parsers.c:336 (gf_bs_available(m4v->bs)); src/utils/bitstream.c:1081 (bs->bsmode dereferenced); src/media_tools/isom_hinter.c:376-378 (caller with MPEG-4 Part 2 DSI)",
+   "rationale": "gf_m4v_parser_new stores an unchecked gf_bs_new result in tmp->bs. M4V_LoadObject checks only m4v and then calls gf_bs_available on m4v->bs, which dereferences it. A NULL bs needs the bitstream allocation to fail after the parser struct was allocated. No promoted indirect call is on the path."
+  },
+  {
+   "item": 6,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/isom_tools.c:117-119 (gf_m4v_rewrite_par called when rewrite_bs is set); src/media_tools/av_parsers.c:830 (gf_m4v_parser_new); av_parsers.c:273 (unchecked gf_bs_new); av_parsers.c:835 -> 336 (M4V_LoadObject -> gf_bs_available); src/utils/bitstream.c:126,1081",
+   "rationale": "gf_m4v_rewrite_par builds an M4V parser whose bs field is NULL if gf_bs_new's malloc fails. M4V_LoadObject then dereferences it through gf_bs_available. This is the same unchecked-allocation defect as items 5 and 7, reached through the rewrite path, and no promoted call is involved."
+  },
+  {
+   "item": 7,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/isom_tools.c:121-123 (gf_m4v_get_config on the MPEG-4 DSI); src/media_tools/av_parsers.c:914-915,636,599,336; av_parsers.c:273; src/utils/bitstream.c:126,1081",
+   "rationale": "This is the same defect as item 5, reached from gf_media_change_par through gf_m4v_get_config. The parser's bs is NULL only when gf_bs_new's allocation fails, and gf_bs_available then dereferences it. The path depends on no promoted call."
+  },
+  {
+   "item": 8,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/m2ts_mux.c:732 (bs = gf_bs_new(NULL,0,WRITE) unchecked); m2ts_mux.c:734 (gf_bs_write_int(bs,...)); src/utils/bitstream.c:797 -> 757-759 (BS_WriteBit dereferences bs->current); src/utils/bitstream.c:125-126 (NULL on struct malloc failure)",
+   "rationale": "gf_m2ts_stream_process_pmt writes to a freshly created bitstream without checking gf_bs_new's result. gf_bs_new returns NULL when the struct allocation fails, and gf_bs_write_int then dereferences it in BS_WriteBit. This needs only an allocation failure and involves no promoted call."
+  },
+  {
+   "item": 9,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/m2ts_mux.c:732,734; src/utils/bitstream.c:150-153 (NULL when the dynamic buffer allocation fails); src/utils/bitstream.c:797,759",
+   "rationale": "This has the same sink and the same unchecked gf_bs_new result as item 8, and differs only in which internal allocation in gf_bs_new fails (the buffer at line 153 instead of the struct at line 126). It is the same defect and effectively a duplicate of item 8. It needs an allocation failure and no promoted call."
+  },
+  {
+   "item": 10,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:125-126 (gf_bs_new returns NULL when gf_malloc fails); src/media_tools/m2ts_mux.c:732 (bs = gf_bs_new, unchecked); m2ts_mux.c:733,746 gf_bs_write_int(bs,...); bitstream.c:797,759 (BS_WriteBit dereferences bs)",
+   "rationale": "gf_bs_new returns NULL if allocating the bitstream struct fails, and gf_m2ts_stream_process_pmt uses bs with no NULL check. gf_bs_write_int with nBits>0 reaches BS_WriteBit, which dereferences bs. The first unchecked dereference is actually line 733, so the reported line 746 is not the first crash site (line_correct=false), but it is the same unchecked-allocation defect. No promoted call is involved."
+  },
+  {
+   "item": 11,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:150-153 (gf_bs_new frees tmp and returns NULL when the write buffer allocation fails); src/media_tools/m2ts_mux.c:732-733,746; bitstream.c:797,759",
+   "rationale": "This is the same defect as item 10, reached through the second NULL return in gf_bs_new (failure to allocate the dynamic write buffer, which GF_BITSTREAM_WRITE with a NULL buffer takes). bs goes unchecked into gf_bs_write_int/BS_WriteBit. The reported line 746 comes after the first dereference at 733. Duplicate of item 10's sink."
+  },
+  {
+   "item": 12,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/m2ts_mux.c:768 (bs_iod = gf_bs_new, unchecked), 769 gf_odf_write_descriptor(bs_iod, program->iod); src/filters/mux_ts.c:654 (iod has GF_ODF_IOD_TAG); src/odf/desc_private.c:482-483 -> src/odf/odf_code.c:554 gf_odf_write_base_descriptor; src/odf/descriptors.c:166; bitstream.c:153,759",
+   "rationale": "If gf_bs_new fails at line 768, bs_iod is NULL and goes into gf_odf_write_descriptor without a check. The trace's route through gf_odf_write_lang cannot happen, because program->iod is an IOD (tag dispatch at desc_private.c:482). The real route gf_odf_write_iod -> gf_odf_write_base_descriptor -> gf_bs_write_int dereferences the same NULL bs anyway. This path uses a direct switch dispatch, not a promoted indirect call."
+  },
+  {
+   "item": 13,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/m2ts_mux.c:2207 (guards only stream/program/pmt), 2209 bs = gf_bs_new (unchecked), 2211..2223 gf_bs_write_int(bs,...); src/utils/bitstream.c:126,797,759",
+   "rationale": "gf_m2ts_stream_add_hierarchy_descriptor uses the result of gf_bs_new without a NULL check, and gf_bs_new returns NULL when malloc fails. gf_bs_write_int then dereferences bs in BS_WriteBit. The first dereference is at line 2211, so the reported line 2223 is not the first crash site, but the defect is the same. No promoted call."
+  },
+  {
+   "item": 14,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:150-153; src/media_tools/m2ts_mux.c:2209,2211,2223; bitstream.c:797,759",
+   "rationale": "This is the same unchecked gf_bs_new defect as item 13, through the write-buffer allocation failure path in gf_bs_new. bs reaches gf_bs_write_int/BS_WriteBit without a guard. Duplicate of item 13's sink."
+  },
+  {
+   "item": 15,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:1020 gf_ac3_parser(...) for substream 0x80-0x9f; src/media_tools/av_parsers.c:8645 bs = gf_bs_new (unchecked), 8646 gf_ac3_parser_bs(bs,...) direct call, 8657 gf_bs_available(bs); src/utils/bitstream.c:126,1081 (bs->bsmode)",
+   "rationale": "gf_ac3_parser passes the unchecked result of gf_bs_new to gf_ac3_parser_bs. Since hdr is non-NULL, that function calls gf_bs_available(bs), which reads bs->bsmode and dereferences NULL when the allocation failed. In the original source, gf_ac3_parser_bs is called directly at av_parsers.c:8646 rather than through a function pointer, so the defect does not depend on a promoted indirect call even though promoted_calls_in_trace lists that function. The AC3 audio branch is reachable from file content; only the NULL needs malloc to fail."
+  },
+  {
+   "item": 16,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/xml_parser.c:1312-1313 (GF_SAFEALLOC then return NULL), 1832 dom->parser = gf_xml_sax_new (unchecked), 1833 gf_xml_sax_init(dom->parser, string), 1101/1107 parser->unicode_type dereference; src/media_tools/route_dmx.c:1084",
+   "rationale": "gf_xml_dom_parse_string stores the result of gf_xml_sax_new without checking it and passes it to gf_xml_sax_init. gf_xml_sax_init dereferences parser unconditionally, at 1101 if BOM is NULL and at 1107 otherwise. gf_xml_sax_new returns NULL when GF_SAFEALLOC fails. No promoted call is on the path."
+  },
+  {
+   "item": 17,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/route_dmx.c:1431 -> 1037 gf_xml_dom_parse_string; src/utils/xml_parser.c:1313,1832-1833,1107",
+   "rationale": "This is the same unchecked gf_xml_sax_new defect as item 16, reached through gf_route_service_parse_mbms_enveloppe. The message's mention of gf_log_tool_level_on is an analyzer naming artefact. The trace's actual NULL source and sink are dereference of the NULL parser in gf_xml_sax_init when its allocation fails. All calls are direct."
+  },
+  {
+   "item": 18,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/route_dmx.c:1431 -> 1037; src/utils/xml_parser.c:1313,1832-1833,1107",
+   "rationale": "This is identical in path and sink to item 17 (duplicate): gf_xml_dom_parse_string passes a possibly-NULL parser from a failed gf_xml_sax_new allocation to gf_xml_sax_init, which dereferences it. It holds in the original source, and no promoted indirect call is involved."
+  },
+  {
+   "item": 19,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/xml_parser.c:1312-1313 (GF_SAFEALLOC fails -> return NULL); src/utils/xml_parser.c:1832-1833 (dom->parser assigned and passed to gf_xml_sax_init without check); src/utils/xml_parser.c:1107 (parser->unicode_type read when BOM non-NULL); src/media_tools/route_dmx.c:1084 (S-TSID content passed)",
+   "rationale": "gf_xml_sax_new returns NULL when its allocation fails, and gf_xml_dom_parse_string passes the result straight to gf_xml_sax_init. With a non-NULL string, gf_xml_sax_init dereferences parser at 1107. There is no promoted call in the trace. The path is real but needs allocation failure."
+  },
+  {
+   "item": 20,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:125-126 (gf_malloc of GF_BitStream fails -> NULL); src/media_tools/saf.c:232-234 (payload unchecked, passed to gf_bs_write_int); src/utils/bitstream.c:786-797 (no NULL check); src/utils/bitstream.c:759 (bs->current dereferenced)",
+   "rationale": "gf_bs_new returns NULL if the struct allocation fails. gf_saf_mux_for_time uses payload without checking it, and gf_bs_write_int/BS_WriteBit dereference bs. There is no promoted call in the trace. This needs allocation failure."
+  },
+  {
+   "item": 21,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:150-153 (internal buffer allocation fails -> free + return NULL); src/media_tools/saf.c:232-234; src/utils/bitstream.c:797; src/utils/bitstream.c:759",
+   "rationale": "This is the same sink as item 20, but here the NULL comes from the failed allocation of the dynamic write buffer inside gf_bs_new (line 153). The caller does not check the result before writing bits. There is no promoted call, and it needs allocation failure."
+  },
+  {
+   "item": 22,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:150-153 (gf_bs_new returns NULL); src/odf/descriptors.c:1478-1481 (bs unchecked, passed to gf_odf_vp_cfg_write_bs); src/odf/descriptors.c:1454 (gf_bs_write_int(bs,...)); src/utils/bitstream.c:759",
+   "rationale": "gf_odf_vp_cfg_write does not check gf_bs_new's result. gf_odf_vp_cfg_write_bs has no NULL guard and calls gf_bs_write_int immediately, which dereferences bs in BS_WriteBit. There is no promoted call, and it needs allocation failure."
+  },
+  {
+   "item": 23,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:153; src/odf/descriptors.c:1478-1481; src/odf/descriptors.c:1454,1458 (unguarded gf_bs_write_int calls); src/utils/bitstream.c:759",
+   "rationale": "This is the same defect as item 22, with the trace going through the later write at 1458. In practice the first write at 1454 would already fault. The defect (an unchecked gf_bs_new in gf_odf_vp_cfg_write) is real but needs allocation failure. There is no promoted call."
+  },
+  {
+   "item": 24,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:153 (gf_bs_new returns NULL); src/odf/descriptors.c:1714-1717 (bs unchecked); src/odf/descriptors.c:1680 (ac3_cfg_write_bs returns GF_BAD_PARAM on NULL bs, no crash); src/utils/bitstream.c:1172-1175,1135 (bs->bsmode dereferenced)",
+   "rationale": "gf_odf_ac3_cfg_write_bs safely returns GF_BAD_PARAM for a NULL bs. But gf_odf_ac3_cfg_write then calls gf_bs_get_content(bs,...) without checking e or bs, and gf_bs_get_content_no_truncate dereferences bs->bsmode at 1135. There is no promoted call, and it needs allocation failure."
+  },
+  {
+   "item": 25,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/os_net.c:354-355 (GF_SAFEALLOC of GF_Socket fails -> NULL); src/utils/downloader.c:2798-2800 (sess->sock = gf_sk_new, unchecked); src/utils/downloader.c:2853 (gf_sk_connect(sess->sock,...)); src/utils/os_net.c:524 (sock->flags dereferenced); src/utils/downloader.c:2343-2344 (direct call to gf_dm_connect)",
+   "rationale": "For TCP, gf_sk_new returns NULL only when its allocation fails. gf_dm_connect stores the result in sess->sock and later passes it to gf_sk_connect without a check, and gf_sk_connect dereferences sock->flags. gf_dm_connect is reached by a direct call from gf_dm_session_do_task, and there is no promoted call. This needs allocation failure."
+  },
+  {
+   "item": 26,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/configfile.c:56-58 (while gf_list_count(ptr->keys) > 0, k = gf_list_get(keys,0), k->value); src/utils/list.c:645-650 (NULL only when index >= entryCount); src/utils/configfile.c:203-204,225 / 438-442 / 549-552 (keys allocated and dereferenced before gf_list_add/insert)",
+   "rationale": "The NULL comes from gf_list_get's out-of-range branch. The loop condition gf_list_count > 0 guarantees index 0 is in range. Every IniKey added to a keys list is dereferenced right after malloc, before it is added, so a list can never hold a NULL entry without an earlier crash. The report depends on the analyzer not modelling the relation between list count and contents. There is no promoted call."
+  },
+  {
+   "item": 27,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393 (pes_buffer malloc'd, size_max 16384); src/media_tools/mpeg2_ps.c:507-515 (memmove of pes_buffer_size - pes_buffer_on bytes); src/media_tools/mpeg2_ps.c:518-524 (realloc then fread into buffer); src/media_tools/mpeg2_ps.c:670-720 (search_for_next_pes_header returns Bool and does not touch pes_buffer)",
+   "rationale": "search_for_next_pes_header, the claimed source, never sets pes_buffer. pes_buffer can be NULL only if the malloc at 392 fails. In that case the first memmove at 513 has length 0 (pes_buffer_size == pes_buffer_on == 0), so it is not a real dereference, and realloc(NULL) then supplies a buffer. A nonzero memmove on a NULL buffer would need data to have been read into NULL first, which faults at 524 instead. The report at 513 is a modelling artefact (a zero-length copy / unspecified fseek model). There is no promoted call."
+  },
+  {
+   "item": 28,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393 (pes_buffer=gf_malloc(16384), size_max=16384, unchecked); :507-521 (memmove at 513, realloc at 519); :524 (file_read_bytes into pes_buffer); :727-736; caller :778",
+   "rationale": "sptr->pes_buffer can only be NULL after an allocation failure (gf_malloc at 392 or gf_realloc at 519). With a NULL buffer, any non-empty buffer contents would require an earlier read into NULL at 524, which faults first; so when the memmove at 513 runs on a NULL buffer, its length (pes_buffer_size - pes_buffer_on) is 0. The reported sink is therefore a zero-length copy treated as a dereference, and the trace contains no null source and no promoted call."
+  },
+  {
+   "item": 29,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393, :507-524, :727-736; caller :793",
+   "rationale": "This is the same sink and same reasoning as item 28, reached from the second read call in mpeg2ps_stream_find_mpeg_video_frame. pes_buffer is NULL only after an allocation failure. A NULL buffer can reach memmove at 513 only with a zero length, because any earlier fill would write through NULL at 524 and fault there first. The rewrite promoted no call on this path."
+  },
+  {
+   "item": 30,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393, :507-524, :727-736; caller :823",
+   "rationale": "This is the same defect claim as item 28, from the third call site in the video frame finder. The memmove at 513 can see a NULL pes_buffer only after allocation failure, and then only with to_move == 0, so nothing is accessed. No promoted call is involved."
+  },
+  {
+   "item": 31,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393, :507-524, :727-736; caller :904 (mpeg2ps_stream_find_mp3_frame)",
+   "rationale": "This is the same sink as items 28-30, reached from the mp3 frame finder. pes_buffer is NULL only after allocation failure. Any real data movement would first need a read into NULL at 524, which faults there, so the memmove at 513 on NULL is always zero-length. The trace has no promoted call and no actual null source."
+  },
+  {
+   "item": 32,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393, :507-524, :727-736; caller :920",
+   "rationale": "This is a duplicate of item 31's claim at another call site in mpeg2ps_stream_find_mp3_frame. When the buffer is NULL, the memmove at 513 has length 0. Any non-zero length would need an earlier write through NULL at 524, which would fault there first."
+  },
+  {
+   "item": 33,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393, :507-524, :727-736; caller :934",
+   "rationale": "This is a duplicate of item 31's claim from the last call site in the mp3 frame finder. A NULL pes_buffer (allocation failure only) cannot reach memmove at 513 with a non-zero length without faulting earlier at 524. The reported dereference is a zero-length copy, not a real access."
+  },
+  {
+   "item": 34,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/media_tools/m2ts_mux.c:2632 (muxer->pat->process = gf_m2ts_stream_process_pat); :2601 (pat->table_needs_update = GF_TRUE); :268-269 (stream->process call); :697 (bs = gf_bs_new(...) unchecked); :705 gf_bs_get_content(bs,...); src/utils/bitstream.c:125-126,147-150 (gf_bs_new returns NULL on malloc failure); :1135 (bs->bsmode deref, no NULL check)",
+   "rationale": "mux->pat->process is set only to gf_m2ts_stream_process_pat (2632), so the promoted target is feasible for the PAT stream. In that callee, gf_bs_new at 697 returns NULL when allocation fails, and the result goes unchecked to gf_bs_get_content and gf_bs_get_content_no_truncate, which dereferences bs->bsmode at bitstream.c:1135. When the program list is empty, no write call faults first. The null source and the dereference both lie inside the promoted callee."
+  },
+  {
+   "item": 35,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/media_tools/m2ts_mux.c:2632, :268-269, :697-705 (mux->programs NULL -> loop skipped); src/utils/bitstream.c:147-150, :1135",
+   "rationale": "This is the same defect as item 34 (unchecked gf_bs_new in gf_m2ts_stream_process_pat), stated for the path where mux->programs is NULL, so the write loop is skipped and the NULL bs reaches bitstream.c:1135 directly. The PAT stream's process pointer can hold only gf_m2ts_stream_process_pat. The path needs a malloc failure. This duplicates item 34."
+  },
+  {
+   "item": 36,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/media_tools/m2ts_mux.c:2926-2928 (needs_reconfig -> gf_m2ts_mux_update_config); :2776; :268-269; :2632; :697-705; src/utils/bitstream.c:147-150, :1135",
+   "rationale": "This is the same underlying defect as items 34-35, reached one level higher from gf_m2ts_mux_process when needs_reconfig is set. The promoted call stream->process on mux->pat feasibly targets gf_m2ts_stream_process_pat, where an unchecked NULL from gf_bs_new is dereferenced at bitstream.c:1135. It needs an allocation failure."
+  },
+  {
+   "item": 37,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/media_tools/m2ts_mux.c:2632 (muxer->pat->process = gf_m2ts_stream_process_pat), :2954 (indirect call), :697 bs = gf_bs_new(...) unchecked, :705 gf_bs_get_content(bs,...); src/utils/bitstream.c:150-153 gf_malloc failure returns NULL, :1175 forwards bs, :1135 bs->bsmode dereference",
+   "rationale": "The PAT stream's process pointer is set only to gf_m2ts_stream_process_pat, so the promoted target is feasible. Inside it, gf_bs_new's result is never checked; if the buffer allocation fails it returns NULL, and gf_bs_get_content_no_truncate dereferences bs at bitstream.c:1135 (or gf_bs_write_* does so first when programs exist). The message names muxer->programs, but the NULL value the trace actually dereferences is bs. The path needs an allocation failure."
+  },
+  {
+   "item": 38,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/utils/downloader.c:3185 gf_th_run(sess->th, gf_dm_session_thread, sess); src/utils/os_thread.c:193 t->Run(t->args); downloader.c:2383-2389, :2344 gf_dm_connect, :2800 sess->sock = gf_sk_new(...) unchecked, :2853 gf_sk_connect(sess->sock,...); src/utils/os_net.c:354-355 GF_SAFEALLOC failure returns NULL, :524 sock->flags dereference",
+   "rationale": "The thread's Run pointer is set to gf_dm_session_thread with a non-NULL session at downloader.c:3185, so the promoted target is feasible. In gf_dm_connect, gf_sk_new's result is stored without a check. If GF_SAFEALLOC fails it is NULL, and gf_sk_connect dereferences it at os_net.c:524. The only unchecked step is an allocation failure."
+  },
+  {
+   "item": 39,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/bin/dwarf.c:2107 R_NEW0 zeroes count/capacity; :1286-1288 calloc failure leaves decls NULL and count 0; :2117-2124 count==capacity (0) -> expand_debug_abbrev returns -EINVAL (:1299), then tmpdecl=&da->decls[0] and writes through it; :2152 da->count++ only after those writes; :1325-1326 print loop runs only for i < da->count",
+   "rationale": "When the calloc at 1286 fails, da->count stays 0, and the print loop at 1325 reads decls only when count > 0. count can become non-zero only after parse_abbrev_raw writes through the NULL decls (2121-2124), and that write would fault first inside parse_abbrev_raw. So decls cannot be NULL when print_abbrev_section dereferences it at 1326. The real allocation-failure defect is in parse_abbrev_raw, not at this sink. No promoted call is involved."
+  },
+  {
+   "item": 40,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/p/bin_xtr_sep64.c:483 .extractall_from_buffer = &oneshotall_buffer; libr/bin/bfile.c:772 xtr->extractall_from_buffer(bin, buf); bin_xtr_sep64.c:166 oneshot_buffer; :152-155 xtr_obj = sep64_xtr_ctx_new(b) unchecked; :204-206 n_apps==0 -> goto beach, :230 return NULL; :247 ctx->hdr->n_apps dereference; check_buffer (:92-133) never checks n_apps or header readability",
+   "rationale": "The sep64 xtr plugin's extractall_from_buffer is oneshotall_buffer, so the promoted target is feasible once check_buffer accepts the file. check_buffer validates magic and size but not n_apps or whether the header and app table can be read. So sep64_xtr_ctx_new can return NULL from file content alone (for example, a header that declares zero apps), and sep64_xtr_ctx_get_slice dereferences ctx at line 247. The message names bf, but that is Infer's naming; the NULL value the trace dereferences is ctx."
+  },
+  {
+   "item": 41,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/bfile.c:772; libr/bin/p/bin_xtr_sep64.c:483, :153-157, :204-206, :230, :247",
+   "rationale": "This is the same defect as item 40, with the same trace: sep64_xtr_ctx_new returns NULL on a malformed header that passes check_buffer (for example, zero apps), and ctx->hdr is dereferenced at bin_xtr_sep64.c:247. The expression named in the message is an Infer naming artefact; the NULL value is the ctx returned at line 230. The promoted callee oneshotall_buffer is the plugin's actual extractall_from_buffer."
+  },
+  {
+   "item": 42,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/bin.c:268-276 xtr->check_buffer then r_bin_file_xtr_load_buffer; libr/bin/bfile.c:772; libr/bin/p/bin_xtr_sep64.c:483, :153-157, :230, :247",
+   "rationale": "This is the same defect as items 40 and 41, reached one frame higher from r_bin_open_buf after the sep64 check_buffer accepts the buffer. sep64_xtr_ctx_new can return NULL on input that check_buffer accepts, and get_slice dereferences ctx->hdr at line 247. The message names opt->loadaddr, which is an Infer naming artefact; the NULL value is ctx."
+  },
+  {
+   "item": 43,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/bin/pdb/pdb.c:819 under_type=NULL, :820-823 get_index called for eLF_MEMBER/eLF_NESTTYPE; libr/bin/pdb/tpi.c:2563-2574 PARSE_LF2 sets leaf_type then init_stype_info; :2513 and :2528 set get_index for NESTTYPE/MEMBER; get_member_index/get_nesttype_index (tpi.c:1084-1130) write *ret_type on every path",
+   "rationale": "The reported NULL source is the initial value at pdb.c:819. For eLF_MEMBER and eLF_NESTTYPE entries, init_stype_info always installs get_index, and both callees assign *ret_type on every return path. So under_type is always overwritten before line 834 and cannot still hold the 819 NULL. under_type can be NULL from other sources (allocation failure in the getter, or r_list_get_n out of range), but those are different null sources from the one reported here."
+  },
+  {
+   "item": 44,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/pdb/tpi.c:2528 get_index = get_member_index for eLF_MEMBER; pdb.c:823 type_info->get_index(type_info, &under_type); tpi.c:1091-1093 R_NEW0 failure sets *ret_type = 0; pdb.c:834 &under_type->type_data then :839 type_info->leaf_type read",
+   "rationale": "For an eLF_MEMBER entry, get_index is get_member_index, so the promoted target is feasible. If the member index is a simple type and R_NEW0 fails, *ret_type is set to NULL, and build_member_format does not check it. The value is used at 834 and read at 839 (line 834 computes the address; the actual load is at 839). The path needs an allocation failure."
+  },
+  {
+   "item": 45,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/pdb/tpi.c:2513 get_index = get_nesttype_index for eLF_NESTTYPE; pdb.c:820-823; tpi.c:1116-1118 R_NEW0 failure sets *ret_type = 0; pdb.c:834 under_type->type_data then :839 leaf_type read",
+   "rationale": "For an eLF_NESTTYPE entry, get_index is get_nesttype_index, so the promoted target is feasible. If the index is a simple type and R_NEW0 fails, *ret_type is set to NULL, and build_member_format uses under_type without a check (address at 834, load at 839). This is the same pattern as item 44, in the nesttype getter. The path needs an allocation failure."
+  },
+  {
+   "item": 46,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/core/cmd_write.c:1443 str = strdup(input) unchecked; libr/core/cmd_write.c:1450 *str read",
+   "rationale": "wt_handler_old dereferences the result of strdup(input) at line 1450 without a NULL check. The only way str is NULL is strdup failing to allocate, so the defect is real but requires allocation failure."
+  },
+  {
+   "item": 47,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "shlr/winkd/transport.c:17-18 lock = r_th_lock_new(true); transport.c:23 r_th_lock_enter(lock) with no NULL check; libr/util/thread_lock.c:8 R_NEW0 may return NULL and is returned at :28; thread_lock.c:39 pthread_mutex_lock(&thl->lock)",
+   "rationale": "iob_write lazily creates a static lock via r_th_lock_new, which returns NULL if calloc fails. The lock is then passed unchecked to r_th_lock_enter, which hands &thl->lock (derived from NULL) to pthread_mutex_lock. Reachable only under allocation failure."
+  },
+  {
+   "item": 48,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/anal/p/anal_mips_cs.c:29 (op)->dst = r_anal_value_new(); :43 (op)->dst->reg = ...; :701-702 SET_SRC_DST_3_IMM for SLTI/SLTIU; libr/anal/value.c:6 return R_NEW0(RAnalValue)",
+   "rationale": "The CREATE_SRC_DST_3 macro assigns r_anal_value_new() results, which are NULL on calloc failure, and SET_SRC_DST_3_IMM immediately writes op->dst->reg without a check. Decoding an SLTI/SLTIU instruction reaches it, but the NULL needs an allocation failure."
+  },
+  {
+   "item": 49,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/parse/c/tccpp.c:2668 tok_str_new(&str) sets str=NULL,len=0,allocated_len=0 (:870-873); :2750 tok_str_add; :903 str = tok_str_realloc(s); :890 realloc unchecked; :905 str[len++] = t",
+   "rationale": "After tok_str_new, the first tok_str_add calls tok_str_realloc, which returns the unchecked realloc result. If realloc fails, line 905 writes through NULL. The deref is in the callee at :905, not at the reported call line 2750. It needs allocation failure."
+  },
+  {
+   "item": 50,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/util/flist.c:42 it = realloc(it, ...); :43 *it = it",
+   "rationale": "r_flist_resize writes through the realloc result with no NULL check. A failed realloc makes line 43 a NULL write. Allocation failure is the only trigger."
+  },
+  {
+   "item": 51,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/cons/input.c:739-741 returns NULL if r_line_get_prompt fails (strdup at libr/cons/line.c:58); input.c:749 malloc, returned at :756 even if NULL; libr/core/agraph.c:3265 nth_string = r_cons_input(...); :3266-3267 atoi(nth_string) and *nth_string unchecked",
+   "rationale": "r_cons_input returns NULL when malloc (or the strdup in r_line_get_prompt) fails. agraph_follow_innodes passes the result to atoi and dereferences it at 3267 without a check. The only NULL sources are allocation failures."
+  },
+  {
+   "item": 52,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/core/canal.c:2642 name = strdup(r_str_get(fcn->name)); :2650 return name (NULL when demangle is off or demangling fails); libr/core/core.c:1584-1585 strncmp(name, str, n) unchecked",
+   "rationale": "r_core_anal_fcn_name returns the strdup result, which is NULL only if the allocation fails, because r_str_get maps a NULL name to an empty string. autocomplete_functions passes name to strncmp without checking it. The defect is real, but only under allocation failure."
+  },
+  {
+   "item": 53,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/core/panels.c:297 __get_panel returns NULL only if panels is NULL or i >= PANEL_NUM_LIMIT(9); :395 i = panels->curnode; :1052-1060 __set_curnode clamps idx to [0, n_panels-1]; :1068/:1139/:2374 n_panels capped at PANEL_NUM_LIMIT; :5646-5652 every panel slot allocated; :4579 panels already dereferenced",
+   "rationale": "The reported NULL source is the ternary at line 297, which needs panels NULL or curnode >= 9. panels is dereferenced at 4579 before the call. curnode is set only through __set_curnode, which clamps it below n_panels, and n_panels never exceeds PANEL_NUM_LIMIT. So the NULL branch cannot be taken, and cur->view at 4598 does not dereference NULL."
+  },
+  {
+   "item": 54,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/anal/fcn.c:2157-2162 recurse only if bbs length grew after r_anal_fcn_bb(addr); fcn.c:596-614 fcn_recurse returns without adding when a block already exists at addr; :617 fcn_append_basic_block(anal, fcn, addr) creates the block at addr; :1417-1419 a 0-size block is removed only when nothing was added; libr/anal/block.c:88-90 get_block_at; :432 block->anal",
+   "rationale": "bbs grows only when fcn_recurse(addr) creates a block at exactly addr (fcn.c:617). Jump-target recursion and splits happen after that block holds instructions, so the block at addr survives (a split keeps its start). The block is removed at beach only while it has size 0, before any other block can be added, so the length check fails in that case. r_anal_get_block_at(addr) is therefore non-NULL when line 2162 runs. Rare paths such as nopskip relocation and try/catch were checked and found unreachable here, but this rests on a long invariant."
+  },
+  {
+   "item": 55,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/parse/c/tccpp.c:2919 get_tok_str(s->v, 0); tccpp.c:300-301 case TOK_PPNUM: cstr = cv->cstr; tccpp.c:2863 s is the macro symbol being expanded",
+   "rationale": "cv is NULL but is only dereferenced unguarded in the TOK_PPNUM/TOK_STR-style cases of get_tok_str. s->v is the identifier token of a defined macro (>= TOK_IDENT), never a constant-token kind, so it reaches the default identifier branch and cv is never read. The literal-token cases that read cv are not reachable from this call."
+  },
+  {
+   "item": 56,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/socket/run.c:229 char *msg = strdup(src + 1); run.c:230 strlen(msg) with no NULL check",
+   "rationale": "strdup can return NULL when allocation fails, and msg is passed straight to strlen at line 230 without a check. The path needs no promoted call; it happens only under allocation failure."
+  },
+  {
+   "item": 57,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "shlr/mpc/mpc.c:1252-1254 results = n > MPC_PARSE_STACK_MIN ? mpc_malloc(...) : results_stk; mpc.c:254 return malloc(n); mpc.c:1257 mpc_parse_run(..., &results[j], ...) writes through results",
+   "rationale": "For an OR parser with more alternatives than MPC_PARSE_STACK_MIN, results comes from mpc_malloc, which falls back to plain malloc and can return NULL. No check follows, and results[j] is written by the recursive call at line 1257 (and read afterwards). The NULL source is allocation failure only."
+  },
+  {
+   "item": 58,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "libr/core/cmd_anal.c:1371 fcn = r_anal_get_fcn_in(...); libr/anal/var.c:1137-1139 var_generate_list returns NULL when !fcn; libr/util/list.c:164 r_list_join returns early on NULL list2; cmd_anal.c:1376-1377 r_list_foreach ... p->isarg",
+   "rationale": "If fcn is NULL, every r_anal_var_list call returns NULL, r_list_join leaves the fresh list empty, and the foreach loop body that dereferences p never runs. When fcn is non-NULL, the list holds only non-NULL RAnalVar pointers taken from fcn->vars. The report comes from Infer having no summary for r_list_join (trace at var.c:1166) and so linking the NULL fcn to a list element."
+  },
+  {
+   "item": 59,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/core/cmd_anal.c:3757 switch (input[1]) dereferences input; cmd_anal.c:4484 strdup(r_str_trim_head_ro(input + 3)); libr/util/str_trim.c:86 r_return_val_if_fail(str, NULL)",
+   "rationale": "r_str_trim_head_ro returns NULL only when its argument is NULL. Here the argument is input + 3, and input has already been dereferenced at line 3757, so it is non-NULL. Infer's path treats input as 0 (\"constant 3\"), which the earlier dereference rules out."
+  },
+  {
+   "item": 60,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "shlr/java/class.c:960 char *str = malloc(str_len + 1); class.c:961 snprintf(str, str_len + 1, ...) with no NULL check; class.c:963 strcpy(str + bytes_written, \"[]\")",
+   "rationale": "The malloc result is not checked, and snprintf with a nonzero size writes through str. If the allocation fails, this writes through a NULL pointer. The path is reachable only under allocation failure."
+  },
+  {
+   "item": 61,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/cons/cons.c:19 #define C r_cons_instance.context; cons.c:603 C = &r_cons_context_default in r_cons_new; cons.c:871/875 only reassign to non-NULL contexts; cons.c:677 palloc reads C->buffer",
+   "rationale": "The reported NULL is r_cons_instance.context, which is NULL only in the zero-initialised static before r_cons_new runs. visual_search runs inside an initialised RCore whose console was created by r_cons_new, which sets the context to the default context. The later assignments set non-NULL contexts only, so C cannot be NULL at palloc."
+  },
+  {
+   "item": 62,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/cons/cons.c:782-785 r_cons_reset keeps C->buffer NULL if it was NULL; cons.c:677-688 palloc: if (!C->buffer) { temp = calloc(...); if (temp) {...} } then cons.c:703 return true; cons.c:1359-1360 if (palloc(len+1)) memcpy(C->buffer + C->buffer_len, ...)",
+   "rationale": "C->buffer can legitimately be NULL (initial state, kept by r_cons_reset). If calloc fails in palloc, the function still falls through to return true, so r_cons_write then calls memcpy into a NULL buffer at line 1360. The path needs allocation failure and does not involve any promoted call."
+  },
+  {
+   "item": 63,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/core/agraph.c:3916 core->cons->line->prompt_type = ...; agraph.c:3920 r_cons_fgets(buf + 2, ...); libr/cons/input.c:366 printf(\"%s\", cons->line->prompt)",
+   "rationale": "The access at input.c:366 is cons->line->prompt on the singleton console. The caller has already dereferenced core->cons->line at agraph.c:3916 (same console object) before calling r_cons_fgets, so line is non-NULL there. buf + 2 is a stack array and is not NULL either."
+  },
+  {
+   "item": 64,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/util/bitmap.c:15-18 (R_NEW0 failure returns NULL); libr/bin/format/dmp/dmp64.c:81-82 (no check before r_bitmap_set_bytes); libr/util/bitmap.c:25 (b->length deref)",
+   "rationale": "r_bitmap_new returns NULL when its R_NEW0 allocation fails. r_bin_dmp64_init_bmp_pages passes the result straight to r_bitmap_set_bytes with no NULL check, and that function reads b->length at once. The path needs only an allocation failure, and it does not involve any promoted call."
+  },
+  {
+   "item": 65,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "shlr/java/class.c:2002-2005 (attr->name NULL from constant pool lookup, replaced by r_str_dup(NULL,\"NULL\")); libr/util/str.c:865,688 (r_str_new -> strdup may return NULL); shlr/java/class.c:2008,2019 (strcmp(name,...) without check); class.c:3828 call site",
+   "rationale": "An input can make the constant-pool name lookup fail (an invalid name index). The code then uses r_str_dup(NULL, \"NULL\"), which returns NULL if strdup fails. r_bin_java_get_attr_type_by_name then calls strcmp on name without a NULL check. This needs a crafted class file plus a strdup failure, so the trigger is allocation-failure."
+  },
+  {
+   "item": 66,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/bin/format/coff/coff.c:254 (R_NEW0 result unchecked); coff.c:255 (r_bin_coff_init(bin,...)); coff.c:218 (obj->b = ... deref)",
+   "rationale": "r_bin_coff_new_buf allocates the object with R_NEW0 and passes it to r_bin_coff_init without a NULL check. r_bin_coff_init writes obj->b right away. If the calloc fails, the program dereferences NULL."
+  },
+  {
+   "item": 67,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/util/debruijn.c:51-58 (de_bruijn returns NULL on calloc failure); debruijn.c:79-81 (r_debruijn_pattern propagates NULL); debruijn.c:122,134 (strstr(pattern, needle) without check)",
+   "rationale": "r_debruijn_offset passes start=0 and a size larger than start, and the charset is non-NULL. So r_debruijn_pattern returns NULL only when one of de_bruijn's callocs fails. The result goes to strstr at line 134 with no NULL check."
+  },
+  {
+   "item": 68,
+   "label": "UNDECIDED",
+   "trigger": "n/a",
+   "cause": "NA",
+   "target_feasible": "n/a",
+   "evidence": "libr/bin/mangling/cxx/cp-demangle.c:930-931 (d_make_empty returns NULL when next_comp >= num_comps); cp-demangle.c:6187 (num_comps = 2 * len); cp-demangle.c:1080-1086; cp-demangle.c:2684-2685 (ret->u.s_builtin deref unchecked)",
+   "rationale": "ret is NULL only when the component pool is exhausted. The pool holds 2*strlen(mangled) entries, and libiberty assumes this budget is never exceeded. Constructs I checked use at most about two components per input character, so the null looks infeasible. I could not prove that bound for every grammar production, so I leave it undecided."
+  },
+  {
+   "item": 69,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "shlr/mpc/mpc.c:2298 (range = calloc(1,1), unchecked); mpc.c:2321-2329 (range branch reached with range unmodified, e.g. negated range whose first char is '-'... i>0); mpc.c:2329 (strlen(range))",
+   "rationale": "range comes from an unchecked calloc(1,1). A range expression can reach the '-' range branch before range is reallocated, for example a negated range starting with '-' (so i>0). Line 2329 then calls strlen(range) on NULL. This needs the calloc to fail."
+  },
+  {
+   "item": 70,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/util/thread_lock.c:8,28 (R_NEW0 may fail, returns NULL); shlr/winkd/transport.c:16-23 (static lock from r_th_lock_new, used unchecked); libr/util/thread_lock.c:37-39 (pthread_mutex_lock(&thl->lock))",
+   "rationale": "iob_write sets its static lock with r_th_lock_new, which returns NULL if R_NEW0 fails. It then calls r_th_lock_enter(lock) with no NULL check, and that locks &thl->lock. The path from winkd_continue through kd_read_packet and kd_send_ctrl_packet reaches it, so it fails on allocation failure."
+  },
+  {
+   "item": 71,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/core/cmd_open.c:464-465,495; libr/io/io_map.c:178-191 (r_io_map_del removes the mapref from every bank before deleting from io->maps); io_map.c:34-37 (failed bank add deletes map before any ref exists); io_map.c:261-266 (fini clears banks before freeing maps); grep: io->maps only mutated in io_map.c:35,111,190,266",
+   "rationale": "map is NULL only if a bank's mapref names an id that is missing from io->maps. Every path that removes a map from io->maps first removes its maprefs from all banks, or clears all banks. So a live mapref always resolves to a non-NULL map. The analyzer does not model this invariant, and the report is a false positive."
+  },
+  {
+   "item": 72,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/cons/hud.c:105 (ansi_filtered = strdup(entry), unchecked); hud.c:107 (r_str_ansi_filter(NULL,...,-1) -> libr/util/str.c:2099 strlen(str)); hud.c:108,113,125; libr/util/str.c:2765 (strlen(a))",
+   "rationale": "If strdup fails, entry becomes NULL, and there is no NULL check before it is used. In practice the NULL is dereferenced first at strlen in r_str_ansi_filter (str.c:2099), called from hud.c:107. That happens before the r_str_casestr sink the analyzer reported. The defect is real on allocation failure, but the reported dereference line is not the first crash."
+  },
+  {
+   "item": 73,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "libr/bin/format/le/le.c:627 (bin->header = R_NEW0, calloc), le.c:631-632 (returns false on failure), le.c:651 (return value of __init_header ignored), le.c:652-653 (h = bin->header; h->magic dereferenced); libr/include/r_types.h:338 (R_NEW0 = calloc)",
+   "rationale": "If calloc for the LE header fails, __init_header logs and returns false and leaves bin->header NULL. r_bin_le_new_buf ignores that return value, copies bin->header into h and dereferences h->magic at line 653. No direct call depends on a rewrite, so the only requirement is an allocation failure."
+  },
+  {
+   "item": 74,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "shlr/mpc/mpc.c:2656 (xs[0] = realloc(xs[0], l+1), unchecked), mpc.c:2658-2659 (strcat(xs[0], xs[i]) for i>=1)",
+   "rationale": "The realloc result is stored straight into xs[0] with no NULL check. When n>1, strcat then writes through xs[0] at line 2659. A failed realloc therefore causes a NULL dereference, and the original buffer also leaks."
+  },
+  {
+   "item": 75,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "shlr/java/class.c:4938 (obj->metas = R_NEW0(RBinJavaMetaInfo)), class.c:4939 (obj->metas->type_info = ... unchecked); libr/include/r_types.h:338",
+   "rationale": "obj itself is checked at 4936, but the calloc for obj->metas is not. The next line writes obj->metas->type_info. A failed calloc gives a NULL write here."
+  },
+  {
+   "item": 76,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "src/bifs/memory_decoder.c:936 (while (gf_list_count(codec->command_buffers))), memory_decoder.c:937 (gf_list_get(...,0)); src/utils/list.c:648-649 (returns NULL only if !ptr or itemNumber >= entryCount); src/bifs/field_decode.c:233-236 and memory_decoder.c:977 (only non-NULL, already-dereferenced cbi are added)",
+   "rationale": "gf_list_get returns NULL only when the list is NULL or the index is out of range. The enclosing while loop guarantees the count is at least 1, so index 0 is in range. Every item added to command_buffers has already been dereferenced before gf_list_add (field_decode.c:234-235, and cbi in the loop itself), so no NULL entry can be stored. The NULL return Infer reports is ruled out by the caller's guard."
+  },
+  {
+   "item": 77,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/scenegraph/mpeg4_nodes.c:34710 (p->size.vals = gf_malloc(...), unchecked), mpeg4_nodes.c:34712 (p->size.vals[0] = ...); src/utils/alloc.c:121,150 (gf_malloc wraps malloc)",
+   "rationale": "WideSound_Create allocates the default size array with gf_malloc and does not check the result. It writes vals[0] two lines later. A failed malloc gives a NULL write."
+  },
+  {
+   "item": 78,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/filters/mux_isom.c:3951 (config_box = gf_isom_box_new(GF_ISOM_BOX_TYPE_AV1C)), mux_isom.c:3952 (((GF_AV1ConfigurationBox*)config_box)->config = ... unchecked); src/isomedia/box_funcs.c:1664,1681,1687; src/isomedia/avc_ext.c:3044-3045 (av1c_box_new returns NULL if gf_malloc fails)",
+   "rationale": "gf_isom_box_new returns whatever the registry's new_fn returns, and av1c_box_new returns NULL when gf_malloc fails. mp4_mux_process_item writes config_box->config at line 3952 without a NULL check. Only an allocation failure leads to the dereference."
+  },
+  {
+   "item": 79,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/filters/inspect.c:964 (bs = gf_bs_new(...), unchecked), inspect.c:974 (gf_avc_parse_nalu(bs, avc)); src/utils/bitstream.c:125-126 (gf_bs_new returns NULL if gf_malloc fails); src/media_tools/av_parsers.c:6037-6039; src/utils/bitstream.c:462-463 (assert compiled out, bs->cache_read dereferenced)",
+   "rationale": "When pctx is NULL, bs comes from gf_bs_new, which returns NULL if the struct allocation fails, and nothing checks it. gf_avc_parse_nalu passes bs to bitstream helpers that dereference it. The assert in gf_bs_read_u8 is compiled out under NDEBUG, so the access at 463 happens. In practice gf_bs_enable_emulation_byte_removal dereferences bs even earlier on the same path."
+  },
+  {
+   "item": 80,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/isomedia/box_dump.c:4682 (bs = gf_bs_new(data, data_size, ...), unchecked), box_dump.c:4683 (gf_bs_read_u16(bs)); src/utils/bitstream.c:125-126 (NULL on malloc failure), bitstream.c:501-503 (assert compiled out, bs->cache_read dereferenced)",
+   "rationale": "trif_dump checks data but not the bitstream that gf_bs_new returns. gf_bs_new returns NULL only when gf_malloc fails. gf_bs_read_u16 then dereferences bs, because the assert is compiled out."
+  },
+  {
+   "item": 81,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/webvtt.c:522-525 (GF_SAFEALLOC; returns NULL on failure), webvtt.c:678 (new_sample = gf_webvtt_sample_new()), webvtt.c:679 (new_sample->start = ..., unchecked)",
+   "rationale": "gf_webvtt_sample_new returns NULL when GF_SAFEALLOC fails. gf_webvtt_add_cue_to_samples writes new_sample->start at line 679 without checking. Only an allocation failure leads to the dereference."
+  },
+  {
+   "item": 82,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/filter_core/filter_pck.c:138-140 (GF_SAFEALLOC fail returns NULL); src/filters/reframe_mpgvid.c:711 (dst_pck unchecked); :712-714 earlier uses; :719 gf_filter_pck_set_byte_offset(dst_pck); filter_pck.c:1557-1560 PCK_SETTER_CHECK derefs pck",
+   "rationale": "gf_filter_pck_new_alloc returns NULL only when the packet struct allocation fails (opid is an output PID). mpgviddmx_process never checks dst_pck, so the setter dereferences NULL. Only reachable under allocation failure, and in practice the NULL would already be dereferenced at line 714 (set_framing) before line 719."
+  },
+  {
+   "item": 83,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/filters/load_text.c:3074 td.fonts = gf_realloc(...) unchecked; :3077 td.fonts[td.font_count-1].fontID write; src/utils/alloc.c:123 gf_realloc = realloc",
+   "rationale": "td.fonts is reassigned from gf_realloc with no NULL check, and then indexed when a font element has an id/name attribute. If realloc fails the write hits NULL+offset. Requires allocation failure; normal inputs always get a non-null buffer."
+  },
+  {
+   "item": 84,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "src/filters/compose.c:136 count = gf_filter_get_ipid_count; :144-146 loop i<count, gf_filter_get_ipid(ctx->filter,i); src/filter_core/filter.c:2551-2559 count = num_input_pids, get = gf_list_get(input_pids, idx); src/utils/list.c:647-649",
+   "rationale": "gf_list_get returns NULL only for index >= entryCount, but the loop index is bounded by the filter's input PID count, which tracks the input_pids list. Input PIDs in the list are never NULL, and sending events does not synchronously remove PIDs, so pid is non-null at gf_filter_pid_is_eos."
+  },
+  {
+   "item": 85,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/isomedia/isom_write.c:4942 guard sampleCount>0; :4944 entries = gf_realloc(...) unchecked; :4945 memset(entries,0,...) and :4946 entries[0] write",
+   "rationale": "CompositionOffset->entries is replaced by an unchecked gf_realloc result with non-zero size and immediately memset/written. A realloc failure yields NULL and a NULL write. Only reachable when allocation fails."
+  },
+  {
+   "item": 86,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/scenegraph/svg_attributes.c:5719 a->array.vals = gf_malloc(...) unchecked; :5720 if (a->array.count); :5721 memcpy(a->array.vals, ...)",
+   "rationale": "When count>0 and gf_malloc fails, memcpy writes into NULL. The count guard prevents the zero-size case, so the only null source is a genuine allocation failure. Same pattern also affects units at 5717-5718."
+  },
+  {
+   "item": 87,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/compositor/mpeg4_form.c:300-309 idx[] copied from fm->groupsIndex.vals with no check against grouplist size; :166-171 form_apply->at_apply; :74-76 form_get_group = gf_list_get(st->grouplist,i); :597 form_get_group(st,group_idx[0])->final.y",
+   "rationale": "The group indices used by constraints come straight from the Form node's groupsIndex field in scene content and are never validated against the number of groups built from fm->groups (only fm->groups values are range-checked at line 291). An out-of-range index makes gf_list_get return NULL, which at_apply dereferences at line 597."
+  },
+  {
+   "item": 88,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/filters/dmx_dash.c:2502-2504 opid loop bounded by opid count; src/filter_core/filter_pid.c:5603 input-PID early return; :5613 pck = gf_filter_pck_new_shared_internal(...); :5614 gf_filter_pck_set_framing(pck,...); src/filter_core/filter_pck.c:315-318 GF_SAFEALLOC failure returns NULL; :1351/1360 setter deref",
+   "rationale": "The opid is non-null (index bounded by count) and an output PID, so the PID_IS_INPUT NULL return cannot fire. gf_filter_pck_new_shared_internal still returns NULL when the shared reservoir is empty and GF_SAFEALLOC fails, and gf_filter_pid_set_eos dereferences the result without a check. Defect lies in gf_filter_pid_set_eos (filter_pid.c:5614), not at dmx_dash.c:2504 itself."
+  },
+  {
+   "item": 89,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpegts.c:288-292 count = gf_list_count(sections); while(count) gf_list_get(sections,0); :551-560 only non-null sections added (GF_SAFEALLOC checked, return on NULL)",
+   "rationale": "The loop runs only while the list holds entries, so gf_list_get(sections,0) is in range. The only producer of list entries (line 560) adds a section after checking it is non-null. Hence section cannot be NULL at line 292."
+  },
+  {
+   "item": 90,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/scenegraph/vrml_proto.c:1010 GF_SAFEALLOC(r) zeroes r (graph=NULL); :1035 exposedField/exposedField branch; :1048 only r2->graph assigned; :1055 gf_list_add(r->graph->Routes, r2); :1075 r->graph assigned only later; src/bifs/field_decode.c:544 BIFS decoder caller",
+   "rationale": "r is zero-initialised and r->graph is set only at line 1075, after the switch. In the branch where both the proto field and the node field are exposedFields, line 1055 reads r->graph->Routes while r->graph is still NULL. That branch is reached from the BIFS decoder when an ISed exposedField is decoded inside a proto, so scene content controls it."
+  },
+  {
+   "item": 91,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/filters/mux_isom.c:3924 config_box = gf_isom_box_new(HVCC) unchecked; src/isomedia/box_funcs.c:1664 a = box_registry[idx].new_fn() (hvcc_box_new, src/isomedia/avc_ext.c:2909, NULL only if allocation fails), 1681 return a; mux_isom.c:3932 ((GF_HEVCConfigurationBox*)config_box)->config dereferenced.",
+   "rationale": "gf_isom_box_new returns NULL for a registered box type only when the box allocation fails. The result is not checked before config_box->config is written at 3932 (non-LHVC path with dsi present). Feasible only under allocation failure."
+  },
+  {
+   "item": 92,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "src/filter_core/filter_pid.c:1512-1518 sep = strchr(source_ids, sep_list), last=TRUE only when no sep; 1520-1521 frag_name kept only if before sep; 1545-1549 !last branch: frag_clone = strdup(frag_name), nsep = strchr(frag_clone, sep_list), assert(nsep), nsep[0]=0; separators set in src/filter_core/filter_session.c:476-492.",
+   "rationale": "The !last branch runs only when a list separator exists at source_ids+len, and frag_name lies strictly before it, so the duplicated fragment string necessarily contains the list separator and strchr cannot return NULL (barring a strdup failure, which is a different dereference). The only exception would be a pathological -seps configuration making the fragment and list separators identical, which the default ('#' vs ',') rules out; with default configuration the report is infeasible."
+  },
+  {
+   "item": 93,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/compositor/mpeg4_geometry_2d.c:327 requires gazer_enabled (compositor sgaze option, src/compositor/compositor.c:1616, src/filters/compose.c:781); 330 checks only appear->texture non-NULL; 333 txh = gf_sc_texture_get_handler(texture); src/compositor/texturing.c:398-399 TAG_ProtoNode -> gf_sc_hardcoded_proto_get_texture_handler; src/compositor/hardcoded_protos.c:1777-1789 returns NULL for protos that are not the builtin CustomTexture; texturing.c:366-370 MatteTexture with NULL surfaceB also returns NULL; mpeg4_geometry_2d.c:334 txh->stream dereferenced.",
+   "rationale": "gf_sc_texture_get_handler returns NULL for a texture field holding a proto instance that is not the builtin CustomTexture (or a MatteTexture without surfaceB), both expressible in scene content. rectangle_check_adaptation, called from the Rectangle/Bitmap traverse, dereferences txh->stream without a check. Reachable from a crafted scene when the sgaze compositor option is enabled."
+  },
+  {
+   "item": 94,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/scenegraph/x3d_nodes.c:4639 p->geoSystem.vals = gf_malloc(...) unchecked; 4641 p->geoSystem.vals[0] = ... dereferenced; src/utils/alloc.c:121 malloc may return NULL.",
+   "rationale": "The gf_malloc result is stored and immediately indexed without a NULL check. NULL is only possible when the allocation fails, so this is an allocation-failure-only defect."
+  },
+  {
+   "item": 95,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/gpac_ogg.c:722-726 _os_lacing_expand reassigns os->granule_vals = gf_realloc(...) without check; 774 call; 787 os->granule_vals[os->lacing_fill+i] = os->granulepos inside the loop (packet >= 255 bytes); callers src/media_tools/media_export.c:125,134,198.",
+   "rationale": "When the lacing storage must grow, gf_realloc of granule_vals can return NULL on allocation failure and the pointer is overwritten unchecked. The loop at 787 then writes through it. Message names `i` but the null pointer is os->granule_vals; only feasible under allocation failure."
+  },
+  {
+   "item": 96,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "src/filter_core/filter.c:4332-4334 loop i < filter->num_output_pids, pid = gf_list_get(output_pids, i); num_output_pids always set to gf_list_count(output_pids) at src/filter_core/filter_pid.c:390 and 4475 (and 0 at filter.c:3039); src/utils/list.c:649 returns NULL only for out-of-range index; loop runs under tasks_mx (filter.c:4324).",
+   "rationale": "num_output_pids is maintained as the count of output_pids, so the index is always in range and the list holds only non-NULL PIDs. gf_list_get cannot return NULL here, so the dereference in gf_filter_pid_set_eos (filter_pid.c:5605) is infeasible."
+  },
+  {
+   "item": 97,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/jsmods/scene_js.c:652 odm = JS_GetOpaque(this_val, odm_class_id) unchecked; src/quickjs/quickjs.c:9834-9840 returns NULL for non-object or wrong class (and the prototype object created at scene_js.c:1818 has class odm_class_id with no opaque set); getters registered at scene_js.c:1681-1736 on that prototype; 818 odm->timeshift_depth dereferenced.",
+   "rationale": "odm_getProperty never checks the opaque pointer. A script can invoke the getter on the prototype object itself or on another object (e.g. via the property descriptor's getter), for which JS_GetOpaque returns NULL, and the timeshift_depth case dereferences it at 818. Reachable from a JS script loaded with the scene JS module."
+  },
+  {
+   "item": 98,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/dash_client.c:8433 active_rep = gf_list_get(group->adaptation_set->representations, group->active_rep_index); groups only created for non-empty adaptation sets (4739-4742); active_rep_index assigned from gf_list_find of a representation in that list (3126, 3146) or indices derived from it (4229, 6259, 6638); 3434 rep->bandwidth dereferenced; only selected groups reach it (8432).",
+   "rationale": "Groups exist only for adaptation sets with at least one representation, and active_rep_index is always assigned an index of a representation within that list, so gf_list_get returns a non-NULL representation. The NULL return from gf_list_get modelled by the analyzer does not occur for a selected group, so the dereference in gf_dash_get_max_available_speed is infeasible."
+  },
+  {
+   "item": 99,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/gpac_ogg.c:725 os->granule_vals = gf_realloc(...) unchecked in _os_lacing_expand; 774 call; 790 os->granulepos = os->granule_vals[os->lacing_fill+i] = op->granulepos dereferenced; src/utils/alloc.c:123 realloc may return NULL.",
+   "rationale": "Same defect as item 95 but the sink is the final granule write at 790, reached for every packet (including those under 255 bytes). If the growth realloc fails, granule_vals is NULL and is written through without a check; feasible only under allocation failure."
+  },
+  {
+   "item": 100,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/odf/descriptors.c:464-465 (GF_SAFEALLOC; if (!cfg) return NULL); src/isomedia/avc_ext.c:895 cfg_new = gf_odf_avc_cfg_new() unchecked; avc_ext.c:896 cfg_new->AVCLevelIndication write",
+   "rationale": "gf_odf_avc_cfg_new returns NULL when its allocation fails. AVC_DuplicateConfig checks only its input cfg, not cfg_new, and writes a field of cfg_new on the next line. The bug needs the allocator to fail; no promoted call is involved (this is a baseline sample)."
+  },
+  {
+   "item": 101,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/scene_manager/loader_xmt.c:959 size = width*height*numComponents (from parsed attributes); :961 img->pixels = gf_malloc(size) unchecked; :964 loop k<size; :974 img->pixels[k] write (numComponents==2 case)",
+   "rationale": "img->pixels comes from gf_malloc with no NULL check, and the loop then writes into it whenever size > 0. The buffer is NULL only when malloc fails. A very large size taken from the file makes that more likely, but it is still an allocation failure (when size is 0 the loop never runs). No promoted call is on the path."
+  },
+  {
+   "item": 102,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/quickjs/quickjs.c:9831-9838 JS_GetOpaque returns NULL for non-object, wrong class, or NULL opaque; src/jsmods/scene_js.c:652 odm = JS_GetOpaque(...) unchecked; :661 odm->ID; scene_js.c:1818-1820 class prototype created with JS_NewObjectClass(odm_class_id) and no opaque; sibling getter scene_js.c:1104 checks if (!odm)",
+   "rationale": "odm_getProperty is registered as a getter on the odm class prototype (scene_js.c:1682+). It does not check the result of JS_GetOpaque. That result is NULL when a script reads the property on the prototype object (same class, but no opaque) or calls the getter with another object as this. The scene script controls this, so content can reach the bug. A sibling getter (gjs_odm_get_srd) does check for NULL, which shows the authors expect a NULL here."
+  },
+  {
+   "item": 103,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/list.c:50 GF_LIST_REALLOC grows allocSize; list.c:618-621 realloc_chain sets ptr->slots = gf_realloc(...) (NULL on failure, entryCount unchanged); list.c:629-630 gf_list_add returns GF_OUT_OF_MEM, return value ignored at src/isomedia/isom_write.c:6422; isom_write.c:6427 gf_list_find -> list.c:714-716 loops entryCount -> list.c:650 ptr->slots[itemNumber]",
+   "rationale": "When a group_descriptions list already holds allocSize (at least 10) entries, adding one more calls realloc. If that realloc fails, slots becomes NULL but entryCount stays above 0. The caller ignores the GF_OUT_OF_MEM return, and gf_list_find then iterates over entryCount and indexes the NULL slots array in gf_list_get. The path needs realloc to fail."
+  },
+  {
+   "item": 104,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/evg/stencil.c:396-398 GF_SAFEALLOC; if (!tmp) return 0L; stencil.c:176,189 returns NULL; src/compositor/mpeg4_gradients.c:557 stencil = gf_evg_stencil_new(...) unchecked; :579 gf_evg_stencil_set_gradient_interpolation(stencil,..) -> stencil.c:118 _this->type (first deref); :581 -> stencil.c:155",
+   "rationale": "When the stencil allocation fails, UpdateRadialGradient continues with stencil NULL and dereferences it in the gradient setters. The first dereference is in gf_evg_stencil_set_gradient_interpolation, called at line 579 (stencil.c:118), not in the reported call at line 581. So the defect is real but the reported line is not where it first fires (line_correct=false). The path needs an allocation failure."
+  },
+  {
+   "item": 105,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/scenegraph/vrml_tools.c:360 tmp = gf_malloc(sizeof(SFRotation)) unchecked; :361 memset(tmp, 0, sizeof(SFRotation))",
+   "rationale": "NewSFRotation zeroes the result of gf_malloc without checking it. If malloc fails, memset writes through a NULL pointer of non-zero length. The path needs an allocation failure and involves no promoted call."
+  }
+ ],
+ "B": [
+  {
+   "item": 1,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:126,153 (gf_bs_new returns NULL when either malloc fails); src/isomedia/isom_read.c:5295 (bs2 = gf_bs_new(...) unchecked), 5297/5299 (sgpd_write_entry / gf_isom_box_write with bs2), src/isomedia/box_code_base.c:9712 (gf_bs_write_int(bs,...)), src/utils/bitstream.c:759 (BS_WriteBit derefs bs); caller src/isomedia/isom_write.c:7096",
+   "rationale": "gf_isom_is_identical_sgpd creates write bitstreams with gf_bs_new and never checks the result; gf_bs_new returns NULL if the struct or its dynamic buffer allocation fails. The NULL bitstream is then passed to sgpd_write_entry/gf_isom_box_write and gf_bs_get_content, which dereference it. No promoted call is involved; the defect needs an allocation failure. (The message's naming of `i` is imprecise, but the traced NULL source and dereference are real.)"
+  },
+  {
+   "item": 2,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/xml_parser.c:1747 (GF_SAFEALLOC fail -> return NULL); src/media_tools/dash_client.c:5444-5445 (parser = gf_xml_dom_new(); gf_xml_dom_parse(parser,...) unchecked); src/utils/xml_parser.c:1816 -> 1755 (dom->parser deref); caller dash_client.c:7330-7332 (period with xlink_href and no duration)",
+   "rationale": "gf_dash_solve_period_xlink does not check the result of gf_xml_dom_new, which returns NULL on allocation failure. gf_xml_dom_parse immediately calls gf_xml_dom_reset, which reads dom->parser. The call at 7332 is reached for an MPD period carrying an xlink reference, so the path is feasible when the allocation fails; no promoted call is involved."
+  },
+  {
+   "item": 3,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/dash_client.c:7374-7375 (xlink period -> gf_dash_solve_period_xlink); dash_client.c:5444-5445 (unchecked gf_xml_dom_new); src/utils/xml_parser.c:1747, 1816, 1755",
+   "rationale": "Same defect as item 2, reached from gf_dash_seek_periods when a period has xlink_href. gf_xml_dom_new returns NULL on allocation failure and the result is passed unchecked to gf_xml_dom_parse, which dereferences it in gf_xml_dom_reset. No promoted call on the path."
+  },
+  {
+   "item": 4,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/dash_client.c:8733 (gf_dash_seek -> gf_dash_seek_periods), 7375, 5444-5445; src/utils/xml_parser.c:1747, 1816, 1755",
+   "rationale": "Same underlying defect as items 2/3, reported one frame higher from gf_dash_seek. The unchecked gf_xml_dom_new result is dereferenced in gf_xml_dom_reset if the allocation fails. The path uses only direct calls."
+  },
+  {
+   "item": 5,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/av_parsers.c:274 (tmp->bs = gf_bs_new(...) unchecked), src/utils/bitstream.c:126 (returns NULL on malloc failure); av_parsers.c:914-915, 629-636, 599, 336 (M4V_LoadObject calls gf_bs_available(m4v->bs)); src/utils/bitstream.c:1081 (bs->bsmode deref); caller src/media_tools/isom_hinter.c:378",
+   "rationale": "gf_m4v_parser_new stores an unchecked gf_bs_new result in tmp->bs; if that allocation fails the parser is returned with bs NULL. gf_m4v_get_config -> gf_m4v_parse_config_mpeg4 -> M4V_LoadObject only checks m4v, not m4v->bs, and calls gf_bs_available which dereferences bs. The hinter reaches this for an MPEG-4 Part 2 track with decoder-specific info; no promoted call involved."
+  },
+  {
+   "item": 6,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/isom_tools.c:117-119 (gf_m4v_rewrite_par on MPEG-4 visual ESD); src/media_tools/av_parsers.c:830 (gf_m4v_parser_new), 274 (unchecked gf_bs_new), 835 (M4V_LoadObject), 336; src/utils/bitstream.c:126, 1081",
+   "rationale": "gf_m4v_rewrite_par builds a parser whose bs may be NULL after a failed allocation in gf_bs_new (unchecked at av_parsers.c:274). M4V_LoadObject then calls gf_bs_available(m4v->bs), dereferencing NULL. Reached from gf_media_change_par for an MPEG-4 Part 2 track when rewriting; no promoted call on the path."
+  },
+  {
+   "item": 7,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/isom_tools.c:121-123 (gf_m4v_get_config); src/media_tools/av_parsers.c:914-915, 274, 636, 599, 336; src/utils/bitstream.c:126, 1081",
+   "rationale": "Same parser defect as item 5, reached from gf_media_change_par's non-rewrite branch. The bitstream allocation inside gf_m4v_parser_new is unchecked and M4V_LoadObject dereferences m4v->bs via gf_bs_available. Feasible only under allocation failure; no promoted call involved."
+  },
+  {
+   "item": 8,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/m2ts_mux.c:732 (bs = gf_bs_new(NULL,0,WRITE) unchecked), 734 (gf_bs_write_int(bs,...)); src/utils/bitstream.c:126 (NULL return), 797, 759 (BS_WriteBit derefs bs)",
+   "rationale": "gf_m2ts_stream_process_pmt uses the result of gf_bs_new without a NULL check and immediately writes to it. If the GF_BitStream struct allocation fails, gf_bs_write_int -> BS_WriteBit dereferences NULL. Direct-call path only."
+  },
+  {
+   "item": 9,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/m2ts_mux.c:732, 734; src/utils/bitstream.c:150-153 (buffer allocation fails -> free tmp, return NULL), 797, 759",
+   "rationale": "Same sink as item 8 with the other NULL return in gf_bs_new (failure to allocate the dynamic write buffer). The unchecked bs is dereferenced in BS_WriteBit via gf_bs_write_int. Same defect as item 8; feasible only under allocation failure, no promoted call."
+  },
+  {
+   "item": 10,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:126 (gf_bs_new returns NULL if gf_malloc fails); src/media_tools/m2ts_mux.c:732 (bs = gf_bs_new, unchecked); m2ts_mux.c:733/746 gf_bs_write_int(bs,...); bitstream.c:797 -> BS_WriteBit bitstream.c:759 bs->current dereferenced; src/utils/alloc.c:148 gf_malloc is plain malloc",
+   "rationale": "gf_bs_new returns NULL when the GF_BitStream allocation fails, and gf_m2ts_stream_process_pmt uses bs without a NULL check, reaching BS_WriteBit which dereferences bs. This is reachable only on allocation failure; no promoted call is on the path (promoted_calls_in_trace is empty). Note the first unguarded write is actually at line 733, so line 746 is a later dereference of the same NULL."
+  },
+  {
+   "item": 11,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:150-153 (internal buffer gf_malloc fails -> gf_free(tmp); return NULL); src/media_tools/m2ts_mux.c:732 unchecked; m2ts_mux.c:746 gf_bs_write_int -> bitstream.c:759",
+   "rationale": "Same defect as item 10, reached through the second NULL return in gf_bs_new (failure of the write buffer allocation). The pointer is unchecked before gf_bs_write_int dereferences it in BS_WriteBit. Needs malloc failure; no promoted call involved."
+  },
+  {
+   "item": 12,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/m2ts_mux.c:768 bs_iod = gf_bs_new(...) unchecked; m2ts_mux.c:769 gf_odf_write_descriptor(bs_iod, iod); src/utils/bitstream.c:153 NULL return; bitstream.c:759 dereference in BS_WriteBit",
+   "rationale": "When the program carries an IOD, bs_iod is created with gf_bs_new and passed without a NULL check to gf_odf_write_descriptor, which eventually writes bits through gf_bs_write_int and BS_WriteBit dereferencing the NULL bitstream. gf_bs_new returns NULL only on allocation failure. Path uses only direct calls (no promoted calls listed); the specific intermediate descriptor-writer routing in the trace is plausible but the core defect is the unchecked allocation."
+  },
+  {
+   "item": 13,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/m2ts_mux.c:2209 bs = gf_bs_new(NULL,0,WRITE) unchecked; m2ts_mux.c:2211.. gf_bs_write_int(bs,...); src/utils/bitstream.c:126 NULL on malloc failure; bitstream.c:759",
+   "rationale": "gf_m2ts_stream_add_hierarchy_descriptor checks stream/program/pmt but not the result of gf_bs_new, then writes bits into it, dereferencing bs in BS_WriteBit. Only feasible on allocation failure. No promoted call on the path; first unguarded use is line 2211, line 2223 is a later use of the same NULL."
+  },
+  {
+   "item": 14,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:150-153 NULL return after buffer allocation failure; src/media_tools/m2ts_mux.c:2209 unchecked; m2ts_mux.c:2223 gf_bs_write_int; bitstream.c:759",
+   "rationale": "Same defect as item 13, via the second NULL return of gf_bs_new. The bitstream is used without a NULL check and dereferenced in BS_WriteBit. Requires allocation failure; no promoted call involved."
+  },
+  {
+   "item": 15,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "true",
+   "evidence": "src/media_tools/mpeg2_ps.c:1203 get_info_from_frame; mpeg2_ps.c:1020 gf_ac3_parser(buffer, buflen, &pos, &hdr, 0); src/media_tools/av_parsers.c:8645 bs = gf_bs_new(...) unchecked; av_parsers.c:8646 direct call gf_ac3_parser_bs(bs,...); av_parsers.c:8657 gf_bs_available(bs); src/utils/bitstream.c:1081 bs->bsmode dereferenced; src/utils/bitstream.c:126 NULL on malloc failure; alloc.c:148",
+   "rationale": "For an AC3 substream with a found sync code, gf_ac3_parser creates a read bitstream with gf_bs_new without checking it and passes it to gf_ac3_parser_bs, whose first action (hdr is non-NULL) is gf_bs_available(bs), dereferencing bs. Feasible only if the GF_BitStream allocation fails. Although gf_ac3_parser_bs is listed as promoted, the call at av_parsers.c:8646 is already a direct call in the original source (the indirect use is elsewhere, reframe_ac3.c:100), so the path does not depend on a rewritten indirect call; the callee is trivially the right target."
+  },
+  {
+   "item": 16,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/route_dmx.c:1084 gf_xml_dom_parse_string(routedmx->dom, content); route_dmx.c:265-266 dom non-NULL after init; src/utils/xml_parser.c:1832 dom->parser = gf_xml_sax_new(...) unchecked; xml_parser.c:1313 GF_SAFEALLOC fail -> return NULL; xml_parser.c:1833 gf_xml_sax_init(dom->parser, string); xml_parser.c:1107 parser->unicode_type dereferenced",
+   "rationale": "gf_xml_dom_parse_string assigns the result of gf_xml_sax_new to dom->parser without a NULL check and immediately calls gf_xml_sax_init, which dereferences parser (line 1107 for non-NULL string, or 1100 otherwise). gf_xml_sax_new returns NULL only when its allocation fails. The routedmx->dom itself is guaranteed non-NULL by creation-time checks; no promoted call on the path."
+  },
+  {
+   "item": 17,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/route_dmx.c:1431 gf_route_service_parse_mbms_enveloppe(...); route_dmx.c:1037 gf_xml_dom_parse_string(routedmx->dom, content); src/utils/xml_parser.c:1313 NULL on alloc failure; xml_parser.c:1832-1833; xml_parser.c:1107",
+   "rationale": "Same underlying defect as item 16 (unchecked gf_xml_sax_new result in gf_xml_dom_parse_string), reached from the MBMS-envelope signaling path through direct calls. The message's mention of gf_log_tool_level_on is an analyzer naming artefact; the actual null is the SAX parser. Feasible only on allocation failure; no promoted call involved."
+  },
+  {
+   "item": 18,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/route_dmx.c:1431 -> route_dmx.c:1037 gf_xml_dom_parse_string; src/utils/xml_parser.c:1313, 1832, 1833, 1107",
+   "rationale": "Duplicate of item 17 (identical trace and sink, different message wording): the SAX parser allocated in gf_xml_dom_parse_string is not NULL-checked before gf_xml_sax_init dereferences it. Needs an allocation failure; path uses only direct calls."
+  },
+  {
+   "item": 19,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/xml_parser.c:1312-1313 (GF_SAFEALLOC fails -> return NULL); src/utils/xml_parser.c:1832-1833 (dom->parser assigned and passed to gf_xml_sax_init without a NULL check); src/utils/xml_parser.c:1099-1107 (parser->unicode_type written/read on both BOM branches); src/media_tools/route_dmx.c:1455,1084",
+   "rationale": "gf_xml_sax_new returns NULL when its GF_SAFEALLOC fails, and gf_xml_dom_parse_string passes that result straight to gf_xml_sax_init. gf_xml_sax_init then dereferences parser on both the !BOM and BOM branches. The path needs allocation failure and does not go through any promoted indirect call."
+  },
+  {
+   "item": 20,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:125-126 (malloc of GF_BitStream fails -> NULL); src/media_tools/saf.c:232-234 (payload unchecked, passed to gf_bs_write_int); src/utils/bitstream.c:797,757-759 (BS_WriteBit dereferences bs)",
+   "rationale": "gf_bs_new returns NULL when its first malloc fails. gf_saf_mux_for_time uses payload with gf_bs_write_int right away and never checks it. The dereference happens in BS_WriteBit. The path needs allocation failure only and involves no promoted call."
+  },
+  {
+   "item": 21,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:146-153 (dynamic buffer malloc fails -> free tmp, return NULL); src/media_tools/saf.c:232-234; src/utils/bitstream.c:757-759",
+   "rationale": "This is the same sink as item 20, but the NULL comes from the second allocation in gf_bs_new (the WRITE-mode buffer, since buffer is NULL). The returned NULL reaches gf_bs_write_int without a check. The path needs allocation failure and no promoted call."
+  },
+  {
+   "item": 22,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:146-153 (NULL on buffer alloc failure); src/odf/descriptors.c:1478-1481 (bs unchecked); src/odf/descriptors.c:1454 (gf_bs_write_int(bs,...)); src/utils/bitstream.c:757-759",
+   "rationale": "gf_odf_vp_cfg_write creates bs with gf_bs_new and passes it to gf_odf_vp_cfg_write_bs without a NULL check. The first gf_bs_write_int then dereferences it in BS_WriteBit. The path needs allocation failure and does not depend on a promoted call."
+  },
+  {
+   "item": 23,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:146-153; src/odf/descriptors.c:1478-1481; src/odf/descriptors.c:1458; src/utils/bitstream.c:757-759",
+   "rationale": "This is the same defect as item 22 (unchecked gf_bs_new in gf_odf_vp_cfg_write). The trace only points at a later gf_bs_write_int call in gf_odf_vp_cfg_write_bs (line 1458); the first dereference would actually happen at line 1454. It needs allocation failure and no promoted call, so it is effectively a duplicate of item 22."
+  },
+  {
+   "item": 24,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/bitstream.c:146-153; src/odf/descriptors.c:1714-1717 (bs unchecked, passed to gf_odf_ac3_cfg_write_bs and gf_bs_get_content); src/utils/bitstream.c:1175,1131-1135 (bs->bsmode read)",
+   "rationale": "gf_odf_ac3_cfg_write never checks the gf_bs_new result before it uses bs. gf_bs_get_content_no_truncate reads bs->bsmode at line 1135. In practice the earlier gf_odf_ac3_cfg_write_bs call at line 1715 would probably dereference first. Either way it is a real NULL dereference that needs allocation failure and no promoted call."
+  },
+  {
+   "item": 25,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/os_net.c:354-355 (GF_SAFEALLOC fails -> NULL for TCP socket); src/utils/downloader.c:2798-2801 (sess->sock = gf_sk_new(...) unchecked); src/utils/downloader.c:2853 (gf_sk_connect(sess->sock,...)); src/utils/os_net.c:524 (sock->flags read)",
+   "rationale": "When sess->sock is NULL, gf_dm_connect sets it from gf_sk_new(GF_SOCK_TYPE_TCP), which returns NULL only if its allocation fails. Nothing between line 2801 and the gf_sk_connect call at 2853 checks the socket, apart from the simulate_no_connection test, and gf_sk_connect dereferences sock->flags. The path runs gf_dm_session_thread -> gf_dm_session_do_task -> gf_dm_connect through direct calls only and needs allocation failure."
+  },
+  {
+   "item": 26,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "src/utils/os_config_init.c:902-906 (cfg NULL-checked before gf_cfg_del at 908); src/utils/configfile.c:56-58 and 77-79 (gf_list_get(...,0) called only while gf_list_count>0); src/utils/list.c:648-650; src/utils/configfile.c:203-204,225 and 438-442 (keys are dereferenced right after allocation, before they are added to the list, so NULL is never stored)",
+   "rationale": "The report says a NULL from gf_cfg_new reaches gf_cfg_del, but line 903 checks cfg and jumps to exit when it is NULL. The dereference inside DelSection (k->value) uses gf_list_get(ptr->keys, 0), which runs only while the list count is positive, so it returns a stored element. Keys are always non-NULL when stored, because each one is dereferenced (memset or field write) before gf_list_add. The analyzer's NULL return from gf_list_get cannot happen here."
+  },
+  {
+   "item": 27,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393 (pes_buffer malloc unchecked, size_max=16384); src/media_tools/mpeg2_ps.c:507-524 (memmove at 513 with to_move = pes_buffer_size - pes_buffer_on; realloc at 519; write at 524); src/media_tools/mpeg2_ps.c:732-736",
+   "rationale": "pes_buffer can be NULL at line 513 only after allocation failure. If the malloc at line 392 fails, pes_buffer_size and pes_buffer_on are both 0, so the memmove at 513 copies zero bytes. If a realloc at 519 fails, the next statement (line 524, with pes_len > 0) dereferences NULL before line 513 can be reached again. The trace shows no real NULL source (only file-skip constants), so the report at 513 is a zero-length-copy or modelling artefact, not a dereference at that line."
+  },
+  {
+   "item": 28,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392 (unchecked gf_malloc of pes_buffer), :519-521 (unchecked gf_realloc, size_max updated anyway), :513-515 memmove on pes_buffer, :524 file_read_bytes into pes_buffer+size, :778 call site, :736 copy_bytes_to_pes_buffer",
+   "rationale": "sptr->pes_buffer comes from an unchecked gf_malloc (392) or gf_realloc (519), so it can be NULL only if an allocation fails. Inside the call at 778 the NULL buffer is then used by copy_bytes_to_pes_buffer: the memmove at 513 (zero-length on a fresh stream) or, more realistically, the read into pes_buffer+size at 524. No promoted call is involved. The reported line 513 is only a zero-length copy in the simplest case, so the real fault line is probably 524."
+  },
+  {
+   "item": 29,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392, :519-521 (unchecked allocations of pes_buffer), :513, :524, :793 call site",
+   "rationale": "This is the same defect as item 28, reached from the start-code search loop at 793. pes_buffer is NULL only after gf_malloc or gf_realloc fails without a check, and copy_bytes_to_pes_buffer then copies or reads through it. The path does not depend on any promoted call."
+  },
+  {
+   "item": 30,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392, :519-521, :513, :524, :823 call site",
+   "rationale": "This is the same unchecked pes_buffer allocation as items 28 and 29, reached through the call at 823. A NULL buffer needs an allocation failure, after which copy_bytes_to_pes_buffer dereferences it at 513/524. No promoted call is on the path."
+  },
+  {
+   "item": 31,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392, :519-521, :513, :524, :904 call site in mpeg2ps_stream_find_mp3_frame",
+   "rationale": "This is the same defect as items 28-30, reached from the MP3 frame finder at 904. The NULL pes_buffer comes only from an unchecked gf_malloc or gf_realloc failure, and it is then used in copy_bytes_to_pes_buffer. The path does not depend on any promoted call."
+  },
+  {
+   "item": 32,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392, :519-521, :513, :524, :920 call site",
+   "rationale": "This is the same unchecked pes_buffer allocation, reached from the MP3 resync loop at 920. It needs an allocation failure. No promoted call is involved."
+  },
+  {
+   "item": 33,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392, :519-521, :513, :524, :934 call site",
+   "rationale": "This is the same unchecked pes_buffer allocation, reached through the call at 934 in mpeg2ps_stream_find_mp3_frame. The buffer is NULL only after gf_malloc or gf_realloc fails, and copy_bytes_to_pes_buffer then uses it. The path does not depend on a promoted call."
+  },
+  {
+   "item": 34,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/media_tools/m2ts_mux.c:2632 (pat->process = gf_m2ts_stream_process_pat), :2601 (pat->table_needs_update set in program_add), :270 stream->process call, :697 bs = gf_bs_new unchecked, :700-702 gf_bs_write_* on bs, :705 gf_bs_get_content; src/utils/bitstream.c:151-153 (returns NULL on malloc failure), :834-835, :1135",
+   "rationale": "mux->pat->process can only hold gf_m2ts_stream_process_pat (2632), so the promoted target is feasible. Inside it, gf_bs_new returns NULL when its internal malloc fails (bitstream.c:153), and bs is used without a check. PAT table_needs_update is set only in program_add (2601), so programs is non-NULL when this runs, and the first NULL dereference is in gf_bs_write_u16 (bitstream.c:835), not 1135. The reported line is therefore off, but the defect is real under allocation failure, inside the promoted callee."
+  },
+  {
+   "item": 35,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/media_tools/m2ts_mux.c:2632, :2601, :270, :697-705; src/utils/bitstream.c:153, :835, :1135",
+   "rationale": "This is the same defect as item 34: an unchecked gf_bs_new in gf_m2ts_stream_process_pat, reached through the promoted pat->process call, whose only possible target is process_pat. Pulse's precondition that mux->programs is NULL cannot hold when PAT needs an update, so the actual dereference of the NULL bs is in gf_bs_write_u16, not at bitstream.c:1135. It is still TRUE under allocation failure."
+  },
+  {
+   "item": 36,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/media_tools/m2ts_mux.c:2927-2928 (needs_reconfig -> gf_m2ts_mux_update_config), :2776, :270, :2632, :697-705; src/utils/bitstream.c:153, :835",
+   "rationale": "This is the same unchecked gf_bs_new result in gf_m2ts_stream_process_pat, reached from gf_m2ts_mux_process through update_config and the promoted pat->process call, which can only hold process_pat. If the bitstream allocation fails, bs is NULL and is dereferenced by the bs write and get-content calls. The exact sink line differs (write_u16 before get_content), because programs is non-NULL whenever the PAT needs regeneration."
+  },
+  {
+   "item": 37,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/media_tools/m2ts_mux.c:2632 (muxer->pat->process = gf_m2ts_stream_process_pat), :2954 (call), :697 (bs = gf_bs_new(...) unchecked), :705 (gf_bs_get_content(bs,...)); src/utils/bitstream.c:126/153 (gf_bs_new returns NULL on malloc failure), :1172-1175, :1135 (bs->bsmode deref)",
+   "rationale": "The PAT stream's process pointer is only ever set to gf_m2ts_stream_process_pat (m2ts_mux.c:2632), so the promoted target is feasible. Inside it, gf_bs_new's result is used without a NULL check; gf_bs_new returns NULL when gf_malloc fails, and gf_bs_get_content_no_truncate then reads bs->bsmode. With programs present, the NULL bs is dereferenced even earlier in gf_bs_write_u16 (same defect); the exact sink at bitstream.c:1135 needs an empty program list. Reachable only under allocation failure."
+  },
+  {
+   "item": 38,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "src/utils/downloader.c:3185 (gf_th_run(sess->th, gf_dm_session_thread, sess)); src/utils/os_thread.c:193 (t->Run(t->args)); downloader.c:2383-2389, 2344, 2800 (sess->sock = gf_sk_new(TCP) unchecked), 2853 (gf_sk_connect(sess->sock,...)); src/utils/os_net.c:354-355 (GF_SAFEALLOC fail -> return NULL), :524 (sock->flags)",
+   "rationale": "The downloader starts its session thread with gf_dm_session_thread as the Run function, so the promoted target at RunThread is feasible for that thread object. In gf_dm_connect the result of gf_sk_new(GF_SOCK_TYPE_TCP) is stored without a check, and gf_sk_connect dereferences sock->flags immediately. For the TCP type gf_sk_new returns NULL only when its allocation fails."
+  },
+  {
+   "item": 39,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/bin/dwarf.c:1286-1288 (calloc fail returns before setting capacity), :2109 (init_debug_abbrev result ignored), :2115-2125 (count==capacity==0 -> expand returns -EINVAL; tmpdecl=&da->decls[0] then tmpdecl->code written), :2152 (da->count++ only after writes), :2378, :1325-1326",
+   "rationale": "The sink at print_abbrev_section:1326 reads da->decls[i] only for i < da->count. When the decls calloc fails, da->count can only become >0 after parse_abbrev_raw has already written through tmpdecl = &da->decls[0] (a NULL-based pointer), so execution crashes there first. If no entry is parsed, count stays 0 and the loop at 1326 does not execute. The NULL decls therefore cannot reach the reported dereference; there is a separate allocation-failure crash inside parse_abbrev_raw, not the one reported."
+  },
+  {
+   "item": 40,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/p/bin_xtr_sep64.c:278-289 (.extractall_from_buffer = &oneshotall_buffer), libr/bin/bfile.c:771-772 (xtr->extractall_from_buffer(bin, buf)); bin_xtr_sep64.c:166, :152-157 (ctx = sep64_xtr_ctx_new(b), no check), :204-206/230 (n_apps==0 or short read -> NULL), :247 (ctx->hdr); check_buffer :92-133 does not validate n_apps",
+   "rationale": "For the sep64 extractor plugin, extractall_from_buffer is oneshotall_buffer, so the promoted call is feasible when that plugin's check_buffer accepts the file. sep64_xtr_ctx_new returns NULL for header content that check_buffer does not validate (e.g. a header that declares zero apps), and oneshot_buffer passes the NULL ctx to sep64_xtr_ctx_get_slice, which dereferences ctx->hdr at line 247. The message names bf, but the trace and sink are the NULL ctx."
+  },
+  {
+   "item": 41,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/bfile.c:755-772; libr/bin/p/bin_xtr_sep64.c:288 (extractall_from_buffer = oneshotall_buffer), :152-157, :204-206/230 (NULL return), :247 (ctx->hdr deref)",
+   "rationale": "Same defect as item 40: the sep64 extractor's oneshotall_buffer is reached through the promoted extractall_from_buffer call, and the context built from file content can be NULL (unvalidated header fields such as a zero app count) yet is dereferenced in sep64_xtr_ctx_get_slice. The message's access path names a different expression but the trace's NULL source and sink are the unchecked ctx."
+  },
+  {
+   "item": 42,
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/bin.c:270-278 (xtr->check_buffer then r_bin_file_xtr_load_buffer), libr/bin/bfile.c:772; libr/bin/p/bin_xtr_sep64.c:166, :153-157, :230, :247",
+   "rationale": "Same underlying defect as items 40-41, reported one frame higher from r_bin_open_buf. After the sep64 check_buffer accepts the buffer, the promoted call to oneshotall_buffer leads to sep64_xtr_ctx_new returning NULL for file content that check_buffer does not validate, and ctx->hdr is dereferenced at line 247. The message's mention of opt->loadaddr is an analyzer naming artefact."
+  },
+  {
+   "item": 43,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_infeasible_state",
+   "target_feasible": "n/a",
+   "evidence": "libr/bin/pdb/pdb.c:819 (under_type = NULL), :820-826 (get_index call only if non-NULL), :834-838; libr/bin/pdb/tpi.c:2513 (NESTTYPE get_index = get_nesttype_index), :2528 (MEMBER get_index = get_member_index), :2573-2574 (macro sets leaf_type and calls init_stype_info)",
+   "rationale": "The NULL from line 819 reaches line 834 only if type_info->get_index is NULL for an eLF_MEMBER or eLF_NESTTYPE leaf. init_stype_info always installs get_member_index / get_nesttype_index for those leaf types, so the else branch (r_warn_if_reached) cannot be taken. The initial NULL therefore cannot survive to the dereference (other NULL sources are covered by items 44/45 and the list lookup)."
+  },
+  {
+   "item": 44,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/pdb/tpi.c:2528 (eLF_MEMBER get_index = get_member_index), :1089-1094 (R_NEW0 fails -> *ret_type = 0), pdb.c:823 (call), :834 (&under_type->type_data, no NULL check), :838 (type_info->leaf_type read)",
+   "rationale": "For a member leaf, get_index is get_member_index, so the promoted call is feasible. When the member index is a simple type and R_NEW0 fails, *ret_type is set to NULL, and build_member_format computes &under_type->type_data with no check and reads its leaf_type at line 838 (line 834 itself only computes an address; the actual load is at 838). This specific NULL source needs allocation failure; a separate input-triggered NULL via r_list_get_n also exists."
+  },
+  {
+   "item": 45,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "evidence": "libr/bin/pdb/tpi.c:2513 (eLF_NESTTYPE get_index = get_nesttype_index), :1114-1119 (R_NEW0 fails -> *ret_type = 0), pdb.c:823, :834, :838",
+   "rationale": "For a nested-type leaf, get_index is get_nesttype_index, so the promoted target is feasible. If the nested index is a simple type and R_NEW0 fails, under_type becomes NULL and is used without a check at line 834, with the actual load of leaf_type at line 838. Reachable only under allocation failure for this NULL source."
+  }
+ ],
+ "judged": [
+  {
+   "item": 26,
+   "label": "FALSE",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "trigger": "n/a",
+   "evidence": "src/utils/os_config_init.c:902-906 (cfg NULL-checked, goto exit) before gf_cfg_del at 908; src/utils/configfile.c:342 gf_cfg_del -> gf_cfg_clear; configfile.c:77-79 and 56-58 (gf_list_get(list,0) only inside while(gf_list_count(list))); src/utils/list.c:648-650 (NULL only when ptr NULL or index >= entryCount); configfile.c:203-204,225 / 437-442 / 549-552 (each IniKey is dereferenced right after gf_malloc, before gf_list_add/insert, so no NULL entry is ever stored)",
+   "rationale": "Both labellers correctly say FALSE. The trace does not pass a NULL cfg into gf_cfg_del. Line 902 only marks where the analyzer's summary starts, and lines 903-906 already exit when cfg is NULL. The NULL that actually gets dereferenced at configfile.c:58 is the out-of-range NULL return of gf_list_get (list.c:650). That return cannot happen here, because the call sits inside while(gf_list_count(keys)) and asks for index 0. The list also never holds NULL entries: every IniKey is written through right after allocation and before it is added. This is a container-modelling artefact: the analyzer does not relate the list's count to its contents. The trace has no promoted call, so FP_infeasible_state, which assumes a promoted callee the pointer could hold, does not fit. Labeller A's cause is right. Labeller B's cfg guard at line 903 is correct, but it is not the reason this report is false."
+  },
+  {
+   "item": 28,
+   "label": "FALSE",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "trigger": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393 (pes_buffer = gf_malloc(16384), unchecked, size_max = 16384); :508 (memmove only when size + pes_len > size_max); :513-515 (memmove, length to_move = pes_buffer_size - pes_buffer_on); :518-521 (unchecked gf_realloc, size_max updated anyway); :524 (file_read_bytes into pes_buffer + size); :727-736 (read_next_pes_buffer to copy_bytes_to_pes_buffer); :778-782 (caller, then gf_mv12_next_start_code reads pes_buffer + pes_buffer_on); trace :710/:170 is only file_skip_bytes/gf_fseek, with no null source; promoted_calls_in_trace is empty.",
+   "rationale": "Labeller A is right. pes_buffer is NULL only after gf_malloc (392) or gf_realloc (519) fails. On a fresh stream the memmove at 513 then has length 0, so nothing is dereferenced. For the memmove to copy non-zero bytes from a NULL buffer, pes_buffer_size must already be non-zero with the buffer still NULL. That state can come only from an earlier read at 524. Either that read faults, or, if it reads no bytes, the caller's gf_mv12_next_start_code at 779 reads the NULL buffer first. So line 513 is never a real dereference of NULL: the report flags a zero-length copy, which is a modelling artefact. The trace also has no null source and no promoted call. Labeller B correctly notes that unchecked allocations allow a fault, but at a different line (524). B even concedes that 513 is only a zero-length copy, so B's own analysis does not support TRUE for this sink."
+  },
+  {
+   "item": 29,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392 (gf_malloc result unchecked, pes_buffer_size_max still set to 16384 at 393); :519-521 (gf_realloc result unchecked); :507 (no memmove while size+pes_len <= max); :524 (file_read_bytes -> gf_fread writes pes_len bytes to pes_buffer + pes_buffer_size); :727-736 (read_next_pes_buffer -> copy_bytes_to_pes_buffer); :782-793 (loop re-enters read at 793); src/media_tools/av_parsers.c gf_mv12_next_start_code returns -1 for buflen < 4 without touching the buffer",
+   "rationale": "Labeller B is right about the label. If gf_malloc at 392 fails, pes_buffer is NULL while pes_buffer_size_max says 16384, and nothing checks it. For example, after a zero-length first PES at 778, the start-code search at 782 gets buflen 0 and returns -1 without reading the buffer, so control reaches the call at 793. That call copies a non-empty PES, and line 524 freads pes_len bytes into NULL. The NULL from the allocation is therefore dereferenced inside the call the report names. Labeller A is right on one narrow point: memmove at 513 cannot run with a NULL buffer and a nonzero length before some other NULL access (at 524 or 782) faults first, so line_correct should be false. That does not make the report a modelling artefact. The defect is real, it needs an allocation to fail, and promoted_calls_in_trace is empty, so the cause is TP_other. This is the same defect as item 28."
+  },
+  {
+   "item": 30,
+   "label": "FALSE",
+   "cause": "FP_model",
+   "trigger": "n/a",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393 (unchecked gf_malloc, size_max=16384, GF_SAFEALLOC zeroes size/on); :509-521 (memmove at 513 with to_move = size - on, then gf_realloc at 519-520); :524 (file_read_bytes into pes_buffer + size); :775-795 (earlier read_next call at 778 and start-code scan at 782 that reads pes_buffer + on before the loop can reach 823); :816-823 (reported call site); :727-736 (read_next_pes_buffer -> copy_bytes_to_pes_buffer)",
+   "rationale": "Labeller A is right. A NULL pes_buffer can only come from an allocation failure (392 or a failed realloc at 519). In either case pes_buffer_size - pes_buffer_on is 0 when the memmove at 513 runs, so it copies zero bytes and accesses nothing. Treating it as a dereference is an analyzer modelling artefact. A nonzero to_move would need bytes already stored in the NULL buffer, which would mean an earlier fread into NULL at 524 or a start-code scan of NULL+on at 782 had already faulted. That fault belongs to the 778/794 call sites (items 28/29), not to this one. Reaching 823 also requires the scan at 782/816 to find a start code in buffered bytes, so the buffer is non-NULL there on every path that has not already crashed. Labeller B is wrong to say 513/524 is dereferenced through this call. The underlying unchecked-malloc defect is real, but it shows up earlier and at 524, not at the reported 513 via 823. No promoted call is on the trace."
+  },
+  {
+   "item": 31,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392 (gf_malloc result stored in pes_buffer, never checked); :519-521 (gf_realloc result assigned straight back to pes_buffer, never checked); :513-515 (memmove using pes_buffer); :524 (file_read_bytes writes to pes_buffer + pes_buffer_size); :727-736 (read_next_pes_buffer calls copy_bytes_to_pes_buffer with no check); :904 (call from mpeg2ps_stream_find_mp3_frame); :906 (later use of pes_buffer, also unchecked). promoted_calls_in_trace is empty.",
+   "rationale": "Labeller B is right. If gf_malloc at 392 or gf_realloc at 519 fails, pes_buffer becomes NULL. Nothing on the path 904 -> 736 -> copy_bytes_to_pes_buffer checks it, so the function then writes to the buffer through it (the read at 524) or reads from it (513). That is a real null dereference that needs an allocation failure. Labeller A's point is right only for the memmove line by itself: on the first fill, to_move is 0, so 513 is a zero-length copy. The defect is still in this function on this path, so this is not a modelling artefact, and the reported line is probably not the exact faulting line (line_correct=false). The trace has no promoted calls, so the cause is TP_other and target_feasible is n/a. Use the same bug_key as items 28-30 (unchecked pes_buffer allocation in mpeg2ps)."
+  },
+  {
+   "item": 32,
+   "label": "FALSE",
+   "trigger": "n/a",
+   "cause": "FP_model",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392-393 (unchecked gf_malloc of pes_buffer, size_max 16384), :507-521 (memmove only when size+pes_len > max; to_move = size - on; gf_realloc at 519-521), :524 (file_read_bytes into pes_buffer+size), :727-736 (read_next_pes_buffer -> copy_bytes_to_pes_buffer), :904/:910-912/:920 (caller; gf_mp3_get_next_header_mem reads pes_buffer[on..size) before 920), av_parsers.c:4544-4545 (reads buffer[cur] whenever size>0), os_file.c:1489-1496 (gf_fread = fread)",
+   "rationale": "Labeller A is right. The Infer trace reaches the line-513 memmove through search_for_next_pes_header, file_skip_bytes and gf_fseek (\"fseeko64 with no summary\"). It never passes through the allocation at 392, so its null source is an unsummarised library call, not a real NULL. Even if we take B's reading (gf_malloc failed), pes_buffer is NULL at 513 only on the first fill, when pes_buffer_size and pes_buffer_on are both 0. The memmove length is then 0. Right after it, gf_realloc(NULL, ...) gives a fresh buffer; if pes_len is small, the real fault is the fread at 524, which is a different sink. A non-zero memmove of a NULL buffer from the 920 loop would need pes_buffer_size > pes_buffer_on with the buffer still NULL. That means an earlier read into NULL that did not fault, and gf_mp3_get_next_header_mem at 910 would also have read NULL first. So the reported dereference at 513 is a zero-length-copy artefact. The unchecked allocation is a real but separate defect at 524, and no promoted call is involved."
+  },
+  {
+   "item": 33,
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "evidence": "src/media_tools/mpeg2_ps.c:392 (pes_buffer = gf_malloc(4*4096), never checked); :519-521 (gf_realloc result stored into pes_buffer, never checked, while pes_buffer_size_max is still raised); :513-515 (memmove on pes_buffer); :524 (file_read_bytes -> gf_fread/fread into pes_buffer + pes_buffer_size for pes_len bytes, utils/os_file.c:1489-1496, with no NULL guard); :727-736 (read_next_pes_buffer calls copy_bytes_to_pes_buffer whenever a matching PES header is found); :934 call site in mpeg2ps_stream_find_mp3_frame; promoted_calls_in_trace is empty.",
+   "rationale": "Labeller B is right. pes_buffer is left NULL when gf_malloc at 392 fails or gf_realloc at 520 fails, and nothing in copy_bytes_to_pes_buffer or its callers checks it. So inside the call at 934, which is what Infer's message names, the NULL buffer is used as a destination: fread writes pes_len bytes into it at 524. That is a real NULL dereference reached on allocation failure. Labeller A's zero-length-memmove argument applies only to the first-call case where the buffer was never filled. It does not show that the NULL pes_buffer is never dereferenced on this path. The access at 524, in the same callee, is a real write. The reported memmove line may not be the exact faulting statement (line_correct is arguable), but the defect is the same unchecked pes_buffer allocation as item 31. The trace contains no promoted call, so the cause is TP_other."
+  }
+ ]
+}

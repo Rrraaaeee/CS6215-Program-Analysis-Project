@@ -1,0 +1,1389 @@
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_divers.c
+### rc=0 time=3.5s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_file.c
+### rc=0 time=3.9s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/list.c
+### rc=0 time=0.5s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/bitstream.c
+### rc=0 time=2.2s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/constants.c
+### rc=0 time=1.6s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/error.c
+### rc=0 time=1.6s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/alloc.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/url.c
+### rc=0 time=1.6s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/configfile.c
+### rc=0 time=1.7s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/gltools.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/gzio.c
+### rc=0 time=0.0s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/sha1.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/base_encoding.c
+### rc=0 time=1.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/math.c
+### rc=0 time=0.4s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c
+### rc=0 time=2.6s
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:534:7: warning: The 1st argument to 'connect' is -1 but should be >= 0 [unix.StdCLibraryFunctions]
+  534 |                 if (connect(sock->socket, (struct sockaddr *) &server_add, sizeof(struct sockaddr_un)) < 0) {
+      |                     ^       ~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:524:6: note: Assuming the condition is true
+  524 |         if (sock->flags & GF_SOCK_IS_UN) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:524:2: note: Taking true branch
+  524 |         if (sock->flags & GF_SOCK_IS_UN) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:527:7: note: Assuming field 'socket' is 0
+  527 |                 if (!sock->socket) {
+      |                     ^~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:527:3: note: Taking true branch
+  527 |                 if (!sock->socket) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:528:36: note: Assuming the condition is true
+  528 |                         sock->socket = socket(AF_UNIX, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:528:35: note: '?' condition is true
+  528 |                         sock->socket = socket(AF_UNIX, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                                        ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:528:19: note: Assuming that 'socket' fails
+  528 |                         sock->socket = socket(AF_UNIX, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:528:4: note: Value assigned to field 'socket'
+  528 |                         sock->socket = socket(AF_UNIX, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:529:8: note: Assuming the condition is false
+  529 |                         if (sock->flags & GF_SOCK_NON_BLOCKING)
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:529:4: note: Taking false branch
+  529 |                         if (sock->flags & GF_SOCK_NON_BLOCKING)
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:534:7: note: The 1st argument to 'connect' is -1 but should be >= 0
+  534 |                 if (connect(sock->socket, (struct sockaddr *) &server_add, sizeof(struct sockaddr_un)) < 0) {
+      |                     ^       ~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:650:8: warning: The 1st argument to 'connect' is -1 but should be >= 0 [unix.StdCLibraryFunctions]
+  650 |         ret = connect(sock->socket, (struct sockaddr *) &sock->dest_addr, sizeof(struct sockaddr));
+      |               ^       ~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:524:6: note: Assuming the condition is false
+  524 |         if (sock->flags & GF_SOCK_IS_UN) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:524:2: note: Taking false branch
+  524 |         if (sock->flags & GF_SOCK_IS_UN) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:615:6: note: Assuming 'local_ip' is null
+  615 |         if (local_ip) {
+      |             ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:615:2: note: Taking false branch
+  615 |         if (local_ip) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:619:6: note: Assuming field 'socket' is 0
+  619 |         if (!sock->socket) {
+      |             ^~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:619:2: note: Taking true branch
+  619 |         if (!sock->socket) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:620:35: note: Assuming the condition is false
+  620 |                 sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:620:34: note: '?' condition is false
+  620 |                 sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                                ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:620:18: note: Assuming that 'socket' fails
+  620 |                 sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:620:3: note: Value assigned to field 'socket'
+  620 |                 sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:621:7: note: Assuming the condition is false
+  621 |                 if (sock->flags & GF_SOCK_NON_BLOCKING)
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:621:3: note: Taking false branch
+  621 |                 if (sock->flags & GF_SOCK_NON_BLOCKING)
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:630:6: note: Assuming field 's_addr' is not equal to INADDR_NONE
+  630 |         if (sock->dest_addr.sin_addr.s_addr==INADDR_NONE) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:630:2: note: Taking false branch
+  630 |         if (sock->dest_addr.sin_addr.s_addr==INADDR_NONE) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:649:2: note: Assuming the condition is false
+  649 |         GF_LOG(GF_LOG_INFO, GF_LOG_NETWORK, ("[Sock_IPV4] Connecting to %s:%d\n", PeerName, PortNumber));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:726:52: note: expanded from macro 'GF_LOG'
+  726 | #define GF_LOG(_log_level, _log_tools, __args) if (gf_log_tool_level_on(_log_tools, _log_level) ) { gf_log_lt(_log_level, _log_tools); gf_log __args ;}
+      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:649:2: note: Taking false branch
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:726:48: note: expanded from macro 'GF_LOG'
+  726 | #define GF_LOG(_log_level, _log_tools, __args) if (gf_log_tool_level_on(_log_tools, _log_level) ) { gf_log_lt(_log_level, _log_tools); gf_log __args ;}
+      |                                                ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:650:8: note: The 1st argument to 'connect' is -1 but should be >= 0
+  650 |         ret = connect(sock->socket, (struct sockaddr *) &sock->dest_addr, sizeof(struct sockaddr));
+      |               ^       ~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:874:9: warning: The 1st argument to 'bind' is -1 but should be >= 0 [unix.StdCLibraryFunctions]
+  874 |                 ret = bind(sock->socket, (struct sockaddr *) &LocalAdd, (int) addrlen);
+      |                       ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:524:6: note: Assuming the condition is false
+  524 |         if (sock->flags & GF_SOCK_IS_UN) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:524:2: note: Taking false branch
+  524 |         if (sock->flags & GF_SOCK_IS_UN) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:615:6: note: Assuming 'local_ip' is non-null
+  615 |         if (local_ip) {
+      |             ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:615:2: note: Taking true branch
+  615 |         if (local_ip) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:616:14: note: Calling 'gf_sk_bind'
+  616 |                 GF_Err e = gf_sk_bind(sock, local_ip, PortNumber, PeerName, PortNumber, GF_SOCK_REUSE_PORT);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:702:7: note: 'sock' is non-null
+  702 |         if (!sock || sock->socket) return GF_BAD_PARAM;
+      |              ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:702:6: note: Left side of '||' is false
+  702 |         if (!sock || sock->socket) return GF_BAD_PARAM;
+      |             ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:702:15: note: Assuming field 'socket' is 0
+  702 |         if (!sock || sock->socket) return GF_BAD_PARAM;
+      |                      ^~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:702:2: note: Taking false branch
+  702 |         if (!sock || sock->socket) return GF_BAD_PARAM;
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:703:6: note: 'local_ip' is non-null
+  703 |         if (local_ip && !strcmp(local_ip, "127.0.0.1"))
+      |             ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:703:6: note: Left side of '&&' is true
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:703:18: note: Assuming the condition is false
+  703 |         if (local_ip && !strcmp(local_ip, "127.0.0.1"))
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:703:2: note: Taking false branch
+  703 |         if (local_ip && !strcmp(local_ip, "127.0.0.1"))
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:706:2: note: Taking false branch
+  706 |         if (sock->flags & GF_SOCK_IS_UN) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:733:6: note: 'local_ip' is non-null
+  733 |         if(!local_ip) {
+      |             ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:733:2: note: Taking false branch
+  733 |         if(!local_ip) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:820:34: note: Assuming the condition is false
+  820 |         sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:820:33: note: '?' condition is false
+  820 |         sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                        ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:820:17: note: Assuming that 'socket' fails
+  820 |         sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:820:2: note: Value assigned to field 'socket'
+  820 |         sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:821:6: note: Assuming the condition is false
+  821 |         if (sock->flags & GF_SOCK_NON_BLOCKING)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:821:2: note: Taking false branch
+  821 |         if (sock->flags & GF_SOCK_NON_BLOCKING)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:829:6: note: 'local_ip' is non-null
+  829 |         if (local_ip) ip_add = inet_addr(local_ip);
+      |             ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:829:2: note: Taking true branch
+  829 |         if (local_ip) ip_add = inet_addr(local_ip);
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:831:6: note: Assuming 'ip_add' is not equal to 0
+  831 |         if (!ip_add) {
+      |             ^~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:831:2: note: Taking false branch
+  831 |         if (!ip_add) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:848:6: note: Assuming 'peer_name' is null
+  848 |         if (peer_name && peer_port) {
+      |             ^~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:848:16: note: Left side of '&&' is false
+  848 |         if (peer_name && peer_port) {
+      |                       ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:863:2: note: Taking true branch
+  863 |         if (options & GF_SOCK_REUSE_PORT) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:872:2: note: Taking true branch
+  872 |         if (! (options & GF_SOCK_FAKE_BIND) ) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:874:9: note: The 1st argument to 'bind' is -1 but should be >= 0
+  874 |                 ret = bind(sock->socket, (struct sockaddr *) &LocalAdd, (int) addrlen);
+      |                       ^    ~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:959:12: warning: Although the value stored to 'res' is used in the enclosing expression, the value is never actually read from 'res' [deadcode.DeadStores]
+  959 |                         switch (res = LASTSOCKERROR) {
+      |                                 ^     ~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:959:12: note: Although the value stored to 'res' is used in the enclosing expression, the value is never actually read from 'res'
+  959 |                         switch (res = LASTSOCKERROR) {
+      |                                 ^     ~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1222:9: warning: The 1st argument to 'bind' is -1 but should be >= 0 [unix.StdCLibraryFunctions]
+ 1222 |                 ret = bind(sock->socket, (struct sockaddr *) &local_address, sizeof(local_address));
+      |                       ^    ~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1081:6: note: Assuming 'sock' is non-null
+ 1081 |         if (!sock || sock->socket) return GF_BAD_PARAM;
+      |             ^~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1081:6: note: Left side of '||' is false
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1081:15: note: Assuming field 'socket' is 0
+ 1081 |         if (!sock || sock->socket) return GF_BAD_PARAM;
+      |                      ^~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1081:2: note: Taking false branch
+ 1081 |         if (!sock || sock->socket) return GF_BAD_PARAM;
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1083:6: note: Assuming 'TTL' is <= 255
+ 1083 |         if (TTL > 255) TTL = 255;
+      |             ^~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1083:2: note: Taking false branch
+ 1083 |         if (TTL > 255) TTL = 255;
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1086:2: note: Taking false branch
+ 1086 |         if (!gf_sk_is_multicast_address(multi_IPAdd)) return GF_BAD_PARAM;
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1191:34: note: Assuming the condition is false
+ 1191 |         sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1191:33: note: '?' condition is false
+ 1191 |         sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                                        ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1191:17: note: Assuming that 'socket' fails
+ 1191 |         sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1191:2: note: Value assigned to field 'socket'
+ 1191 |         sock->socket = socket(AF_INET, (sock->flags & GF_SOCK_IS_TCP) ? SOCK_STREAM : SOCK_DGRAM, 0);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1192:6: note: Assuming the condition is false
+ 1192 |         if (sock->flags & GF_SOCK_NON_BLOCKING)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1192:2: note: Taking false branch
+ 1192 |         if (sock->flags & GF_SOCK_NON_BLOCKING)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1199:2: note: Taking false branch
+ 1199 |         if (ret == SOCKET_ERROR) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1205:2: note: Taking false branch
+ 1205 |         if (ret == SOCKET_ERROR) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1210:6: note: Assuming 'local_interface_ip' is non-null
+ 1210 |         if (local_interface_ip) local_add_id = inet_addr(local_interface_ip);
+      |             ^~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1210:2: note: Taking true branch
+ 1210 |         if (local_interface_ip) local_add_id = inet_addr(local_interface_ip);
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1213:6: note: Assuming 'NoBind' is 0
+ 1213 |         if (!NoBind) {
+      |             ^~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1213:2: note: Taking true branch
+ 1213 |         if (!NoBind) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c:1222:9: note: The 1st argument to 'bind' is -1 but should be >= 0
+ 1222 |                 ret = bind(sock->socket, (struct sockaddr *) &local_address, sizeof(local_address));
+      |                       ^    ~~~~~~~~~~~~
+5 warnings generated.
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_thread.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_config_init.c
+### rc=0 time=5.3s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/cache.c
+### rc=0 time=2.2s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c
+### rc=0 time=11.5s
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1053:2: warning: Null pointer passed to 2nd parameter expecting 'nonnull' [core.NonNullParamChecker]
+ 1053 |         strcpy(creds->site, server_name);
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5690:28: note: Calling 'gf_dm_new'
+ 5690 |         GF_DownloadManager * dm = gf_dm_new(NULL);
+      |                                   ^~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3332:15: note: Assuming 'dm' is non-null
+ 3332 |         GF_SAFEALLOC(dm, GF_DownloadManager);
+      |                      ^~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3332:2: note: Taking true branch
+ 3332 |         GF_SAFEALLOC(dm, GF_DownloadManager);
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:231:3: note: expanded from macro 'GF_SAFEALLOC'
+  231 |                 if (__ptr) {\
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3333:7: note: 'dm' is non-null
+ 3333 |         if (!dm) {
+      |              ^~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3333:2: note: Taking false branch
+ 3333 |         if (!dm) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3354:6: note: Assuming 'opt' is non-null
+ 3354 |         if (!opt) {
+      |             ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3354:2: note: Taking false branch
+ 3354 |         if (!opt) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3358:6: note: Assuming the condition is false
+ 3358 |         if (opt[strlen(opt)-1] != GF_PATH_SEPARATOR) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3358:2: note: Taking false branch
+ 3358 |         if (opt[strlen(opt)-1] != GF_PATH_SEPARATOR) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3366:7: note: 'default_cache_dir' is null
+ 3366 |         if (!default_cache_dir) {
+      |              ^~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3366:2: note: Taking true branch
+ 3366 |         if (!default_cache_dir) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3372:7: note: Assuming 'test' is non-null
+ 3372 |                 if (!test) {
+      |                     ^~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3372:3: note: Taking false branch
+ 3372 |                 if (!test) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3383:7: note: 'test' is non-null
+ 3383 |                 if (test) {
+      |                     ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3383:3: note: Taking true branch
+ 3383 |                 if (test) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3394:6: note: Assuming field 'limit_data_rate' is 0
+ 3394 |         if (dm->limit_data_rate) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3394:2: note: Taking false branch
+ 3394 |         if (dm->limit_data_rate) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3404:7: note: Assuming the condition is false
+ 3404 |         if ( gf_opts_get_bool("core", "clean-cache")) {
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3404:2: note: Taking false branch
+ 3404 |         if ( gf_opts_get_bool("core", "clean-cache")) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3410:7: note: Assuming field 'max_cache_size' is 0
+ 3410 |                 if (dm->max_cache_size) {
+      |                     ^~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3410:3: note: Taking false branch
+ 3410 |                 if (dm->max_cache_size) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3424:2: note: Returning pointer (loaded from 'dm'), which participates in a condition later
+ 3424 |         return dm;
+      |         ^~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5690:28: note: Returning from 'gf_dm_new'
+ 5690 |         GF_DownloadManager * dm = gf_dm_new(NULL);
+      |                                   ^~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5691:7: note: 'dm' is non-null
+ 5691 |         if (!dm)
+      |              ^~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5691:2: note: Taking false branch
+ 5691 |         if (!dm)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5693:6: note: Calling 'gf_dm_wget_with_cache'
+ 5693 |         e = gf_dm_wget_with_cache(dm, url, filename, start_range, end_range, redirected_url);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5704:6: note: Assuming 'filename' is non-null
+ 5704 |         if (!filename || !url || !dm)
+      |             ^~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5704:6: note: Left side of '||' is false
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5704:19: note: Assuming 'url' is non-null
+ 5704 |         if (!filename || !url || !dm)
+      |                          ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5704:6: note: Left side of '||' is false
+ 5704 |         if (!filename || !url || !dm)
+      |             ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5704:28: note: 'dm' is non-null
+ 5704 |         if (!filename || !url || !dm)
+      |                                   ^~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5704:2: note: Taking false branch
+ 5704 |         if (!filename || !url || !dm)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5707:6: note: Assuming 'f' is non-null
+ 5707 |         if (!f) {
+      |             ^~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5707:2: note: Taking false branch
+ 5707 |         if (!f) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5711:11: note: Calling 'gf_dm_sess_new_simple'
+ 5711 |         dnload = gf_dm_sess_new_simple(dm, (char *)url, GF_NETIO_SESSION_NOT_THREADED, &wget_NetIO, f, &e);
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2567:9: note: Calling 'gf_dm_sess_new_internal'
+ 2567 |         return gf_dm_sess_new_internal(dm, url, dl_flags, user_io, usr_cbk, NULL, e);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2407:15: note: Assuming 'sess' is non-null
+ 2407 |         GF_SAFEALLOC(sess, GF_DownloadSession);
+      |                      ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2407:2: note: Taking true branch
+ 2407 |         GF_SAFEALLOC(sess, GF_DownloadSession);
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:231:3: note: expanded from macro 'GF_SAFEALLOC'
+  231 |                 if (__ptr) {\
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2408:7: note: 'sess' is non-null
+ 2408 |         if (!sess) {
+      |              ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2408:2: note: Taking false branch
+ 2408 |         if (!sess) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2413:2: note: Taking false branch
+ 2413 |         if (sess->flags & GF_NETIO_SESSION_NOTIFY_DATA)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2419:6: note: Assuming the condition is true
+ 2419 |         if (!gf_opts_get_key("core", "head-timeout")) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2419:2: note: Taking true branch
+ 2419 |         if (!gf_opts_get_key("core", "head-timeout")) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2426:6: note: Assuming field 'request_timeout' is not equal to 0
+ 2426 |         if (!sess->request_timeout) sess->request_timeout = 20000;
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2426:2: note: Taking false branch
+ 2426 |         if (!sess->request_timeout) sess->request_timeout = 20000;
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2429:6: note: Assuming field 'chunk_wnd_dur' is not equal to 0
+ 2429 |         if (!sess->chunk_wnd_dur) sess->chunk_wnd_dur = 20000;
+      |             ^~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2429:2: note: Taking false branch
+ 2429 |         if (!sess->chunk_wnd_dur) sess->chunk_wnd_dur = 20000;
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2432:6: note: 'server' is null
+ 2432 |         if (server) {
+      |             ^~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2432:2: note: Taking false branch
+ 2432 |         if (server) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2442:13: note: Field 'head_timeout' is 5000
+ 2442 |         if (!sess->head_timeout) sess->server_only_understand_get = GF_TRUE;
+      |                    ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2442:2: note: Taking false branch
+ 2442 |         if (!sess->head_timeout) sess->server_only_understand_get = GF_TRUE;
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2443:6: note: 'dm' is non-null
+ 2443 |         if (dm)
+      |             ^~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2443:2: note: Taking true branch
+ 2443 |         if (dm)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2446:2: note: Taking false branch
+ 2446 |         if (! (dl_flags & GF_NETIO_SESSION_NOT_THREADED)) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2454:7: note: Calling 'gf_dm_sess_setup_from_url'
+ 2454 |         *e = gf_dm_sess_setup_from_url(sess, url, GF_FALSE);
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2147:7: note: 'url' is non-null
+ 2147 |         if (!url)
+      |              ^~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2147:2: note: Taking false branch
+ 2147 |         if (!url)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2152:2: note: Calling 'gf_dm_url_info_init'
+ 2152 |         gf_dm_url_info_init(&info);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2152:2: note: Returning from 'gf_dm_url_info_init'
+ 2152 |         gf_dm_url_info_init(&info);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2154:6: note: Assuming field 'sock' is non-null
+ 2154 |         if (!sess->sock)
+      |             ^~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2154:2: note: Taking false branch
+ 2154 |         if (!sess->sock)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2156:11: note: Assuming field 'status' is <= GF_NETIO_DISCONNECTED
+ 2156 |         else if (sess->status>GF_NETIO_DISCONNECTED)
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2156:7: note: Taking false branch
+ 2156 |         else if (sess->status>GF_NETIO_DISCONNECTED)
+      |              ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2164:6: note: Assuming 'sep_frag' is null
+ 2164 |         if (sep_frag) sep_frag[0]=0;
+      |             ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2164:2: note: Taking false branch
+ 2164 |         if (sep_frag) sep_frag[0]=0;
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2165:21: note: Calling 'gf_dm_get_url_info'
+ 2165 |         sess->last_error = gf_dm_get_url_info(url, &info, sess->orig_url);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1993:17: note: Value assigned to 'info.userName', which participates in a condition later
+ 1993 |         proto_offset = gf_dm_parse_protocol(url, info);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1994:6: note: Assuming 'proto_offset' is <= 0
+ 1994 |         if (proto_offset > 0) {
+      |             ^~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1994:2: note: Taking false branch
+ 1994 |         if (proto_offset > 0) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1998:7: note: Assuming the condition is true
+ 1998 |                 if (!strstr(url, "://")) {
+      |                     ^~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1998:3: note: Taking true branch
+ 1998 |                 if (!strstr(url, "://")) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2001:8: note: Assuming 'baseURL' is null
+ 2001 |                         if (baseURL) {
+      |                             ^~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2001:4: note: Taking false branch
+ 2001 |                         if (baseURL) {
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2013:8: note: 'proto_offset' is < 0
+ 2013 |                         if (proto_offset < 0) {
+      |                             ^~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2013:4: note: Taking true branch
+ 2013 |                         if (proto_offset < 0) {
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2020:9: note: Assuming field 'remotePath' is non-null
+ 2020 |                                 if (!info->remotePath) {
+      |                                     ^~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2020:5: note: Taking false branch
+ 2020 |                                 if (!info->remotePath) {
+      |                                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2025:15: note: Assuming the condition is false
+ 2025 |                                 for (i=0; i<strlen(info->remotePath); i++)
+      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2025:5: note: Loop condition is false. Execution continues on line 2027
+ 2025 |                                 for (i=0; i<strlen(info->remotePath); i++)
+      |                                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2031:5: note: Returning zero, which participates in a condition later
+ 2031 |                                 return GF_OK;
+      |                                 ^~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2165:21: note: Returning from 'gf_dm_get_url_info'
+ 2165 |         sess->last_error = gf_dm_get_url_info(url, &info, sess->orig_url);
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2166:12: note: Field 'last_error' is 0
+ 2166 |         if (sess->last_error) {
+      |                   ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2166:2: note: Taking false branch
+ 2166 |         if (sess->last_error) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2171:6: note: Assuming the condition is false
+ 2171 |         if (!strstr(url, "://")) {
+      |             ^~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2171:2: note: Taking false branch
+ 2171 |         if (!strstr(url, "://")) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2186:6: note: Assuming 'sess->port' is equal to 'info.port'
+ 2186 |         if (sess->port != info.port) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2186:2: note: Taking false branch
+ 2186 |         if (sess->port != info.port) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2191:6: note: Assuming field 'from_cache_only' is 0
+ 2191 |         if (sess->from_cache_only) {
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2191:2: note: Taking false branch
+ 2191 |         if (sess->from_cache_only) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2200:6: note: Left side of '||' is false
+ 2200 |         if (!strcmp("http://", info.protocol) || !strcmp("https://", info.protocol)) {
+      |             ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2200:2: note: Taking false branch
+ 2200 |         if (!strcmp("http://", info.protocol) || !strcmp("https://", info.protocol)) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2218:6: note: Assuming field 'server_name' is null
+ 2218 |         if (sess->server_name && info.server_name && !strcmp(sess->server_name, info.server_name)) {
+      |             ^~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2218:24: note: Left side of '&&' is false
+ 2218 |         if (sess->server_name && info.server_name && !strcmp(sess->server_name, info.server_name)) {
+      |                               ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2221:13: note: Field 'server_name' is null
+ 2221 |                 if (sess->server_name) gf_free(sess->server_name);
+      |                           ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2221:3: note: Taking false branch
+ 2221 |                 if (sess->server_name) gf_free(sess->server_name);
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2222:23: note: Assuming field 'server_name' is null
+ 2222 |                 sess->server_name = info.server_name ? gf_strdup(info.server_name) : NULL;
+      |                                     ^~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2222:23: note: '?' condition is false
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2222:3: note: Null pointer value stored to field 'server_name'
+ 2222 |                 sess->server_name = info.server_name ? gf_strdup(info.server_name) : NULL;
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2225:11: note: Field 'canonicalRepresentation' is non-null
+ 2225 |         if (info.canonicalRepresentation) {
+      |                  ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2225:2: note: Taking true branch
+ 2225 |         if (info.canonicalRepresentation) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2226:13: note: Field 'orig_url' is null
+ 2226 |                 if (sess->orig_url) gf_free(sess->orig_url);
+      |                           ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2226:3: note: Taking false branch
+ 2226 |                 if (sess->orig_url) gf_free(sess->orig_url);
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2230:6: note: Assuming field 'orig_url_before_redirect' is non-null
+ 2230 |         if (!sess->orig_url_before_redirect)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2230:2: note: Taking false branch
+ 2230 |         if (!sess->orig_url_before_redirect)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2233:6: note: Assuming field 'remote_path' is null
+ 2233 |         if (sess->remote_path) gf_free(sess->remote_path);
+      |             ^~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2233:2: note: Taking false branch
+ 2233 |         if (sess->remote_path) gf_free(sess->remote_path);
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2236:12: note: Field 'status' is not equal to GF_NETIO_STATE_ERROR
+ 2236 |         if (sess->status==GF_NETIO_STATE_ERROR)
+      |                   ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2236:2: note: Taking false branch
+ 2236 |         if (sess->status==GF_NETIO_STATE_ERROR)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2239:7: note: 'socket_changed' is 1
+ 2239 |         if (!socket_changed && info.userName && !strcmp(info.userName, sess->creds->username)) {
+      |              ^~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2239:22: note: Left side of '&&' is false
+ 2239 |         if (!socket_changed && info.userName && !strcmp(info.userName, sess->creds->username)) {
+      |                             ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2242:7: note: Assuming field 'userName' is non-null
+ 2242 |                 if (info.userName) {
+      |                     ^~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2242:3: note: Taking true branch
+ 2242 |                 if (info.userName) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2243:8: note: Assuming field 'dm' is non-null
+ 2243 |                         if (! sess->dm) {
+      |                             ^~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2243:4: note: Taking false branch
+ 2243 |                         if (! sess->dm) {
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2246:112: note: Field 'userName' is non-null
+ 2246 |                                 sess->creds = gf_user_credentials_register(sess->dm, sess->server_name, info.userName, info.password, info.userName && info.password);
+      |                                                                                                                                            ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2246:107: note: Left side of '&&' is true
+ 2246 |                                 sess->creds = gf_user_credentials_register(sess->dm, sess->server_name, info.userName, info.password, info.userName && info.password);
+      |                                                                                                                                       ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2246:58: note: Passing null pointer value via 2nd parameter 'server_name'
+ 2246 |                                 sess->creds = gf_user_credentials_register(sess->dm, sess->server_name, info.userName, info.password, info.userName && info.password);
+      |                                                                                      ^~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2246:19: note: Calling 'gf_user_credentials_register'
+ 2246 |                                 sess->creds = gf_user_credentials_register(sess->dm, sess->server_name, info.userName, info.password, info.userName && info.password);
+      |                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1039:7: note: 'dm' is non-null
+ 1039 |         if (!dm)
+      |              ^~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1039:2: note: Taking false branch
+ 1039 |         if (!dm)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1044:6: note: Assuming 'creds' is non-null
+ 1044 |         if (!creds) {
+      |             ^~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1044:2: note: Taking false branch
+ 1044 |         if (!creds) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1051:27: note: 'username' is non-null
+ 1051 |         strncpy(creds->username, username ? username : "", 49);
+      |                                  ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1051:27: note: '?' condition is true
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:1053:2: note: Null pointer passed to 2nd parameter expecting 'nonnull'
+ 1053 |         strcpy(creds->site, server_name);
+      |         ^                   ~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3761:79: warning: Access to field 'cache_mx' results in a dereference of a null pointer (loaded from field 'dm') [core.NullDereference]
+ 3761 |                                 gf_cache_write_to_cache( sess->cache_entry, sess, (char *) data, nbBytes, sess->dm->cache_mx);
+      |                                                                                                           ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5611:6: note: Assuming field 'reused_cache_entry' is 0
+ 5611 |         if (sess->reused_cache_entry) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5611:2: note: Taking false branch
+ 5611 |         if (sess->reused_cache_entry) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5625:2: note: Control jumps to 'case GF_NETIO_DATA_EXCHANGE:'  at line 5640
+ 5625 |         switch (sess->status) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5641:7: note: Assuming field 'server_mode' is 0
+ 5641 |                 if (sess->server_mode) {
+      |                     ^~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5641:3: note: Taking false branch
+ 5641 |                 if (sess->server_mode) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5646:7: note: Assuming field 'reassigned' is 0
+ 5646 |                 if (sess->reassigned) {
+      |                     ^~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5646:3: note: Taking false branch
+ 5646 |                 if (sess->reassigned) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:5662:3: note: Calling 'http_parse_remaining_body'
+ 5662 |                 http_parse_remaining_body(sess, sHTTP);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4600:17: note: Assuming field 'dm' is null
+ 4600 |         u32 buf_size = sess->dm ? sess->dm->read_buf_size : GF_DOWNLOAD_BUFFER_SIZE;
+      |                        ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4600:17: note: '?' condition is false
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4602:2: note: Loop condition is true.  Entering loop body
+ 4602 |         while (1) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4604:13: note: Field 'status' is < GF_NETIO_DISCONNECTED
+ 4604 |                 if (sess->status>=GF_NETIO_DISCONNECTED)
+      |                           ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4604:3: note: Taking false branch
+ 4604 |                 if (sess->status>=GF_NETIO_DISCONNECTED)
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4607:13: note: Field 'dm' is null
+ 4607 |                 if (sess->dm && sess->dm->limit_data_rate && sess->bytes_per_sec) {
+      |                           ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4607:16: note: Left side of '&&' is false
+ 4607 |                 if (sess->dm && sess->dm->limit_data_rate && sess->bytes_per_sec) {
+      |                              ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4615:7: note: Assuming field 'remaining_data' is null
+ 4615 |                 if (sess->remaining_data && sess->remaining_data_size) {
+      |                     ^~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4615:28: note: Left side of '&&' is false
+ 4615 |                 if (sess->remaining_data && sess->remaining_data_size) {
+      |                                          ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4622:7: note: Calling 'gf_dm_read_data'
+ 4622 |                 e = gf_dm_read_data(sess, sHTTP + sess->remaining_data_size, buf_size - sess->remaining_data_size, &size);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2600:12: note: Field 'dm' is null
+ 2600 |         if (sess->dm && sess->dm->simulate_no_connection) {
+      |                   ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2600:15: note: Left side of '&&' is false
+ 2600 |         if (sess->dm && sess->dm->simulate_no_connection) {
+      |                      ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2607:7: note: 'sess' is non-null
+ 2607 |         if (!sess)
+      |              ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2607:2: note: Taking false branch
+ 2607 |         if (!sess)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2611:6: note: Assuming field 'sock' is non-null
+ 2611 |         if (!sess->sock) {
+      |             ^~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2611:2: note: Taking false branch
+ 2611 |         if (!sess->sock) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2661:7: note: Value assigned to 'size', which participates in a condition later
+ 2661 |                 e = gf_sk_receive(sess->sock, data, data_size, out_read);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2680:6: note: Assuming the condition is true
+ 2680 |         if (*out_read)
+      |             ^~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2680:2: note: Taking true branch
+ 2680 |         if (*out_read)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:2684:2: note: Returning value (loaded from 'e'), which participates in a condition later
+ 2684 |         return e;
+      |         ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4622:7: note: Returning from 'gf_dm_read_data'
+ 4622 |                 e = gf_dm_read_data(sess, sHTTP + sess->remaining_data_size, buf_size - sess->remaining_data_size, &size);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4623:8: note: Assuming 'e' is equal to GF_IP_CONNECTION_CLOSED
+ 4623 |                 if ((e != GF_IP_CONNECTION_CLOSED) && (!size || e == GF_IP_NETWORK_EMPTY)) {
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4623:38: note: Left side of '&&' is false
+ 4623 |                 if ((e != GF_IP_CONNECTION_CLOSED) && (!size || e == GF_IP_NETWORK_EMPTY)) {
+      |                                                    ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4634:7: note: 'e' is not equal to 0
+ 4634 |                 if (e) {
+      |                     ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4634:3: note: Taking true branch
+ 4634 |                 if (e) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4635:14: note: Field 'sock' is non-null
+ 4635 |                         if (sess->sock && (e == GF_IP_CONNECTION_CLOSED)) {
+      |                                   ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4635:8: note: Left side of '&&' is true
+ 4635 |                         if (sess->sock && (e == GF_IP_CONNECTION_CLOSED)) {
+      |                             ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4635:23: note: 'e' is equal to GF_IP_CONNECTION_CLOSED
+ 4635 |                         if (sess->sock && (e == GF_IP_CONNECTION_CLOSED)) {
+      |                                            ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4635:4: note: Taking true branch
+ 4635 |                         if (sess->sock && (e == GF_IP_CONNECTION_CLOSED)) {
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4637:9: note: 'size' is > 0
+ 4637 |                                 if (size > 0) {
+      |                                     ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4637:5: note: Taking true branch
+ 4637 |                                 if (size > 0) {
+      |                                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4643:7: note: Calling 'gf_dm_data_received'
+ 4643 |                                                 gf_dm_data_received(sess, (u8 *) sHTTP, size, GF_FALSE, NULL, NULL);
+      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3705:7: note: 'payload' is non-null
+ 3705 |         if (!payload)
+      |              ^~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3705:2: note: Taking false branch
+ 3705 |         if (!payload)
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3707:6: note: Assuming field 'chunked' is 0
+ 3707 |         if (sess->chunked) {
+      |             ^~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3707:2: note: Taking false branch
+ 3707 |         if (sess->chunked) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3740:6: note: 'data' is non-null
+ 3740 |         if (data && nbBytes && store_in_init) {
+      |             ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3740:6: note: Left side of '&&' is true
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3740:14: note: 'nbBytes' is not equal to 0
+ 3740 |         if (data && nbBytes && store_in_init) {
+      |                     ^~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3740:6: note: Left side of '&&' is true
+ 3740 |         if (data && nbBytes && store_in_init) {
+      |             ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3740:25: note: 'store_in_init' is 0
+ 3740 |         if (data && nbBytes && store_in_init) {
+      |                                ^~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3740:2: note: Taking false branch
+ 3740 |         if (data && nbBytes && store_in_init) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3747:6: note: 'nbBytes' is not equal to 0
+ 3747 |         if (nbBytes && !sess->remaining_data_size) {
+      |             ^~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3747:6: note: Left side of '&&' is true
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3747:17: note: Assuming field 'remaining_data_size' is 0
+ 3747 |         if (nbBytes && !sess->remaining_data_size) {
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3747:2: note: Taking true branch
+ 3747 |         if (nbBytes && !sess->remaining_data_size) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3751:3: note: Assuming the condition is false
+ 3751 |                 GF_LOG(GF_LOG_DEBUG, GF_LOG_HTTP, ("[HTTP] url %s received %d new bytes (%d kbps)\n", sess->orig_url, nbBytes, 8*sess->bytes_per_sec/1000));
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:726:52: note: expanded from macro 'GF_LOG'
+  726 | #define GF_LOG(_log_level, _log_tools, __args) if (gf_log_tool_level_on(_log_tools, _log_level) ) { gf_log_lt(_log_level, _log_tools); gf_log __args ;}
+      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3751:3: note: Taking false branch
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:726:48: note: expanded from macro 'GF_LOG'
+  726 | #define GF_LOG(_log_level, _log_tools, __args) if (gf_log_tool_level_on(_log_tools, _log_level) ) { gf_log_lt(_log_level, _log_tools); gf_log __args ;}
+      |                                                ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3752:7: note: Assuming field 'total_size' is 0
+ 3752 |                 if (sess->total_size && (sess->bytes_done > sess->total_size)) {
+      |                     ^~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3752:24: note: Left side of '&&' is false
+ 3752 |                 if (sess->total_size && (sess->bytes_done > sess->total_size)) {
+      |                                      ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3757:7: note: Assuming field 'icy_metaint' is <= 0
+ 3757 |                 if (sess->icy_metaint > 0)
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3757:3: note: Taking false branch
+ 3757 |                 if (sess->icy_metaint > 0)
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3760:8: note: Assuming field 'use_cache_file' is not equal to 0
+ 3760 |                         if (sess->use_cache_file)
+      |                             ^~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3760:4: note: Taking true branch
+ 3760 |                         if (sess->use_cache_file)
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:3761:79: note: Access to field 'cache_mx' results in a dereference of a null pointer (loaded from field 'dm')
+ 3761 |                                 gf_cache_write_to_cache( sess->cache_entry, sess, (char *) data, nbBytes, sess->dm->cache_mx);
+      |                                                                                                           ^     ~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4902:13: warning: Although the value stored to 'range' is used in the enclosing expression, the value is never actually read from 'range' [deadcode.DeadStores]
+ 4902 |         no_range = range = ContentLength = first_byte = last_byte = total_size = rsp_code = 0;
+      |                    ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c:4902:13: note: Although the value stored to 'range' is used in the enclosing expression, the value is never actually read from 'range'
+ 4902 |         no_range = range = ContentLength = first_byte = last_byte = total_size = rsp_code = 0;
+      |                    ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c
+### rc=0 time=12.5s
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1057:33: warning: Access to field 'value' results in a dereference of a null pointer (loaded from variable 'ent') [core.NullDereference]
+ 1057 |                 xml_sax_append_string(parser, ent->value);
+      |                                               ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1833:6: note: Calling 'gf_xml_sax_init'
+ 1833 |         e = gf_xml_sax_init(dom->parser, (unsigned char *) string);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1101:6: note: Assuming 'BOM' is non-null
+ 1101 |         if (!BOM) {
+      |             ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1101:2: note: Taking false branch
+ 1101 |         if (!BOM) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1107:14: note: Field 'unicode_type' is < 0
+ 1107 |         if (parser->unicode_type >= 0) return gf_xml_sax_parse(parser, BOM);
+      |                     ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1107:2: note: Taking false branch
+ 1107 |         if (parser->unicode_type >= 0) return gf_xml_sax_parse(parser, BOM);
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1109:7: note: Assuming the condition is false
+ 1109 |         if ((BOM[0]==0xFF) && (BOM[1]==0xFE)) {
+      |              ^~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1109:21: note: Left side of '&&' is false
+ 1109 |         if ((BOM[0]==0xFF) && (BOM[1]==0xFE)) {
+      |                            ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1113:14: note: Assuming the condition is false
+ 1113 |         } else if ((BOM[0]==0xFE) && (BOM[1]==0xFF)) {
+      |                     ^~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1113:28: note: Left side of '&&' is false
+ 1113 |         } else if ((BOM[0]==0xFE) && (BOM[1]==0xFF)) {
+      |                                   ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1117:14: note: Assuming the condition is true
+ 1117 |         } else if ((BOM[0]==0xEF) && (BOM[1]==0xBB) && (BOM[2]==0xBF)) {
+      |                     ^~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1117:13: note: Left side of '&&' is true
+ 1117 |         } else if ((BOM[0]==0xEF) && (BOM[1]==0xBB) && (BOM[2]==0xBF)) {
+      |                    ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1117:32: note: Assuming the condition is false
+ 1117 |         } else if ((BOM[0]==0xEF) && (BOM[1]==0xBB) && (BOM[2]==0xBF)) {
+      |                                       ^~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1117:46: note: Left side of '&&' is false
+ 1117 |         } else if ((BOM[0]==0xEF) && (BOM[1]==0xBB) && (BOM[2]==0xBF)) {
+      |                                                     ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1133:9: note: Calling 'gf_xml_sax_parse'
+ 1133 |         return gf_xml_sax_parse(parser, BOM + offset);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1073:14: note: Field 'unicode_type' is >= 0
+ 1073 |         if (parser->unicode_type < 0) return GF_BAD_PARAM;
+      |                     ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1073:2: note: Taking false branch
+ 1073 |         if (parser->unicode_type < 0) return GF_BAD_PARAM;
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1075:14: note: Field 'unicode_type' is <= 1
+ 1075 |         if (parser->unicode_type>1) {
+      |                     ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1075:2: note: Taking false branch
+ 1075 |         if (parser->unicode_type>1) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1091:6: note: Calling 'gf_xml_sax_parse_intern'
+ 1091 |         e = gf_xml_sax_parse_intern(parser, current);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:992:2: note: Loop condition is true.  Entering loop body
+  992 |         while (count) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1000:7: note: Assuming field 'in_entity' is not equal to 0
+ 1000 |                 if (parser->in_entity) {
+      |                     ^~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1000:3: note: Taking true branch
+ 1000 |                 if (parser->in_entity) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1004:8: note: Assuming 'entityEnd' is non-null
+ 1004 |                         if (!entityEnd) return xml_sax_append_string(parser, current);
+      |                             ^~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1004:4: note: Taking false branch
+ 1004 |                         if (!entityEnd) return xml_sax_append_string(parser, current);
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1012:4: note: Value assigned to 'ent'
+ 1012 |                         ent = gf_xml_locate_entity(parser, name, &needs_text);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1015:8: note: Assuming 'ent' is null
+ 1015 |                         if (!ent && !needs_text) {
+      |                             ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1015:8: note: Assuming pointer value is null
+ 1015 |                         if (!ent && !needs_text) {
+      |                             ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1015:8: note: Left side of '&&' is true
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1015:16: note: Assuming 'needs_text' is not equal to 0
+ 1015 |                         if (!ent && !needs_text) {
+      |                                     ^~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1015:4: note: Taking false branch
+ 1015 |                         if (!ent && !needs_text) {
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c:1057:33: note: Access to field 'value' results in a dereference of a null pointer (loaded from variable 'ent')
+ 1057 |                 xml_sax_append_string(parser, ent->value);
+      |                                               ^~~
+1 warning generated.
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/utf.c
+### rc=0 time=2.3s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/token.c
+### rc=0 time=1.0s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/color.c
+### rc=0 time=16.7s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/Remotery.c
+### rc=0 time=0.0s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/uni_bidi.c
+### rc=0 time=1.2s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/unicode.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_module.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/module.c
+### rc=0 time=2.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/path2d.c
+### rc=0 time=4.4s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/path2d_stroker.c
+### rc=0 time=2.8s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_manager.c
+### rc=0 time=2.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/text_to_bifs.c
+### rc=0 time=3.6s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_bt.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_xmt.c
+### rc=0 time=8.5s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_isom.c
+### rc=0 time=2.0s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_qt.c
+### rc=0 time=0.2s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c
+### rc=0 time=5.6s
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:602:25: warning: Access to field 'node' results in a dereference of a null pointer (loaded from field 'command') [core.NullDereference]
+  602 |                 parser->command->node = (GF_Node *)root_svg;
+      |                                       ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:654:2: note: Assuming the condition is false
+  654 |         GF_LOG(GF_LOG_DEBUG, GF_LOG_PARSER, ("[SVG Parsing] Parsing node %s\n", name));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:726:52: note: expanded from macro 'GF_LOG'
+  726 | #define GF_LOG(_log_level, _log_tools, __args) if (gf_log_tool_level_on(_log_tools, _log_level) ) { gf_log_lt(_log_level, _log_tools); gf_log __args ;}
+      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:654:2: note: Taking false branch
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:726:48: note: expanded from macro 'GF_LOG'
+  726 | #define GF_LOG(_log_level, _log_tools, __args) if (gf_log_tool_level_on(_log_tools, _log_level) ) { gf_log_lt(_log_level, _log_tools); gf_log __args ;}
+      |                                                ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:658:2: note: Value assigned to field 'command'
+  658 |         svg_check_namespace(parser, attributes, nb_attributes, has_ns);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:660:12: note: Assuming 'i' is >= 'nb_attributes'
+  660 |         for (i=0; i<nb_attributes; i++) {
+      |                   ^~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:660:2: note: Loop condition is false. Execution continues on line 671
+  660 |         for (i=0; i<nb_attributes; i++) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:672:6: note: Assuming 'name_space' is null
+  672 |         if (name_space) {
+      |             ^~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:672:2: note: Taking false branch
+  672 |         if (name_space) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:681:8: note: Assuming 'xmlns' is not equal to 0
+  681 |         tag = xmlns ? gf_xml_get_element_tag(name, xmlns) : TAG_UndefinedNode;
+      |               ^~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:681:8: note: '?' condition is true
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:682:6: note: Assuming 'tag' is not equal to TAG_UndefinedNode
+  682 |         if (tag == TAG_UndefinedNode) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:682:2: note: Taking false branch
+  682 |         if (tag == TAG_UndefinedNode) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:695:6: note: Assuming 'count' is 0
+  695 |         if (count && ID) {
+      |             ^~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:695:12: note: Left side of '&&' is false
+  695 |         if (count && ID) {
+      |                   ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:710:7: note: 'has_id' is 0
+  710 |         if (!has_id) {
+      |              ^~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:710:2: note: Taking true branch
+  710 |         if (!has_id) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:713:7: note: Assuming 'elt' is non-null
+  713 |                 if (!elt) {
+      |                     ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:713:3: note: Taking false branch
+  713 |                 if (!elt) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:718:7: note: Assuming 'tag' is not equal to TAG_DOMFullNode
+  718 |                 if (tag == TAG_DOMFullNode) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:718:3: note: Taking false branch
+  718 |                 if (tag == TAG_DOMFullNode) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:728:36: note: Assuming 'parent' is null
+  728 |         gf_node_register((GF_Node *)elt, (parent ? (GF_Node *)parent->node : NULL));
+      |                                           ^~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:728:36: note: '?' condition is false
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:730:6: note: 'parent' is null
+  730 |         if (parent && elt) gf_node_list_add_child_last( & parent->node->children, (GF_Node*)elt, & parent->last_child);
+      |             ^~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:730:13: note: Left side of '&&' is false
+  730 |         if (parent && elt) gf_node_list_add_child_last( & parent->node->children, (GF_Node*)elt, & parent->last_child);
+      |                    ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:735:6: note: Assuming the condition is true
+  735 |         if (gf_svg_is_animation_tag(tag)) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:735:2: note: Taking true branch
+  735 |         if (gf_svg_is_animation_tag(tag)) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:736:16: note: Assuming 'anim' is non-null
+  736 |                 GF_SAFEALLOC(anim, SVG_DeferredAnimation);
+      |                              ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:736:3: note: Taking true branch
+  736 |                 GF_SAFEALLOC(anim, SVG_DeferredAnimation);
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:231:3: note: expanded from macro 'GF_SAFEALLOC'
+  231 |                 if (__ptr) {\
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:737:8: note: 'anim' is non-null
+  737 |                 if (!anim) {
+      |                      ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:737:3: note: Taking false branch
+  737 |                 if (!anim) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:743:8: note: 'parent' is null
+  743 |                 if (!parent) {
+      |                      ^~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:743:3: note: Taking true branch
+  743 |                 if (!parent) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:744:8: note: Assuming field 'command' is null
+  744 |                         if (parser->command) {
+      |                             ^~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:744:4: note: Taking false branch
+  744 |                         if (parser->command) {
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:780:7: note: Assuming 'tag' is equal to TAG_SVG_svg
+  780 |         if ((tag == TAG_SVG_svg) && !parser->has_root) {
+      |              ^~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:780:6: note: Left side of '&&' is true
+  780 |         if ((tag == TAG_SVG_svg) && !parser->has_root) {
+      |             ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:780:30: note: Assuming field 'has_root' is 0
+  780 |         if ((tag == TAG_SVG_svg) && !parser->has_root) {
+      |                                     ^~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:780:2: note: Taking true branch
+  780 |         if ((tag == TAG_SVG_svg) && !parser->has_root) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:781:3: note: Calling 'svg_init_root_element'
+  781 |                 svg_init_root_element(parser, elt);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:587:6: note: Assuming the condition is false
+  587 |         if (!gf_node_get_attribute_by_tag((GF_Node *)root_svg, TAG_SVG_ATT_width, GF_FALSE, GF_FALSE, &width_info)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:588:10: note: Left side of '&&' is false
+  588 |                 && !gf_node_get_attribute_by_tag((GF_Node *)root_svg, TAG_SVG_ATT_height, GF_FALSE, GF_FALSE, &height_info)) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:599:6: note: Assuming field 'type' is equal to GF_SM_LOAD_XSR
+  599 |         if (parser->load->type == GF_SM_LOAD_XSR) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:599:2: note: Taking true branch
+  599 |         if (parser->load->type == GF_SM_LOAD_XSR) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:602:25: note: Access to field 'node' results in a dereference of a null pointer (loaded from field 'command')
+  602 |                 parser->command->node = (GF_Node *)root_svg;
+      |                         ~~~~~~~       ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:848:21: warning: Access to field 'target_id' results in a dereference of a null pointer (loaded from variable 'anim') [core.NullDereference]
+  848 |                                 anim->target_id = gf_strdup(att->value);
+      |                                 ~~~~            ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:651:2: note: 'anim' initialized to a null pointer value
+  651 |         SVG_DeferredAnimation *anim = NULL;
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:654:2: note: Assuming the condition is false
+  654 |         GF_LOG(GF_LOG_DEBUG, GF_LOG_PARSER, ("[SVG Parsing] Parsing node %s\n", name));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:726:52: note: expanded from macro 'GF_LOG'
+  726 | #define GF_LOG(_log_level, _log_tools, __args) if (gf_log_tool_level_on(_log_tools, _log_level) ) { gf_log_lt(_log_level, _log_tools); gf_log __args ;}
+      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:654:2: note: Taking false branch
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/include/gpac/tools.h:726:48: note: expanded from macro 'GF_LOG'
+  726 | #define GF_LOG(_log_level, _log_tools, __args) if (gf_log_tool_level_on(_log_tools, _log_level) ) { gf_log_lt(_log_level, _log_tools); gf_log __args ;}
+      |                                                ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:660:12: note: Assuming 'i' is < 'nb_attributes'
+  660 |         for (i=0; i<nb_attributes; i++) {
+      |                   ^~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:660:2: note: Loop condition is true.  Entering loop body
+  660 |         for (i=0; i<nb_attributes; i++) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:662:7: note: Assuming field 'value' is non-null
+  662 |                 if (!att->value || !strlen(att->value)) continue;
+      |                     ^~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:662:7: note: Left side of '||' is false
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:662:22: note: Assuming the condition is false
+  662 |                 if (!att->value || !strlen(att->value)) continue;
+      |                                    ^~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:662:3: note: Taking false branch
+  662 |                 if (!att->value || !strlen(att->value)) continue;
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:664:7: note: Assuming the condition is false
+  664 |                 if (!stricmp(att->name, "id") || !stricmp(att->name, "xml:id")) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:664:7: note: Left side of '||' is false
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:664:36: note: Assuming the condition is false
+  664 |                 if (!stricmp(att->name, "id") || !stricmp(att->name, "xml:id")) {
+      |                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:664:3: note: Taking false branch
+  664 |                 if (!stricmp(att->name, "id") || !stricmp(att->name, "xml:id")) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:660:12: note: Assuming 'i' is >= 'nb_attributes'
+  660 |         for (i=0; i<nb_attributes; i++) {
+      |                   ^~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:660:2: note: Loop condition is false. Execution continues on line 671
+  660 |         for (i=0; i<nb_attributes; i++) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:672:6: note: Assuming 'name_space' is null
+  672 |         if (name_space) {
+      |             ^~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:672:2: note: Taking false branch
+  672 |         if (name_space) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:681:8: note: Assuming 'xmlns' is not equal to 0
+  681 |         tag = xmlns ? gf_xml_get_element_tag(name, xmlns) : TAG_UndefinedNode;
+      |               ^~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:681:8: note: '?' condition is true
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:682:6: note: Assuming 'tag' is not equal to TAG_UndefinedNode
+  682 |         if (tag == TAG_UndefinedNode) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:682:2: note: Taking false branch
+  682 |         if (tag == TAG_UndefinedNode) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:695:6: note: Assuming 'count' is 0
+  695 |         if (count && ID) {
+      |             ^~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:695:12: note: Left side of '&&' is false
+  695 |         if (count && ID) {
+      |                   ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:710:7: note: 'has_id' is 0
+  710 |         if (!has_id) {
+      |              ^~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:710:2: note: Taking true branch
+  710 |         if (!has_id) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:713:7: note: Assuming 'elt' is non-null
+  713 |                 if (!elt) {
+      |                     ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:713:3: note: Taking false branch
+  713 |                 if (!elt) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:718:7: note: Assuming 'tag' is not equal to TAG_DOMFullNode
+  718 |                 if (tag == TAG_DOMFullNode) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:718:3: note: Taking false branch
+  718 |                 if (tag == TAG_DOMFullNode) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:728:36: note: Assuming 'parent' is null
+  728 |         gf_node_register((GF_Node *)elt, (parent ? (GF_Node *)parent->node : NULL));
+      |                                           ^~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:728:36: note: '?' condition is false
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:730:6: note: 'parent' is null
+  730 |         if (parent && elt) gf_node_list_add_child_last( & parent->node->children, (GF_Node*)elt, & parent->last_child);
+      |             ^~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:730:13: note: Left side of '&&' is false
+  730 |         if (parent && elt) gf_node_list_add_child_last( & parent->node->children, (GF_Node*)elt, & parent->last_child);
+      |                    ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:735:6: note: Assuming the condition is false
+  735 |         if (gf_svg_is_animation_tag(tag)) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:735:2: note: Taking false branch
+  735 |         if (gf_svg_is_animation_tag(tag)) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:750:13: note: Assuming the condition is false
+  750 |         } else if (gf_svg_is_timing_tag(tag)) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:750:9: note: Taking false branch
+  750 |         } else if (gf_svg_is_timing_tag(tag)) {
+      |                ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:768:14: note: Assuming 'tag' is not equal to TAG_SVG_script
+  768 |         } else if ((tag == TAG_SVG_script) || (tag==TAG_SVG_handler)) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:768:13: note: Left side of '||' is false
+  768 |         } else if ((tag == TAG_SVG_script) || (tag==TAG_SVG_handler)) {
+      |                    ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:768:41: note: Assuming 'tag' is not equal to TAG_SVG_handler
+  768 |         } else if ((tag == TAG_SVG_script) || (tag==TAG_SVG_handler)) {
+      |                                                ^~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:768:9: note: Taking false branch
+  768 |         } else if ((tag == TAG_SVG_script) || (tag==TAG_SVG_handler)) {
+      |                ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:780:7: note: Assuming 'tag' is not equal to TAG_SVG_svg
+  780 |         if ((tag == TAG_SVG_svg) && !parser->has_root) {
+      |              ^~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:780:27: note: Left side of '&&' is false
+  780 |         if ((tag == TAG_SVG_svg) && !parser->has_root) {
+      |                                  ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:785:2: note: Loop condition is true.  Entering loop body
+  785 |         for (i=0; i<nb_attributes; i++) {
+      |         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:788:13: note: Field 'value' is non-null
+  788 |                 if (!att->value || !strlen(att->value)) continue;
+      |                           ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:788:7: note: Left side of '||' is false
+  788 |                 if (!att->value || !strlen(att->value)) continue;
+      |                     ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:788:3: note: Taking false branch
+  788 |                 if (!att->value || !strlen(att->value)) continue;
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:794:7: note: Assuming 'att_name' is null
+  794 |                 if (att_name) {
+      |                     ^~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:794:3: note: Taking false branch
+  794 |                 if (att_name) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:811:7: note: Assuming the condition is false
+  811 |                 if (!stricmp(att_name, "style")) {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:811:3: note: Taking false branch
+  811 |                 if (!stricmp(att_name, "style")) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:818:7: note: 'anim' is null
+  818 |                 if (anim) {
+      |                     ^~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:818:3: note: Taking false branch
+  818 |                 if (anim) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:842:8: note: Assuming 'ns' is equal to GF_XMLNS_XLINK
+  842 |                 if ((ns == GF_XMLNS_XLINK) && !stricmp(att_name, "href") ) {
+      |                      ^~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:842:7: note: Left side of '&&' is true
+  842 |                 if ((ns == GF_XMLNS_XLINK) && !stricmp(att_name, "href") ) {
+      |                     ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:842:3: note: Taking true branch
+  842 |                 if ((ns == GF_XMLNS_XLINK) && !stricmp(att_name, "href") ) {
+      |                 ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:844:8: note: Assuming the condition is true
+  844 |                         if (gf_svg_is_animation_tag(tag)) {
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:844:4: note: Taking true branch
+  844 |                         if (gf_svg_is_animation_tag(tag)) {
+      |                         ^
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c:848:21: note: Access to field 'target_id' results in a dereference of a null pointer (loaded from variable 'anim')
+  848 |                                 anim->target_id = gf_strdup(att->value);
+      |                                 ~~~~            ^
+2 warnings generated.
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/swf_parse.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/swf_bifs.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/swf_svg.c
+### rc=0 time=0.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_dump.c
+### rc=0 time=10.3s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_stats.c
+### rc=0 time=1.9s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_engine.c
+### rc=0 time=4.0s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/encode_isom.c
+### rc=0 time=6.2s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/base_scenegraph.c
+### rc=0 time=16.5s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_animators.c
+### rc=0 time=3.5s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/commands.c
+### rc=0 time=2.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_nodes.c
+### rc=0 time=1.6s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_valuator.c
+### rc=0 time=1.4s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_interpolators.c
+### rc=0 time=0.2s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_proto.c
+### rc=0 time=4.3s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_route.c
+### rc=0 time=2.3s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_script.c
+### rc=0 time=0.2s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_js.c
+### rc=0 time=8.8s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_tools.c
+### rc=0 time=3.4s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/x3d_nodes.c
+### rc=0 time=0.8s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_attributes.c
+### rc=0 time=5.3s
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_attributes.c:921:8: warning: Although the value stored to 'tmp' is used in the enclosing expression, the value is never actually read from 'tmp' [deadcode.DeadStores]
+  921 |                 if ((tmp = strchr(tmp, ':'))) {
+      |                      ^     ~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_attributes.c:921:8: note: Although the value stored to 'tmp' is used in the enclosing expression, the value is never actually read from 'tmp'
+  921 |                 if ((tmp = strchr(tmp, ':'))) {
+      |                      ^     ~~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_attributes.c:935:14: warning: Although the value stored to 'tmp' is used in the enclosing expression, the value is never actually read from 'tmp' [deadcode.DeadStores]
+  935 |         } else if ((tmp = strstr(d, "h"))) {
+      |                     ^     ~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_attributes.c:935:14: note: Although the value stored to 'tmp' is used in the enclosing expression, the value is never actually read from 'tmp'
+  935 |         } else if ((tmp = strstr(d, "h"))) {
+      |                     ^     ~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_attributes.c:943:14: warning: Although the value stored to 'tmp' is used in the enclosing expression, the value is never actually read from 'tmp' [deadcode.DeadStores]
+  943 |         } else if ((tmp = strstr(d, "ms"))) {
+      |                     ^     ~~~~~~~~~~~~~~~
+/home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_attributes.c:943:14: note: Although the value stored to 'tmp' is used in the enclosing expression, the value is never actually read from 'tmp'
+  943 |         } else if ((tmp = strstr(d, "ms"))) {
+      |                     ^     ~~~~~~~~~~~~~~~
+3 warnings generated.
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_types.c
+### rc=0 time=1.3s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_js.c
+### rc=0 time=2.3s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/smil_anim.c
+### rc=0 time=3.7s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/smil_timing.c
+### rc=0 time=3.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_properties.c
+### rc=0 time=6.2s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/dom_events.c
+### rc=0 time=7.5s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/dom_js.c
+### rc=0 time=6.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/xml_ns.c
+### rc=0 time=3.1s
+### TU /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c
+### rc=0 time=3.5s

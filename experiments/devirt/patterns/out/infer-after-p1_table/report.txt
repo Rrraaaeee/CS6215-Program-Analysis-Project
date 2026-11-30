@@ -1,0 +1,13 @@
+#0
+experiments/devirt/patterns/out/after/p1_table.c:10: error: Null Dereference(NULLPTR_DEREFERENCE_LATENT)
+  `i` could be null (from the call to `jpg_decode()` on line 9) and is dereferenced. 
+   8.   const struct fmt *f = &formats[tag & 1];
+   9.   struct img *i = (/*DEVIRT*/ (f->decode) == bmp_decode ? bmp_decode(x) : (f->decode) == jpg_decode ? jpg_decode(x) : (f->decode) == mk ? mk(x) : (*f->decode)(x));
+  10.   int n = i->n;
+                ^
+  11.   free(i);
+  12.   return n;
+
+Found 1 issue
+                    Issue Type(ISSUED_TYPE_ID): #
+  Null Dereference(NULLPTR_DEREFERENCE_LATENT): 1

@@ -1,0 +1,434 @@
+[
+ {
+  "file": "src/isomedia/isom_store.c",
+  "line": 501,
+  "col": 3,
+  "targets": [
+   "mp4_mux_progress_cbk"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 3364,
+  "col": 2,
+  "targets": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4218,
+  "col": 2,
+  "targets": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4262,
+  "col": 15,
+  "targets": [
+   "dash_do_rate_adaptation_legacy_buffer"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4593,
+  "col": 21,
+  "targets": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 6426,
+  "col": 6,
+  "targets": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 6670,
+  "col": 3,
+  "targets": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7016,
+  "col": 3,
+  "targets": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7170,
+  "col": 5,
+  "targets": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7271,
+  "col": 7,
+  "targets": [
+   "dashdmx_io_on_dash_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 270,
+  "col": 3,
+  "targets": [
+   "gf_m2ts_stream_process_pat",
+   "gf_m2ts_stream_process_pmt"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1104,
+  "col": 33,
+  "targets": [
+   "tsmux_esi_ctrl"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1497,
+  "col": 55,
+  "targets": [
+   "tsmux_esi_ctrl"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1505,
+  "col": 62,
+  "targets": [
+   "tsmux_esi_ctrl"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1508,
+  "col": 69,
+  "targets": [
+   "tsmux_esi_ctrl"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2040,
+  "col": 16,
+  "targets": [
+   "gf_m2ts_stream_process_pes"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2954,
+  "col": 9,
+  "targets": [
+   "gf_m2ts_stream_process_pat"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2979,
+  "col": 10,
+  "targets": [
+   "gf_m2ts_stream_process_pmt"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 3037,
+  "col": 11,
+  "targets": [
+   "gf_m2ts_stream_process_pes"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 132,
+  "col": 2,
+  "targets": [
+   "m2tsdmx_on_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 233,
+  "col": 2,
+  "targets": [
+   "m2tsdmx_on_event"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 468,
+  "col": 5,
+  "targets": [
+   "m2tsdmx_on_event",
+   "m2tsdmx_on_event_duration_probe"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 621,
+  "col": 7,
+  "targets": [
+   "gf_m2ts_process_pat",
+   "gf_m2ts_process_pmt"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1146,
+  "col": 21,
+  "targets": [
+   "m2tsdmx_on_event",
+   "m2tsdmx_on_event_duration_probe"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1710,
+  "col": 21,
+  "targets": [
+   "m2tsdmx_on_event",
+   "m2tsdmx_on_event_duration_probe"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1732,
+  "col": 21,
+  "targets": [
+   "m2tsdmx_on_event",
+   "m2tsdmx_on_event_duration_probe"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1802,
+  "col": 3,
+  "targets": [
+   "m2tsdmx_on_event",
+   "m2tsdmx_on_event_duration_probe"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2067,
+  "col": 23,
+  "targets": [
+   "m2tsdmx_on_event_duration_probe"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2101,
+  "col": 14,
+  "targets": [
+   "gf_m2ts_reframe_default",
+   "gf_m2ts_reframe_id3_pes",
+   "gf_m2ts_reframe_reset"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2600,
+  "col": 5,
+  "targets": [
+   "m2tsdmx_on_event",
+   "m2tsdmx_on_event_duration_probe"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 732,
+  "col": 3,
+  "targets": [
+   "gf_webvtt_flush_sample"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 887,
+  "col": 4,
+  "targets": [
+   "gf_webvtt_import_report"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 900,
+  "col": 4,
+  "targets": [
+   "gf_webvtt_import_report"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 962,
+  "col": 6,
+  "targets": [
+   "gf_webvtt_import_header"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 975,
+  "col": 5,
+  "targets": [
+   "gf_webvtt_import_header"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 1089,
+  "col": 3,
+  "targets": [
+   "gf_webvtt_flush_sample"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 266,
+  "col": 4,
+  "targets": [
+   "mp4_mux_on_data"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 293,
+  "col": 3,
+  "targets": [
+   "mp4_mux_on_data"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 995,
+  "col": 7,
+  "targets": [
+   "mp4_mux_on_data"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 997,
+  "col": 7,
+  "targets": [
+   "mp4_mux_on_data"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 1138,
+  "col": 3,
+  "targets": [
+   "mp4_mux_on_data"
+  ]
+ },
+ {
+  "file": "src/utils/error.c",
+  "line": 719,
+  "col": 2,
+  "targets": [
+   "default_log_callback_color"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 258,
+  "col": 4,
+  "targets": [
+   "on_dom_node_end",
+   "svg_node_end"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 261,
+  "col": 4,
+  "targets": [
+   "on_dom_node_end",
+   "svg_node_end",
+   "xmt_node_end"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 301,
+  "col": 4,
+  "targets": [
+   "on_dom_node_start",
+   "on_peek_node_start",
+   "svg_node_start"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 304,
+  "col": 4,
+  "targets": [
+   "on_dom_node_start",
+   "on_peek_node_start",
+   "svg_node_start",
+   "xmt_node_start"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 559,
+  "col": 4,
+  "targets": [
+   "on_dom_text_content"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 563,
+  "col": 3,
+  "targets": [
+   "on_dom_text_content",
+   "svg_text_content",
+   "xmt_text_content"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1181,
+  "col": 28,
+  "targets": [
+   "dom_on_progress",
+   "svg_progress",
+   "xmt_progress"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1190,
+  "col": 28,
+  "targets": [
+   "dom_on_progress",
+   "svg_progress",
+   "xmt_progress"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1809,
+  "col": 2,
+  "targets": [
+   "ttxt_dom_progress"
+  ]
+ }
+]

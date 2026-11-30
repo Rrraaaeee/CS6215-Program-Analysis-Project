@@ -1,0 +1,2019 @@
+[
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-33366",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 8,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_oinf_read_entry",
+    "line": 3375,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 3370 is not freed after the last access at line 3375, column 7."
+   }
+  ]
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-33361",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 7,
+  "same_type_in_patched_function": [
+   {
+    "proc": "afra_box_read",
+    "line": 380,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 380, column 4."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 383,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 383, column 5."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 387,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 387, column 5."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 392,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 392, column 5."
+   }
+  ]
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-33363",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 1,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-33365",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 676 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 684 is not freed after the last access at line 697, column 6."
+   }
+  ]
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-40566",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-40569",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-40570",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-40571",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-40572",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-40573",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2021-40574",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2022-1795",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2022-2453",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2023-4755",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2023-48011",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2025-71471",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2026-130797",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2026-134692",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none",
+  "cve": "CVE-2026-134696",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-33366",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 9,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_oinf_read_entry",
+    "line": 3375,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 3370 is not freed after the last access at line 3375, column 7."
+   }
+  ]
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-33361",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 10,
+  "same_type_in_patched_function": [
+   {
+    "proc": "afra_box_read",
+    "line": 380,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 380, column 4."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 383,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 383, column 5."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 387,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 387, column 5."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 392,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 392, column 5."
+   }
+  ]
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-33363",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 10,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-33365",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 6,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_list_new()` on line 680 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_list_new()` on line 688 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 676 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 684 is not freed after the last access at line 697, column 6."
+   }
+  ]
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-40566",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-40569",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-40570",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-40571",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-40572",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-40573",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2021-40574",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2022-1795",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2022-2453",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2023-4755",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2023-48011",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2025-71471",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2026-130797",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 5,
+  "same_type_in_patched_function": [
+   {
+    "proc": "xmt_parse_element",
+    "line": 1505,
+    "type": "PULSE_UNINITIALIZED_VALUE",
+    "qualifier": "`info.fieldType` is read without initialization during the call to `xmt_parse_sf_field()`."
+   },
+   {
+    "proc": "xmt_parse_element",
+    "line": 1831,
+    "type": "PULSE_UNINITIALIZED_VALUE",
+    "qualifier": "`info.name` is read without initialization during the call to `xmt_parse_sf_field()`."
+   },
+   {
+    "proc": "xmt_parse_element",
+    "line": 1833,
+    "type": "PULSE_UNINITIALIZED_VALUE",
+    "qualifier": "`info.name` is read without initialization during the call to `xmt_parse_mf_field()`."
+   }
+  ]
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2026-134692",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-none-large",
+  "cve": "CVE-2026-134696",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-33366",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-33361",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 2,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-33363",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-33365",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 676 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 684 is not freed after the last access at line 697, column 6."
+   }
+  ]
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-40566",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-40569",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-40570",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-40571",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-40572",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-40573",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2021-40574",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2022-1795",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2022-2453",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2023-4755",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2023-48011",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2025-71471",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2026-130797",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2026-134692",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field",
+  "cve": "CVE-2026-134696",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-33366",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 9,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_oinf_read_entry",
+    "line": 3375,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 3370 is not freed after the last access at line 3375, column 7."
+   }
+  ]
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-33361",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 9,
+  "same_type_in_patched_function": [
+   {
+    "proc": "afra_box_read",
+    "line": 380,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 380, column 4."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 383,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 383, column 5."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 387,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 387, column 5."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 392,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 392, column 5."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 396,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 396, column 5."
+   }
+  ]
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-33363",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 10,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-33365",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 6,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_list_new()` on line 680 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_list_new()` on line 688 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 676 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 684 is not freed after the last access at line 697, column 6."
+   }
+  ]
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-40566",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-40569",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-40570",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-40571",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-40572",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-40573",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2021-40574",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2022-1795",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2022-2453",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2023-4755",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2023-48011",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2025-71471",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2026-130797",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": [
+   {
+    "proc": "xmt_parse_element",
+    "line": 1831,
+    "type": "PULSE_UNINITIALIZED_VALUE",
+    "qualifier": "`info.name` is read without initialization during the call to `xmt_parse_sf_field()`."
+   },
+   {
+    "proc": "xmt_parse_element",
+    "line": 1833,
+    "type": "PULSE_UNINITIALIZED_VALUE",
+    "qualifier": "`info.name` is read without initialization during the call to `xmt_parse_mf_field()`."
+   }
+  ]
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2026-134692",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "whole-field-large",
+  "cve": "CVE-2026-134696",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-33366",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 8,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_oinf_read_entry",
+    "line": 3375,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 3370 is not freed after the last access at line 3375, column 7."
+   }
+  ]
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-33361",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 5,
+  "same_type_in_patched_function": [
+   {
+    "proc": "afra_box_read",
+    "line": 380,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 380, column 4."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 383,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 383, column 5."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 387,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 387, column 5."
+   },
+   {
+    "proc": "afra_box_read",
+    "line": 392,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 378 is not freed after the last access at line 392, column 5."
+   }
+  ]
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-33363",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 1,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-33365",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 676 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 684 is not freed after the last access at line 697, column 6."
+   }
+  ]
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-40566",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-40569",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-40570",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-40571",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-40572",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-40573",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2021-40574",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2022-1795",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2022-2453",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2023-4755",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2023-48011",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2025-71471",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2026-130797",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2026-134692",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-none",
+  "cve": "CVE-2026-134696",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-33366",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-33361",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 1,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-33363",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-33365",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 676 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 684 is not freed after the last access at line 697, column 6."
+   }
+  ]
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-40566",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-40569",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-40570",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-40571",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-40572",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-40573",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2021-40574",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2022-1795",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2022-2453",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2023-4755",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2023-48011",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2025-71471",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2026-130797",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2026-134692",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-field-x",
+  "cve": "CVE-2026-134696",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-33366",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-33361",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 1,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-33363",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-33365",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 676 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 684 is not freed after the last access at line 697, column 6."
+   }
+  ]
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-40566",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-40569",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-40570",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-40571",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-40572",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-40573",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2021-40574",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2022-1795",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2022-2453",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2023-4755",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2023-48011",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2025-71471",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2026-130797",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2026-134692",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-kg-x",
+  "cve": "CVE-2026-134696",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-33366",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-33361",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 1,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-33363",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-33365",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 676 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 684 is not freed after the last access at line 697, column 6."
+   }
+  ]
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-40566",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-40569",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-40570",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-40571",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-40572",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-40573",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2021-40574",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2022-1795",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2022-2453",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2023-4755",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2023-48011",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2025-71471",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2026-130797",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2026-134692",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm",
+  "cve": "CVE-2026-134696",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-33366",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-33361",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 1,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-33363",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-33365",
+  "type": [
+   "memory leak"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 4,
+  "same_type_in_patched_function": [
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 676 is not freed after the last access at line 697, column 6."
+   },
+   {
+    "proc": "gf_isom_get_root_od",
+    "line": 697,
+    "type": "MEMORY_LEAK_C",
+    "qualifier": "Memory dynamically allocated by `malloc`, indirectly via call to `gf_malloc()` on line 684 is not freed after the last access at line 697, column 6."
+   }
+  ]
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-40566",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-40569",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-40570",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-40571",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-40572",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-40573",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2021-40574",
+  "type": [
+   "double free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2022-1795",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2022-2453",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2023-4755",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2023-48011",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2025-71471",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": true,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2026-130797",
+  "type": [
+   "uninitialised read"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2026-134692",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ },
+ {
+  "run": "scope-llm-x",
+  "cve": "CVE-2026-134696",
+  "type": [
+   "use after free"
+  ],
+  "file_has_reports": false,
+  "same_type_in_file": 0,
+  "same_type_in_patched_function": []
+ }
+]

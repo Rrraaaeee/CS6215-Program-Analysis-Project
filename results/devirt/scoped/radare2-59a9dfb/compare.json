@@ -1,0 +1,347 @@
+{
+ "field8": {
+  "sites_rewritten": 2090,
+  "targets": 2754,
+  "times": [
+   "capture 13",
+   "pulse-default 12 rc=0",
+   "clangsa 26",
+   ""
+  ],
+  "default": {
+   "reports": 183,
+   "functions": 98,
+   "gained": [
+    [
+     "libr/bin/dwarf.c",
+     "r_bin_dwarf_parse_abbrev"
+    ]
+   ],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 13,
+   "gained": [
+    [
+     "tpi.c",
+     "Dereference of null pointer"
+    ]
+   ],
+   "lost": []
+  }
+ },
+ "field8c": {
+  "sites_rewritten": 2088,
+  "targets": 2753,
+  "times": [
+   "capture 13",
+   "pulse-default 12 rc=0",
+   "clangsa 26",
+   ""
+  ],
+  "default": {
+   "reports": 183,
+   "functions": 98,
+   "gained": [
+    [
+     "libr/bin/dwarf.c",
+     "r_bin_dwarf_parse_abbrev"
+    ]
+   ],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 13,
+   "gained": [
+    [
+     "tpi.c",
+     "Dereference of null pointer"
+    ]
+   ],
+   "lost": []
+  }
+ },
+ "field8x": {
+  "sites_rewritten": 2124,
+  "targets": 2897,
+  "times": [
+   "capture 14",
+   "pulse-default 12 rc=0",
+   "clangsa 28",
+   ""
+  ],
+  "default": {
+   "reports": 186,
+   "functions": 100,
+   "gained": [
+    [
+     "libr/bin/bfile.c",
+     "r_bin_file_xtr_load_buffer"
+    ],
+    [
+     "libr/bin/bin.c",
+     "r_bin_open_buf"
+    ],
+    [
+     "libr/bin/dwarf.c",
+     "r_bin_dwarf_parse_abbrev"
+    ]
+   ],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 13,
+   "gained": [
+    [
+     "tpi.c",
+     "Dereference of null pointer"
+    ]
+   ],
+   "lost": []
+  }
+ },
+ "field8xc": {
+  "sites_rewritten": 2124,
+  "targets": 2900,
+  "times": [
+   "capture 14",
+   "pulse-default 11 rc=0",
+   "clangsa 26",
+   ""
+  ],
+  "default": {
+   "reports": 186,
+   "functions": 100,
+   "gained": [
+    [
+     "libr/bin/bfile.c",
+     "r_bin_file_xtr_load_buffer"
+    ],
+    [
+     "libr/bin/bin.c",
+     "r_bin_open_buf"
+    ],
+    [
+     "libr/bin/dwarf.c",
+     "r_bin_dwarf_parse_abbrev"
+    ]
+   ],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 13,
+   "gained": [
+    [
+     "tpi.c",
+     "Dereference of null pointer"
+    ]
+   ],
+   "lost": []
+  }
+ },
+ "kg8": {
+  "sites_rewritten": 957,
+  "targets": 1517,
+  "times": [
+   "capture 13",
+   "pulse-default 15 rc=0",
+   "clangsa 25",
+   ""
+  ],
+  "default": {
+   "reports": 182,
+   "functions": 97,
+   "gained": [],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 13,
+   "gained": [
+    [
+     "tpi.c",
+     "Dereference of null pointer"
+    ]
+   ],
+   "lost": []
+  }
+ },
+ "kg8x": {
+  "sites_rewritten": 1043,
+  "targets": 1715,
+  "times": [
+   "capture 13",
+   "pulse-default 15 rc=0",
+   "clangsa 25",
+   ""
+  ],
+  "default": {
+   "reports": 186,
+   "functions": 99,
+   "gained": [
+    [
+     "libr/bin/bfile.c",
+     "r_bin_file_xtr_load_buffer"
+    ],
+    [
+     "libr/bin/bin.c",
+     "r_bin_open_buf"
+    ]
+   ],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 13,
+   "gained": [
+    [
+     "tpi.c",
+     "Dereference of null pointer"
+    ]
+   ],
+   "lost": []
+  }
+ },
+ "llm8": {
+  "sites_rewritten": 560,
+  "targets": 580,
+  "times": [
+   "capture 13",
+   "pulse-default 12 rc=0",
+   "clangsa 26",
+   ""
+  ],
+  "default": {
+   "reports": 177,
+   "functions": 98,
+   "gained": [
+    [
+     "libr/bin/dwarf.c",
+     "r_bin_dwarf_parse_abbrev"
+    ]
+   ],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 13,
+   "gained": [
+    [
+     "tpi.c",
+     "Dereference of null pointer"
+    ]
+   ],
+   "lost": []
+  }
+ },
+ "llm8x": {
+  "sites_rewritten": 556,
+  "targets": 651,
+  "times": [
+   "capture 13",
+   "pulse-default 12 rc=0",
+   "clangsa 25",
+   ""
+  ],
+  "default": {
+   "reports": 180,
+   "functions": 101,
+   "gained": [
+    [
+     "libr/bin/bfile.c",
+     "r_bin_file_xtr_load_buffer"
+    ],
+    [
+     "libr/bin/bin.c",
+     "r_bin_open_buf"
+    ],
+    [
+     "libr/bin/dwarf.c",
+     "r_bin_dwarf_parse_abbrev"
+    ],
+    [
+     "libr/bin/pdb/pdb.c",
+     "build_member_format"
+    ]
+   ],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 12,
+   "gained": [],
+   "lost": []
+  }
+ },
+ "none-rerun": {
+  "sites_rewritten": null,
+  "targets": null,
+  "times": [
+   "capture 14",
+   "pulse-default 16 rc=0",
+   "clangsa 26",
+   ""
+  ],
+  "default": {
+   "reports": 171,
+   "functions": 97,
+   "gained": [],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 12,
+   "gained": [],
+   "lost": []
+  }
+ },
+ "none": {
+  "sites_rewritten": null,
+  "targets": null,
+  "times": [
+   "capture 15",
+   "pulse-default 18 rc=0",
+   "clangsa 26",
+   ""
+  ],
+  "default": {
+   "reports": 171,
+   "functions": 97,
+   "gained": [],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 12,
+   "gained": [],
+   "lost": []
+  }
+ },
+ "t1382-g": {
+  "sites_rewritten": 3,
+  "targets": 3,
+  "times": [
+   "capture 14",
+   "pulse-default 17 rc=0",
+   "pulse-large 146 rc=0",
+   "clangsa 26",
+   ""
+  ],
+  "default": {
+   "reports": 171,
+   "functions": 97,
+   "gained": [],
+   "lost": [],
+   "cve_sink_hits": []
+  },
+  "csa": {
+   "warnings": 12,
+   "gained": [],
+   "lost": []
+  }
+ }
+}

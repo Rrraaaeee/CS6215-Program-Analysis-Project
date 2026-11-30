@@ -1,0 +1,560 @@
+[
+ {
+  "id": 1,
+  "tool": "pulse",
+  "budget": "default",
+  "file": "src/quickjs/libbf.c",
+  "line": 2198,
+  "procedure": "bf_op2",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`tmp.len` could be null (from the call to `bf_init()` on line 2197) and is dereferenced in the call to `__bf_add()`.",
+  "trace": [
+   [
+    "src/quickjs/libbf.c",
+    2197,
+    "in call to `bf_init`"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    190,
+    "is assigned to the null pointer"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    190,
+    "assigned"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    2197,
+    "return from call to `bf_init`"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    2198,
+    "when calling `__bf_add` here"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    1012,
+    "parameter `r` of __bf_add"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    1015,
+    "when calling `bf_add_internal` here"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    868,
+    "parameter `r` of bf_add_internal"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    904,
+    "when calling `bf_set` here"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    285,
+    "parameter `r` of bf_set"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    295,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 2,
+  "tool": "pulse",
+  "budget": "default",
+  "file": "src/quickjs/libbf.c",
+  "line": 2198,
+  "procedure": "bf_op2",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`tmp.len` could be null (from the call to `bf_init()` on line 2197) and is dereferenced in the call to `__bf_sub()`.",
+  "trace": [
+   [
+    "src/quickjs/libbf.c",
+    2197,
+    "in call to `bf_init`"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    190,
+    "is assigned to the null pointer"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    190,
+    "assigned"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    2197,
+    "return from call to `bf_init`"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    2198,
+    "when calling `__bf_sub` here"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    1018,
+    "parameter `r` of __bf_sub"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    1021,
+    "when calling `bf_add_internal` here"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    868,
+    "parameter `r` of bf_add_internal"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    904,
+    "when calling `bf_set` here"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    285,
+    "parameter `r` of bf_set"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    295,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 3,
+  "tool": "pulse",
+  "budget": "default",
+  "file": "src/quickjs/libbf.c",
+  "line": 2198,
+  "procedure": "bf_op2",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`tmp.len` could be null (from the call to `bf_init()` on line 2197) and is dereferenced in the call to `__bf_add()`.",
+  "trace": [
+   [
+    "src/quickjs/libbf.c",
+    2197,
+    "in call to `bf_init`"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    190,
+    "is assigned to the null pointer"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    190,
+    "assigned"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    2197,
+    "return from call to `bf_init`"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    2198,
+    "when calling `__bf_add` here"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    1012,
+    "parameter `r` of __bf_add"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    1015,
+    "when calling `bf_add_internal` here"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    868,
+    "parameter `r` of bf_add_internal"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    904,
+    "when calling `bf_set` here"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    285,
+    "parameter `r` of bf_set"
+   ],
+   [
+    "src/quickjs/libbf.c",
+    295,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 4,
+  "tool": "pulse",
+  "budget": "default",
+  "file": "src/quickjs/quickjs.c",
+  "line": 7100,
+  "procedure": "JS_AutoInitProperty",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`js_shape_prepare_update()` could be null (from the call to `js_autoinit_get_realm()` on line 7097) and is dereferenced in the call to `js_instantiate_prototype()`.",
+  "trace": [
+   [
+    "src/quickjs/quickjs.c",
+    9359,
+    "when calling `JS_DefineProperty` here"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    9052,
+    "parameter `this_obj` of JS_DefineProperty"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    9065,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    9068,
+    "when calling `find_own_property` here"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5208,
+    "parameter `p` of find_own_property"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5215,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5218,
+    "in call to `get_shape_prop`"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    4253,
+    "parameter `sh` of get_shape_prop"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    4255,
+    "returned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5218,
+    "return from call to `get_shape_prop`"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5218,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5220,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5221,
+    "macro expanded here"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5221,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 5,
+  "tool": "pulse",
+  "budget": "default",
+  "file": "src/quickjs/quickjs.c",
+  "line": 7100,
+  "procedure": "JS_AutoInitProperty",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `js_autoinit_get_realm()` on line 7097) is dereferenced in the call to `js_instantiate_prototype()`.",
+  "trace": [
+   [
+    "src/quickjs/quickjs.c",
+    9359,
+    "when calling `JS_DefineProperty` here"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    9052,
+    "parameter `this_obj` of JS_DefineProperty"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    9065,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    9068,
+    "when calling `find_own_property` here"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5208,
+    "parameter `p` of find_own_property"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5215,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5218,
+    "in call to `get_shape_prop`"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    4253,
+    "parameter `sh` of get_shape_prop"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    4255,
+    "returned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5218,
+    "return from call to `get_shape_prop`"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5218,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5220,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5221,
+    "macro expanded here"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5221,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 6,
+  "tool": "pulse",
+  "budget": "default",
+  "file": "src/quickjs/quickjs.c",
+  "line": 7100,
+  "procedure": "JS_AutoInitProperty",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `js_autoinit_get_realm()` on line 7097) is dereferenced in the call to `js_module_ns_autoinit()`.",
+  "trace": [
+   [
+    "src/quickjs/quickjs.c",
+    9359,
+    "when calling `JS_DefineProperty` here"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    9052,
+    "parameter `this_obj` of JS_DefineProperty"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    9065,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    9068,
+    "when calling `find_own_property` here"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5208,
+    "parameter `p` of find_own_property"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5215,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5218,
+    "in call to `get_shape_prop`"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    4253,
+    "parameter `sh` of get_shape_prop"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    4255,
+    "returned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5218,
+    "return from call to `get_shape_prop`"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5218,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5220,
+    "assigned"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5221,
+    "macro expanded here"
+   ],
+   [
+    "src/quickjs/quickjs.c",
+    5221,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 7,
+  "tool": "pulse",
+  "budget": "default",
+  "file": "src/scenegraph/vrml_js.c",
+  "line": 1219,
+  "procedure": "Script_FieldChanged",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`parent` could be null (null value originating from line 1219) and is dereferenced in the call to `on_route_to_object()`.",
+  "trace": [
+   [
+    "src/scenegraph/vrml_js.c",
+    1219,
+    "is assigned to the null pointer"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    1219,
+    "when calling `on_route_to_object` here"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    843,
+    "parameter `_r` of on_route_to_object"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    850,
+    "assigned"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    857,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 8,
+  "tool": "pulse",
+  "budget": "default",
+  "file": "src/scenegraph/vrml_js.c",
+  "line": 1219,
+  "procedure": "Script_FieldChanged",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`script_field` could be null (null value originating from line 1219) and is dereferenced in the call to `on_route_to_object()`.",
+  "trace": [
+   [
+    "src/scenegraph/vrml_js.c",
+    1219,
+    "is assigned to the null pointer"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    1219,
+    "when calling `on_route_to_object` here"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    843,
+    "parameter `_r` of on_route_to_object"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    850,
+    "assigned"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    857,
+    "invalid access occurs here"
+   ]
+  ]
+ },
+ {
+  "id": 9,
+  "tool": "pulse",
+  "budget": "default",
+  "file": "src/scenegraph/vrml_js.c",
+  "line": 1219,
+  "procedure": "Script_FieldChanged",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 1219) is dereferenced in the call to `on_route_to_object()`.",
+  "trace": [
+   [
+    "src/scenegraph/vrml_js.c",
+    1219,
+    "is assigned to the null pointer"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    1219,
+    "when calling `on_route_to_object` here"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    843,
+    "parameter `_r` of on_route_to_object"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    850,
+    "assigned"
+   ],
+   [
+    "src/scenegraph/vrml_js.c",
+    857,
+    "invalid access occurs here"
+   ]
+  ]
+ }
+]

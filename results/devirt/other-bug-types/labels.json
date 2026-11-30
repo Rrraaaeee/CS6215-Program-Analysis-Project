@@ -1,0 +1,447 @@
+{
+ "protocol": "nsa/prompts/label.md adapted to non-null bug types (question: is there a feasible execution of the ORIGINAL source with the reported leak / uninitialised read); causes as in nsa/workflows/label-rewrite-reports.js (TP_callee, TP_other, FP_*, NA)",
+ "labeller": "single LLM labeller (Claude), from reading source only; nothing built or executed; no second labeller, no judge",
+ "sampling": "none: all 14 distinct gained non-null Pulse reports of the six scoped rewritten variants of both subjects are labelled",
+ "line_numbers": "original trees benchmarks/realworld/worktrees/<subject>/ (the rewrite keeps line numbers in these files)",
+ "labels": [
+  {
+   "id": 1,
+   "subject": "gpac-24c0988",
+   "file": "src/isomedia/isom_write.c",
+   "procedure": "gf_isom_apply_box_patch",
+   "bug_type": "PULSE_UNINITIALIZED_VALUE",
+   "lines": [
+    7567
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x",
+    "llm8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": false,
+    "rewritten_site_in_reporting_procedure": false
+   },
+   "label": "TRUE",
+   "trigger": "allocation-failure",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "promoted_callee_involved": false,
+   "promoted_callee_involved_basis": "none",
+   "bug_key": "gpac-box-patch-data-size-uninit",
+   "evidence": "src/isomedia/isom_write.c:7496 (u32 box_data_size; no initialiser), :7566 (return value of gf_xml_parse_bit_sequence ignored), :7567 (read); src/utils/xml_parser.c:2290-2291 (returns GF_OUT_OF_MEM before writing *data_size when gf_bs_new fails); src/utils/bitstream.c:150-153 (gf_bs_new returns NULL on gf_malloc failure)",
+   "rationale": "box_data_size is declared without initialiser and is written only through gf_xml_parse_bit_sequence, which returns early without writing it when gf_bs_new fails; the caller ignores the return value and reads it on the next line. No rewritten site lies in the reporting function or on Pulse's trace (a promoted call inside a callee is not excluded); why Pulse reports it only on the rewritten copies was not determined.",
+   "verification": "all cited lines read"
+  },
+  {
+   "id": 2,
+   "subject": "gpac-24c0988",
+   "file": "src/media_tools/dash_client.c",
+   "procedure": "gf_dash_update_manifest",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    2139
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x",
+    "llm8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": false,
+    "rewritten_site_in_reporting_procedure": false
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_other",
+   "target_feasible": "n/a",
+   "promoted_callee_involved": false,
+   "promoted_callee_involved_basis": "none",
+   "bug_key": "gpac-dash-update-manifest-purl-leak",
+   "evidence": "src/media_tools/dash_client.c:2093/2099-2102 (purl owns a heap string), :2136-2142 (m3u8 branch: on error from gf_m3u8_to_mpd, 'return GF_NON_COMPLIANT_BITSTREAM' without gf_free(purl)), :2146 (the normal path frees purl), :2120 (the download-error path frees it)",
+   "rationale": "On a manifest update whose playlist is m3u8 and whose conversion fails, the function returns at line 2142 without freeing purl, which every other exit frees. No rewritten site lies in the reporting function or on Pulse's trace (a promoted call inside a callee is not excluded); it was not checked whether gf_m3u8_to_mpd can fail for a given input beyond its returning GF_Err.",
+   "verification": "all cited lines read"
+  },
+  {
+   "id": 3,
+   "subject": "gpac-24c0988",
+   "file": "src/utils/os_file.c",
+   "procedure": "gf_fclose",
+   "bug_type": "PULSE_UNINITIALIZED_VALUE",
+   "lines": [
+    1432
+   ],
+   "variants": [
+    "kg8",
+    "llm8",
+    "kg8x",
+    "llm8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": false,
+    "rewritten_site_in_reporting_procedure": false
+   },
+   "label": "TRUE",
+   "trigger": "n/a",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "source reading only (not in trace)",
+   "bug_key": "gpac-gfio-blob-open-no-out-error",
+   "evidence": "src/utils/os_file.c:1429-1431 (GF_Err e; gf_fileio_open_url(file, NULL, \"deref\", &e); if (e)), :1076-1086 (gf_fileio_open_url forwards to gfio_ref->open without writing *out_err when open is set), :966-974 (gfio_blob_open never writes *out_error), :1301-1307 and :1273-1291 (gf_fopen_ex on a gmem:// name returns a GF_FileIO whose open is gfio_blob_open)",
+   "rationale": "A FILE* obtained from gf_fopen on a gmem:// blob is a GF_FileIO with open == gfio_blob_open; gf_fclose calls it through gf_fileio_open_url and then reads e, which gfio_blob_open never assigns. The promoted call (os_file.c:1086 -> gfio_blob_open, rewritten in kg8/llm8/kg8x/llm8x, not in field8/field8x) is in the callee gf_fileio_open_url; it does not appear in Pulse's three-step trace, so the mechanical check says 'no promoted call' and the link is from reading the source and from the variant pattern. Trigger left n/a: gmem:// names are created internally (e.g. src/utils/cache.c:493, src/media_tools/html5_mse.c:856); no specific caller that opens such a handle with gf_fopen and closes it with gf_fclose was traced, so reachability from file content or options is not established, only that the handle kind exists and gf_fopen_ex returns it.",
+   "verification": "all cited lines read"
+  },
+  {
+   "id": 4,
+   "subject": "gpac-24c0988",
+   "file": "src/utils/os_file.c",
+   "procedure": "gf_fileio_factory",
+   "bug_type": "PULSE_UNINITIALIZED_VALUE",
+   "lines": [
+    1181
+   ],
+   "variants": [
+    "kg8",
+    "llm8",
+    "kg8x",
+    "llm8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": false,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "UNDECIDED",
+   "trigger": "n/a",
+   "cause": "NA",
+   "target_feasible": "n/a",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "source reading only (not in trace)",
+   "bug_key": "gpac-gfio-blob-open-no-out-error",
+   "evidence": "src/utils/os_file.c:1178-1181 (GF_Err e; gfio->open(gfio, new_res_url, \"url\", &e); if (e)), :966-974 (gfio_blob_open never writes *out_error); rewritten site at os_file.c:1180 -> gfio_blob_open (kg8/llm8/kg8x/llm8x); callers: src/media_tools/dash_client.c:4332, src/filters/dasher.c:752, write_nhnt.c:109, dmx_vobsub.c:123, write_nhml.c:133",
+   "rationale": "If gf_fileio_factory is called on a blob-backed GF_FileIO, e is read uninitialised, the same root cause as report 3. Whether any caller can pass a blob-backed GF_FileIO (they obtain it from gfio:// URLs) was not established by reading, so this is left undecided. The promoted call is in the reporting function (line 1180) but not in Pulse's trace.",
+   "verification": "all cited lines read"
+  },
+  {
+   "id": 5,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/pdb.c",
+   "procedure": "build_member_format",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    840
+   ],
+   "variants": [
+    "llm8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/pdb.c:819-823 (under_type from type_info->get_index, guarded by leaf_type == eLF_MEMBER/eLF_NESTTYPE), :834-918 (no free of under_type); tpi.c:1091-1100 (get_member_index allocates), tpi.c:2513,2528 (field assignments)",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:1088-1100); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2528 for eLF_MEMBER, 2513 for eLF_NESTTYPE), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "function body lines 800-850 read; every use of under_type in lines 805-918 listed by grep (819, 823, 834, 871: no free, no store); accessor allocation and field assignment lines read"
+  },
+  {
+   "id": 6,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/pdb.c",
+   "procedure": "get_enum_base_type_name",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    939
+   ],
+   "variants": [
+    "field8x",
+    "kg8x",
+    "llm8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true (get_enum_utype); get_pointer_utype in the field8x/kg8x traces is not the accessor of an enum record",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/pdb.c:936-946 (base_type local, never freed; the returned name points into its type_info); callers pdb.c:1090,1185 pass enum types; tpi.c:1188-1200 (get_enum_utype allocates), tpi.c:2435",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:1188-1200); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2435 for eLF_ENUM), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "function read in full (pdb.c:933-947); both call sites read and are inside 'case eLF_ENUM' (pdb.c:1089-1090, 1184-1185); accessor allocation and field assignment lines read"
+  },
+  {
+   "id": 7,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/tpi.c",
+   "procedure": "get_array_print_type",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    1676
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/tpi.c:1671-1696 (t from ti->get_element_type; only tmp_name is freed), :802-813 (get_array_element_type allocates), :2459-2462",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:806-813); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2459, with get_print_type = get_array_print_type at 2462), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "caller read in full; accessor allocation and field assignment lines read"
+  },
+  {
+   "id": 8,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/tpi.c",
+   "procedure": "get_bitfield_print_type",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    1792
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/tpi.c:1789-1822 (t from ti->get_base_type; only tmp_name freed), :855-866 (get_bitfield_base_type allocates), :2496-2497",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:860-866); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2496-2497), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "caller read in part; every use of the wrapper variable in the caller listed by grep (declaration, the accessor call, field reads only: no free, no store); accessor allocation and field assignment lines read"
+  },
+  {
+   "id": 9,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/tpi.c",
+   "procedure": "get_enum_print_type",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    1846
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true (get_enum_utype); the get_pointer_utype trace in field/kg variants is an infeasible target for an enum record",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/tpi.c:1842-1865 (t from ti->get_utype; only tmp_name freed), :1188-1200, :2435-2437",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:1188-1200); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2435-2437), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "caller read in part; every use of the wrapper variable in the caller listed by grep (declaration, the accessor call, field reads only: no free, no store); accessor allocation and field assignment lines read"
+  },
+  {
+   "id": 10,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/tpi.c",
+   "procedure": "get_member_print_type",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    2101
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true (get_member_index); get_nesttype_index/get_onemethod_index traces in field/kg variants are infeasible targets for a member record",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/tpi.c:2094-2110 (t from ti->get_index; nothing freed), :1088-1100, :2528-2530",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:1088-1100); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2528-2530), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "caller read in full (tpi.c:2094-2110); accessor allocation and field assignment lines read"
+  },
+  {
+   "id": 11,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/tpi.c",
+   "procedure": "get_modifier_print_type",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    1739
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/tpi.c:1730-1768 (stype from get_modified_type; only tmp_name freed), :985-1000 (get_modifier_modified_type allocates), :2465-2466",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:988-1000); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2465-2466), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "caller read in part; every use of the wrapper variable in the caller listed by grep (declaration, the accessor call, field reads only: no free, no store); accessor allocation and field assignment lines read"
+  },
+  {
+   "id": 12,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/tpi.c",
+   "procedure": "get_nesttype_print_type",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    2031
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true (get_nesttype_index); the other two targets in field/kg traces are infeasible for a nested-type record",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/tpi.c:2021-2066 (t from ti->get_index; only tmp_name freed), :1110-1125 (get_nesttype_index allocates), :2513-2515",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:1113-1125); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2513-2515), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "caller read in part; every use of the wrapper variable in the caller listed by grep (declaration, the accessor call, field reads only: no free, no store); accessor allocation and field assignment lines read"
+  },
+  {
+   "id": 13,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/tpi.c",
+   "procedure": "get_onemethod_print_type",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    2122
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true (get_onemethod_index); the other two targets in field/kg traces are infeasible for a one-method record",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/tpi.c:2112-2140 (t from ti->get_index; only tmp_name freed), :1135-1145 (get_onemethod_index allocates), :2536-2538",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:1138-1145); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2536-2538), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "caller read in part; every use of the wrapper variable in the caller listed by grep (declaration, the accessor call, field reads only: no free, no store); accessor allocation and field assignment lines read"
+  },
+  {
+   "id": 14,
+   "subject": "radare2-59a9dfb",
+   "file": "libr/bin/pdb/tpi.c",
+   "procedure": "get_pointer_print_type",
+   "bug_type": "MEMORY_LEAK_C",
+   "lines": [
+    1709
+   ],
+   "variants": [
+    "field8",
+    "kg8",
+    "llm8",
+    "field8x",
+    "kg8x"
+   ],
+   "mechanical": {
+    "trace_calls_promoted_target_at_rewritten_site": true,
+    "rewritten_site_in_reporting_procedure": true
+   },
+   "label": "TRUE",
+   "trigger": "input",
+   "cause": "TP_callee",
+   "target_feasible": "true (get_pointer_utype); the get_enum_utype trace in field/kg variants is an infeasible target for a pointer record",
+   "promoted_callee_involved": true,
+   "promoted_callee_involved_basis": "trace (mechanical)",
+   "bug_key": "r2-pdb-simple-type-wrapper-leak",
+   "evidence": "benchmarks/realworld/worktrees/radare2-59a9dfb/libr/bin/pdb/tpi.c:1699-1728 (t from ti->get_utype; only tmp_name freed), :1011-1020 (get_pointer_utype allocates), :2452-2453",
+   "rationale": "The promoted accessor allocates an SType wrapper with R_NEW0 when the referenced type index is a simple type and returns it through *ret_type (libr/bin/pdb/tpi.c:1013-1020); the caller keeps it only in a local and never frees it (the only frees in the caller are of tmp_name/name). The accessor is the one stored in that field for this leaf type (tpi.c:2452-2453), so the target is feasible. Trigger: a PDB type record of this kind whose referenced type is a simple (built-in) type; all allocations succeed.",
+   "verification": "caller read in full; accessor allocation and field assignment lines read"
+  }
+ ],
+ "counts": {
+  "TRUE": 13,
+  "FALSE": 0,
+  "UNDECIDED": 1,
+  "TRUE_with_promoted_callee": 11,
+  "TRUE_by_trigger": {
+   "input": 11,
+   "allocation-failure": 1,
+   "n/a": 1
+  }
+ }
+}

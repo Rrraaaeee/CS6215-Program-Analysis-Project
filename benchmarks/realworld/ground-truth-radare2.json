@@ -1,0 +1,77 @@
+{
+ "project": "radare2",
+ "snapshot": "59a9dfb60acf8b5c0312061cffd9693fc9526053",
+ "snapshot_date": "2021-10-30",
+ "snapshot_version": "5.4.3-git",
+ "selection_note": "Candidates were the 6 vulnerable_commits. Two tie at 2 CVEs present: 0ae4a5c3e (2017-02-20; CVE-2017-6197 + CVE-2017-6415) and 59a9dfb60 (2021-10-30; CVE-2022-28070 + CVE-2022-1382); the other four contain 1. The newer of the tied snapshots was chosen (tie-break: builds with the current toolchain; not based on tool results).",
+ "selection": [
+  {
+   "id": "radare2-CVE-2017-6197",
+   "cve": "CVE-2017-6197",
+   "present": false,
+   "reason": "fix 1ea23bd6 (2017-02-20) is an ancestor of the snapshot"
+  },
+  {
+   "id": "radare2-CVE-2017-6415",
+   "cve": "CVE-2017-6415",
+   "present": false,
+   "reason": "fix 68338b71 (2017-03-01) is an ancestor of the snapshot"
+  },
+  {
+   "id": "radare2-CVE-2017-7274",
+   "cve": "CVE-2017-7274",
+   "present": false,
+   "reason": "fix 7ab66cca (2017-03-27) is an ancestor of the snapshot"
+  },
+  {
+   "id": "radare2-CVE-2022-28070",
+   "cve": "CVE-2022-28070",
+   "present": true,
+   "reason": "snapshot is the parent of fix 4aff1bb0; fix not an ancestor, diff of libr/core/canal.c applies cleanly"
+  },
+  {
+   "id": "radare2-CVE-2022-1382",
+   "cve": "CVE-2022-1382",
+   "present": true,
+   "reason": "fix 48f0ea79 (2022-04-17) not an ancestor; diff of libr/bin/format/ne/ne.c applies cleanly"
+  },
+  {
+   "id": "radare2-CVE-2023-27114",
+   "cve": "CVE-2023-27114",
+   "present": false,
+   "reason": "fix a15067a8 not an ancestor, but its diff does not apply: libr/arch/p/wasm/wasm.c does not exist at the snapshot (the wasm disassembler lives at libr/asm/arch/wasm/wasm.c in 2021)"
+  }
+ ],
+ "bugs": [
+  {
+   "id": "radare2-CVE-2022-28070",
+   "cve": "CVE-2022-28070",
+   "file": "libr/core/canal.c",
+   "function": "__core_anal_fcn",
+   "sink_lines": [
+    834
+   ],
+   "root_cause": "While renaming an entry-point function, the loop over r_bin_get_symbols() passes sym->type to strcmp() without checking it; RBinSymbol.type can be NULL for symbols of corrupted binaries (fix adds `sym->type &&`).",
+   "is_null_deref": true,
+   "note": "NULL pointer is the field sym->type; the actual read happens inside libc strcmp called at line 834. Fix subject calls it an 'oobread crash' but the patch is a NULL check.",
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed"
+  },
+  {
+   "id": "radare2-CVE-2022-1382",
+   "cve": "CVE-2022-1382",
+   "file": "libr/bin/format/ne/ne.c",
+   "function": "r_bin_ne_get_segments",
+   "sink_lines": [
+    83
+   ],
+   "root_cause": "bin->segment_entries can be NULL (set only in __init, ne.c:568, which can return early or have its calloc fail) while ne_header->SegCount > 0, so se = &bin->segment_entries[i] (line 79) is dereferenced at se->length (fix adds `!bin->segment_entries` to the guard).",
+   "is_null_deref": true,
+   "note": "First dereference of se is line 83; lines 84-89 dereference the same pointer.",
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed"
+  }
+ ]
+}

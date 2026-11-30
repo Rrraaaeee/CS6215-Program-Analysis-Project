@@ -1,0 +1,44 @@
+[
+ {
+  "file": "src/utils/error.c",
+  "line": 719,
+  "col": 2,
+  "proposed": [
+   "default_log_callback_color",
+   "default_log_callback",
+   "gpac_on_logs@applications/gpac/main.c",
+   "scene_coding_log"
+  ],
+  "applied": [
+   "default_log_callback_color",
+   "default_log_callback"
+  ],
+  "dropped": {
+   "gpac_on_logs@applications/gpac/main.c": "export: 0 matching definitions",
+   "scene_coding_log": "not visible at call site"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/utils/error.c",
+  "line": 730,
+  "col": 2,
+  "proposed": [
+   "default_log_callback_color",
+   "default_log_callback",
+   "gpac_on_logs@applications/gpac/main.c",
+   "scene_coding_log"
+  ],
+  "applied": [
+   "default_log_callback_color",
+   "default_log_callback"
+  ],
+  "dropped": {
+   "gpac_on_logs@applications/gpac/main.c": "export: 0 matching definitions",
+   "scene_coding_log": "not visible at call site"
+  },
+  "status": "rewritten",
+  "exported": []
+ }
+]

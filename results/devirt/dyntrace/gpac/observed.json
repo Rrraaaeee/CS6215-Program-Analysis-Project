@@ -1,0 +1,1633 @@
+[
+ {
+  "file": "applications/mp4box/main.c",
+  "line": 3012,
+  "col": 10,
+  "targets": [
+   "parse_brand@applications/mp4box/main.c",
+   "parse_cryp@applications/mp4box/main.c",
+   "parse_dash_profile@applications/mp4box/main.c",
+   "parse_dnal@applications/mp4box/main.c",
+   "parse_dump_ts@applications/mp4box/main.c",
+   "parse_file_info@applications/mp4box/main.c",
+   "parse_split@applications/mp4box/main.c",
+   "parse_store_mode@applications/mp4box/main.c",
+   "parse_track_action@applications/mp4box/main.c",
+   "parse_track_dump@applications/mp4box/main.c",
+   "parse_ttxt@applications/mp4box/main.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 418,
+  "col": 8,
+  "targets": [
+   "filein_initialize@src/filters/in_file.c",
+   "fileout_initialize@src/filters/out_file.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 421,
+  "col": 8,
+  "targets": [
+   "cenc_enc_initialize@src/filters/encrypt_cenc_isma.c",
+   "dashdmx_initialize@src/filters/dmx_dash.c",
+   "dasher_initialize@src/filters/dasher.c",
+   "fileout_initialize@src/filters/out_file.c",
+   "inspect_initialize@src/filters/inspect.c",
+   "isoffin_initialize@src/filters/isoffin_read.c",
+   "m2tsdmx_initialize@src/filters/dmx_m2ts.c",
+   "mp4_mux_initialize@src/filters/mux_isom.c",
+   "mpgviddmx_initialize@src/filters/reframe_mpgvid.c",
+   "naludmx_initialize@src/filters/reframe_nalu.c",
+   "nhmldmx_initialize@src/filters/dmx_nhml.c",
+   "reframer_initialize@src/filters/reframer.c",
+   "tsmux_initialize@src/filters/mux_ts.c",
+   "txtin_initialize@src/filters/load_text.c",
+   "writegen_initialize@src/filters/write_generic.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 2381,
+  "col": 7,
+  "targets": [
+   "adts_dmx_process@src/filters/reframe_adts.c",
+   "adtsmx_process@src/filters/rewrite_adts.c",
+   "av1dmx_process@src/filters/reframe_av1.c",
+   "dashdmx_process@src/filters/dmx_dash.c",
+   "dasher_process@src/filters/dasher.c",
+   "filein_process@src/filters/in_file.c",
+   "fileout_process@src/filters/out_file.c",
+   "img_process@src/filters/reframe_img.c",
+   "inspect_process@src/filters/inspect.c",
+   "isoffin_process@src/filters/isoffin_read.c",
+   "m2tsdmx_process@src/filters/dmx_m2ts.c",
+   "m4vmx_process@src/filters/rewrite_mp4v.c",
+   "mp3_dmx_process@src/filters/reframe_mp3.c",
+   "mp4_mux_process@src/filters/mux_isom.c",
+   "mpgviddmx_process@src/filters/reframe_mpgvid.c",
+   "naludmx_process@src/filters/reframe_nalu.c",
+   "nalumx_process@src/filters/rewrite_nalu.c",
+   "nhmldmx_process@src/filters/dmx_nhml.c",
+   "obumx_process@src/filters/rewrite_obu.c",
+   "reframer_process@src/filters/reframer.c",
+   "tsmux_process@src/filters/mux_ts.c",
+   "txtin_process@src/filters/load_text.c",
+   "vttmx_process@src/filters/write_vtt.c",
+   "writegen_process@src/filters/write_generic.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 2812,
+  "col": 3,
+  "targets": [
+   "filein_finalize@src/filters/in_file.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 3044,
+  "col": 3,
+  "targets": [
+   "filein_finalize@src/filters/in_file.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter.c",
+  "line": 3544,
+  "col": 13,
+  "targets": [
+   "ac3dmx_probe_data@src/filters/reframe_ac3.c",
+   "adts_dmx_probe_data@src/filters/reframe_adts.c",
+   "amrdmx_probe_data@src/filters/reframe_amr.c",
+   "av1dmx_probe_data@src/filters/reframe_av1.c",
+   "ctxload_probe_data@src/filters/load_bt_xmt.c",
+   "dashdmx_probe_data@src/filters/dmx_dash.c",
+   "filelist_probe_data@src/filters/filelist.c",
+   "flac_dmx_probe_data@src/filters/reframe_flac.c",
+   "gsfdmx_probe_data@src/filters/dmx_gsf.c",
+   "h263dmx_probe_data@src/filters/reframe_h263.c",
+   "img_probe_data@src/filters/reframe_img.c",
+   "isoffin_probe_data@src/filters/isoffin_read.c",
+   "latm_dmx_probe_data@src/filters/reframe_latm.c",
+   "m2psdmx_probe_data@src/filters/dmx_mpegps.c",
+   "m2tsdmx_probe_data@src/filters/dmx_m2ts.c",
+   "mhas_dmx_probe_data@src/filters/reframe_mhas.c",
+   "mp3_dmx_probe_data@src/filters/reframe_mp3.c",
+   "mpgvdmx_probe_data@src/filters/reframe_mpgvid.c",
+   "naludmx_probe_data@src/filters/reframe_nalu.c",
+   "oggdmx_probe_data@src/filters/dmx_ogg.c",
+   "proresdmx_probe_data@src/filters/reframe_prores.c",
+   "qcpdmx_probe_data@src/filters/reframe_qcp.c",
+   "rtpin_probe_data@src/filters/in_rtp.c",
+   "safdmx_probe_data@src/filters/dmx_saf.c",
+   "truehd_probe_data@src/filters/reframe_truehd.c",
+   "txtin_probe_data@src/filters/load_text.c",
+   "vobsubdmx_probe_data@src/filters/dmx_vobsub.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_pck.c",
+  "line": 464,
+  "col": 23,
+  "targets": [
+   "filein_pck_destructor@src/filters/in_file.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_pid.c",
+  "line": 712,
+  "col": 6,
+  "targets": [
+   "adts_dmx_configure_pid@src/filters/reframe_adts.c",
+   "adtsmx_configure_pid@src/filters/rewrite_adts.c",
+   "av1dmx_configure_pid@src/filters/reframe_av1.c",
+   "dashdmx_configure_pid@src/filters/dmx_dash.c",
+   "dasher_configure_pid@src/filters/dasher.c",
+   "fileout_configure_pid@src/filters/out_file.c",
+   "img_configure_pid@src/filters/reframe_img.c",
+   "inspect_config_input@src/filters/inspect.c",
+   "isoffin_configure_pid@src/filters/isoffin_read.c",
+   "m2tsdmx_configure_pid@src/filters/dmx_m2ts.c",
+   "m4vmx_configure_pid@src/filters/rewrite_mp4v.c",
+   "mp3_dmx_configure_pid@src/filters/reframe_mp3.c",
+   "mp4_mux_configure_pid@src/filters/mux_isom.c",
+   "mpgviddmx_configure_pid@src/filters/reframe_mpgvid.c",
+   "naludmx_configure_pid@src/filters/reframe_nalu.c",
+   "nalumx_configure_pid@src/filters/rewrite_nalu.c",
+   "nhmldmx_configure_pid@src/filters/dmx_nhml.c",
+   "obumx_configure_pid@src/filters/rewrite_obu.c",
+   "reframer_configure_pid@src/filters/reframer.c",
+   "tsmux_configure_pid@src/filters/mux_ts.c",
+   "txtin_configure_pid@src/filters/load_text.c",
+   "vttmx_configure_pid@src/filters/write_vtt.c",
+   "writegen_configure_pid@src/filters/write_generic.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_pid.c",
+  "line": 4401,
+  "col": 4,
+  "targets": [
+   "reframer_process_event@src/filters/reframer.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_pid.c",
+  "line": 5259,
+  "col": 10,
+  "targets": [
+   "adts_dmx_process_event@src/filters/reframe_adts.c",
+   "av1dmx_process_event@src/filters/reframe_av1.c",
+   "dashdmx_process_event@src/filters/dmx_dash.c",
+   "dasher_process_event@src/filters/dasher.c",
+   "fileout_process_event@src/filters/out_file.c",
+   "img_process_event@src/filters/reframe_img.c",
+   "inspect_process_event@src/filters/inspect.c",
+   "isoffin_process_event@src/filters/isoffin_read.c",
+   "m2tsdmx_process_event@src/filters/dmx_m2ts.c",
+   "mp3_dmx_process_event@src/filters/reframe_mp3.c",
+   "mp4_mux_process_event@src/filters/mux_isom.c",
+   "mpgviddmx_process_event@src/filters/reframe_mpgvid.c",
+   "naludmx_process_event@src/filters/reframe_nalu.c",
+   "nhmldmx_process_event@src/filters/dmx_nhml.c",
+   "tsmux_process_event@src/filters/mux_ts.c",
+   "txtin_process_event@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_pid.c",
+  "line": 6049,
+  "col": 15,
+  "targets": [
+   "adts_dmx_process_event@src/filters/reframe_adts.c",
+   "av1dmx_process_event@src/filters/reframe_av1.c",
+   "dashdmx_process_event@src/filters/dmx_dash.c",
+   "dasher_process_event@src/filters/dasher.c",
+   "filein_process_event@src/filters/in_file.c",
+   "img_process_event@src/filters/reframe_img.c",
+   "isoffin_process_event@src/filters/isoffin_read.c",
+   "m2tsdmx_process_event@src/filters/dmx_m2ts.c",
+   "mp3_dmx_process_event@src/filters/reframe_mp3.c",
+   "mp4_mux_process_event@src/filters/mux_isom.c",
+   "mpgviddmx_process_event@src/filters/reframe_mpgvid.c",
+   "naludmx_process_event@src/filters/reframe_nalu.c",
+   "nhmldmx_process_event@src/filters/dmx_nhml.c",
+   "reframer_process_event@src/filters/reframer.c",
+   "tsmux_process_event@src/filters/mux_ts.c",
+   "txtin_process_event@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_props.c",
+  "line": 53,
+  "col": 11,
+  "targets": [
+   "gf_audio_fmt_parse@src/utils/constants.c",
+   "gf_pixel_fmt_parse@src/utils/constants.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_props.c",
+  "line": 1132,
+  "col": 25,
+  "targets": [
+   "dashdmx_merge_prop@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_queue.c",
+  "line": 103,
+  "col": 33,
+  "targets": [
+   "gf_filterpacket_del@src/filter_core/filter.c",
+   "gf_propalloc_del@src/filter_core/filter_session.c",
+   "gf_propmap_del@src/filter_core/filter_props.c",
+   "gf_void_del@src/filter_core/filter.c",
+   "task_del@src/filter_core/filter.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_queue.c",
+  "line": 347,
+  "col": 9,
+  "targets": [
+   "pck_queue_enum@src/filter_core/filter_pck.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 624,
+  "col": 5,
+  "targets": [
+   "adts_dmx_finalize@src/filters/reframe_adts.c",
+   "adtsmx_finalize@src/filters/rewrite_adts.c",
+   "av1dmx_finalize@src/filters/reframe_av1.c",
+   "cenc_enc_finalize@src/filters/encrypt_cenc_isma.c",
+   "dashdmx_finalize@src/filters/dmx_dash.c",
+   "dasher_finalize@src/filters/dasher.c",
+   "filein_finalize@src/filters/in_file.c",
+   "fileout_finalize@src/filters/out_file.c",
+   "inspect_finalize@src/filters/inspect.c",
+   "isoffin_finalize@src/filters/isoffin_read.c",
+   "m2tsdmx_finalize@src/filters/dmx_m2ts.c",
+   "mp3_dmx_finalize@src/filters/reframe_mp3.c",
+   "mp4_mux_finalize@src/filters/mux_isom.c",
+   "mpgviddmx_finalize@src/filters/reframe_mpgvid.c",
+   "naludmx_finalize@src/filters/reframe_nalu.c",
+   "nalumx_finalize@src/filters/rewrite_nalu.c",
+   "nhmldmx_finalize@src/filters/dmx_nhml.c",
+   "obumx_finalize@src/filters/rewrite_obu.c",
+   "reframer_finalize@src/filters/reframer.c",
+   "tsmux_finalize@src/filters/mux_ts.c",
+   "txtin_finalize@src/filters/load_text.c",
+   "vttmx_finalize@src/filters/write_vtt.c",
+   "writegen_finalize@src/filters/write_generic.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 788,
+  "col": 3,
+  "targets": [
+   "gf_filter_process_task@src/filter_core/filter.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 1584,
+  "col": 3,
+  "targets": [
+   "gf_filter_pid_connect_task@src/filter_core/filter_pid.c",
+   "gf_filter_pid_del_task@src/filter_core/filter_pid.c",
+   "gf_filter_pid_init_task@src/filter_core/filter_pid.c",
+   "gf_filter_pid_inst_delete_task@src/filter_core/filter_pid.c",
+   "gf_filter_pid_reset_stop_task@src/filter_core/filter_pid.c",
+   "gf_filter_pid_reset_task@src/filter_core/filter_pid.c",
+   "gf_filter_pid_send_event_downstream@src/filter_core/filter_pid.c",
+   "gf_filter_process_task@src/filter_core/filter.c",
+   "gf_filter_remove_task@src/filter_core/filter.c",
+   "gf_filter_setup_failure_task@src/filter_core/filter.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 2640,
+  "col": 7,
+  "targets": [
+   "avimux_probe_url@src/filters/mux_avi.c",
+   "compose_probe_url@src/filters/compose.c",
+   "cryptfile_probe_url@src/filters/io_fcryp.c",
+   "filein_probe_url@src/filters/in_file.c",
+   "fileout_probe_url@src/filters/out_file.c",
+   "httpin_probe_url@src/filters/in_http.c",
+   "httpout_probe_url@src/filters/out_http.c",
+   "pipein_probe_url@src/filters/in_pipe.c",
+   "pipeout_probe_url@src/filters/out_pipe.c",
+   "routein_probe_url@src/filters/in_route.c",
+   "routeout_probe_url@src/filters/out_route.c",
+   "rtpin_probe_url@src/filters/in_rtp.c",
+   "rtpout_probe_url@src/filters/out_rtp.c",
+   "rtspout_probe_url@src/filters/out_rtsp.c",
+   "sockin_probe_url@src/filters/in_sock.c",
+   "sockout_probe_url@src/filters/out_sock.c"
+  ]
+ },
+ {
+  "file": "src/filter_core/filter_session.c",
+  "line": 3374,
+  "col": 8,
+  "targets": [
+   "on_dasher_event@src/media_tools/dash_segmenter.c",
+   "on_frag_event@src/media_tools/isom_tools.c",
+   "on_split_event@applications/mp4box/fileimport.c"
+  ]
+ },
+ {
+  "file": "src/filters/load_text.c",
+  "line": 3332,
+  "col": 6,
+  "targets": [
+   "gf_text_process_sub@src/filters/load_text.c",
+   "gf_text_process_ttml@src/filters/load_text.c",
+   "txtin_process_srt@src/filters/load_text.c",
+   "txtin_process_ttxt@src/filters/load_text.c",
+   "txtin_process_webvtt@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/filters/mux_ts.c",
+  "line": 628,
+  "col": 3,
+  "targets": [
+   "gf_m2ts_output_ctrl@src/media_tools/m2ts_mux.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c",
+  "line": 0,
+  "col": 0,
+  "targets": [
+   "MP4T_OnPacketDone@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c",
+  "line": 420,
+  "col": 3,
+  "targets": [
+   "MP4T_OnNewPacket@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c",
+  "line": 434,
+  "col": 3,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_3gpp.c",
+  "line": 440,
+  "col": 5,
+  "targets": [
+   "MP4T_OnDataRef@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg12.c",
+  "line": 40,
+  "col": 3,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg12.c",
+  "line": 45,
+  "col": 4,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg12.c",
+  "line": 49,
+  "col": 3,
+  "targets": [
+   "MP4T_OnPacketDone@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg12.c",
+  "line": 63,
+  "col": 2,
+  "targets": [
+   "MP4T_OnNewPacket@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg12.c",
+  "line": 94,
+  "col": 4,
+  "targets": [
+   "MP4T_OnDataRef@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 273,
+  "col": 4,
+  "targets": [
+   "MP4T_OnNewPacket@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 321,
+  "col": 4,
+  "targets": [
+   "MP4T_OnDataRef@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 383,
+  "col": 3,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 390,
+  "col": 3,
+  "targets": [
+   "MP4T_OnPacketDone@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 419,
+  "col": 3,
+  "targets": [
+   "MP4T_OnPacketDone@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 431,
+  "col": 3,
+  "targets": [
+   "MP4T_OnNewPacket@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 463,
+  "col": 5,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 469,
+  "col": 4,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 474,
+  "col": 4,
+  "targets": [
+   "MP4T_OnDataRef@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 482,
+  "col": 4,
+  "targets": [
+   "MP4T_OnPacketDone@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 510,
+  "col": 4,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 514,
+  "col": 5,
+  "targets": [
+   "MP4T_OnDataRef@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 523,
+  "col": 4,
+  "targets": [
+   "MP4T_OnPacketDone@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 530,
+  "col": 5,
+  "targets": [
+   "MP4T_OnNewPacket@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 554,
+  "col": 4,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 557,
+  "col": 3,
+  "targets": [
+   "MP4T_OnPacketDone@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 568,
+  "col": 3,
+  "targets": [
+   "MP4T_OnNewPacket@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 609,
+  "col": 4,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 614,
+  "col": 4,
+  "targets": [
+   "MP4T_OnDataRef@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 623,
+  "col": 5,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 626,
+  "col": 4,
+  "targets": [
+   "MP4T_OnPacketDone@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 655,
+  "col": 4,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 666,
+  "col": 4,
+  "targets": [
+   "MP4T_OnData@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 670,
+  "col": 5,
+  "targets": [
+   "MP4T_OnDataRef@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 679,
+  "col": 4,
+  "targets": [
+   "MP4T_OnPacketDone@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/ietf/rtp_pck_mpeg4.c",
+  "line": 686,
+  "col": 5,
+  "targets": [
+   "MP4T_OnNewPacket@src/media_tools/isom_hinter.c"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1664,
+  "col": 6,
+  "targets": [
+   "audio_sample_entry_box_new@src/isomedia/box_code_base.c",
+   "av1c_box_new@src/isomedia/avc_ext.c",
+   "avcc_box_new@src/isomedia/avc_ext.c",
+   "blnk_box_new@src/isomedia/box_code_3gpp.c",
+   "boxstring_box_new@src/media_tools/webvtt.c",
+   "btrt_box_new@src/isomedia/avc_ext.c",
+   "colr_box_new@src/isomedia/iff.c",
+   "ctts_box_new@src/isomedia/box_code_base.c",
+   "databox_box_new@src/isomedia/box_code_apple.c",
+   "dinf_box_new@src/isomedia/box_code_base.c",
+   "dref_box_new@src/isomedia/box_code_base.c",
+   "edts_box_new@src/isomedia/box_code_base.c",
+   "elst_box_new@src/isomedia/box_code_base.c",
+   "esds_box_new@src/isomedia/box_code_base.c",
+   "free_box_new@src/isomedia/box_code_base.c",
+   "ftab_box_new@src/isomedia/box_code_3gpp.c",
+   "ftyp_box_new@src/isomedia/box_code_base.c",
+   "ghnt_box_new@src/isomedia/hinting.c",
+   "gnra_box_new@src/isomedia/box_code_base.c",
+   "gnrv_box_new@src/isomedia/box_code_base.c",
+   "hdlr_box_new@src/isomedia/box_code_base.c",
+   "hmhd_box_new@src/isomedia/box_code_base.c",
+   "hnti_box_new@src/isomedia/box_code_base.c",
+   "hvcc_box_new@src/isomedia/avc_ext.c",
+   "ilst_box_new@src/isomedia/box_code_apple.c",
+   "ilst_item_box_new@src/isomedia/box_code_apple.c",
+   "iods_box_new@src/isomedia/box_code_base.c",
+   "lsr1_box_new@src/isomedia/box_code_base.c",
+   "lsrc_box_new@src/isomedia/box_code_base.c",
+   "mdat_box_new@src/isomedia/box_code_base.c",
+   "mdhd_box_new@src/isomedia/box_code_base.c",
+   "mdia_box_new@src/isomedia/box_code_base.c",
+   "mehd_box_new@src/isomedia/box_code_base.c",
+   "meta_box_new@src/isomedia/box_code_meta.c",
+   "metx_box_new@src/isomedia/box_code_base.c",
+   "mfhd_box_new@src/isomedia/box_code_base.c",
+   "minf_box_new@src/isomedia/box_code_base.c",
+   "moof_box_new@src/isomedia/box_code_base.c",
+   "moov_box_new@src/isomedia/box_code_base.c",
+   "mp4s_box_new@src/isomedia/box_code_base.c",
+   "mvex_box_new@src/isomedia/box_code_base.c",
+   "mvhd_box_new@src/isomedia/box_code_base.c",
+   "nmhd_box_new@src/isomedia/box_code_base.c",
+   "pasp_box_new@src/isomedia/box_code_base.c",
+   "reftype_box_new@src/isomedia/box_code_base.c",
+   "rtp_hnti_box_new@src/isomedia/box_code_base.c",
+   "rtpo_box_new@src/isomedia/box_code_base.c",
+   "sdp_box_new@src/isomedia/box_code_base.c",
+   "sdtp_box_new@src/isomedia/box_code_base.c",
+   "sidx_box_new@src/isomedia/box_code_base.c",
+   "smhd_box_new@src/isomedia/box_code_base.c",
+   "stbl_box_new@src/isomedia/box_code_base.c",
+   "stco_box_new@src/isomedia/box_code_base.c",
+   "stsc_box_new@src/isomedia/box_code_base.c",
+   "stsd_box_new@src/isomedia/box_code_base.c",
+   "stss_box_new@src/isomedia/box_code_base.c",
+   "stsz_box_new@src/isomedia/box_code_base.c",
+   "stts_box_new@src/isomedia/box_code_base.c",
+   "styl_box_new@src/isomedia/box_code_3gpp.c",
+   "tfdt_box_new@src/isomedia/box_code_base.c",
+   "tfhd_box_new@src/isomedia/box_code_base.c",
+   "tims_box_new@src/isomedia/box_code_base.c",
+   "tkhd_box_new@src/isomedia/box_code_base.c",
+   "traf_box_new@src/isomedia/box_code_base.c",
+   "trak_box_new@src/isomedia/box_code_base.c",
+   "tref_box_new@src/isomedia/box_code_base.c",
+   "trex_box_new@src/isomedia/box_code_base.c",
+   "trun_box_new@src/isomedia/box_code_base.c",
+   "tx3g_box_new@src/isomedia/box_code_3gpp.c",
+   "udta_box_new@src/isomedia/box_code_base.c",
+   "url_box_new@src/isomedia/box_code_base.c",
+   "video_sample_entry_box_new@src/isomedia/box_code_base.c",
+   "vmhd_box_new@src/isomedia/box_code_base.c",
+   "vpcc_box_new@src/isomedia/avc_ext.c",
+   "vtcu_box_new@src/media_tools/webvtt.c",
+   "vtte_box_new@src/media_tools/webvtt.c",
+   "wvtt_box_new@src/media_tools/webvtt.c"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1757,
+  "col": 8,
+  "targets": [
+   "audio_sample_entry_on_child_box@src/isomedia/box_code_base.c",
+   "dinf_on_child_box@src/isomedia/box_code_base.c",
+   "edts_on_child_box@src/isomedia/box_code_base.c",
+   "hnti_on_child_box@src/isomedia/box_code_base.c",
+   "lsr1_on_child_box@src/isomedia/box_code_base.c",
+   "mdia_on_child_box@src/isomedia/box_code_base.c",
+   "meta_on_child_box@src/isomedia/box_code_meta.c",
+   "metx_on_child_box@src/isomedia/box_code_base.c",
+   "minf_on_child_box@src/isomedia/box_code_base.c",
+   "moof_on_child_box@src/isomedia/box_code_base.c",
+   "moov_on_child_box@src/isomedia/box_code_base.c",
+   "mp4s_on_child_box@src/isomedia/box_code_base.c",
+   "mvex_on_child_box@src/isomedia/box_code_base.c",
+   "stbl_on_child_box@src/isomedia/box_code_base.c",
+   "stsd_on_child_box@src/isomedia/box_code_base.c",
+   "traf_on_child_box@src/isomedia/box_code_base.c",
+   "trak_on_child_box@src/isomedia/box_code_base.c",
+   "tx3g_on_child_box@src/isomedia/box_code_3gpp.c",
+   "udta_on_child_box@src/isomedia/box_code_base.c",
+   "video_sample_entry_on_child_box@src/isomedia/box_code_base.c",
+   "vtcu_on_child_box@src/media_tools/webvtt.c",
+   "wvtt_on_child_box@src/media_tools/webvtt.c"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1785,
+  "col": 3,
+  "targets": [
+   "audio_sample_entry_box_del@src/isomedia/box_code_base.c",
+   "av1c_box_del@src/isomedia/avc_ext.c",
+   "avcc_box_del@src/isomedia/avc_ext.c",
+   "blnk_box_del@src/isomedia/box_code_3gpp.c",
+   "boxstring_box_del@src/media_tools/webvtt.c",
+   "btrt_box_del@src/isomedia/avc_ext.c",
+   "colr_box_del@src/isomedia/iff.c",
+   "ctts_box_del@src/isomedia/box_code_base.c",
+   "databox_box_del@src/isomedia/box_code_apple.c",
+   "dinf_box_del@src/isomedia/box_code_base.c",
+   "dref_box_del@src/isomedia/box_code_base.c",
+   "edts_box_del@src/isomedia/box_code_base.c",
+   "elst_box_del@src/isomedia/box_code_base.c",
+   "esds_box_del@src/isomedia/box_code_base.c",
+   "free_box_del@src/isomedia/box_code_base.c",
+   "ftab_box_del@src/isomedia/box_code_3gpp.c",
+   "ftyp_box_del@src/isomedia/box_code_base.c",
+   "ghnt_box_del@src/isomedia/hinting.c",
+   "gnra_box_del@src/isomedia/box_code_base.c",
+   "gnrv_box_del@src/isomedia/box_code_base.c",
+   "hdlr_box_del@src/isomedia/box_code_base.c",
+   "hmhd_box_del@src/isomedia/box_code_base.c",
+   "hnti_box_del@src/isomedia/box_code_base.c",
+   "hvcc_box_del@src/isomedia/avc_ext.c",
+   "ilst_box_del@src/isomedia/box_code_apple.c",
+   "ilst_item_box_del@src/isomedia/box_code_apple.c",
+   "iods_box_del@src/isomedia/box_code_base.c",
+   "lsr1_box_del@src/isomedia/box_code_base.c",
+   "lsrc_box_del@src/isomedia/box_code_base.c",
+   "mdat_box_del@src/isomedia/box_code_base.c",
+   "mdhd_box_del@src/isomedia/box_code_base.c",
+   "mdia_box_del@src/isomedia/box_code_base.c",
+   "mehd_box_del@src/isomedia/box_code_base.c",
+   "meta_box_del@src/isomedia/box_code_meta.c",
+   "metx_box_del@src/isomedia/box_code_base.c",
+   "mfhd_box_del@src/isomedia/box_code_base.c",
+   "minf_box_del@src/isomedia/box_code_base.c",
+   "moof_box_del@src/isomedia/box_code_base.c",
+   "moov_box_del@src/isomedia/box_code_base.c",
+   "mp4s_box_del@src/isomedia/box_code_base.c",
+   "mvex_box_del@src/isomedia/box_code_base.c",
+   "mvhd_box_del@src/isomedia/box_code_base.c",
+   "nmhd_box_del@src/isomedia/box_code_base.c",
+   "pasp_box_del@src/isomedia/box_code_base.c",
+   "reftype_box_del@src/isomedia/box_code_base.c",
+   "rtp_hnti_box_del@src/isomedia/box_code_base.c",
+   "rtpo_box_del@src/isomedia/box_code_base.c",
+   "sdp_box_del@src/isomedia/box_code_base.c",
+   "sdtp_box_del@src/isomedia/box_code_base.c",
+   "sidx_box_del@src/isomedia/box_code_base.c",
+   "smhd_box_del@src/isomedia/box_code_base.c",
+   "stbl_box_del@src/isomedia/box_code_base.c",
+   "stco_box_del@src/isomedia/box_code_base.c",
+   "stsc_box_del@src/isomedia/box_code_base.c",
+   "stsd_box_del@src/isomedia/box_code_base.c",
+   "stss_box_del@src/isomedia/box_code_base.c",
+   "stsz_box_del@src/isomedia/box_code_base.c",
+   "stts_box_del@src/isomedia/box_code_base.c",
+   "styl_box_del@src/isomedia/box_code_3gpp.c",
+   "tfdt_box_del@src/isomedia/box_code_base.c",
+   "tfhd_box_del@src/isomedia/box_code_base.c",
+   "tims_box_del@src/isomedia/box_code_base.c",
+   "tkhd_box_del@src/isomedia/box_code_base.c",
+   "traf_box_del@src/isomedia/box_code_base.c",
+   "trak_box_del@src/isomedia/box_code_base.c",
+   "tref_box_del@src/isomedia/box_code_base.c",
+   "trex_box_del@src/isomedia/box_code_base.c",
+   "trun_box_del@src/isomedia/box_code_base.c",
+   "tx3g_box_del@src/isomedia/box_code_3gpp.c",
+   "udta_box_del@src/isomedia/box_code_base.c",
+   "url_box_del@src/isomedia/box_code_base.c",
+   "video_sample_entry_box_del@src/isomedia/box_code_base.c",
+   "vmhd_box_del@src/isomedia/box_code_base.c",
+   "vpcc_box_del@src/isomedia/avc_ext.c",
+   "vtcu_box_del@src/media_tools/webvtt.c",
+   "vtte_box_del@src/media_tools/webvtt.c",
+   "wvtt_box_del@src/media_tools/webvtt.c"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1801,
+  "col": 9,
+  "targets": [
+   "audio_sample_entry_box_read@src/isomedia/box_code_base.c",
+   "av1c_box_read@src/isomedia/avc_ext.c",
+   "avcc_box_read@src/isomedia/avc_ext.c",
+   "blnk_box_read@src/isomedia/box_code_3gpp.c",
+   "boxstring_box_read@src/media_tools/webvtt.c",
+   "btrt_box_read@src/isomedia/avc_ext.c",
+   "colr_box_read@src/isomedia/iff.c",
+   "ctts_box_read@src/isomedia/box_code_base.c",
+   "databox_box_read@src/isomedia/box_code_apple.c",
+   "dinf_box_read@src/isomedia/box_code_base.c",
+   "dref_box_read@src/isomedia/box_code_base.c",
+   "edts_box_read@src/isomedia/box_code_base.c",
+   "elst_box_read@src/isomedia/box_code_base.c",
+   "esds_box_read@src/isomedia/box_code_base.c",
+   "free_box_read@src/isomedia/box_code_base.c",
+   "ftab_box_read@src/isomedia/box_code_3gpp.c",
+   "ftyp_box_read@src/isomedia/box_code_base.c",
+   "ghnt_box_read@src/isomedia/hinting.c",
+   "hdlr_box_read@src/isomedia/box_code_base.c",
+   "hmhd_box_read@src/isomedia/box_code_base.c",
+   "hnti_box_read@src/isomedia/box_code_base.c",
+   "hvcc_box_read@src/isomedia/avc_ext.c",
+   "ilst_box_read@src/isomedia/box_code_apple.c",
+   "ilst_item_box_read@src/isomedia/box_code_apple.c",
+   "iods_box_read@src/isomedia/box_code_base.c",
+   "lsr1_box_read@src/isomedia/box_code_base.c",
+   "lsrc_box_read@src/isomedia/box_code_base.c",
+   "mdat_box_read@src/isomedia/box_code_base.c",
+   "mdhd_box_read@src/isomedia/box_code_base.c",
+   "mdia_box_read@src/isomedia/box_code_base.c",
+   "mehd_box_read@src/isomedia/box_code_base.c",
+   "meta_box_read@src/isomedia/box_code_meta.c",
+   "metx_box_read@src/isomedia/box_code_base.c",
+   "mfhd_box_read@src/isomedia/box_code_base.c",
+   "minf_box_read@src/isomedia/box_code_base.c",
+   "moof_box_read@src/isomedia/box_code_base.c",
+   "moov_box_read@src/isomedia/box_code_base.c",
+   "mp4s_box_read@src/isomedia/box_code_base.c",
+   "mvex_box_read@src/isomedia/box_code_base.c",
+   "mvhd_box_read@src/isomedia/box_code_base.c",
+   "nmhd_box_read@src/isomedia/box_code_base.c",
+   "pasp_box_read@src/isomedia/box_code_base.c",
+   "reftype_box_read@src/isomedia/box_code_base.c",
+   "rtp_hnti_box_read@src/isomedia/box_code_base.c",
+   "sdp_box_read@src/isomedia/box_code_base.c",
+   "sidx_box_read@src/isomedia/box_code_base.c",
+   "smhd_box_read@src/isomedia/box_code_base.c",
+   "stbl_box_read@src/isomedia/box_code_base.c",
+   "stco_box_read@src/isomedia/box_code_base.c",
+   "stsc_box_read@src/isomedia/box_code_base.c",
+   "stsd_box_read@src/isomedia/box_code_base.c",
+   "stss_box_read@src/isomedia/box_code_base.c",
+   "stsz_box_read@src/isomedia/box_code_base.c",
+   "stts_box_read@src/isomedia/box_code_base.c",
+   "styl_box_read@src/isomedia/box_code_3gpp.c",
+   "tfdt_box_read@src/isomedia/box_code_base.c",
+   "tfhd_box_read@src/isomedia/box_code_base.c",
+   "tims_box_read@src/isomedia/box_code_base.c",
+   "tkhd_box_read@src/isomedia/box_code_base.c",
+   "traf_box_read@src/isomedia/box_code_base.c",
+   "trak_box_read@src/isomedia/box_code_base.c",
+   "tref_box_read@src/isomedia/box_code_base.c",
+   "trex_box_read@src/isomedia/box_code_base.c",
+   "trun_box_read@src/isomedia/box_code_base.c",
+   "tx3g_box_read@src/isomedia/box_code_3gpp.c",
+   "udta_box_read@src/isomedia/box_code_base.c",
+   "url_box_read@src/isomedia/box_code_base.c",
+   "video_sample_entry_box_read@src/isomedia/box_code_base.c",
+   "vmhd_box_read@src/isomedia/box_code_base.c",
+   "vpcc_box_read@src/isomedia/avc_ext.c",
+   "vtcu_box_read@src/media_tools/webvtt.c",
+   "vtte_box_read@src/media_tools/webvtt.c",
+   "wvtt_box_read@src/media_tools/webvtt.c"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1813,
+  "col": 9,
+  "targets": [
+   "audio_sample_entry_box_write@src/isomedia/box_code_base.c",
+   "av1c_box_write@src/isomedia/avc_ext.c",
+   "avcc_box_write@src/isomedia/avc_ext.c",
+   "blnk_box_write@src/isomedia/box_code_3gpp.c",
+   "boxstring_box_write@src/media_tools/webvtt.c",
+   "btrt_box_write@src/isomedia/avc_ext.c",
+   "colr_box_write@src/isomedia/iff.c",
+   "ctts_box_write@src/isomedia/box_code_base.c",
+   "databox_box_write@src/isomedia/box_code_apple.c",
+   "dinf_box_write@src/isomedia/box_code_base.c",
+   "dref_box_write@src/isomedia/box_code_base.c",
+   "edts_box_write@src/isomedia/box_code_base.c",
+   "elst_box_write@src/isomedia/box_code_base.c",
+   "esds_box_write@src/isomedia/box_code_base.c",
+   "free_box_write@src/isomedia/box_code_base.c",
+   "ftab_box_write@src/isomedia/box_code_3gpp.c",
+   "ftyp_box_write@src/isomedia/box_code_base.c",
+   "ghnt_box_write@src/isomedia/hinting.c",
+   "gnra_box_write@src/isomedia/box_code_base.c",
+   "gnrv_box_write@src/isomedia/box_code_base.c",
+   "hdlr_box_write@src/isomedia/box_code_base.c",
+   "hmhd_box_write@src/isomedia/box_code_base.c",
+   "hnti_box_write@src/isomedia/box_code_base.c",
+   "hvcc_box_write@src/isomedia/avc_ext.c",
+   "ilst_box_write@src/isomedia/box_code_apple.c",
+   "ilst_item_box_write@src/isomedia/box_code_apple.c",
+   "iods_box_write@src/isomedia/box_code_base.c",
+   "lsr1_box_write@src/isomedia/box_code_base.c",
+   "lsrc_box_write@src/isomedia/box_code_base.c",
+   "mdat_box_write@src/isomedia/box_code_base.c",
+   "mdhd_box_write@src/isomedia/box_code_base.c",
+   "mdia_box_write@src/isomedia/box_code_base.c",
+   "mehd_box_write@src/isomedia/box_code_base.c",
+   "meta_box_write@src/isomedia/box_code_meta.c",
+   "metx_box_write@src/isomedia/box_code_base.c",
+   "mfhd_box_write@src/isomedia/box_code_base.c",
+   "minf_box_write@src/isomedia/box_code_base.c",
+   "moof_box_write@src/isomedia/box_code_base.c",
+   "moov_box_write@src/isomedia/box_code_base.c",
+   "mp4s_box_write@src/isomedia/box_code_base.c",
+   "mvex_box_write@src/isomedia/box_code_base.c",
+   "mvhd_box_write@src/isomedia/box_code_base.c",
+   "nmhd_box_write@src/isomedia/box_code_base.c",
+   "pasp_box_write@src/isomedia/box_code_base.c",
+   "reftype_box_write@src/isomedia/box_code_base.c",
+   "rtp_hnti_box_write@src/isomedia/box_code_base.c",
+   "rtpo_box_write@src/isomedia/box_code_base.c",
+   "sdp_box_write@src/isomedia/box_code_base.c",
+   "sidx_box_write@src/isomedia/box_code_base.c",
+   "smhd_box_write@src/isomedia/box_code_base.c",
+   "stbl_box_write@src/isomedia/box_code_base.c",
+   "stco_box_write@src/isomedia/box_code_base.c",
+   "stsc_box_write@src/isomedia/box_code_base.c",
+   "stsd_box_write@src/isomedia/box_code_base.c",
+   "stss_box_write@src/isomedia/box_code_base.c",
+   "stsz_box_write@src/isomedia/box_code_base.c",
+   "stts_box_write@src/isomedia/box_code_base.c",
+   "styl_box_write@src/isomedia/box_code_3gpp.c",
+   "tfdt_box_write@src/isomedia/box_code_base.c",
+   "tfhd_box_write@src/isomedia/box_code_base.c",
+   "tims_box_write@src/isomedia/box_code_base.c",
+   "tkhd_box_write@src/isomedia/box_code_base.c",
+   "traf_box_write@src/isomedia/box_code_base.c",
+   "trak_box_write@src/isomedia/box_code_base.c",
+   "tref_box_write@src/isomedia/box_code_base.c",
+   "trex_box_write@src/isomedia/box_code_base.c",
+   "trun_box_write@src/isomedia/box_code_base.c",
+   "tx3g_box_write@src/isomedia/box_code_3gpp.c",
+   "udta_box_write@src/isomedia/box_code_base.c",
+   "url_box_write@src/isomedia/box_code_base.c",
+   "video_sample_entry_box_write@src/isomedia/box_code_base.c",
+   "vmhd_box_write@src/isomedia/box_code_base.c",
+   "vpcc_box_write@src/isomedia/avc_ext.c",
+   "vtcu_box_write@src/media_tools/webvtt.c",
+   "vtte_box_write@src/media_tools/webvtt.c",
+   "wvtt_box_write@src/media_tools/webvtt.c"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1894,
+  "col": 9,
+  "targets": [
+   "audio_sample_entry_box_size@src/isomedia/box_code_base.c",
+   "av1c_box_size@src/isomedia/avc_ext.c",
+   "avcc_box_size@src/isomedia/avc_ext.c",
+   "blnk_box_size@src/isomedia/box_code_3gpp.c",
+   "boxstring_box_size@src/media_tools/webvtt.c",
+   "btrt_box_size@src/isomedia/avc_ext.c",
+   "colr_box_size@src/isomedia/iff.c",
+   "ctts_box_size@src/isomedia/box_code_base.c",
+   "databox_box_size@src/isomedia/box_code_apple.c",
+   "dinf_box_size@src/isomedia/box_code_base.c",
+   "dref_box_size@src/isomedia/box_code_base.c",
+   "edts_box_size@src/isomedia/box_code_base.c",
+   "elst_box_size@src/isomedia/box_code_base.c",
+   "esds_box_size@src/isomedia/box_code_base.c",
+   "free_box_size@src/isomedia/box_code_base.c",
+   "ftab_box_size@src/isomedia/box_code_3gpp.c",
+   "ftyp_box_size@src/isomedia/box_code_base.c",
+   "ghnt_box_size@src/isomedia/hinting.c",
+   "gnra_box_size@src/isomedia/box_code_base.c",
+   "gnrv_box_size@src/isomedia/box_code_base.c",
+   "hdlr_box_size@src/isomedia/box_code_base.c",
+   "hmhd_box_size@src/isomedia/box_code_base.c",
+   "hnti_box_size@src/isomedia/box_code_base.c",
+   "hvcc_box_size@src/isomedia/avc_ext.c",
+   "ilst_box_size@src/isomedia/box_code_apple.c",
+   "ilst_item_box_size@src/isomedia/box_code_apple.c",
+   "iods_box_size@src/isomedia/box_code_base.c",
+   "lsr1_box_size@src/isomedia/box_code_base.c",
+   "lsrc_box_size@src/isomedia/box_code_base.c",
+   "mdat_box_size@src/isomedia/box_code_base.c",
+   "mdhd_box_size@src/isomedia/box_code_base.c",
+   "mdia_box_size@src/isomedia/box_code_base.c",
+   "mehd_box_size@src/isomedia/box_code_base.c",
+   "meta_box_size@src/isomedia/box_code_meta.c",
+   "metx_box_size@src/isomedia/box_code_base.c",
+   "mfhd_box_size@src/isomedia/box_code_base.c",
+   "minf_box_size@src/isomedia/box_code_base.c",
+   "moof_box_size@src/isomedia/box_code_base.c",
+   "moov_box_size@src/isomedia/box_code_base.c",
+   "mp4s_box_size@src/isomedia/box_code_base.c",
+   "mvex_box_size@src/isomedia/box_code_base.c",
+   "mvhd_box_size@src/isomedia/box_code_base.c",
+   "nmhd_box_size@src/isomedia/box_code_base.c",
+   "pasp_box_size@src/isomedia/box_code_base.c",
+   "reftype_box_size@src/isomedia/box_code_base.c",
+   "rtp_hnti_box_size@src/isomedia/box_code_base.c",
+   "rtpo_box_size@src/isomedia/box_code_base.c",
+   "sdp_box_size@src/isomedia/box_code_base.c",
+   "sidx_box_size@src/isomedia/box_code_base.c",
+   "smhd_box_size@src/isomedia/box_code_base.c",
+   "stbl_box_size@src/isomedia/box_code_base.c",
+   "stco_box_size@src/isomedia/box_code_base.c",
+   "stsc_box_size@src/isomedia/box_code_base.c",
+   "stsd_box_size@src/isomedia/box_code_base.c",
+   "stss_box_size@src/isomedia/box_code_base.c",
+   "stsz_box_size@src/isomedia/box_code_base.c",
+   "stts_box_size@src/isomedia/box_code_base.c",
+   "styl_box_size@src/isomedia/box_code_3gpp.c",
+   "tfdt_box_size@src/isomedia/box_code_base.c",
+   "tfhd_box_size@src/isomedia/box_code_base.c",
+   "tims_box_size@src/isomedia/box_code_base.c",
+   "tkhd_box_size@src/isomedia/box_code_base.c",
+   "traf_box_size@src/isomedia/box_code_base.c",
+   "trak_box_size@src/isomedia/box_code_base.c",
+   "tref_box_size@src/isomedia/box_code_base.c",
+   "trex_box_size@src/isomedia/box_code_base.c",
+   "trun_box_size@src/isomedia/box_code_base.c",
+   "tx3g_box_size@src/isomedia/box_code_3gpp.c",
+   "udta_box_size@src/isomedia/box_code_base.c",
+   "url_box_size@src/isomedia/box_code_base.c",
+   "video_sample_entry_box_size@src/isomedia/box_code_base.c",
+   "vmhd_box_size@src/isomedia/box_code_base.c",
+   "vpcc_box_size@src/isomedia/avc_ext.c",
+   "vtcu_box_size@src/media_tools/webvtt.c",
+   "vtte_box_size@src/media_tools/webvtt.c",
+   "wvtt_box_size@src/media_tools/webvtt.c"
+  ]
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 2043,
+  "col": 2,
+  "targets": [
+   "audio_sample_entry_box_dump@src/isomedia/box_dump.c",
+   "av1c_box_dump@src/isomedia/box_dump.c",
+   "avcc_box_dump@src/isomedia/box_dump.c",
+   "boxstring_box_dump@src/media_tools/webvtt.c",
+   "btrt_box_dump@src/isomedia/box_dump.c",
+   "colr_box_dump@src/isomedia/box_dump.c",
+   "ctts_box_dump@src/isomedia/box_dump.c",
+   "dinf_box_dump@src/isomedia/box_dump.c",
+   "dref_box_dump@src/isomedia/box_dump.c",
+   "edts_box_dump@src/isomedia/box_dump.c",
+   "elst_box_dump@src/isomedia/box_dump.c",
+   "esds_box_dump@src/isomedia/box_dump.c",
+   "free_box_dump@src/isomedia/box_dump.c",
+   "ftab_box_dump@src/isomedia/box_dump.c",
+   "ftyp_box_dump@src/isomedia/box_dump.c",
+   "hdlr_box_dump@src/isomedia/box_dump.c",
+   "hvcc_box_dump@src/isomedia/box_dump.c",
+   "iods_box_dump@src/isomedia/box_dump.c",
+   "lsr1_box_dump@src/isomedia/box_dump.c",
+   "lsrc_box_dump@src/isomedia/box_dump.c",
+   "mdat_box_dump@src/isomedia/box_dump.c",
+   "mdhd_box_dump@src/isomedia/box_dump.c",
+   "mdia_box_dump@src/isomedia/box_dump.c",
+   "mehd_box_dump@src/isomedia/box_dump.c",
+   "metx_box_dump@src/isomedia/box_dump.c",
+   "mfhd_box_dump@src/isomedia/box_dump.c",
+   "minf_box_dump@src/isomedia/box_dump.c",
+   "moof_box_dump@src/isomedia/box_dump.c",
+   "moov_box_dump@src/isomedia/box_dump.c",
+   "mp4s_box_dump@src/isomedia/box_dump.c",
+   "mvex_box_dump@src/isomedia/box_dump.c",
+   "mvhd_box_dump@src/isomedia/box_dump.c",
+   "nmhd_box_dump@src/isomedia/box_dump.c",
+   "pasp_box_dump@src/isomedia/box_dump.c",
+   "reftype_box_dump@src/isomedia/box_dump.c",
+   "smhd_box_dump@src/isomedia/box_dump.c",
+   "stbl_box_dump@src/isomedia/box_dump.c",
+   "stco_box_dump@src/isomedia/box_dump.c",
+   "stsc_box_dump@src/isomedia/box_dump.c",
+   "stsd_box_dump@src/isomedia/box_dump.c",
+   "stss_box_dump@src/isomedia/box_dump.c",
+   "stsz_box_dump@src/isomedia/box_dump.c",
+   "stts_box_dump@src/isomedia/box_dump.c",
+   "tfhd_box_dump@src/isomedia/box_dump.c",
+   "tkhd_box_dump@src/isomedia/box_dump.c",
+   "traf_box_dump@src/isomedia/box_dump.c",
+   "trak_box_dump@src/isomedia/box_dump.c",
+   "tref_box_dump@src/isomedia/box_dump.c",
+   "trex_box_dump@src/isomedia/box_dump.c",
+   "trun_box_dump@src/isomedia/box_dump.c",
+   "tx3g_box_dump@src/isomedia/box_dump.c",
+   "url_box_dump@src/isomedia/box_dump.c",
+   "video_sample_entry_box_dump@src/isomedia/box_dump.c",
+   "vmhd_box_dump@src/isomedia/box_dump.c",
+   "vpcc_box_dump@src/isomedia/box_dump.c",
+   "wvtt_box_dump@src/media_tools/webvtt.c"
+  ]
+ },
+ {
+  "file": "src/isomedia/isom_store.c",
+  "line": 501,
+  "col": 3,
+  "targets": [
+   "mp4_mux_progress_cbk@src/filters/mux_isom.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 0,
+  "col": 0,
+  "targets": [
+   "dashdmx_io_on_dash_event@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 3364,
+  "col": 2,
+  "targets": [
+   "dashdmx_io_on_dash_event@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4218,
+  "col": 2,
+  "targets": [
+   "dashdmx_io_on_dash_event@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4262,
+  "col": 15,
+  "targets": [
+   "dash_do_rate_adaptation_legacy_buffer@src/media_tools/dash_client.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4593,
+  "col": 21,
+  "targets": [
+   "dashdmx_io_on_dash_event@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 6426,
+  "col": 6,
+  "targets": [
+   "dashdmx_io_on_dash_event@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 6670,
+  "col": 3,
+  "targets": [
+   "dashdmx_io_on_dash_event@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7016,
+  "col": 3,
+  "targets": [
+   "dashdmx_io_on_dash_event@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7170,
+  "col": 5,
+  "targets": [
+   "dashdmx_io_on_dash_event@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7271,
+  "col": 7,
+  "targets": [
+   "dashdmx_io_on_dash_event@src/filters/dmx_dash.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 270,
+  "col": 3,
+  "targets": [
+   "gf_m2ts_stream_process_pat@src/media_tools/m2ts_mux.c",
+   "gf_m2ts_stream_process_pmt@src/media_tools/m2ts_mux.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1104,
+  "col": 33,
+  "targets": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1497,
+  "col": 55,
+  "targets": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1505,
+  "col": 62,
+  "targets": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1508,
+  "col": 69,
+  "targets": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2040,
+  "col": 16,
+  "targets": [
+   "gf_m2ts_stream_process_pes@src/media_tools/m2ts_mux.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2954,
+  "col": 9,
+  "targets": [
+   "gf_m2ts_stream_process_pat@src/media_tools/m2ts_mux.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2979,
+  "col": 10,
+  "targets": [
+   "gf_m2ts_stream_process_pmt@src/media_tools/m2ts_mux.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 3037,
+  "col": 11,
+  "targets": [
+   "gf_m2ts_stream_process_pes@src/media_tools/m2ts_mux.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 132,
+  "col": 2,
+  "targets": [
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 233,
+  "col": 2,
+  "targets": [
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 468,
+  "col": 5,
+  "targets": [
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 621,
+  "col": 7,
+  "targets": [
+   "gf_m2ts_process_pat@src/media_tools/mpegts.c",
+   "gf_m2ts_process_pmt@src/media_tools/mpegts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1146,
+  "col": 21,
+  "targets": [
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1710,
+  "col": 21,
+  "targets": [
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1732,
+  "col": 21,
+  "targets": [
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1802,
+  "col": 3,
+  "targets": [
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2067,
+  "col": 23,
+  "targets": [
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2101,
+  "col": 14,
+  "targets": [
+   "gf_m2ts_reframe_default@src/media_tools/mpegts.c",
+   "gf_m2ts_reframe_id3_pes@src/media_tools/mpegts.c",
+   "gf_m2ts_reframe_reset@src/media_tools/mpegts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2600,
+  "col": 5,
+  "targets": [
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 0,
+  "col": 0,
+  "targets": [
+   "gf_webvtt_flush_sample@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 732,
+  "col": 3,
+  "targets": [
+   "gf_webvtt_flush_sample@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 887,
+  "col": 4,
+  "targets": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 900,
+  "col": 4,
+  "targets": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 962,
+  "col": 6,
+  "targets": [
+   "gf_webvtt_import_header@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 975,
+  "col": 5,
+  "targets": [
+   "gf_webvtt_import_header@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 1089,
+  "col": 3,
+  "targets": [
+   "gf_webvtt_flush_sample@src/filters/load_text.c"
+  ]
+ },
+ {
+  "file": "src/scene_manager/scene_manager.c",
+  "line": 713,
+  "col": 18,
+  "targets": [
+   "gf_sm_load_done_isom@src/scene_manager/loader_isom.c",
+   "load_svg_done@src/scene_manager/loader_svg.c",
+   "load_xmt_done@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/scene_manager/scene_manager.c",
+  "line": 719,
+  "col": 28,
+  "targets": [
+   "gf_sm_load_run_isom@src/scene_manager/loader_isom.c",
+   "load_svg_run@src/scene_manager/loader_svg.c",
+   "load_xmt_run@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/scenegraph/base_scenegraph.c",
+  "line": 1585,
+  "col": 37,
+  "targets": [
+   "Conditional_PreDestroy@src/bifs/conditional.c",
+   "Script_PreDestroy@src/scenegraph/vrml_script.c",
+   "lsr_exec_command_list@src/laser/lsr_dec.c"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 266,
+  "col": 4,
+  "targets": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 293,
+  "col": 3,
+  "targets": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 995,
+  "col": 7,
+  "targets": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 997,
+  "col": 7,
+  "targets": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 1138,
+  "col": 3,
+  "targets": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ]
+ },
+ {
+  "file": "src/utils/error.c",
+  "line": 719,
+  "col": 2,
+  "targets": [
+   "default_log_callback_color@src/utils/error.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 258,
+  "col": 4,
+  "targets": [
+   "on_dom_node_end@src/utils/xml_parser.c",
+   "svg_node_end@src/scene_manager/loader_svg.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 261,
+  "col": 4,
+  "targets": [
+   "on_dom_node_end@src/utils/xml_parser.c",
+   "svg_node_end@src/scene_manager/loader_svg.c",
+   "xmt_node_end@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 301,
+  "col": 4,
+  "targets": [
+   "on_dom_node_start@src/utils/xml_parser.c",
+   "on_peek_node_start@src/utils/xml_parser.c",
+   "svg_node_start@src/scene_manager/loader_svg.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 304,
+  "col": 4,
+  "targets": [
+   "on_dom_node_start@src/utils/xml_parser.c",
+   "on_peek_node_start@src/utils/xml_parser.c",
+   "svg_node_start@src/scene_manager/loader_svg.c",
+   "xmt_node_start@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 559,
+  "col": 4,
+  "targets": [
+   "on_dom_text_content@src/utils/xml_parser.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 563,
+  "col": 3,
+  "targets": [
+   "on_dom_text_content@src/utils/xml_parser.c",
+   "svg_text_content@src/scene_manager/loader_svg.c",
+   "xmt_text_content@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1181,
+  "col": 28,
+  "targets": [
+   "dom_on_progress@src/utils/xml_parser.c",
+   "svg_progress@src/scene_manager/loader_svg.c",
+   "xmt_progress@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1190,
+  "col": 28,
+  "targets": [
+   "dom_on_progress@src/utils/xml_parser.c",
+   "svg_progress@src/scene_manager/loader_svg.c",
+   "xmt_progress@src/scene_manager/loader_xmt.c"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1809,
+  "col": 2,
+  "targets": [
+   "ttxt_dom_progress@src/filters/load_text.c"
+  ]
+ }
+]

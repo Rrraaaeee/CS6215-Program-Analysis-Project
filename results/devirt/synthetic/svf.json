@@ -1,0 +1,113 @@
+{
+ "b1_use_after_free": {
+  "returncode": 0,
+  "sites": [
+   {
+    "file": "b1_use_after_free.c",
+    "line": 14,
+    "col": 3,
+    "caller": "b1_use",
+    "targets": []
+   }
+  ]
+ },
+ "b2_double_free": {
+  "returncode": 0,
+  "sites": [
+   {
+    "file": "b2_double_free.c",
+    "line": 14,
+    "col": 3,
+    "caller": "b2_use",
+    "targets": []
+   }
+  ]
+ },
+ "b3_memory_leak": {
+  "returncode": 0,
+  "sites": [
+   {
+    "file": "b3_memory_leak.c",
+    "line": 12,
+    "col": 19,
+    "caller": "b3_use",
+    "targets": []
+   }
+  ]
+ },
+ "b4_uninitialised": {
+  "returncode": 0,
+  "sites": [
+   {
+    "file": "b4_uninitialised.c",
+    "line": 13,
+    "col": 19,
+    "caller": "b4_use",
+    "targets": []
+   }
+  ]
+ },
+ "b5_buffer_overrun": {
+  "returncode": 0,
+  "sites": [
+   {
+    "file": "b5_buffer_overrun.c",
+    "line": 12,
+    "col": 11,
+    "caller": "b5_use",
+    "targets": []
+   }
+  ]
+ },
+ "p1_table": {
+  "returncode": 0,
+  "sites": [
+   {
+    "file": "p1_table.c",
+    "line": 9,
+    "col": 19,
+    "caller": "p1_use",
+    "targets": []
+   }
+  ]
+ },
+ "p2_record": {
+  "returncode": 0,
+  "sites": [
+   {
+    "file": "p2_record.c",
+    "line": 14,
+    "col": 19,
+    "caller": "p2_use",
+    "targets": []
+   }
+  ]
+ },
+ "p3_callback": {
+  "returncode": 0,
+  "sites": [
+   {
+    "file": "p3_callback.c",
+    "line": 12,
+    "col": 19,
+    "caller": "p3_fire",
+    "targets": [
+     "on_close",
+     "on_open"
+    ]
+   }
+  ]
+ },
+ "p4_interp": {
+  "returncode": 0,
+  "sites": [
+   {
+    "file": "p4_interp.c",
+    "line": 12,
+    "col": 21,
+    "caller": "p4_run",
+    "targets": []
+   }
+  ]
+ }
+}

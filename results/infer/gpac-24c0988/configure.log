@@ -1,0 +1,57 @@
+
+WARNING!! : you have forced not to use ZLIB. This will disable some core functionalities of GPAC.
+
+../../../../benchmarks/realworld/worktrees/gpac-24c0988/configure: 2460: source: not found
+
+** System Configuration
+Install prefix: /usr/local
+Source path: /home/qingxuan/proj_cs6215/benchmarks/realworld/worktrees/gpac-24c0988
+C   compiler: clang
+C++ compiler: g++
+make: make
+CPU: x86_64
+Big Endian: no
+
+** GPAC 1.1.0-DEV rev Core Configuration **
+Static binaries enabled
+debug version: no
+GProf enabled: no
+Memory tracking enabled: no
+Sanitizer enabled: no
+Fixed-Point Version: no
+IPV6 Support: no
+QuickJS Support: yes
+
+** Detected libraries **
+zlib: force-no
+OpenGL support: no
+TinyGL support: no
+OpenSSL support: no
+OSS Audio: no
+ALSA Audio: no
+Jack Audio: no
+Pulse Audio: no
+DirectFB: no
+SDL: no
+DVB for Linux: no
+FreeType: no
+JPEG: no
+OpenJPEG: no
+PNG: no
+MAD: no
+FAAD: no
+XVID: no
+FFMPEG: no
+LZMA: no
+Xiph OGG: no
+Platinum UPnP: no
+A52 (AC3): no
+OpenSVCDecoder: no
+OpenHEVCDecoder: no
+Freenect: no
+nghttp2: no
+
+Creating config.mak
+Creating compilation tree image
+Check config.log for detection failures
+Done - type 'make help' for make info, 'make' to build

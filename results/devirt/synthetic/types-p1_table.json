@@ -1,0 +1,25 @@
+{
+ "translation_units": 1,
+ "skipped": 0,
+ "functions": 4,
+ "address_taken": 2,
+ "sites": [
+  {
+   "file": "p1_table.c",
+   "line": 9,
+   "col": 19,
+   "caller": "p1_use",
+   "sig": "ptr(i32)",
+   "key": "%struct.fmt#1",
+   "flta": [
+    "bmp_decode@p1_table.c",
+    "jpg_decode@p1_table.c"
+   ],
+   "field": [
+    "bmp_decode@p1_table.c",
+    "jpg_decode@p1_table.c"
+   ],
+   "field_fallback": true
+  }
+ ]
+}

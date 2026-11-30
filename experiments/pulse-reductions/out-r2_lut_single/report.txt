@@ -1,0 +1,13 @@
+#0
+r2_lut_single.c:9: error: Null Dereference(NULLPTR_DEREFERENCE)
+  `i` could be null (null value originating from line 6) and is dereferenced. 
+   7.   n = l->ents;
+   8.   for (i = 0; i < n; ++i)
+   9.     if (put(l->buf[i])) return -1;
+                  ^
+  10.   return 0;
+  11. }
+
+Found 1 issue
+             Issue Type(ISSUED_TYPE_ID): #
+  Null Dereference(NULLPTR_DEREFERENCE): 1

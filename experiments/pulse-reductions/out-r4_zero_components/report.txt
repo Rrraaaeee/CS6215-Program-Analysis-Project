@@ -1,0 +1,62 @@
+#0
+r4_zero_components.c:28: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `add_cmpt()` on line 28 is not freed after the last access at line 28, column 9. 
+  26.   if (!im) return 0;
+  27.   for (i = 0; i < n; ++i)
+  28.     if (add_cmpt(im)) return 0;
+              ^
+  29.   return im;
+  30. }
+
+#1
+r4_zero_components.c:28: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `image_create0()` on line 24 is not freed after the last access at line 28, column 9. 
+  26.   if (!im) return 0;
+  27.   for (i = 0; i < n; ++i)
+  28.     if (add_cmpt(im)) return 0;
+              ^
+  29.   return im;
+  30. }
+
+#2
+r4_zero_components.c:28: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `realloc`, indirectly via call to `add_cmpt()` on line 28 is not freed after the last access at line 28, column 9. 
+  26.   if (!im) return 0;
+  27.   for (i = 0; i < n; ++i)
+  28.     if (add_cmpt(im)) return 0;
+              ^
+  29.   return im;
+  30. }
+
+#3
+r4_zero_components.c:30: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `add_cmpt()` on line 28 is not freed after the last access at line 30, column 1. 
+  28.     if (add_cmpt(im)) return 0;
+  29.   return im;
+  30. }
+      ^
+  31. int info_main(void) {
+  32.   struct image *im = decode();
+
+#4
+r4_zero_components.c:34: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `realloc`, indirectly via call to `decode()` on line 32 is not freed after the last access at line 34, column 10. 
+  32.   struct image *im = decode();
+  33.   if (!im) return 1;
+  34.   return im->cmpts[0]->width;       /* no check that numcmpts > 0 */
+               ^
+  35. }
+
+#5
+r4_zero_components.c:34: error: Null Dereference(NULLPTR_DEREFERENCE)
+  `im->cmpts` could be null (from the call to `decode()` on line 32) and is dereferenced. 
+  32.   struct image *im = decode();
+  33.   if (!im) return 1;
+  34.   return im->cmpts[0]->width;       /* no check that numcmpts > 0 */
+               ^
+  35. }
+
+Found 6 issues
+             Issue Type(ISSUED_TYPE_ID): #
+             Memory Leak(MEMORY_LEAK_C): 5
+  Null Dereference(NULLPTR_DEREFERENCE): 1

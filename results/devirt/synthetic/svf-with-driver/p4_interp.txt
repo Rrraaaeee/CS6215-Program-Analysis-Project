@@ -1,0 +1,6 @@
+==================Function Pointer Targets==================
+
+NodeID: 54
+CallSite: CallICFGNode50 {fun: p4_run{ "ln": 12, "cl": 21, "fl": "experiments/devirt/resolvers/src/p4_interp/p4_interp.c" }}
+   %call = call ptr %5(ptr noundef %6, i32 noundef %conv6), !dbg !70 CallICFGNode: { "ln": 12, "cl": 21, "fl": "experiments/devirt/resolvers/src/p4_interp/p4_interp.c" }	Location: CallICFGNode: { "ln": 12, "cl": 21, "fl": "experiments/devirt/resolvers/src/p4_interp/p4_interp.c" }
+	!!!has no targets!!!

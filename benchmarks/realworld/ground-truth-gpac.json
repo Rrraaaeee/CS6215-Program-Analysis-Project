@@ -1,0 +1,598 @@
+{
+ "project": "gpac",
+ "snapshot": "24c0988016bfc3721f2775b1ca03af1bc2554e57",
+ "snapshot_note": "4 candidate snapshots tie at 20 CVEs present (2da2f68bff, da69ad1f97, 24c0988016, 758135e91e); 24c0988016 chosen as the first of the tied candidates in sha order. related_functions = callers/callees on the sink path, also accepted when matching reports.",
+ "selection": [
+  {
+   "id": "gpac-CVE-2020-19488",
+   "cve": "CVE-2020-19488",
+   "present": false,
+   "reason": "fix 6170024568 is an ancestor of the snapshot (already fixed)"
+  },
+  {
+   "id": "gpac-CVE-2020-25427",
+   "cve": "CVE-2020-25427",
+   "present": false,
+   "reason": "fix 8e585e623b is an ancestor of the snapshot (already fixed)"
+  },
+  {
+   "id": "gpac-CVE-2020-23930",
+   "cve": "CVE-2020-23930",
+   "present": false,
+   "reason": "fix 9eeac00b38 is an ancestor of the snapshot (already fixed)"
+  },
+  {
+   "id": "gpac-CVE-2020-23932",
+   "cve": "CVE-2020-23932",
+   "present": false,
+   "reason": "fix ce01bd15f7 is an ancestor of the snapshot (already fixed)"
+  },
+  {
+   "id": "gpac-CVE-2020-35981",
+   "cve": "CVE-2020-35981",
+   "present": false,
+   "reason": "fix dae9900580 is an ancestor of the snapshot (already fixed)"
+  },
+  {
+   "id": "gpac-CVE-2020-35982",
+   "cve": "CVE-2020-35982",
+   "present": false,
+   "reason": "fix a4eb327049 is an ancestor of the snapshot (already fixed)"
+  },
+  {
+   "id": "gpac-CVE-2021-31258",
+   "cve": "CVE-2021-31258",
+   "present": false,
+   "reason": "fix ebfa346eff is an ancestor of the snapshot (already fixed)"
+  },
+  {
+   "id": "gpac-CVE-2021-30015",
+   "cve": "CVE-2021-30015",
+   "present": false,
+   "reason": "fix 13dad7d5ef is an ancestor of the snapshot (already fixed)"
+  },
+  {
+   "id": "gpac-CVE-2021-30199",
+   "cve": "CVE-2021-30199",
+   "present": true,
+   "reason": "fix b2db2f99b4 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-31257",
+   "cve": "CVE-2021-31257",
+   "present": true,
+   "reason": "fix 87afe070cd is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-31259",
+   "cve": "CVE-2021-31259",
+   "present": true,
+   "reason": "fix 3b84ffcbac is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-31260",
+   "cve": "CVE-2021-31260",
+   "present": true,
+   "reason": "fix df8fffd839 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-31262",
+   "cve": "CVE-2021-31262",
+   "present": true,
+   "reason": "fix b2eab95e07 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-32132",
+   "cve": "CVE-2021-32132",
+   "present": false,
+   "reason": "fix e74be5976a is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: src/isomedia/box_code_adobe.c:80"
+  },
+  {
+   "id": "gpac-CVE-2021-32134",
+   "cve": "CVE-2021-32134",
+   "present": true,
+   "reason": "fix 328c6d6826 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-32135",
+   "cve": "CVE-2021-32135",
+   "present": true,
+   "reason": "fix b8f8b202d4 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-32138",
+   "cve": "CVE-2021-32138",
+   "present": true,
+   "reason": "fix 289ffce3e0 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-32139",
+   "cve": "CVE-2021-32139",
+   "present": true,
+   "reason": "fix d527325a9b is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-32437",
+   "cve": "CVE-2021-32437",
+   "present": true,
+   "reason": "fix 1653f31cf8 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-32438",
+   "cve": "CVE-2021-32438",
+   "present": true,
+   "reason": "fix 00194f5fe4 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-32440",
+   "cve": "CVE-2021-32440",
+   "present": true,
+   "reason": "fix f0ba83717b is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-40563",
+   "cve": "CVE-2021-40563",
+   "present": true,
+   "reason": "fix 5ce0c906ed is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-40564",
+   "cve": "CVE-2021-40564",
+   "present": true,
+   "reason": "fix cf6771c857 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-40565",
+   "cve": "CVE-2021-40565",
+   "present": true,
+   "reason": "fix 893fb99b60 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-40575",
+   "cve": "CVE-2021-40575",
+   "present": true,
+   "reason": "fix 5f2c2a16d3 is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2021-40576",
+   "cve": "CVE-2021-40576",
+   "present": false,
+   "reason": "fix ad18ece95f is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: src/isomedia/hint_track.c:43"
+  },
+  {
+   "id": "gpac-CVE-2022-29340",
+   "cve": "CVE-2022-29340",
+   "present": false,
+   "reason": "fix 37592ad86c is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: src/isomedia/box_funcs.c:310"
+  },
+  {
+   "id": "gpac-CVE-2025-60469",
+   "cve": "CVE-2025-60469",
+   "present": false,
+   "reason": "fix e02d1fd24c is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: src/media_tools/av_parsers.c:15277"
+  },
+  {
+   "id": "gpac-CVE-2025-60487",
+   "cve": "CVE-2025-60487",
+   "present": false,
+   "reason": "fix e6d01820d7 is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: applications/mp4box/filedump.c:1736"
+  },
+  {
+   "id": "gpac-CVE-2025-60479",
+   "cve": "CVE-2025-60479",
+   "present": false,
+   "reason": "fix 75786eb61b is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: src/filters/ff_dmx.c:168"
+  },
+  {
+   "id": "gpac-CVE-2025-60489",
+   "cve": "CVE-2025-60489",
+   "present": false,
+   "reason": "fix 4860a1a6f1 is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: src/filters/dasher.c:7754"
+  },
+  {
+   "id": "gpac-CVE-2025-60493",
+   "cve": "CVE-2025-60493",
+   "present": false,
+   "reason": "fix 9afeea23f5 is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: applications/mp4box/mp4box.c: does not exist in index"
+  },
+  {
+   "id": "gpac-CVE-2025-60494",
+   "cve": "CVE-2025-60494",
+   "present": false,
+   "reason": "fix fcb9083292 is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: src/filter_core/filter_pid.c:4439"
+  },
+  {
+   "id": "gpac-CVE-2025-60497",
+   "cve": "CVE-2025-60497",
+   "present": true,
+   "reason": "fix 91083fcfce is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2026-1415",
+   "cve": "CVE-2026-1415",
+   "present": true,
+   "reason": "fix af951b892d is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2026-1416",
+   "cve": "CVE-2026-1416",
+   "present": false,
+   "reason": "fix d45c264c20 is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: applications/mp4box/filedump.c:4187"
+  },
+  {
+   "id": "gpac-CVE-2026-1417",
+   "cve": "CVE-2026-1417",
+   "present": true,
+   "reason": "fix f96bd57c3c is not an ancestor of the snapshot and its source diff applies cleanly"
+  },
+  {
+   "id": "gpac-CVE-2026-134661",
+   "cve": "CVE-2026-134661",
+   "present": false,
+   "reason": "fix 5e620eff3b is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: include/gpac/scenegraph.h:1007"
+  },
+  {
+   "id": "gpac-CVE-2026-134697",
+   "cve": "CVE-2026-134697",
+   "present": false,
+   "reason": "fix 5e620eff3b is not an ancestor but its source diff does not apply (code differs/does not exist yet): error: patch failed: include/gpac/scenegraph.h:1007"
+  },
+  {
+   "id": "gpac-CVE-2026-134697-2",
+   "cve": "CVE-2026-134697",
+   "present": true,
+   "reason": "fix 24b13792c0 is not an ancestor of the snapshot and its source diff applies cleanly"
+  }
+ ],
+ "bugs": [
+  {
+   "id": "gpac-CVE-2021-30199",
+   "cve": "CVE-2021-30199",
+   "file": "src/filters/reframe_latm.c",
+   "function": "latm_dmx_process",
+   "sink_lines": [
+    480
+   ],
+   "related_functions": [
+    "gf_filter_pck_get_data"
+   ],
+   "root_cause": "pck is NULL when the input PID is at EOS with buffered data left, but gf_filter_pck_get_data(pck, &pck_size) is still called (line 480) and dereferences pck (src/filter_core/filter_pck.c:1279; the assert is compiled out with NDEBUG).",
+   "is_null_deref": true,
+   "pulse_default": "near-miss",
+   "pulse_large": "detected",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "near-miss",
+   "notes": "reports in latm_dmx_process concern ctx->bs, not pck"
+  },
+  {
+   "id": "gpac-CVE-2021-31257",
+   "cve": "CVE-2021-31257",
+   "file": "applications/mp4box/main.c",
+   "function": "HintFile",
+   "sink_lines": [
+    3374
+   ],
+   "related_functions": [],
+   "root_cause": "esd returned by gf_isom_get_esd may have a NULL decoderConfig, which is dereferenced as esd->decoderConfig->streamType.",
+   "is_null_deref": true,
+   "pulse_default": "missed",
+   "pulse_large": "near-miss",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed"
+  },
+  {
+   "id": "gpac-CVE-2021-31259",
+   "cve": "CVE-2021-31259",
+   "file": "src/isomedia/drm_sample.c",
+   "function": "gf_isom_cenc_get_default_info_internal",
+   "sink_lines": [
+    1689
+   ],
+   "related_functions": [],
+   "root_cause": "gf_list_get() on sgdesc->group_descriptions can return NULL (empty list / bad default_description_index) and seig_entry->key_info[0] is read without a check.",
+   "is_null_deref": true,
+   "pulse_default": "detected",
+   "pulse_large": "detected",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "detected"
+  },
+  {
+   "id": "gpac-CVE-2021-31260",
+   "cve": "CVE-2021-31260",
+   "file": "src/isomedia/track.c",
+   "function": "MergeTrack",
+   "sink_lines": [
+    1038,
+    1061
+   ],
+   "related_functions": [],
+   "root_cause": "A saio box with entry_count 0 has offsets == NULL, but saio->offsets[0] (and later saio->offsets[i]) is read without checking offsets/entry_count.",
+   "is_null_deref": true,
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed"
+  },
+  {
+   "id": "gpac-CVE-2021-31262",
+   "cve": "CVE-2021-31262",
+   "file": "src/isomedia/avc_ext.c",
+   "function": "AV1_DuplicateConfig",
+   "sink_lines": [
+    1345
+   ],
+   "related_functions": [
+    "AV1_RewriteESDescriptorEx",
+    "gf_isom_av1_config_get"
+   ],
+   "root_cause": "av1_config->config can be NULL (av1C box without parsed config); callers at lines 1386 and 2410 pass it to AV1_DuplicateConfig, which dereferences cfg.",
+   "is_null_deref": true,
+   "pulse_default": "near-miss",
+   "pulse_large": "near-miss",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "near-miss",
+   "notes": "report at the sink line 1345 concerns `out` (gf_malloc result), not cfg"
+  },
+  {
+   "id": "gpac-CVE-2021-32134",
+   "cve": "CVE-2021-32134",
+   "file": "src/odf/odf_codec.c",
+   "function": "gf_odf_desc_copy",
+   "sink_lines": [
+    378
+   ],
+   "related_functions": [
+    "Media_GetESD"
+   ],
+   "root_cause": "Sample-entry type confusion rather than a plain NULL: Media_GetESD (src/isomedia/media.c) casts the stsd entry according to its 4CC without checking entry->internal_type, so the esd / emul_esd pointer read from the mis-typed box is invalid and is dereferenced in gf_odf_desc_copy (inDesc->tag, called from media.c:411); the fix adds internal_type checks.",
+   "is_null_deref": false,
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed",
+   "notes": "no report in gf_odf_desc_copy; Pulse reports on other pointers exist in the caller Media_GetESD (not counted)"
+  },
+  {
+   "id": "gpac-CVE-2021-32135",
+   "cve": "CVE-2021-32135",
+   "file": "src/isomedia/box_code_base.c",
+   "function": "trak_box_size",
+   "sink_lines": [
+    6748
+   ],
+   "related_functions": [],
+   "root_cause": "ptr->moov (or moov->mov / mov->movieFileMap) can be NULL for a trak not attached to a movie, yet ptr->moov->mov->movieFileMap->bs is dereferenced when sample_encryption->load_needed is set.",
+   "is_null_deref": true,
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed"
+  },
+  {
+   "id": "gpac-CVE-2021-32138",
+   "cve": "CVE-2021-32138",
+   "file": "applications/mp4box/filedump.c",
+   "function": "DumpTrackInfo",
+   "sink_lines": [
+    2835
+   ],
+   "related_functions": [],
+   "root_cause": "gf_isom_av1_config_get() can return NULL (corrupted av1 config) and av1c->version etc. are read without a check.",
+   "is_null_deref": true,
+   "pulse_default": "near-miss",
+   "pulse_large": "detected",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "near-miss"
+  },
+  {
+   "id": "gpac-CVE-2021-32139",
+   "cve": "CVE-2021-32139",
+   "file": "src/isomedia/avc_ext.c",
+   "function": "gf_isom_vp_config_get",
+   "sink_lines": [
+    2421,
+    2422
+   ],
+   "related_functions": [
+    "VP_DuplicateConfig"
+   ],
+   "root_cause": "Box type confusion rather than a plain NULL: a 'text' sample entry that failed to parse was re-read as a GF_UnknownBox under stsd (box_funcs.c retry_unknown_box) and later cast to a visual sample entry, so entry->vp_config / vp_config->config read in gf_isom_vp_config_get is an invalid pointer; the fix removes the unknown-box retry and rewrites QT text entry handling.",
+   "is_null_deref": false,
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed"
+  },
+  {
+   "id": "gpac-CVE-2021-32437",
+   "cve": "CVE-2021-32437",
+   "file": "src/media_tools/isom_hinter.c",
+   "function": "gf_hinter_finalize",
+   "sink_lines": [
+    1235
+   ],
+   "related_functions": [],
+   "root_cause": "gf_isom_get_sample() can return NULL and samp->data / samp->dataLength are read without a check.",
+   "is_null_deref": true,
+   "pulse_default": "near-miss",
+   "pulse_large": "near-miss",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "near-miss"
+  },
+  {
+   "id": "gpac-CVE-2021-32438",
+   "cve": "CVE-2021-32438",
+   "file": "src/media_tools/media_export.c",
+   "function": "gf_media_export_filters",
+   "sink_lines": [
+    1112
+   ],
+   "related_functions": [],
+   "root_cause": "esd from gf_media_map_esd may have a NULL decoderConfig, dereferenced as esd->decoderConfig->objectTypeIndication.",
+   "is_null_deref": true,
+   "pulse_default": "near-miss",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "near-miss"
+  },
+  {
+   "id": "gpac-CVE-2021-32440",
+   "cve": "CVE-2021-32440",
+   "file": "src/isomedia/media_odf.c",
+   "function": "Media_RewriteODFrame",
+   "sink_lines": [
+    135,
+    137,
+    164,
+    166,
+    191,
+    195
+   ],
+   "related_functions": [],
+   "root_cause": "mpod->trackIDs can be NULL (and ref->trackRef / ES_ID can be 0 or exceed trackIDCount), yet mpod->trackIDs[ref->trackRef - 1] is read; partly a NULL-array dereference, partly an out-of-bounds index.",
+   "is_null_deref": true,
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "near-miss"
+  },
+  {
+   "id": "gpac-CVE-2021-40563",
+   "cve": "CVE-2021-40563",
+   "file": "src/filters/reframe_nalu.c",
+   "function": "naludmx_create_avc_decoder_config",
+   "sink_lines": [
+    1285
+   ],
+   "related_functions": [
+    "naludmx_queue_param_set"
+   ],
+   "root_cause": "naludmx_queue_param_set stores zero-sized parameter sets (sl->data = gf_malloc(0), i.e. NULL/empty); naludmx_create_avc_decoder_config then reads sl->data[0]. The fix drops zero-size parameter sets.",
+   "is_null_deref": true,
+   "pulse_default": "near-miss",
+   "pulse_large": "near-miss",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "near-miss",
+   "notes": "reports in the sink function concern avcc/svcc; a report on sl->data exists in naludmx_queue_param_set:1763 (gf_realloc result, different site)"
+  },
+  {
+   "id": "gpac-CVE-2021-40564",
+   "cve": "CVE-2021-40564",
+   "file": "src/media_tools/av_parsers.c",
+   "function": "avc_parse_slice",
+   "sink_lines": [
+    5673,
+    5674
+   ],
+   "related_functions": [],
+   "root_cause": "Not a NULL dereference: pps_id read from the bitstream can be negative (only > 255 was rejected), so &avc->pps[pps_id] is an out-of-bounds pointer that is then dereferenced.",
+   "is_null_deref": false,
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed"
+  },
+  {
+   "id": "gpac-CVE-2021-40565",
+   "cve": "CVE-2021-40565",
+   "file": "src/media_tools/av_parsers.c",
+   "function": "gf_avc_parse_nalu",
+   "sink_lines": [
+    6108
+   ],
+   "related_functions": [],
+   "root_cause": "avc->s_info.sps can be NULL when no previous slice was parsed; only an assert (compiled out with NDEBUG) guarded avc->s_info.sps->poc_type.",
+   "is_null_deref": true,
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed"
+  },
+  {
+   "id": "gpac-CVE-2021-40575",
+   "cve": "CVE-2021-40575",
+   "file": "src/filters/reframe_mpgvid.c",
+   "function": "mpgviddmx_process",
+   "sink_lines": [
+    782,
+    783,
+    785,
+    786,
+    787
+   ],
+   "related_functions": [],
+   "root_cause": "The fix does not add a NULL check: with fewer than 5 bytes remaining the start-code parser (gf_bs_reassign_buffer / gf_bs_read_int on start, remain) runs on a too-short buffer; the fix stores the bytes and breaks. The dereferenced pointer cannot be identified as NULL from the fix (buffer under-run).",
+   "is_null_deref": false,
+   "pulse_default": "near-miss",
+   "pulse_large": "near-miss",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "near-miss"
+  },
+  {
+   "id": "gpac-CVE-2025-60497",
+   "cve": "CVE-2025-60497",
+   "file": "src/isomedia/track.c",
+   "function": "GetESD",
+   "sink_lines": [
+    108
+   ],
+   "related_functions": [],
+   "root_cause": "A track reference box with trackIDCount 0 has trackIDs == NULL (for k>0 the count is not checked), and dpnd->trackIDs[0] is read.",
+   "is_null_deref": true,
+   "pulse_default": "missed",
+   "pulse_large": "near-miss",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed"
+  },
+  {
+   "id": "gpac-CVE-2026-1415",
+   "cve": "CVE-2026-1415",
+   "file": "src/media_tools/media_export.c",
+   "function": "gf_media_export_webvtt_metadata",
+   "sink_lines": [
+    667,
+    673
+   ],
+   "related_functions": [],
+   "root_cause": "gf_isom_get_media_language / gf_isom_get_handler_name can leave lang / handler NULL (or handler unset on error) and the value is passed to gf_fprintf(\"%s\") unchecked (NULL string argument, dereferenced inside vfprintf).",
+   "is_null_deref": true,
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed"
+  },
+  {
+   "id": "gpac-CVE-2026-1417",
+   "cve": "CVE-2026-1417",
+   "file": "applications/mp4box/filedump.c",
+   "function": "dump_isom_rtp",
+   "sink_lines": [
+    856
+   ],
+   "related_functions": [],
+   "root_cause": "gf_isom_sdp_track_get sets *sdp = NULL when the hint track has no SDP, and sdp is passed to fprintf(\"%s\") unchecked (NULL string argument).",
+   "is_null_deref": true,
+   "pulse_default": "missed",
+   "pulse_large": "missed",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "missed"
+  },
+  {
+   "id": "gpac-CVE-2026-134697-2",
+   "cve": "CVE-2026-134697",
+   "file": "src/scenegraph/commands.c",
+   "function": "gf_sg_command_apply",
+   "sink_lines": [
+    561
+   ],
+   "related_functions": [],
+   "root_cause": "For an indexed replace without a field payload inf->field_ptr is NULL, so value.far_ptr is NULL and *(GF_Node**)value.far_ptr dereferences it.",
+   "is_null_deref": true,
+   "pulse_default": "near-miss",
+   "pulse_large": "near-miss",
+   "clangsa": "missed",
+   "pulse_large_partial_3h": "near-miss"
+  }
+ ],
+ "scoring_note": "pulse_large = 'timeout': the large-budget run was stopped at the 3 h limit without a report. pulse_large_partial_3h scores the report generated with `infer report` from the summaries computed up to the stop (incomplete, informative only). near-miss = null report in the sink function on another pointer. UPDATE: pulse_large now scores the completed large-budget run (4.5 h) on the capture under results/devirt/gpac-24c0988/none/; the earlier 3 h attempts did not finish."
+}

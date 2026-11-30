@@ -1,0 +1,7 @@
+==================Function Pointer Targets==================
+
+NodeID: 55
+CallSite: CallICFGNode45 {fun: p2_use{ "ln": 14, "cl": 19, "fl": "experiments/devirt/resolvers/src/p2_record/p2_record.c" }}
+   %call = call ptr %2(ptr noundef %3, i32 noundef %4), !dbg !54 CallICFGNode: { "ln": 14, "cl": 19, "fl": "experiments/devirt/resolvers/src/p2_record/p2_record.c" }	Location: CallICFGNode: { "ln": 14, "cl": 19, "fl": "experiments/devirt/resolvers/src/p2_record/p2_record.c" }	 with Targets: 
+	file_read
+	mem_read

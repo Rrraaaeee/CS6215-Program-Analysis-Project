@@ -1,0 +1,4 @@
+experiments/devirt/patterns/out/after/p4_interp.c:13:14: warning: Access to field 'n' results in a dereference of a null pointer (loaded from variable 'r') [core.NullDereference]
+   13 |     total += r->n;
+      |              ^~~~
+1 warning generated.

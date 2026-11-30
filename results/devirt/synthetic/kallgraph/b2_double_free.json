@@ -1,0 +1,28 @@
+{
+"translation_units": 1,
+"skipped": 0,
+"functions": 4,
+"address_taken": 2,
+"sites": [
+{
+"file": "b2_double_free.c",
+"line": 14,
+"col": 3,
+"caller": "b2_use",
+"sig": "void(ptr)",
+"key": "%struct.ops#0",
+"flta": [
+"borrow_release@b2_double_free.c",
+"own_release@b2_double_free.c"
+],
+"field": [
+"borrow_release@b2_double_free.c",
+"own_release@b2_double_free.c"
+],
+"kallgraph": [
+"borrow_release@b2_double_free.c",
+"own_release@b2_double_free.c"
+]
+}
+]
+}

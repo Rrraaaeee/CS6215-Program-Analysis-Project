@@ -1,0 +1,50 @@
+tools/
+blind/
+benchmarks/realworld/repos/
+benchmarks/realworld/worktrees/
+**/infer-out*/
+**/work/bc/
+results/devirt/svf*/work/
+results/clangsa/*/tu/
+results/clangsa/*/per-tu/
+results/devirt/*/*/clangsa/
+results/infer/*/build/
+*.bc
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+__pycache__/
+experiments/dyntrace/work/
+experiments/devirt/resolvers/work/
+
+# Course material, not part of the artifact
+CS5218_A3.pdf
+course-project-doc.pdf
+
+# Not used by the report: the Juliet suite and its runs
+benchmarks/juliet-cwe476/
+results/juliet/
+
+# Superseded resolver outputs (the report uses results/devirt/types-fixed and the final KallGraph run)
+results/devirt/types/
+results/devirt/kallgraph/v1-plain-O0/
+
+# Infer working files inside experiment output folders (the reports are kept)
+experiments/**/capture.db
+experiments/**/results.db*
+experiments/**/db.lock
+experiments/**/tmp/
+experiments/**/logs
+experiments/**/captured/
+experiments/**/.infer_runstate.json
+
+# LaTeX build products
+report/build/
+report/*.synctex.gz
+
+# output of reproduce.sh
+reproduced/

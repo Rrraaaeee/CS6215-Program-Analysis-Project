@@ -1,0 +1,48 @@
+{
+ "compile_seconds": 6.7,
+ "compiled_units": 382,
+ "compile_failed": [],
+ "extra_cflags": [
+  "-g",
+  "-O0",
+  "-Xclang",
+  "-disable-O0-optnone",
+  "-fno-discard-value-names",
+  "-w"
+ ],
+ "jobs": 8,
+ "link_seconds": 9.2,
+ "module_units": 373,
+ "include": [
+  "*"
+ ],
+ "exclude": [
+  "applications/mp4box/*",
+  "src/quickjs/*"
+ ],
+ "dropped_units": [
+  "applications/mp4box/filedump.c",
+  "applications/mp4box/fileimport.c",
+  "applications/mp4box/live.c",
+  "applications/mp4box/main.c",
+  "src/quickjs/cutils.c",
+  "src/quickjs/libbf.c",
+  "src/quickjs/libregexp.c",
+  "src/quickjs/libunicode.c",
+  "src/quickjs/quickjs.c"
+ ],
+ "not_in_module": [],
+ "module_bytes": 48386512,
+ "wpa": {
+  "command": "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -ander -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf-gpac-noqjs/work/gpac-noqjs.bc",
+  "status": "finished",
+  "exit_code": 143,
+  "wall_seconds": 8513.6,
+  "limits": {
+   "timeout_seconds": 21600,
+   "mem_gb": 150
+  },
+  "peak_rss_kb": 41115536,
+  "peak_rss_source": "/usr/bin/time -v"
+ }
+}

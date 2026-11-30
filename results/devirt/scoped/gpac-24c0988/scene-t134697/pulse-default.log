@@ -1,0 +1,210 @@
+Found 66 source files to analyze in /home/qingxuan/proj_cs6215/results/devirt/scoped/gpac-24c0988/scene-t134697/infer-out
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_file.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/alloc.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/alloc.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_attributes.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/x3d_nodes.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/token.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/token.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_dump.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_dump.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_valuator.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_valuator.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/swf_svg.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/swf_svg.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/xml_ns.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/Remotery.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/Remotery.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/gltools.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/xml_ns.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/gltools.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/base_scenegraph.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_js.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_attributes.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_animators.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_nodes.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_proto.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_proto.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_tools.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_file.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/x3d_nodes.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/gzio.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/gzio.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_net.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_thread.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_thread.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_qt.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_nodes.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/utf.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/utf.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_route.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_route.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_bt.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_bt.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_divers.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_divers.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/math.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/math.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/path2d.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/path2d.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/encode_isom.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_tools.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_xmt.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/encode_isom.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_js.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/commands.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/commands.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_isom.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_isom.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/dom_js.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_animators.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/cache.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/cache.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/sha1.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/sha1.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/list.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/list.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_properties.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_properties.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/text_to_bifs.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/text_to_bifs.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/constants.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_xmt.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/base_encoding.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/base_encoding.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/smil_anim.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/constants.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_script.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_script.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_manager.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/base_scenegraph.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/uni_bidi.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/uni_bidi.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/path2d_stroker.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/path2d_stroker.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/swf_bifs.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/swf_bifs.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/dom_events.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/downloader.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/error.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/error.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_stats.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/dom_events.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/smil_timing.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/xml_parser.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_engine.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_engine.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/url.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/url.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_js.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/smil_anim.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/color.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_manager.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_interpolators.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/color.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/unicode.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/unicode.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/configfile.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/configfile.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_config_init.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_config_init.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/module.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/module.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_types.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/svg_types.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/bitstream.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/bitstream.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_module.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/utils/os_module.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/swf_parse.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/swf_parse.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_interpolators.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_qt.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/dom_js.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_stats.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/vrml_js.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/smil_timing.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_dump.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/x3d_nodes.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/commands.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_nodes.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/commands.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_dump.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_xmt.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_xmt.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/x3d_nodes.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/mpeg4_nodes.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/base_scenegraph.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_manager.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_engine.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_engine.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/scene_manager.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scenegraph/base_scenegraph.c DONE
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c starting
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/scene_manager/loader_svg.c DONE
+Skipped large procedure (bidi_get_class, size:34125) in pulse.
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c:303: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `CTXLoad_Setup()` on line 303 is not freed after the last access at line 303, column 21. 
+  301. 				priv->service_url = odm->scene_ns->url;
+  302. 
+  303. 				if (!priv->ctx)	CTXLoad_Setup(filter, priv);
+                           ^
+  304. 
+  305. 			}
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c:429: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `CTXLoad_Setup()` on line 429 is not freed after the last access at line 429, column 11. 
+  427. 			priv->file_pos = 0;
+  428. 
+  429. 			return CTXLoad_Setup(filter, priv);
+                 ^
+  430. 		}
+  431. 		i=0;
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c:432: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `CTXLoad_Setup()` on line 400 is not freed after the last access at line 432, column 11. 
+  430. 		}
+  431. 		i=0;
+  432. 		while ((sc = (GF_StreamContext *)gf_list_enum(priv->ctx->streams, &i))) {
+                 ^
+  433. #ifdef FILTER_FIXME
+  434. 			/*not our stream*/
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c:453: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `CTXLoad_Setup()` on line 400 is not freed after the last access at line 453, column 10. 
+  451. 			if (!priv->src) {
+  452. 				priv->src = gf_fopen(priv->file_name, "rb");
+  453. 				if (!priv->src) return GF_URL_ERROR;
+                ^
+  454. 				priv->file_pos = 0;
+  455. 			}
+
+benchmarks/realworld/worktrees/devirt/scoped-gpac-24c0988-scene-t134697/src/filters/load_bt_xmt.c:463: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `CTXLoad_Setup()` on line 400 is not freed after the last access at line 463, column 9. 
+  461. 				u32 diff;
+  462. 				s32 nb_read = (s32) gf_fread(file_buf, 4096, priv->src);
+  463. 				if (nb_read<0) {
+               ^
+  464. 					return GF_IO_ERR;
+  465. 				}
+
+
+Found 1027 issues (console output truncated to 5, see '/home/qingxuan/proj_cs6215/results/devirt/scoped/gpac-24c0988/scene-t134697/infer-out/report.txt' for the full list)
+                      Issue Type(ISSUED_TYPE_ID): #
+    Null Dereference(NULLPTR_DEREFERENCE_LATENT): 546
+           Null Dereference(NULLPTR_DEREFERENCE): 206
+  Uninitialized Value(PULSE_UNINITIALIZED_VALUE): 152
+                      Memory Leak(MEMORY_LEAK_C): 122
+          Use After Lifetime(USE_AFTER_LIFETIME): 1

@@ -1,0 +1,6 @@
+==================Function Pointer Targets==================
+
+NodeID: 35
+CallSite: CallICFGNode27 {fun: p1_use{ "ln": 9, "cl": 19, "fl": "experiments/devirt/resolvers/src/p1_table/p1_table.c" }}
+   %call = call ptr %2(i32 noundef %3), !dbg !50 CallICFGNode: { "ln": 9, "cl": 19, "fl": "experiments/devirt/resolvers/src/p1_table/p1_table.c" }	Location: CallICFGNode: { "ln": 9, "cl": 19, "fl": "experiments/devirt/resolvers/src/p1_table/p1_table.c" }
+	!!!has no targets!!!

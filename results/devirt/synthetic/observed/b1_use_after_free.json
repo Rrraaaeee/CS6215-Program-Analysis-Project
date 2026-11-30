@@ -1,0 +1,11 @@
+[
+ {
+  "file": "b1_use_after_free.c",
+  "line": 14,
+  "col": 3,
+  "targets": [
+   "file_close@b1_use_after_free.c",
+   "mem_close@b1_use_after_free.c"
+  ]
+ }
+]

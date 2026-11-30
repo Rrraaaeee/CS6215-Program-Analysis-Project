@@ -1,0 +1,7 @@
+==================Function Pointer Targets==================
+
+NodeID: 102
+CallSite: CallICFGNode81 {fun: p3_fire{ "ln": 12, "cl": 19, "fl": "experiments/devirt/resolvers/src/p3_callback/p3_callback.c" }}
+   %call = call ptr %4(i32 noundef %5), !dbg !53 CallICFGNode: { "ln": 12, "cl": 19, "fl": "experiments/devirt/resolvers/src/p3_callback/p3_callback.c" }	Location: CallICFGNode: { "ln": 12, "cl": 19, "fl": "experiments/devirt/resolvers/src/p3_callback/p3_callback.c" }	 with Targets: 
+	on_close
+	on_open

@@ -1,0 +1,4065 @@
+[
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 905,
+  "procedure": "jas_iccattrval_allowmodify",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`newattrval->data.txt.string` could be null (from the call to `jas_iccattrval_create0()` on line 899) and is dereferenced in the call to `jas_icctxt_output()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jas_icc.c",
+    899,
+    "in call to `jas_iccattrval_create0`"
+   ],
+   [
+    "jas_icc.c",
+    926,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_icc.c",
+    899,
+    "return from call to `jas_iccattrval_create0`"
+   ],
+   [
+    "jas_icc.c",
+    905,
+    "when calling `jas_icctxt_output` here"
+   ],
+   [
+    "jas_icc.c",
+    1229,
+    "parameter `attrval` of jas_icctxt_output"
+   ],
+   [
+    "jas_icc.c",
+    1231,
+    "assigned"
+   ],
+   [
+    "jas_icc.c",
+    1232,
+    "when calling `jas_stream_puts` here"
+   ],
+   [
+    "jas_stream.c",
+    562,
+    "parameter `s` of jas_stream_puts"
+   ],
+   [
+    "jas_stream.c",
+    564,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 1
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 905,
+  "procedure": "jas_iccattrval_allowmodify",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jas_iccattrval_create0()` on line 899) is dereferenced in the call to `jas_icctxt_output()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jas_icc.c",
+    899,
+    "in call to `jas_iccattrval_create0`"
+   ],
+   [
+    "jas_icc.c",
+    926,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_icc.c",
+    899,
+    "return from call to `jas_iccattrval_create0`"
+   ],
+   [
+    "jas_icc.c",
+    905,
+    "when calling `jas_icctxt_output` here"
+   ],
+   [
+    "jas_icc.c",
+    1229,
+    "parameter `attrval` of jas_icctxt_output"
+   ],
+   [
+    "jas_icc.c",
+    1231,
+    "assigned"
+   ],
+   [
+    "jas_icc.c",
+    1232,
+    "when calling `jas_stream_puts` here"
+   ],
+   [
+    "jas_stream.c",
+    562,
+    "parameter `s` of jas_stream_puts"
+   ],
+   [
+    "jas_stream.c",
+    564,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 2
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_bpcc_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_bpcc_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    369,
+    "parameter `in` of jp2_bpcc_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    378,
+    "when calling `jp2_getuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    617,
+    "parameter `in` of jp2_getuint8"
+   ],
+   [
+    "jp2_cod.c",
+    620,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 3
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_bpcc_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_bpcc_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    369,
+    "parameter `in` of jp2_bpcc_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    378,
+    "when calling `jp2_getuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    617,
+    "parameter `in` of jp2_getuint8"
+   ],
+   [
+    "jp2_cod.c",
+    620,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 4
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_bpcc_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_bpcc_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    558,
+    "parameter `out` of jp2_bpcc_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    563,
+    "when calling `jp2_putuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    696,
+    "parameter `out` of jp2_putuint8"
+   ],
+   [
+    "jp2_cod.c",
+    698,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 5
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_bpcc_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_bpcc_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    558,
+    "parameter `out` of jp2_bpcc_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    563,
+    "when calling `jp2_putuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    696,
+    "parameter `out` of jp2_putuint8"
+   ],
+   [
+    "jp2_cod.c",
+    698,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 6
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_cdef_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cdef_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    447,
+    "parameter `in` of jp2_cdef_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    452,
+    "when calling `jp2_getuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    629,
+    "parameter `in` of jp2_getuint16"
+   ],
+   [
+    "jp2_cod.c",
+    633,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 7
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_cdef_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cdef_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    447,
+    "parameter `in` of jp2_cdef_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    452,
+    "when calling `jp2_getuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    629,
+    "parameter `in` of jp2_getuint16"
+   ],
+   [
+    "jp2_cod.c",
+    633,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 8
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (from the call to `jas_stream_memopen()` on line 483) and is dereferenced in the call to `jp2_cdef_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cdef_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    592,
+    "parameter `out` of jp2_cdef_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    598,
+    "when calling `jp2_putuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    704,
+    "parameter `out` of jp2_putuint16"
+   ],
+   [
+    "jp2_cod.c",
+    706,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 9
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_cdef_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cdef_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    592,
+    "parameter `out` of jp2_cdef_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    598,
+    "when calling `jp2_putuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    704,
+    "parameter `out` of jp2_putuint16"
+   ],
+   [
+    "jp2_cod.c",
+    706,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 10
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_cdef_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/large",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cdef_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    592,
+    "parameter `out` of jp2_cdef_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    598,
+    "when calling `jp2_putuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    704,
+    "parameter `out` of jp2_putuint16"
+   ],
+   [
+    "jp2_cod.c",
+    706,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 11
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_cdef_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cdef_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    592,
+    "parameter `out` of jp2_cdef_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    598,
+    "when calling `jp2_putuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    704,
+    "parameter `out` of jp2_putuint16"
+   ],
+   [
+    "jp2_cod.c",
+    706,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 12
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_cmap_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cmap_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    760,
+    "parameter `in` of jp2_cmap_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    772,
+    "when calling `jp2_getuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    629,
+    "parameter `in` of jp2_getuint16"
+   ],
+   [
+    "jp2_cod.c",
+    633,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 13
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_cmap_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cmap_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    760,
+    "parameter `in` of jp2_cmap_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    772,
+    "when calling `jp2_getuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    629,
+    "parameter `in` of jp2_getuint16"
+   ],
+   [
+    "jp2_cod.c",
+    633,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 14
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_colr_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_colr_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    399,
+    "parameter `in` of jp2_colr_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    406,
+    "when calling `jp2_getuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    617,
+    "parameter `in` of jp2_getuint8"
+   ],
+   [
+    "jp2_cod.c",
+    620,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 15
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_colr_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_colr_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    399,
+    "parameter `in` of jp2_colr_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    406,
+    "when calling `jp2_getuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    617,
+    "parameter `in` of jp2_getuint8"
+   ],
+   [
+    "jp2_cod.c",
+    620,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 16
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_colr_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_colr_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    399,
+    "parameter `in` of jp2_colr_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    406,
+    "when calling `jp2_getuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    617,
+    "parameter `in` of jp2_getuint8"
+   ],
+   [
+    "jp2_cod.c",
+    620,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 17
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_colr_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_colr_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    570,
+    "parameter `out` of jp2_colr_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    573,
+    "when calling `jp2_putuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    696,
+    "parameter `out` of jp2_putuint8"
+   ],
+   [
+    "jp2_cod.c",
+    698,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 18
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_colr_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_colr_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    570,
+    "parameter `out` of jp2_colr_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    573,
+    "when calling `jp2_putuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    696,
+    "parameter `out` of jp2_putuint8"
+   ],
+   [
+    "jp2_cod.c",
+    698,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 19
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_colr_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_colr_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    570,
+    "parameter `out` of jp2_colr_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    573,
+    "when calling `jp2_putuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    696,
+    "parameter `out` of jp2_putuint8"
+   ],
+   [
+    "jp2_cod.c",
+    698,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 20
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_ftyp_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ftyp_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    338,
+    "parameter `in` of jp2_ftyp_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    342,
+    "when calling `jp2_getuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    647,
+    "parameter `in` of jp2_getuint32"
+   ],
+   [
+    "jp2_cod.c",
+    651,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 21
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_ftyp_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ftyp_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    338,
+    "parameter `in` of jp2_ftyp_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    342,
+    "when calling `jp2_getuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    647,
+    "parameter `in` of jp2_getuint32"
+   ],
+   [
+    "jp2_cod.c",
+    651,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 22
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_ftyp_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ftyp_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    531,
+    "parameter `out` of jp2_ftyp_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    535,
+    "when calling `jp2_putuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    713,
+    "parameter `out` of jp2_putuint32"
+   ],
+   [
+    "jp2_cod.c",
+    715,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 23
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_ftyp_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/large",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ftyp_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    531,
+    "parameter `out` of jp2_ftyp_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    535,
+    "when calling `jp2_putuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    713,
+    "parameter `out` of jp2_putuint32"
+   ],
+   [
+    "jp2_cod.c",
+    715,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 24
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_ftyp_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ftyp_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    531,
+    "parameter `out` of jp2_ftyp_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    535,
+    "when calling `jp2_putuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    713,
+    "parameter `out` of jp2_putuint32"
+   ],
+   [
+    "jp2_cod.c",
+    715,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 25
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_ihdr_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ihdr_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    357,
+    "parameter `in` of jp2_ihdr_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    360,
+    "when calling `jp2_getuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    647,
+    "parameter `in` of jp2_getuint32"
+   ],
+   [
+    "jp2_cod.c",
+    651,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 26
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_ihdr_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ihdr_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    357,
+    "parameter `in` of jp2_ihdr_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    360,
+    "when calling `jp2_getuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    647,
+    "parameter `in` of jp2_getuint32"
+   ],
+   [
+    "jp2_cod.c",
+    651,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 27
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_ihdr_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ihdr_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    357,
+    "parameter `in` of jp2_ihdr_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    360,
+    "when calling `jp2_getuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    647,
+    "parameter `in` of jp2_getuint32"
+   ],
+   [
+    "jp2_cod.c",
+    651,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 28
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_ihdr_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ihdr_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    546,
+    "parameter `out` of jp2_ihdr_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    549,
+    "when calling `jp2_putuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    713,
+    "parameter `out` of jp2_putuint32"
+   ],
+   [
+    "jp2_cod.c",
+    715,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 29
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_ihdr_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/large",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ihdr_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    546,
+    "parameter `out` of jp2_ihdr_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    549,
+    "when calling `jp2_putuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    713,
+    "parameter `out` of jp2_putuint32"
+   ],
+   [
+    "jp2_cod.c",
+    715,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 30
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_ihdr_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ihdr_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    546,
+    "parameter `out` of jp2_ihdr_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    549,
+    "when calling `jp2_putuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    713,
+    "parameter `out` of jp2_putuint32"
+   ],
+   [
+    "jp2_cod.c",
+    715,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 31
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_jp_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_jp_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    329,
+    "parameter `in` of jp2_jp_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    332,
+    "when calling `jp2_getuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    647,
+    "parameter `in` of jp2_getuint32"
+   ],
+   [
+    "jp2_cod.c",
+    651,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 32
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_jp_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_jp_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    329,
+    "parameter `in` of jp2_jp_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    332,
+    "when calling `jp2_getuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    647,
+    "parameter `in` of jp2_getuint32"
+   ],
+   [
+    "jp2_cod.c",
+    651,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 33
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_jp_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_jp_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    522,
+    "parameter `out` of jp2_jp_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    525,
+    "when calling `jp2_putuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    713,
+    "parameter `out` of jp2_putuint32"
+   ],
+   [
+    "jp2_cod.c",
+    715,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 34
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_jp_putdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large",
+   "field/default",
+   "field/large",
+   "llm/default",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_jp_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    522,
+    "parameter `out` of jp2_jp_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    525,
+    "when calling `jp2_putuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    713,
+    "parameter `out` of jp2_putuint32"
+   ],
+   [
+    "jp2_cod.c",
+    715,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 35
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "`tmpstream` could be null (null value originating from line 483) and is dereferenced in the call to `jp2_pclr_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_pclr_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    814,
+    "parameter `in` of jp2_pclr_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    824,
+    "when calling `jp2_getuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    629,
+    "parameter `in` of jp2_getuint16"
+   ],
+   [
+    "jp2_cod.c",
+    633,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 36
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_pclr_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_pclr_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    814,
+    "parameter `in` of jp2_pclr_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    824,
+    "when calling `jp2_getuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    629,
+    "parameter `in` of jp2_getuint16"
+   ],
+   [
+    "jp2_cod.c",
+    633,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 37
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (null value originating from line 483) is dereferenced in the call to `jp2_pclr_getdata()`.",
+  "variants": [
+   "flta/default",
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    220,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_pclr_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    814,
+    "parameter `in` of jp2_pclr_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    824,
+    "when calling `jp2_getuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    629,
+    "parameter `in` of jp2_getuint16"
+   ],
+   [
+    "jp2_cod.c",
+    633,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 38
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_bpcc_putdata()`.",
+  "variants": [
+   "flta/large",
+   "field/large",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_bpcc_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    558,
+    "parameter `out` of jp2_bpcc_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    563,
+    "when calling `jp2_putuint8` here"
+   ],
+   [
+    "jp2_cod.c",
+    696,
+    "parameter `out` of jp2_putuint8"
+   ],
+   [
+    "jp2_cod.c",
+    698,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 39
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_cdef_getdata()`.",
+  "variants": [
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cdef_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    447,
+    "parameter `in` of jp2_cdef_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    452,
+    "when calling `jp2_getuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    629,
+    "parameter `in` of jp2_getuint16"
+   ],
+   [
+    "jp2_cod.c",
+    633,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 40
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_cmap_getdata()`.",
+  "variants": [
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_cmap_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    760,
+    "parameter `in` of jp2_cmap_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    772,
+    "when calling `jp2_getuint16` here"
+   ],
+   [
+    "jp2_cod.c",
+    629,
+    "parameter `in` of jp2_getuint16"
+   ],
+   [
+    "jp2_cod.c",
+    633,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 41
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_ftyp_getdata()`.",
+  "variants": [
+   "flta/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_ftyp_getdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    338,
+    "parameter `in` of jp2_ftyp_getdata"
+   ],
+   [
+    "jp2_cod.c",
+    342,
+    "when calling `jp2_getuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    647,
+    "parameter `in` of jp2_getuint32"
+   ],
+   [
+    "jp2_cod.c",
+    651,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    432,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 42
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "procedure": "jp2_box_put",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jas_stream_memopen()` on line 483) is dereferenced in the call to `jp2_jp_putdata()`.",
+  "variants": [
+   "flta/large",
+   "field/large",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jp2_cod.c",
+    483,
+    "in call to `jas_stream_memopen`"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    195,
+    "returned"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "return from call to `jas_stream_memopen`"
+   ],
+   [
+    "jp2_cod.c",
+    483,
+    "assigned"
+   ],
+   [
+    "jp2_cod.c",
+    485,
+    "when calling `jp2_jp_putdata` here"
+   ],
+   [
+    "jp2_cod.c",
+    522,
+    "parameter `out` of jp2_jp_putdata"
+   ],
+   [
+    "jp2_cod.c",
+    525,
+    "when calling `jp2_putuint32` here"
+   ],
+   [
+    "jp2_cod.c",
+    713,
+    "parameter `out` of jp2_putuint32"
+   ],
+   [
+    "jp2_cod.c",
+    715,
+    "macro expanded here"
+   ],
+   [
+    "jas_stream.h",
+    443,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 43
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jpc/jpc_dec.c",
+  "line": 390,
+  "procedure": "jpc_dec_decode",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (from the call to `jpc_dec_process_sod()` on line 390) is dereferenced in the call to `jpc_dec_process_sod()`.",
+  "variants": [
+   "flta/large",
+   "field/large",
+   "llm/large"
+  ],
+  "trace": [
+   [
+    "jpc_dec.c",
+    556,
+    "when calling `jpc_dec_tileinit` here"
+   ],
+   [
+    "jpc_dec.c",
+    699,
+    "in call to `jas_seq2d_create`"
+   ],
+   [
+    "jas_seq.c",
+    90,
+    "in call to `jas_matrix_create`"
+   ],
+   [
+    "jas_seq.c",
+    111,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_seq.c",
+    111,
+    "assigned"
+   ],
+   [
+    "jas_seq.c",
+    90,
+    "return from call to `jas_matrix_create`"
+   ],
+   [
+    "jpc_dec.c",
+    699,
+    "return from call to `jas_seq2d_create`"
+   ],
+   [
+    "jpc_dec.c",
+    795,
+    "when calling `jas_seq2d_bindsub` here"
+   ],
+   [
+    "jas_seq.c",
+    196,
+    "parameter `s1` of jas_seq2d_bindsub"
+   ],
+   [
+    "jas_seq.c",
+    199,
+    "when calling `jas_matrix_bindsub` here"
+   ],
+   [
+    "jas_seq.c",
+    203,
+    "parameter `mat1` of jas_matrix_bindsub"
+   ],
+   [
+    "jas_seq.c",
+    225,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 44
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 685,
+  "procedure": "jas_stream_tell",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (null value originating from line 685) is dereferenced in the call to `file_read()`.",
+  "variants": [
+   "svf/default",
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    685,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "when calling `file_read` here"
+   ],
+   [
+    "jas_stream.c",
+    1108,
+    "parameter `buf` of file_read"
+   ],
+   [
+    "jas_stream.c",
+    1111,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 45
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 685,
+  "procedure": "jas_stream_tell",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (null value originating from line 685) is dereferenced in the call to `file_write()`.",
+  "variants": [
+   "svf/default",
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    685,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "when calling `file_write` here"
+   ],
+   [
+    "jas_stream.c",
+    1114,
+    "parameter `buf` of file_write"
+   ],
+   [
+    "jas_stream.c",
+    1117,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 46
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 685,
+  "procedure": "jas_stream_tell",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 685) is dereferenced in the call to `mem_read()`.",
+  "variants": [
+   "svf/default",
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    685,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "when calling `mem_read` here"
+   ],
+   [
+    "jas_stream.c",
+    997,
+    "parameter `buf` of mem_read"
+   ],
+   [
+    "jas_stream.c",
+    1003,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 47
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 685,
+  "procedure": "jas_stream_tell",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 685) is dereferenced in the call to `mem_write()`.",
+  "variants": [
+   "svf/default",
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    685,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "when calling `mem_write` here"
+   ],
+   [
+    "jas_stream.c",
+    1021,
+    "parameter `buf` of mem_write"
+   ],
+   [
+    "jas_stream.c",
+    1056,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 48
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 685,
+  "procedure": "jas_stream_tell",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (null value originating from line 685) is dereferenced in the call to `sfile_read()`.",
+  "variants": [
+   "svf/default",
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    685,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "when calling `sfile_read` here"
+   ],
+   [
+    "jas_stream.c",
+    1142,
+    "parameter `buf` of sfile_read"
+   ],
+   [
+    "jas_stream.c",
+    1146,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 49
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 685,
+  "procedure": "jas_stream_tell",
+  "bug_type": "NULLPTR_DEREFERENCE",
+  "qualifier": "null (null value originating from line 685) is dereferenced in the call to `sfile_write()`.",
+  "variants": [
+   "svf/default",
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    685,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "when calling `sfile_write` here"
+   ],
+   [
+    "jas_stream.c",
+    1149,
+    "parameter `buf` of sfile_write"
+   ],
+   [
+    "jas_stream.c",
+    1153,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 50
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 981,
+  "procedure": "jas_stream_length",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 981) is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/default",
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    981,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    981,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `file_read` here"
+   ],
+   [
+    "jas_stream.c",
+    1108,
+    "parameter `buf` of file_read"
+   ],
+   [
+    "jas_stream.c",
+    1111,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 51
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jpc/jpc_dec.c",
+  "line": 577,
+  "procedure": "jpc_dec_process_sod",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 577) is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/default",
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jpc_dec.c",
+    577,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jpc_dec.c",
+    577,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `file_read` here"
+   ],
+   [
+    "jas_stream.c",
+    1108,
+    "parameter `buf` of file_read"
+   ],
+   [
+    "jas_stream.c",
+    1111,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 52
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 270,
+  "procedure": "jas_image_cmpt_copy",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 270) is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_image.c",
+    270,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_image.c",
+    270,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `mem_read` here"
+   ],
+   [
+    "jas_stream.c",
+    997,
+    "parameter `buf` of mem_read"
+   ],
+   [
+    "jas_stream.c",
+    1003,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 53
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 332,
+  "procedure": "jas_image_cmpt_create",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 332) is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_image.c",
+    332,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_image.c",
+    332,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `mem_read` here"
+   ],
+   [
+    "jas_stream.c",
+    997,
+    "parameter `buf` of mem_read"
+   ],
+   [
+    "jas_stream.c",
+    1003,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 54
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 637,
+  "procedure": "jas_stream_rewind",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 637) is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    637,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    637,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `mem_read` here"
+   ],
+   [
+    "jas_stream.c",
+    997,
+    "parameter `buf` of mem_read"
+   ],
+   [
+    "jas_stream.c",
+    1003,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 55
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 981,
+  "procedure": "jas_stream_length",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`oldpos` could be null (null value originating from line 981) and is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    981,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jas_stream.c",
+    981,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `file_read` here"
+   ],
+   [
+    "jas_stream.c",
+    1108,
+    "parameter `buf` of file_read"
+   ],
+   [
+    "jas_stream.c",
+    1111,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 56
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 987,
+  "procedure": "jas_stream_length",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`oldpos` could be null (from the call to `jas_stream_tell()` on line 978) and is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    685,
+    "assigned"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "assigned"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "assigned"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "assigned"
+   ],
+   [
+    "jas_stream.c",
+    689,
+    "returned"
+   ],
+   [
+    "jas_stream.c",
+    978,
+    "return from call to `jas_stream_tell`"
+   ],
+   [
+    "jas_stream.c",
+    978,
+    "assigned"
+   ],
+   [
+    "jas_stream.c",
+    987,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `mem_read` here"
+   ],
+   [
+    "jas_stream.c",
+    997,
+    "parameter `buf` of mem_read"
+   ],
+   [
+    "jas_stream.c",
+    1003,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 57
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 349,
+  "procedure": "jpc_putms",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`len` could be null (null value originating from line 349) and is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jpc_cs.c",
+    349,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jpc_cs.c",
+    349,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `mem_read` here"
+   ],
+   [
+    "jas_stream.c",
+    997,
+    "parameter `buf` of mem_read"
+   ],
+   [
+    "jas_stream.c",
+    1003,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 58
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 349,
+  "procedure": "jpc_putms",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "null (null value originating from line 349) is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jpc_cs.c",
+    349,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jpc_cs.c",
+    349,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `mem_read` here"
+   ],
+   [
+    "jas_stream.c",
+    997,
+    "parameter `buf` of mem_read"
+   ],
+   [
+    "jas_stream.c",
+    1003,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 59
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jpc/jpc_dec.c",
+  "line": 577,
+  "procedure": "jpc_dec_process_sod",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`tile->pkthdrstream->flags_` could be null (null value originating from line 577) and is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jpc_dec.c",
+    577,
+    "is assigned to the null pointer"
+   ],
+   [
+    "jpc_dec.c",
+    577,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `file_read` here"
+   ],
+   [
+    "jas_stream.c",
+    1108,
+    "parameter `buf` of file_read"
+   ],
+   [
+    "jas_stream.c",
+    1111,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 60
+ },
+ {
+  "tool": "pulse",
+  "file": "src/libjasper/jpc/jpc_t1enc.c",
+  "line": 188,
+  "procedure": "getthebyte",
+  "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+  "qualifier": "`oldpos` could be null (from the call to `jas_stream_tell()` on line 184) and is dereferenced in the call to `jas_stream_seek()`.",
+  "variants": [
+   "svf/large"
+  ],
+  "trace": [
+   [
+    "jas_stream.c",
+    685,
+    "assigned"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "assigned"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "assigned"
+   ],
+   [
+    "jas_stream.c",
+    685,
+    "assigned"
+   ],
+   [
+    "jas_stream.c",
+    689,
+    "returned"
+   ],
+   [
+    "jpc_t1enc.c",
+    184,
+    "return from call to `jas_stream_tell`"
+   ],
+   [
+    "jpc_t1enc.c",
+    184,
+    "assigned"
+   ],
+   [
+    "jpc_t1enc.c",
+    188,
+    "when calling `jas_stream_seek` here"
+   ],
+   [
+    "jas_stream.c",
+    640,
+    "parameter `offset` of jas_stream_seek"
+   ],
+   [
+    "jas_stream.c",
+    664,
+    "when calling `mem_read` here"
+   ],
+   [
+    "jas_stream.c",
+    997,
+    "parameter `buf` of mem_read"
+   ],
+   [
+    "jas_stream.c",
+    1003,
+    "invalid access occurs here"
+   ]
+  ],
+  "id": 61
+ },
+ {
+  "tool": "clangsa",
+  "file": "src/libjasper/jpc/jpc_dec.c",
+  "line_in_rewritten_tree": 1436,
+  "message": "Access to field 'pptstab' results in a dereference of a null pointer (loaded from variable 'tile')",
+  "variants": [
+   "flta",
+   "field",
+   "llm"
+  ],
+  "id": 62
+ },
+ {
+  "tool": "clangsa",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line_in_rewritten_tree": 1003,
+  "message": "Null pointer passed to 1st parameter expecting 'nonnull'",
+  "variants": [
+   "svf"
+  ],
+  "id": 63
+ },
+ {
+  "tool": "clangsa",
+  "file": "src/libjasper/base/jas_stream.c",
+  "line_in_rewritten_tree": 1056,
+  "message": "Null pointer passed to 2nd parameter expecting 'nonnull'",
+  "variants": [
+   "svf"
+  ],
+  "id": 64
+ },
+ {
+  "tool": "clangsa",
+  "file": "src/libjasper/jpc/jpc_dec.c",
+  "line_in_rewritten_tree": 258,
+  "message": "Access to field 'numcmpts_' results in a dereference of a null pointer (loaded from field 'image')",
+  "variants": [
+   "llm"
+  ],
+  "id": 65
+ }
+]

@@ -1,0 +1,132 @@
+{
+ "translation_units": 5,
+ "skipped": 0,
+ "functions": 22,
+ "address_taken": 12,
+ "sites": [
+  {
+   "file": "b1_use_after_free.c",
+   "line": 14,
+   "col": 3,
+   "caller": "b1_use",
+   "sig": "void(ptr)",
+   "key": "%struct.ops#0",
+   "flta": [
+    "borrow_release@b2_double_free.c",
+    "file_close@b1_use_after_free.c",
+    "mem_close@b1_use_after_free.c",
+    "own_release@b2_double_free.c"
+   ],
+   "field": [
+    "blob_open@b4_uninitialised.c",
+    "borrow_release@b2_double_free.c",
+    "cached_get@b3_memory_leak.c",
+    "disk_open@b4_uninitialised.c",
+    "file_close@b1_use_after_free.c",
+    "mem_close@b1_use_after_free.c",
+    "own_release@b2_double_free.c",
+    "safe_index@b5_buffer_overrun.c",
+    "simple_get@b3_memory_leak.c",
+    "wide_index@b5_buffer_overrun.c"
+   ]
+  },
+  {
+   "file": "b2_double_free.c",
+   "line": 14,
+   "col": 3,
+   "caller": "b2_use",
+   "sig": "void(ptr)",
+   "key": "%struct.ops#0",
+   "flta": [
+    "borrow_release@b2_double_free.c",
+    "file_close@b1_use_after_free.c",
+    "mem_close@b1_use_after_free.c",
+    "own_release@b2_double_free.c"
+   ],
+   "field": [
+    "blob_open@b4_uninitialised.c",
+    "borrow_release@b2_double_free.c",
+    "cached_get@b3_memory_leak.c",
+    "disk_open@b4_uninitialised.c",
+    "file_close@b1_use_after_free.c",
+    "mem_close@b1_use_after_free.c",
+    "own_release@b2_double_free.c",
+    "safe_index@b5_buffer_overrun.c",
+    "simple_get@b3_memory_leak.c",
+    "wide_index@b5_buffer_overrun.c"
+   ]
+  },
+  {
+   "file": "b3_memory_leak.c",
+   "line": 12,
+   "col": 19,
+   "caller": "b3_use",
+   "sig": "ptr(ptr)",
+   "key": "%struct.ops#0",
+   "flta": [
+    "cached_get@b3_memory_leak.c",
+    "simple_get@b3_memory_leak.c"
+   ],
+   "field": [
+    "blob_open@b4_uninitialised.c",
+    "borrow_release@b2_double_free.c",
+    "cached_get@b3_memory_leak.c",
+    "disk_open@b4_uninitialised.c",
+    "file_close@b1_use_after_free.c",
+    "mem_close@b1_use_after_free.c",
+    "own_release@b2_double_free.c",
+    "safe_index@b5_buffer_overrun.c",
+    "simple_get@b3_memory_leak.c",
+    "wide_index@b5_buffer_overrun.c"
+   ]
+  },
+  {
+   "file": "b4_uninitialised.c",
+   "line": 13,
+   "col": 19,
+   "caller": "b4_use",
+   "sig": "ptr(ptr,ptr)",
+   "key": "%struct.ops#0",
+   "flta": [
+    "blob_open@b4_uninitialised.c",
+    "disk_open@b4_uninitialised.c"
+   ],
+   "field": [
+    "blob_open@b4_uninitialised.c",
+    "borrow_release@b2_double_free.c",
+    "cached_get@b3_memory_leak.c",
+    "disk_open@b4_uninitialised.c",
+    "file_close@b1_use_after_free.c",
+    "mem_close@b1_use_after_free.c",
+    "own_release@b2_double_free.c",
+    "safe_index@b5_buffer_overrun.c",
+    "simple_get@b3_memory_leak.c",
+    "wide_index@b5_buffer_overrun.c"
+   ]
+  },
+  {
+   "file": "b5_buffer_overrun.c",
+   "line": 12,
+   "col": 11,
+   "caller": "b5_use",
+   "sig": "i32(i32)",
+   "key": "%struct.ops#0",
+   "flta": [
+    "safe_index@b5_buffer_overrun.c",
+    "wide_index@b5_buffer_overrun.c"
+   ],
+   "field": [
+    "blob_open@b4_uninitialised.c",
+    "borrow_release@b2_double_free.c",
+    "cached_get@b3_memory_leak.c",
+    "disk_open@b4_uninitialised.c",
+    "file_close@b1_use_after_free.c",
+    "mem_close@b1_use_after_free.c",
+    "own_release@b2_double_free.c",
+    "safe_index@b5_buffer_overrun.c",
+    "simple_get@b3_memory_leak.c",
+    "wide_index@b5_buffer_overrun.c"
+   ]
+  }
+ ]
+}

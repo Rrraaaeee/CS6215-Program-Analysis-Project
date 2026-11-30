@@ -1,0 +1,2 @@
+wall_seconds=300 jobs=8 tus=1009 nonzero_rc=0
+

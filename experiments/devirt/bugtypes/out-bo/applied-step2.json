@@ -1,0 +1,21 @@
+[
+ {
+  "file": "b5_buffer_overrun.c",
+  "line": 12,
+  "col": 11,
+  "proposed": [
+   "safe_index@b5_buffer_overrun.c",
+   "wide_index@b5_buffer_overrun.c"
+  ],
+  "applied": [
+   "safe_index",
+   "wide_index"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "assumed": [
+   "wide_index"
+  ],
+  "exported": []
+ }
+]

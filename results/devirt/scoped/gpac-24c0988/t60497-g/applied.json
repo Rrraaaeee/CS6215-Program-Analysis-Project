@@ -1,0 +1,58 @@
+[
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1664,
+  "col": 6,
+  "proposed": [
+   "moov_box_new",
+   "trak_box_new",
+   "tref_box_new",
+   "reftype_box_new"
+  ],
+  "applied": [
+   "moov_box_new",
+   "trak_box_new",
+   "tref_box_new",
+   "reftype_box_new"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1801,
+  "col": 9,
+  "proposed": [
+   "moov_box_read",
+   "trak_box_read",
+   "tref_box_read",
+   "reftype_box_read"
+  ],
+  "applied": [
+   "moov_box_read",
+   "trak_box_read",
+   "tref_box_read",
+   "reftype_box_read"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1757,
+  "col": 8,
+  "proposed": [
+   "moov_on_child_box",
+   "trak_on_child_box"
+  ],
+  "applied": [
+   "moov_on_child_box",
+   "trak_on_child_box"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": []
+ }
+]

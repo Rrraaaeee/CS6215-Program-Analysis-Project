@@ -1,0 +1,42 @@
+{
+ "compile_seconds": 20.0,
+ "compiled_units": 382,
+ "compile_failed": [],
+ "extra_cflags": [
+  "-g",
+  "-O0",
+  "-Xclang",
+  "-disable-O0-optnone",
+  "-fno-discard-value-names",
+  "-w"
+ ],
+ "jobs": 16,
+ "link_seconds": 46.6,
+ "module_units": 378,
+ "include": [
+  "*"
+ ],
+ "exclude": [
+  "applications/mp4box/*"
+ ],
+ "dropped_units": [
+  "applications/mp4box/filedump.c",
+  "applications/mp4box/fileimport.c",
+  "applications/mp4box/live.c",
+  "applications/mp4box/main.c"
+ ],
+ "not_in_module": [],
+ "module_bytes": 53626920,
+ "wpa": {
+  "command": "tools/svf-venv/lib/python3.14/site-packages/pysvf/SVF/Release-build/bin/wpa -ander -print-fp -stat=false /home/qingxuan/proj_cs6215/results/devirt/svf-gpac/work/gpac.bc",
+  "status": "killed: wall-time limit",
+  "exit_code": 137,
+  "wall_seconds": 5407.4,
+  "limits": {
+   "timeout_seconds": 5400,
+   "mem_gb": 150
+  },
+  "peak_rss_kb": 56471604,
+  "peak_rss_source": "/usr/bin/time -v"
+ }
+}

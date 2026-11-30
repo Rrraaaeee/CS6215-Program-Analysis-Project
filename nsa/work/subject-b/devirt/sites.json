@@ -1,0 +1,289 @@
+[
+ {
+  "file": "libr/parse/p/parse_x86_pseudo.c",
+  "line": 427,
+  "col": 11,
+  "caller": "subvar",
+  "text": "bpargs = p->varlist (f, 'b');"
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 346,
+  "col": 3,
+  "caller": "header",
+  "text": "rbin->cb_printf (\"  Product: %d Name: %s Version: %d Times: %d\\n\", entry->productId, entry->productName, entry->minVersion, entry->timesUsed);"
+ },
+ {
+  "file": "libr/io/p/io_r2k_linux.c",
+  "line": 653,
+  "col": 5,
+  "caller": "run_old_command",
+  "text": "io->cb_printf (\"cr8 = 0x%\"PFMT64x\"\\n\", (ut64) reg_data.cr8);"
+ },
+ {
+  "file": "libr/anal/flirt.c",
+  "line": 677,
+  "col": 8,
+  "caller": "node_match_functions",
+  "text": "if (!anal->iob.read_at (anal->iob.io, func->addr, func_buf, (int)func_size)) {"
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 586,
+  "col": 4,
+  "caller": "r_print_format_time",
+  "text": "p->cb_printf (\" ]\");"
+ },
+ {
+  "file": "libr/core/panels.c",
+  "line": 6750,
+  "col": 6,
+  "caller": "__panels_process",
+  "text": "cur->model->directionCb (core, (int)LEFT);"
+ },
+ {
+  "file": "libr/debug/dmap.c",
+  "line": 36,
+  "col": 3,
+  "caller": "print_debug_map_line",
+  "text": "dbg->cb_printf (\"0x%016\" PFMT64x \" - 0x%016\" PFMT64x \" %6s %5s %s\\n\","
+ },
+ {
+  "file": "libr/asm/p/asm_dalvik.c",
+  "line": 339,
+  "col": 13,
+  "caller": "dalvik_disassemble",
+  "text": "offset = R_ASM_GET_OFFSET (a, 's', vB);"
+ },
+ {
+  "file": "libr/bin/p/bin_pe.c",
+  "line": 390,
+  "col": 5,
+  "caller": "header",
+  "text": "rbin->cb_printf (\"IMAGE_DIRECTORY_ENTRY_IAT\\n\");"
+ },
+ {
+  "file": "libr/bin/p/bin_qnx.c",
+  "line": 183,
+  "col": 2,
+  "caller": "header",
+  "text": "rbin->cb_printf (\"stack_index : 0x%xH\\n\", bin->lmfh.stack_index);"
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 2280,
+  "col": 6,
+  "caller": "r_print_format",
+  "text": "p->cb_printf (\"(*0x%\"PFMT64x\")\", addr);"
+ },
+ {
+  "file": "libr/anal/esil.c",
+  "line": 331,
+  "col": 7,
+  "caller": "internal_esil_mem_write",
+  "text": "if (!esil->anal->iob.is_valid_offset (esil->anal->iob.io, addr, false)) {"
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 920,
+  "col": 4,
+  "caller": "r_print_format_10bytes",
+  "text": "p->cb_printf (\"%02x \", buf[j]);"
+ },
+ {
+  "file": "libr/core/visual.c",
+  "line": 267,
+  "col": 10,
+  "caller": "__core_visual_gogo",
+  "text": "(void)p->consbind.get_size (&scr_rows);"
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 2107,
+  "col": 5,
+  "caller": "r_print_format",
+  "text": "p->cb_printf (\"struct %s {\\n\", formatname);"
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 788,
+  "col": 5,
+  "caller": "r_print_format_octal",
+  "text": "p->cb_printf (\"[ \");"
+ },
+ {
+  "file": "libr/debug/debug.c",
+  "line": 1076,
+  "col": 4,
+  "caller": "r_debug_step_over",
+  "text": "dbg->iob.read_at (dbg->iob.io, buf_pc, buf, sizeof (buf));"
+ },
+ {
+  "file": "libr/util/format.c",
+  "line": 857,
+  "col": 5,
+  "caller": "r_print_format_hexflag",
+  "text": "p->cb_printf (\"-1\");"
+ },
+ {
+  "file": "libr/io/p/io_gdb.c",
+  "line": 373,
+  "col": 3,
+  "caller": "__system",
+  "text": "io->cb_printf (\"%s\\n\", file);"
+ },
+ {
+  "file": "shlr/zip/zlib/inflate.c",
+  "line": 1482,
+  "col": 18,
+  "caller": "inflateCopy",
+  "text": "ZALLOC(source, 1U << state->wbits, sizeof(unsigned char));"
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 291,
+  "col": 16,
+  "caller": "r_bin_object_set_items",
+  "text": "o->boffset = p->boffset (bf);"
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 302,
+  "col": 19,
+  "caller": "r_bin_object_set_items",
+  "text": "o->binsym[i] = p->binsym (bf, i);"
+ },
+ {
+  "file": "libr/egg/egg_lang.c",
+  "line": 1167,
+  "col": 40,
+  "caller": "rcc_next",
+  "text": "e->mathop (egg, '=', vs, '$', \"0\", e->regs (egg, 1));"
+ },
+ {
+  "file": "shlr/grub/kern/env.c",
+  "line": 157,
+  "col": 12,
+  "caller": "grub_env_get",
+  "text": "return var->read_hook (var, var->value);"
+ },
+ {
+  "file": "shlr/winkd/winkd.c",
+  "line": 190,
+  "col": 2,
+  "caller": "winkd_ctx_free",
+  "text": "desc->iob->close (desc->fp);"
+ },
+ {
+  "file": "libr/debug/debug.c",
+  "line": 591,
+  "col": 9,
+  "caller": "r_debug_detach",
+  "text": "ret = dbg->h->detach (dbg, pid);"
+ },
+ {
+  "file": "libr/io/p/io_winkd.c",
+  "line": 51,
+  "col": 17,
+  "caller": "__open",
+  "text": "void *io_ctx = iob->open (file + 8);"
+ },
+ {
+  "file": "libr/bin/bfile.c",
+  "line": 971,
+  "col": 26,
+  "caller": "r_bin_file_compute_hashes",
+  "text": "RList *plugin_hashes = o->plugin->hashes (bf);"
+ },
+ {
+  "file": "libr/bin/bin.c",
+  "line": 431,
+  "col": 3,
+  "caller": "r_bin_ldr_add",
+  "text": "foo->init (bin->user);"
+ },
+ {
+  "file": "libr/anal/rtti_msvc.c",
+  "line": 994,
+  "col": 8,
+  "caller": "r_anal_rtti_msvc_recover_all",
+  "text": "if (!vt_context->read_addr (vt_context->anal, colRefAddr, &colAddr)) {"
+ },
+ {
+  "file": "libr/util/print.c",
+  "line": 1014,
+  "col": 6,
+  "caller": "r_print_hexdump",
+  "text": "print (\" comment\");"
+ },
+ {
+  "file": "libr/asm/arch/arm/gnu/arm-dis.c",
+  "line": 5824,
+  "col": 7,
+  "caller": "print_insn_thumb32",
+  "text": "func (stream, \"{\");"
+ },
+ {
+  "file": "libr/socket/run.c",
+  "line": 657,
+  "col": 2,
+  "caller": "r_run_call1",
+  "text": "\"# aslr=no\\n\""
+ },
+ {
+  "file": "libr/asm/arch/arm/gnu/arm-dis.c",
+  "line": 6030,
+  "col": 8,
+  "caller": "print_insn_thumb32",
+  "text": "func (stream, \"%s\", arm_conditional[val]);"
+ },
+ {
+  "file": "shlr/gdb/src/gdbserver/core.c",
+  "line": 303,
+  "col": 6,
+  "caller": "_server_handle_Hg",
+  "text": "if (cmd_cb (g, core_ptr, cmd, NULL, 0) < 0) {"
+ },
+ {
+  "file": "shlr/java/class.c",
+  "line": 5512,
+  "col": 2,
+  "caller": "r_bin_java_print_local_variable_attr_summary",
+  "text": "Eprintf (\"  Local Variable Attribute descriptor: %s\\n\", lvattr->descriptor);"
+ },
+ {
+  "file": "shlr/grub/partmap/sun.c",
+  "line": 143,
+  "col": 8,
+  "caller": "sun_partition_map_iterate",
+  "text": "if (hook (disk, p, closure))"
+ },
+ {
+  "file": "libr/asm/arch/sh/gnu/sh-dis.c",
+  "line": 275,
+  "col": 10,
+  "caller": "print_insn_shx",
+  "text": "fprintf_fn (stream, \" xd%d\", rm & ~1);"
+ },
+ {
+  "file": "libr/asm/arch/arm/gnu/arm-dis.c",
+  "line": 3967,
+  "col": 10,
+  "caller": "print_insn_coprocessor",
+  "text": "func (stream, \"]\");"
+ },
+ {
+  "file": "shlr/mpc/mpc.c",
+  "line": 545,
+  "col": 10,
+  "caller": "mpc_input_anchor",
+  "text": "return f(i->last, mpc_input_peekc(i));"
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 343,
+  "col": 18,
+  "caller": "r_bin_object_set_items",
+  "text": "o->sections = p->sections (bf);"
+ }
+]

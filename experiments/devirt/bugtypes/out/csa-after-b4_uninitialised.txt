@@ -1,0 +1,4 @@
+experiments/devirt/bugtypes/out/after/b4_uninitialised.c:14:7: warning: Branch condition evaluates to a garbage value [core.uninitialized.Branch]
+   14 |   if (err) return -1;
+      |       ^~~
+1 warning generated.

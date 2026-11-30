@@ -1,0 +1,54 @@
+[
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1664,
+  "col": 6,
+  "proposed": [
+   "moof_box_new",
+   "traf_box_new",
+   "saio_box_new"
+  ],
+  "applied": [
+   "moof_box_new",
+   "traf_box_new",
+   "saio_box_new"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1801,
+  "col": 9,
+  "proposed": [
+   "moof_box_read",
+   "traf_box_read",
+   "saio_box_read"
+  ],
+  "applied": [
+   "moof_box_read",
+   "traf_box_read",
+   "saio_box_read"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1757,
+  "col": 8,
+  "proposed": [
+   "moof_on_child_box",
+   "traf_on_child_box"
+  ],
+  "applied": [
+   "moof_on_child_box",
+   "traf_on_child_box"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": []
+ }
+]

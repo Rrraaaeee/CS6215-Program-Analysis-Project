@@ -1,0 +1,74 @@
+[
+ {
+  "file": "src/utils/error.c",
+  "line": 719,
+  "col": 2,
+  "caller": "gf_log",
+  "text": "log_cbk(user_log_cbk, call_lev, call_tool, fmt, vl);",
+  "targets": [
+   "default_log_callback_color",
+   "default_log_callback",
+   "gpac_rmt_log_callback",
+   "gpac_on_logs@applications/gpac/main.c",
+   "scene_coding_log",
+   "on_rti_log@applications/mp4client/main.c"
+  ],
+  "complete": true,
+  "too_many": false,
+  "evidence": {
+   "default_log_callback_color": "src/utils/error.c:703, initialiser gf_log_cbk log_cbk = default_log_callback_color",
+   "default_log_callback": "src/utils/error.c:770, gf_log_set_callback NULL cbk falls back to default_log_callback; also explicit at src/utils/error.c:222,284; applications/gpac/main.c:2225 passes NULL",
+   "gpac_rmt_log_callback": "src/utils/os_divers.c:1126, gf_log_set_callback(NULL, gpac_rmt_log_callback) (Remotery block, enabled unless GPAC_DISABLE_REMOTERY/GPAC_DISABLE_3D)",
+   "gpac_on_logs@applications/gpac/main.c": "applications/gpac/main.c:833, gf_log_set_callback(fsess, gpac_on_logs)",
+   "scene_coding_log": "applications/mp4box/filedump.c:196 and applications/mp4box/fileimport.c:2940, gf_log_set_callback(logs, scene_coding_log); defined applications/mp4box/main.c:3236",
+   "on_rti_log@applications/mp4client/main.c": "applications/mp4client/main.c:1114, gf_log_set_callback(NULL, on_rti_log)"
+  },
+  "notes": "log_cbk is written only by its initialiser (error.c:703) and gf_log_set_callback (error.c:769). Setters in default-built libgpac and apps (gpac, MP4Box, MP4Client) enumerated; restores of a previous value (filedump.c:203, fileimport.c:2946, os_divers.c:1142) add nothing new. Excluded: callbacks registered only in non-default apps (deprecated osmo4/osmophone/dashcast/GPAX, osmo4_ios, android wrapper, testapps/atscdmx). gpac_rmt_log_callback conditional on Remotery; on_rti_log only if MP4Client is built (DISABLE_PLAYER=no).",
+  "checked": [
+   "default_log_callback_color",
+   "default_log_callback",
+   "gpac_on_logs@applications/gpac/main.c",
+   "scene_coding_log"
+  ],
+  "rejected_by_check": [
+   "gpac_rmt_log_callback",
+   "on_rti_log@applications/mp4client/main.c"
+  ]
+ },
+ {
+  "file": "src/utils/error.c",
+  "line": 730,
+  "col": 2,
+  "caller": "gf_log_va_list",
+  "text": "log_cbk(user_log_cbk, call_lev, call_tool, fmt, vl);",
+  "targets": [
+   "default_log_callback_color",
+   "default_log_callback",
+   "gpac_rmt_log_callback",
+   "gpac_on_logs@applications/gpac/main.c",
+   "scene_coding_log",
+   "on_rti_log@applications/mp4client/main.c"
+  ],
+  "complete": true,
+  "too_many": false,
+  "evidence": {
+   "default_log_callback_color": "src/utils/error.c:703, initialiser gf_log_cbk log_cbk = default_log_callback_color",
+   "default_log_callback": "src/utils/error.c:770, gf_log_set_callback NULL cbk falls back to default_log_callback; also explicit at src/utils/error.c:222,284; applications/gpac/main.c:2225 passes NULL",
+   "gpac_rmt_log_callback": "src/utils/os_divers.c:1126, gf_log_set_callback(NULL, gpac_rmt_log_callback) (Remotery block, enabled unless GPAC_DISABLE_REMOTERY/GPAC_DISABLE_3D)",
+   "gpac_on_logs@applications/gpac/main.c": "applications/gpac/main.c:833, gf_log_set_callback(fsess, gpac_on_logs)",
+   "scene_coding_log": "applications/mp4box/filedump.c:196 and applications/mp4box/fileimport.c:2940, gf_log_set_callback(logs, scene_coding_log); defined applications/mp4box/main.c:3236",
+   "on_rti_log@applications/mp4client/main.c": "applications/mp4client/main.c:1114, gf_log_set_callback(NULL, on_rti_log)"
+  },
+  "notes": "log_cbk is written only by its initialiser (error.c:703) and gf_log_set_callback (error.c:769). Setters in default-built libgpac and apps (gpac, MP4Box, MP4Client) enumerated; restores of a previous value (filedump.c:203, fileimport.c:2946, os_divers.c:1142) add nothing new. Excluded: callbacks registered only in non-default apps (deprecated osmo4/osmophone/dashcast/GPAX, osmo4_ios, android wrapper, testapps/atscdmx). gpac_rmt_log_callback conditional on Remotery; on_rti_log only if MP4Client is built (DISABLE_PLAYER=no).",
+  "checked": [
+   "default_log_callback_color",
+   "default_log_callback",
+   "gpac_on_logs@applications/gpac/main.c",
+   "scene_coding_log"
+  ],
+  "rejected_by_check": [
+   "gpac_rmt_log_callback",
+   "on_rti_log@applications/mp4client/main.c"
+  ]
+ }
+]

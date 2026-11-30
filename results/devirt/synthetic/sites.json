@@ -1,0 +1,65 @@
+[
+ {
+  "file": "b1_use_after_free/b1_use_after_free.c",
+  "line": 14,
+  "col": 3,
+  "caller": "b1_use",
+  "text": "(*s->ops->close)(s);"
+ },
+ {
+  "file": "b2_double_free/b2_double_free.c",
+  "line": 14,
+  "col": 3,
+  "caller": "b2_use",
+  "text": "(*c->ops->release)(b);"
+ },
+ {
+  "file": "b3_memory_leak/b3_memory_leak.c",
+  "line": 12,
+  "col": 19,
+  "caller": "b3_use",
+  "text": "struct buf *b = (*t->ops->get)(t);"
+ },
+ {
+  "file": "b4_uninitialised/b4_uninitialised.c",
+  "line": 13,
+  "col": 19,
+  "caller": "b4_use",
+  "text": "struct buf *b = (*f->ops->open)(f, &err);"
+ },
+ {
+  "file": "b5_buffer_overrun/b5_buffer_overrun.c",
+  "line": 12,
+  "col": 11,
+  "caller": "b5_use",
+  "text": "int i = (*t->ops->index)(0);"
+ },
+ {
+  "file": "p1_table/p1_table.c",
+  "line": 9,
+  "col": 19,
+  "caller": "p1_use",
+  "text": "struct img *i = (*f->decode)(x);"
+ },
+ {
+  "file": "p2_record/p2_record.c",
+  "line": 14,
+  "col": 19,
+  "caller": "p2_use",
+  "text": "struct img *i = (*s->ops->read)(s, x);"
+ },
+ {
+  "file": "p3_callback/p3_callback.c",
+  "line": 12,
+  "col": 19,
+  "caller": "p3_fire",
+  "text": "struct img *i = (*handlers[k].on_event)(x);"
+ },
+ {
+  "file": "p4_interp/p4_interp.c",
+  "line": 12,
+  "col": 21,
+  "caller": "p4_run",
+  "text": "struct img *r = (*optable[code[pc] % 3])(vm, code[pc + 1]);"
+ }
+]

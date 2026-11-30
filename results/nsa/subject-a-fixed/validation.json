@@ -1,0 +1,474 @@
+{
+ "timing_seconds": {
+  "default": 4.6,
+  "large": 85.5
+ },
+ "results": [
+  {
+   "id": 1,
+   "harness": "h_1.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 2,
+   "harness": "h_2.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 3,
+   "harness": "h_3.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 4,
+   "harness": "h_4.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 5,
+   "harness": "h_5.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 6,
+   "harness": "h_6.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 7,
+   "harness": "h_7.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 8,
+   "harness": "h_8.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 9,
+   "harness": "h_9.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 10,
+   "harness": "h_10.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 11,
+   "harness": "h_11.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 12,
+   "harness": "h_12.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 13,
+   "harness": "h_13.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 14,
+   "harness": "h_14.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 15,
+   "harness": "h_15.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 16,
+   "harness": "h_16.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 17,
+   "harness": "h_17.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": true,
+    "direct_lines": [
+     205
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": true,
+    "direct_lines": [
+     205
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "DIRECT"
+  },
+  {
+   "id": 18,
+   "harness": "h_18.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 19,
+   "harness": null,
+   "skipped_reason": "jpg_dest_t and jpg_put_pixel_rows exist only inside jpg_dec.c, which includes <jpeglib.h> via jpg_jpeglib.h; that system header is not available, so any harness for this candidate fails the syntax check ('jpeglib.h' file not found). The written harness was removed.",
+   "captured": false,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "skipped"
+  },
+  {
+   "id": 20,
+   "harness": "h_20.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 21,
+   "harness": "h_21.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 22,
+   "harness": "h_22.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+[
+ {
+  "file": "b2_double_free.c",
+  "line": 14,
+  "col": 3,
+  "targets": [
+   "borrow_release@b2_double_free.c",
+   "own_release@b2_double_free.c"
+  ]
+ }
+]

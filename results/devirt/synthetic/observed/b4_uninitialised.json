@@ -1,0 +1,11 @@
+[
+ {
+  "file": "b4_uninitialised.c",
+  "line": 13,
+  "col": 19,
+  "targets": [
+   "blob_open@b4_uninitialised.c",
+   "disk_open@b4_uninitialised.c"
+  ]
+ }
+]

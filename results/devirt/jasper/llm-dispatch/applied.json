@@ -1,0 +1,308 @@
+[
+ {
+  "file": "src/libjasper/base/jas_cm.c",
+  "line": 551,
+  "col": 8,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_cm.c",
+  "line": 735,
+  "col": 3,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 339,
+  "col": 7,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 877,
+  "col": 4,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 402,
+  "col": 21,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 426,
+  "col": 7,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 889,
+  "col": 3,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_icc.c",
+  "line": 905,
+  "col": 8,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 372,
+  "col": 16,
+  "proposed": [
+   "mif_decode",
+   "pnm_decode",
+   "bmp_decode",
+   "ras_decode",
+   "jp2_decode",
+   "jpc_decode",
+   "jpg_decode",
+   "pgx_decode"
+  ],
+  "applied": [
+   "mif_decode",
+   "pnm_decode",
+   "bmp_decode",
+   "ras_decode",
+   "jp2_decode",
+   "jpc_decode",
+   "jpg_decode",
+   "pgx_decode"
+  ],
+  "dropped": {},
+  "status": "rewritten"
+ },
+ {
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 601,
+  "col": 9,
+  "proposed": [
+   "mif_validate",
+   "pnm_validate",
+   "bmp_validate",
+   "ras_validate",
+   "jp2_validate",
+   "jpc_validate",
+   "jpg_validate",
+   "pgx_validate"
+  ],
+  "applied": [
+   "mif_validate",
+   "pnm_validate",
+   "bmp_validate",
+   "ras_validate",
+   "jp2_validate",
+   "jpc_validate",
+   "jpg_validate",
+   "pgx_validate"
+  ],
+  "dropped": {},
+  "status": "rewritten"
+ },
+ {
+  "file": "src/libjasper/base/jas_image.c",
+  "line": 396,
+  "col": 33,
+  "proposed": [
+   "mif_encode",
+   "pnm_encode",
+   "bmp_encode",
+   "ras_encode",
+   "jp2_encode",
+   "jpc_encode",
+   "jpg_encode",
+   "pgx_encode"
+  ],
+  "applied": [
+   "mif_encode",
+   "pnm_encode",
+   "bmp_encode",
+   "ras_encode",
+   "jp2_encode",
+   "jpc_encode",
+   "jpg_encode",
+   "pgx_encode"
+  ],
+  "dropped": {},
+  "status": "rewritten"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 466,
+  "col": 2,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 778,
+  "col": 22,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 819,
+  "col": 7,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 626,
+  "col": 7,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 664,
+  "col": 16,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/base/jas_stream.c",
+  "line": 685,
+  "col": 16,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 211,
+  "col": 3,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 291,
+  "col": 8,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 325,
+  "col": 3,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jp2/jp2_cod.c",
+  "line": 485,
+  "col": 8,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 280,
+  "col": 7,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 397,
+  "col": 3,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 411,
+  "col": 4,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_cs.c",
+  "line": 337,
+  "col": 7,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_dec.c",
+  "line": 390,
+  "col": 10,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_tsfb.c",
+  "line": 134,
+  "col": 7,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/libjasper/jpc/jpc_tsfb.c",
+  "line": 170,
+  "col": 7,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ }
+]

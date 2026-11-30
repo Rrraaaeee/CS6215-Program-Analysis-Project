@@ -1,0 +1,29 @@
+[
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 151,
+  "col": 8,
+  "caller": "r_bin_object_new",
+  "t": [
+   "load_buffer@libr/bin/p/bin_ne.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 309,
+  "col": 16,
+  "caller": "r_bin_object_set_items",
+  "t": [
+   "entries@libr/bin/p/bin_ne.c"
+  ]
+ },
+ {
+  "file": "libr/bin/bobj.c",
+  "line": 343,
+  "col": 18,
+  "caller": "r_bin_object_set_items",
+  "t": [
+   "sections@libr/bin/p/bin_ne.c"
+  ]
+ }
+]

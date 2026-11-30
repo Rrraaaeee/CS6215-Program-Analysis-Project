@@ -1,0 +1,41 @@
+pag built!
+blocked consts: 34911
+BlockedNodes: 35062
+gep2byteoffset: 381037
+variantGep: 10095
+additional shortcuts: 511
+shortcuts setup! 
+task size: 859
+Real2Formal 2033
+Formal2Real 7220
+Ret2Call 51
+Call2Ret 53
+task size: 384
+Real2Formal 2039
+Formal2Real 7220
+Ret2Call 51
+Call2Ret 53
+task size: 0
+	Command being timed: "/home/qingxuan/proj_cs6215/tools/kallgraph-src/build/bin/KallGraph @/home/qingxuan/proj_cs6215/results/devirt/kallgraph/gpac/bc.list -OutputDir=/home/qingxuan/proj_cs6215/results/devirt/kallgraph/gpac/kg -ThreadNum=32"
+	User time (seconds): 1041.53
+	System time (seconds): 5.43
+	Percent of CPU this job got: 1487%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:10.38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6847940
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 2523882
+	Voluntary context switches: 3334
+	Involuntary context switches: 1783
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3944
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

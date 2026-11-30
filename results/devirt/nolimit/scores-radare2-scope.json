@@ -1,0 +1,44 @@
+[
+ {
+  "resolver": "LLMold",
+  "sites": 476,
+  "observed_pairs": 837,
+  "found": 836,
+  "missed": 1,
+  "recall": 0.999,
+  "covers": 475,
+  "equal": 450,
+  "no_answer": 0,
+  "returned": 1037,
+  "unobserved": 201,
+  "share_observed": 0.806
+ },
+ {
+  "resolver": "LLMnewraw",
+  "sites": 476,
+  "observed_pairs": 837,
+  "found": 836,
+  "missed": 1,
+  "recall": 0.999,
+  "covers": 475,
+  "equal": 66,
+  "no_answer": 0,
+  "returned": 1418,
+  "unobserved": 582,
+  "share_observed": 0.59
+ },
+ {
+  "resolver": "LLMnew",
+  "sites": 476,
+  "observed_pairs": 837,
+  "found": 836,
+  "missed": 1,
+  "recall": 0.999,
+  "covers": 475,
+  "equal": 450,
+  "no_answer": 0,
+  "returned": 1033,
+  "unobserved": 197,
+  "share_observed": 0.809
+ }
+]

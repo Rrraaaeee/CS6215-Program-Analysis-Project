@@ -1,0 +1,7 @@
+==================Function Pointer Targets==================
+
+NodeID: 44
+CallSite: CallICFGNode35 {fun: b1_use{ "ln": 14, "cl": 3, "fl": "experiments/devirt/resolvers/src/b1_use_after_free/b1_use_after_free.c" }}
+   call void %2(ptr noundef %3), !dbg !51 CallICFGNode: { "ln": 14, "cl": 3, "fl": "experiments/devirt/resolvers/src/b1_use_after_free/b1_use_after_free.c" }	Location: CallICFGNode: { "ln": 14, "cl": 3, "fl": "experiments/devirt/resolvers/src/b1_use_after_free/b1_use_after_free.c" }	 with Targets: 
+	file_close
+	mem_close

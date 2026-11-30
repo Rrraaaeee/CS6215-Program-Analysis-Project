@@ -1,0 +1,108 @@
+{
+ "translation_units": 4,
+ "skipped": 0,
+ "functions": 22,
+ "address_taken": 15,
+ "sites": [
+  {
+   "file": "p1_table.c",
+   "line": 9,
+   "col": 19,
+   "caller": "p1_use",
+   "sig": "ptr(i32)",
+   "key": "%struct.fmt#1",
+   "flta": [
+    "bmp_decode@p1_table.c",
+    "jpg_decode@p1_table.c",
+    "mk@p1_table.c",
+    "mk@p2_record.c",
+    "mk@p3_callback.c",
+    "mk@p4_interp.c",
+    "on_close@p3_callback.c",
+    "on_open@p3_callback.c"
+   ],
+   "field": [
+    "bmp_decode@p1_table.c",
+    "jpg_decode@p1_table.c",
+    "mk@p1_table.c",
+    "mk@p2_record.c",
+    "mk@p3_callback.c",
+    "mk@p4_interp.c",
+    "on_close@p3_callback.c",
+    "on_open@p3_callback.c"
+   ],
+   "field_fallback": true
+  },
+  {
+   "file": "p2_record.c",
+   "line": 14,
+   "col": 19,
+   "caller": "p2_use",
+   "sig": "ptr(ptr,i32)",
+   "key": "%struct.ops#0",
+   "flta": [
+    "file_read@p2_record.c",
+    "mem_read@p2_record.c",
+    "op_dup@p4_interp.c",
+    "op_find@p4_interp.c",
+    "op_load@p4_interp.c"
+   ],
+   "field": [
+    "file_read@p2_record.c",
+    "mem_read@p2_record.c"
+   ]
+  },
+  {
+   "file": "p3_callback.c",
+   "line": 12,
+   "col": 19,
+   "caller": "p3_fire",
+   "sig": "ptr(i32)",
+   "key": "%struct.handler#0",
+   "flta": [
+    "bmp_decode@p1_table.c",
+    "jpg_decode@p1_table.c",
+    "mk@p1_table.c",
+    "mk@p2_record.c",
+    "mk@p3_callback.c",
+    "mk@p4_interp.c",
+    "on_close@p3_callback.c",
+    "on_open@p3_callback.c"
+   ],
+   "field": [
+    "bmp_decode@p1_table.c",
+    "jpg_decode@p1_table.c",
+    "mk@p1_table.c",
+    "mk@p2_record.c",
+    "mk@p3_callback.c",
+    "mk@p4_interp.c",
+    "on_close@p3_callback.c",
+    "on_open@p3_callback.c"
+   ],
+   "field_fallback": true
+  },
+  {
+   "file": "p4_interp.c",
+   "line": 12,
+   "col": 21,
+   "caller": "p4_run",
+   "sig": "ptr(ptr,i32)",
+   "key": null,
+   "flta": [
+    "file_read@p2_record.c",
+    "mem_read@p2_record.c",
+    "op_dup@p4_interp.c",
+    "op_find@p4_interp.c",
+    "op_load@p4_interp.c"
+   ],
+   "field": [
+    "file_read@p2_record.c",
+    "mem_read@p2_record.c",
+    "op_dup@p4_interp.c",
+    "op_find@p4_interp.c",
+    "op_load@p4_interp.c"
+   ],
+   "field_fallback": true
+  }
+ ]
+}

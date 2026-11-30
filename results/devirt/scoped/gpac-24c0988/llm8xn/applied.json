@@ -1,0 +1,3901 @@
+[
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1664,
+  "col": 6,
+  "proposed": [
+   "unkn_box_new",
+   "uuid_box_new",
+   "reftype_box_new",
+   "ireftype_box_new",
+   "sgpd_box_new",
+   "gnrm_box_new",
+   "gnrv_box_new",
+   "gnra_box_new",
+   "trgt_box_new",
+   "free_box_new",
+   "mdat_box_new",
+   "moov_box_new",
+   "mvhd_box_new",
+   "mdhd_box_new",
+   "vmhd_box_new",
+   "smhd_box_new",
+   "hmhd_box_new",
+   "nmhd_box_new",
+   "stbl_box_new",
+   "dinf_box_new",
+   "url_box_new",
+   "urn_box_new",
+   "cprt_box_new",
+   "kind_box_new",
+   "hdlr_box_new",
+   "trak_box_new",
+   "edts_box_new",
+   "udta_box_new",
+   "dref_box_new",
+   "stsd_box_new",
+   "stts_box_new",
+   "ctts_box_new",
+   "cslg_box_new",
+   "stsh_box_new",
+   "elst_box_new",
+   "stsc_box_new",
+   "stsz_box_new",
+   "stco_box_new",
+   "stss_box_new",
+   "stdp_box_new",
+   "sdtp_box_new",
+   "co64_box_new"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1757,
+  "col": 8,
+  "proposed": [
+   "moov_on_child_box",
+   "stbl_on_child_box",
+   "dinf_on_child_box",
+   "trak_on_child_box",
+   "edts_on_child_box",
+   "udta_on_child_box",
+   "stsd_on_child_box",
+   "minf_on_child_box",
+   "mdia_on_child_box",
+   "mfra_on_child_box",
+   "trgr_on_child_box",
+   "meta_on_child_box",
+   "ipro_on_child_box",
+   "iinf_on_child_box",
+   "iref_on_child_box",
+   "sinf_on_child_box",
+   "schi_on_child_box",
+   "audio_sample_entry_on_child_box",
+   "video_sample_entry_on_child_box",
+   "strk_on_child_box",
+   "mp4s_on_child_box",
+   "metx_on_child_box",
+   "fiin_on_child_box",
+   "paen_on_child_box",
+   "fdsa_on_child_box",
+   "hnti_on_child_box",
+   "hinf_on_child_box",
+   "srpp_on_child_box",
+   "mvex_on_child_box",
+   "moof_on_child_box",
+   "traf_on_child_box",
+   "lsr1_on_child_box",
+   "wvtt_on_child_box",
+   "vtcu_on_child_box",
+   "iprp_on_child_box",
+   "tx3g_on_child_box",
+   "dims_on_child_box",
+   "adkm_on_child_box",
+   "ahdr_on_child_box",
+   "aprm_on_child_box",
+   "akey_on_child_box",
+   "jp2h_on_child_box"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1785,
+  "col": 3,
+  "proposed": [
+   "unkn_box_del",
+   "uuid_box_del",
+   "reftype_box_del",
+   "ireftype_box_del",
+   "sgpd_box_del",
+   "gnrm_box_del",
+   "gnrv_box_del",
+   "gnra_box_del",
+   "trgt_box_del",
+   "free_box_del",
+   "mdat_box_del",
+   "moov_box_del",
+   "mvhd_box_del",
+   "mdhd_box_del",
+   "vmhd_box_del",
+   "smhd_box_del",
+   "hmhd_box_del",
+   "nmhd_box_del",
+   "stbl_box_del",
+   "dinf_box_del",
+   "url_box_del",
+   "urn_box_del",
+   "cprt_box_del",
+   "kind_box_del",
+   "hdlr_box_del",
+   "trak_box_del",
+   "edts_box_del",
+   "udta_box_del",
+   "dref_box_del",
+   "stsd_box_del",
+   "stts_box_del",
+   "ctts_box_del",
+   "cslg_box_del",
+   "stsh_box_del",
+   "elst_box_del",
+   "stsc_box_del",
+   "stsz_box_del",
+   "stco_box_del",
+   "stss_box_del",
+   "stdp_box_del",
+   "sdtp_box_del",
+   "co64_box_del"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1801,
+  "col": 9,
+  "proposed": [
+   "unkn_box_read",
+   "uuid_box_read",
+   "reftype_box_read",
+   "ireftype_box_read",
+   "sgpd_box_read",
+   "gnrm_box_read",
+   "gnrv_box_read",
+   "gnra_box_read",
+   "trgt_box_read",
+   "free_box_read",
+   "mdat_box_read",
+   "moov_box_read",
+   "mvhd_box_read",
+   "mdhd_box_read",
+   "vmhd_box_read",
+   "smhd_box_read",
+   "hmhd_box_read",
+   "nmhd_box_read",
+   "stbl_box_read",
+   "dinf_box_read",
+   "url_box_read",
+   "urn_box_read",
+   "cprt_box_read",
+   "kind_box_read",
+   "hdlr_box_read",
+   "trak_box_read",
+   "edts_box_read",
+   "udta_box_read",
+   "dref_box_read",
+   "stsd_box_read",
+   "stts_box_read",
+   "ctts_box_read",
+   "cslg_box_read",
+   "stsh_box_read",
+   "elst_box_read",
+   "stsc_box_read",
+   "stsz_box_read",
+   "stco_box_read",
+   "stss_box_read",
+   "stdp_box_read",
+   "sdtp_box_read",
+   "co64_box_read"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1813,
+  "col": 9,
+  "proposed": [
+   "unkn_box_write",
+   "uuid_box_write",
+   "reftype_box_write",
+   "ireftype_box_write",
+   "sgpd_box_write",
+   "gnrm_box_write",
+   "gnrv_box_write",
+   "gnra_box_write",
+   "trgt_box_write",
+   "free_box_write",
+   "mdat_box_write",
+   "moov_box_write",
+   "mvhd_box_write",
+   "mdhd_box_write",
+   "vmhd_box_write",
+   "smhd_box_write",
+   "hmhd_box_write",
+   "nmhd_box_write",
+   "stbl_box_write",
+   "dinf_box_write",
+   "url_box_write",
+   "urn_box_write",
+   "cprt_box_write",
+   "kind_box_write",
+   "hdlr_box_write",
+   "trak_box_write",
+   "edts_box_write",
+   "udta_box_write",
+   "dref_box_write",
+   "stsd_box_write",
+   "stts_box_write",
+   "ctts_box_write",
+   "cslg_box_write",
+   "stsh_box_write",
+   "elst_box_write",
+   "stsc_box_write",
+   "stsz_box_write",
+   "stco_box_write",
+   "stss_box_write",
+   "stdp_box_write",
+   "sdtp_box_write",
+   "co64_box_write"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1894,
+  "col": 9,
+  "proposed": [
+   "unkn_box_size",
+   "uuid_box_size",
+   "reftype_box_size",
+   "ireftype_box_size",
+   "sgpd_box_size",
+   "gnrm_box_size",
+   "gnrv_box_size",
+   "gnra_box_size",
+   "trgt_box_size",
+   "free_box_size",
+   "mdat_box_size",
+   "moov_box_size",
+   "mvhd_box_size",
+   "mdhd_box_size",
+   "vmhd_box_size",
+   "smhd_box_size",
+   "hmhd_box_size",
+   "nmhd_box_size",
+   "stbl_box_size",
+   "dinf_box_size",
+   "url_box_size",
+   "urn_box_size",
+   "cprt_box_size",
+   "kind_box_size",
+   "hdlr_box_size",
+   "trak_box_size",
+   "edts_box_size",
+   "udta_box_size",
+   "dref_box_size",
+   "stsd_box_size",
+   "stts_box_size",
+   "ctts_box_size",
+   "cslg_box_size",
+   "stsh_box_size",
+   "elst_box_size",
+   "stsc_box_size",
+   "stsz_box_size",
+   "stco_box_size",
+   "stss_box_size",
+   "stdp_box_size",
+   "sdtp_box_size",
+   "co64_box_size"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 1943,
+  "col": 15,
+  "proposed": [
+   "unkn_box_new",
+   "uuid_box_new",
+   "reftype_box_new",
+   "ireftype_box_new",
+   "sgpd_box_new",
+   "gnrm_box_new",
+   "gnrv_box_new",
+   "gnra_box_new",
+   "trgt_box_new",
+   "free_box_new",
+   "mdat_box_new",
+   "moov_box_new",
+   "mvhd_box_new",
+   "mdhd_box_new",
+   "vmhd_box_new",
+   "smhd_box_new",
+   "hmhd_box_new",
+   "nmhd_box_new",
+   "stbl_box_new",
+   "dinf_box_new",
+   "url_box_new",
+   "urn_box_new",
+   "cprt_box_new",
+   "kind_box_new",
+   "hdlr_box_new",
+   "trak_box_new",
+   "edts_box_new",
+   "udta_box_new",
+   "dref_box_new",
+   "stsd_box_new",
+   "stts_box_new",
+   "ctts_box_new",
+   "cslg_box_new",
+   "stsh_box_new",
+   "elst_box_new",
+   "stsc_box_new",
+   "stsz_box_new",
+   "stco_box_new",
+   "stss_box_new",
+   "stdp_box_new",
+   "sdtp_box_new",
+   "co64_box_new"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 2043,
+  "col": 2,
+  "proposed": [
+   "unkn_box_dump",
+   "uuid_box_dump",
+   "reftype_box_dump",
+   "ireftype_box_dump",
+   "sgpd_box_dump",
+   "gnrm_box_dump",
+   "gnrv_box_dump",
+   "gnra_box_dump",
+   "trgt_box_dump",
+   "free_box_dump",
+   "mdat_box_dump",
+   "moov_box_dump",
+   "mvhd_box_dump",
+   "mdhd_box_dump",
+   "vmhd_box_dump",
+   "smhd_box_dump",
+   "hmhd_box_dump",
+   "nmhd_box_dump",
+   "stbl_box_dump",
+   "dinf_box_dump",
+   "url_box_dump",
+   "urn_box_dump",
+   "cprt_box_dump",
+   "kind_box_dump",
+   "hdlr_box_dump",
+   "trak_box_dump",
+   "edts_box_dump",
+   "udta_box_dump",
+   "dref_box_dump",
+   "stsd_box_dump",
+   "stts_box_dump",
+   "ctts_box_dump",
+   "cslg_box_dump",
+   "stsh_box_dump",
+   "elst_box_dump",
+   "stsc_box_dump",
+   "stsz_box_dump",
+   "stco_box_dump",
+   "stss_box_dump",
+   "stdp_box_dump",
+   "sdtp_box_dump",
+   "co64_box_dump"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/isomedia/box_funcs.c",
+  "line": 2115,
+  "col": 3,
+  "proposed": [
+   "moov_on_child_box",
+   "stbl_on_child_box",
+   "dinf_on_child_box",
+   "trak_on_child_box",
+   "edts_on_child_box",
+   "udta_on_child_box",
+   "stsd_on_child_box",
+   "minf_on_child_box",
+   "mdia_on_child_box",
+   "mfra_on_child_box",
+   "trgr_on_child_box",
+   "meta_on_child_box",
+   "ipro_on_child_box",
+   "iinf_on_child_box",
+   "iref_on_child_box",
+   "sinf_on_child_box",
+   "schi_on_child_box",
+   "audio_sample_entry_on_child_box",
+   "video_sample_entry_on_child_box",
+   "strk_on_child_box",
+   "mp4s_on_child_box",
+   "metx_on_child_box",
+   "fiin_on_child_box",
+   "paen_on_child_box",
+   "fdsa_on_child_box",
+   "hnti_on_child_box",
+   "hinf_on_child_box",
+   "srpp_on_child_box",
+   "mvex_on_child_box",
+   "moof_on_child_box",
+   "traf_on_child_box",
+   "lsr1_on_child_box",
+   "wvtt_on_child_box",
+   "vtcu_on_child_box",
+   "iprp_on_child_box",
+   "tx3g_on_child_box",
+   "dims_on_child_box",
+   "adkm_on_child_box",
+   "ahdr_on_child_box",
+   "aprm_on_child_box",
+   "akey_on_child_box",
+   "jp2h_on_child_box"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/isomedia/isom_store.c",
+  "line": 501,
+  "col": 3,
+  "proposed": [
+   "mp4_mux_progress_cbk"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4_mux_progress_cbk": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/isomedia/isom_store.c",
+  "line": 2323,
+  "col": 5,
+  "proposed": [
+   "mp4_mux_on_data_patch@src/filters/mux_isom.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4_mux_on_data_patch@src/filters/mux_isom.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/isomedia/isom_store.c",
+  "line": 2333,
+  "col": 5,
+  "proposed": [
+   "mp4_mux_on_data_patch@src/filters/mux_isom.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4_mux_on_data_patch@src/filters/mux_isom.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/isomedia/isom_write.c",
+  "line": 6412,
+  "col": 8,
+  "proposed": [
+   "sg_rap_compare_entry",
+   "sg_roll_compare_entry",
+   "sg_encryption_compare_entry"
+  ],
+  "applied": [],
+  "dropped": {
+   "sg_rap_compare_entry": "not visible at call site",
+   "sg_roll_compare_entry": "not visible at call site",
+   "sg_encryption_compare_entry": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/isomedia/isom_write.c",
+  "line": 6417,
+  "col": 11,
+  "proposed": [
+   "sg_rap_create_entry",
+   "sg_roll_create_entry",
+   "sg_encryption_create_entry"
+  ],
+  "applied": [],
+  "dropped": {
+   "sg_rap_create_entry": "not visible at call site",
+   "sg_roll_create_entry": "not visible at call site",
+   "sg_encryption_create_entry": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/isomedia/isom_write.c",
+  "line": 7788,
+  "col": 5,
+  "proposed": [
+   "mp4mux_track_reorder@src/filters/mux_isom.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4mux_track_reorder@src/filters/mux_isom.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 409,
+  "col": 9,
+  "proposed": [
+   "dashdmx_io_get_utc_start_time"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_utc_start_time": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 475,
+  "col": 12,
+  "proposed": [
+   "dashdmx_io_create"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_create": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 477,
+  "col": 6,
+  "proposed": [
+   "dashdmx_io_run"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_run": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 479,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 482,
+  "col": 15,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 486,
+  "col": 21,
+  "proposed": [
+   "dashdmx_io_get_header_value"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_header_value": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 517,
+  "col": 2,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 625,
+  "col": 8,
+  "proposed": [
+   "dashdmx_io_get_header_value"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_header_value": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 652,
+  "col": 9,
+  "proposed": [
+   "dashdmx_io_get_header_value"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_header_value": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 725,
+  "col": 50,
+  "proposed": [
+   "dashdmx_io_get_header_value"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_header_value": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 842,
+  "col": 9,
+  "proposed": [
+   "dashdmx_io_get_header_value"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_header_value": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 851,
+  "col": 10,
+  "proposed": [
+   "dashdmx_io_get_header_value"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_header_value": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1286,
+  "col": 2,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1288,
+  "col": 8,
+  "proposed": [
+   "dash_do_rate_monitor_default",
+   "dash_do_rate_monitor_custom"
+  ],
+  "applied": [],
+  "dropped": {
+   "dash_do_rate_monitor_default": "rewrite does not compile",
+   "dash_do_rate_monitor_custom": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "d-gpac-24c0988-llm8xn/src/media_tools/dash_client.c.devirt.c:3586:12: error: static declaration of 'dash_do_rate_monitor_default' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1292,
+  "col": 2,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1325,
+  "col": 11,
+  "proposed": [
+   "dashdmx_io_create"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_create": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1335,
+  "col": 8,
+  "proposed": [
+   "dashdmx_io_setup_from_url"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_setup_from_url": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1347,
+  "col": 7,
+  "proposed": [
+   "dashdmx_io_set_range"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_set_range": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1350,
+  "col": 5,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1361,
+  "col": 6,
+  "proposed": [
+   "dashdmx_io_init"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_init": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1366,
+  "col": 31,
+  "proposed": [
+   "dashdmx_io_get_mime"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_mime": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1373,
+  "col": 8,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1383,
+  "col": 7,
+  "proposed": [
+   "dashdmx_io_run"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_run": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1392,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1394,
+  "col": 12,
+  "proposed": [
+   "dashdmx_io_create"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_create": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1864,
+  "col": 15,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1971,
+  "col": 15,
+  "proposed": [
+   "http_ifce_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "http_ifce_cache_name": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "d-gpac-24c0988-llm8xn/src/media_tools/dash_client.c.devirt.c:3586:12: error: static declaration of 'dash_do_rate_monitor_default' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 1974,
+  "col": 2,
+  "proposed": [
+   "dashdmx_io_manifest_updated"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_manifest_updated": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 2087,
+  "col": 15,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 2128,
+  "col": 15,
+  "proposed": [
+   "dashdmx_io_get_mime"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_mime": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 2133,
+  "col": 15,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 2148,
+  "col": 19,
+  "proposed": [
+   "dashdmx_io_get_url"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_url": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 2201,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_manifest_updated"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_manifest_updated": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 3364,
+  "col": 2,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 3558,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4218,
+  "col": 2,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4262,
+  "col": 15,
+  "proposed": [
+   "dash_do_rate_adaptation_legacy_buffer",
+   "dash_do_rate_adaptation_legacy_rate",
+   "dash_do_rate_adaptation_bba0",
+   "dash_do_rate_adaptation_bola",
+   "dash_do_rate_adaptation_custom"
+  ],
+  "applied": [],
+  "dropped": {
+   "dash_do_rate_adaptation_legacy_buffer": "rewrite does not compile",
+   "dash_do_rate_adaptation_legacy_rate": "rewrite does not compile",
+   "dash_do_rate_adaptation_bba0": "rewrite does not compile",
+   "dash_do_rate_adaptation_bola": "rewrite does not compile",
+   "dash_do_rate_adaptation_custom": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "d-gpac-24c0988-llm8xn/src/media_tools/dash_client.c.devirt.c:3586:12: error: static declaration of 'dash_do_rate_monitor_default' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4489,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4593,
+  "col": 21,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 4768,
+  "col": 16,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5209,
+  "col": 18,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5223,
+  "col": 20,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5259,
+  "col": 18,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5316,
+  "col": 24,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5327,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_delete_cache_file"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_delete_cache_file": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5433,
+  "col": 19,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5440,
+  "col": 15,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5451,
+  "col": 18,
+  "proposed": [
+   "dashdmx_io_get_url"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_url": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 5453,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 6200,
+  "col": 22,
+  "proposed": [
+   "dashdmx_io_get_header_value"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_header_value": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 6426,
+  "col": 6,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 6670,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 6791,
+  "col": 51,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7011,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7016,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7058,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7170,
+  "col": 5,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7173,
+  "col": 5,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7187,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7191,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7224,
+  "col": 6,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7271,
+  "col": 7,
+  "proposed": [
+   "dashdmx_io_on_dash_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_on_dash_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7494,
+  "col": 11,
+  "proposed": [
+   "dashdmx_io_create"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_create": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7501,
+  "col": 8,
+  "proposed": [
+   "dashdmx_io_setup_from_url"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_setup_from_url": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7512,
+  "col": 7,
+  "proposed": [
+   "dashdmx_io_setup_from_url"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_setup_from_url": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7521,
+  "col": 7,
+  "proposed": [
+   "dashdmx_io_init"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_init": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7525,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7531,
+  "col": 9,
+  "proposed": [
+   "dashdmx_io_run"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_run": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7537,
+  "col": 23,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7544,
+  "col": 30,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7579,
+  "col": 24,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7595,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7600,
+  "col": 11,
+  "proposed": [
+   "dashdmx_io_get_mime"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_mime": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7604,
+  "col": 15,
+  "proposed": [
+   "dashdmx_io_get_url"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_url": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7612,
+  "col": 15,
+  "proposed": [
+   "dashdmx_io_get_cache_name"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_cache_name": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7615,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7656,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_manifest_updated"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_manifest_updated": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7680,
+  "col": 33,
+  "proposed": [
+   "dashdmx_io_get_url"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_url": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7696,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7713,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7734,
+  "col": 21,
+  "proposed": [
+   "dashdmx_io_get_header_value"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_get_header_value": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7775,
+  "col": 3,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7794,
+  "col": 4,
+  "proposed": [
+   "dashdmx_io_del"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_io_del": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7799,
+  "col": 4,
+  "proposed": [
+   "http_ifce_clean"
+  ],
+  "applied": [],
+  "dropped": {
+   "http_ifce_clean": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "d-gpac-24c0988-llm8xn/src/media_tools/dash_client.c.devirt.c:3586:12: error: static declaration of 'dash_do_rate_monitor_default' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7862,
+  "col": 9,
+  "proposed": [
+   "dashdmx_algo_js@src/filters/dmx_dash.c",
+   "dashdmx_rate_adaptation_ext@src/filters/dmx_dash.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_algo_js@src/filters/dmx_dash.c": "export: 0 matching definitions",
+   "dashdmx_rate_adaptation_ext@src/filters/dmx_dash.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/dash_client.c",
+  "line": 7869,
+  "col": 9,
+  "proposed": [
+   "dashdmx_download_monitor_ext@src/filters/dmx_dash.c",
+   "dashdmx_download_monitor_js@src/filters/dmx_dash.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "dashdmx_download_monitor_ext@src/filters/dmx_dash.c": "export: 0 matching definitions",
+   "dashdmx_download_monitor_js@src/filters/dmx_dash.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 270,
+  "col": 3,
+  "proposed": [
+   "gf_m2ts_stream_process_pat",
+   "gf_m2ts_stream_process_sdt",
+   "gf_m2ts_stream_process_pmt"
+  ],
+  "applied": [
+   "gf_m2ts_stream_process_pat",
+   "gf_m2ts_stream_process_sdt",
+   "gf_m2ts_stream_process_pmt"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "gf_m2ts_stream_process_pat",
+   "gf_m2ts_stream_process_pmt",
+   "gf_m2ts_stream_process_sdt"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1087,
+  "col": 4,
+  "proposed": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "tsmux_esi_ctrl@src/filters/mux_ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1096,
+  "col": 3,
+  "proposed": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "tsmux_esi_ctrl@src/filters/mux_ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1104,
+  "col": 33,
+  "proposed": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "tsmux_esi_ctrl@src/filters/mux_ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1487,
+  "col": 3,
+  "proposed": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "tsmux_esi_ctrl@src/filters/mux_ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1497,
+  "col": 55,
+  "proposed": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "tsmux_esi_ctrl@src/filters/mux_ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1505,
+  "col": 62,
+  "proposed": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "tsmux_esi_ctrl@src/filters/mux_ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 1508,
+  "col": 69,
+  "proposed": [
+   "tsmux_esi_ctrl@src/filters/mux_ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "tsmux_esi_ctrl@src/filters/mux_ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2040,
+  "col": 16,
+  "proposed": [
+   "gf_m2ts_stream_process_pes"
+  ],
+  "applied": [
+   "gf_m2ts_stream_process_pes"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2954,
+  "col": 9,
+  "proposed": [
+   "gf_m2ts_stream_process_pat"
+  ],
+  "applied": [
+   "gf_m2ts_stream_process_pat"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "gf_m2ts_stream_process_pat"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2968,
+  "col": 10,
+  "proposed": [
+   "gf_m2ts_stream_process_sdt"
+  ],
+  "applied": [
+   "gf_m2ts_stream_process_sdt"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "gf_m2ts_stream_process_sdt"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 2979,
+  "col": 10,
+  "proposed": [
+   "gf_m2ts_stream_process_pmt"
+  ],
+  "applied": [
+   "gf_m2ts_stream_process_pmt"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "gf_m2ts_stream_process_pmt"
+  ]
+ },
+ {
+  "file": "src/media_tools/m2ts_mux.c",
+  "line": 3037,
+  "col": 11,
+  "proposed": [
+   "gf_m2ts_stream_process_pes"
+  ],
+  "applied": [
+   "gf_m2ts_stream_process_pes"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpd.c",
+  "line": 1054,
+  "col": 29,
+  "proposed": [
+   "gf_mpd_segment_entry_free",
+   "gf_mpd_segment_url_free",
+   "gf_mpd_descriptor_free",
+   "gf_mpd_producer_reftime_free",
+   "gf_mpd_base_url_free",
+   "gf_mpd_content_component_free",
+   "gf_mpd_representation_free",
+   "gf_mpd_adaptation_set_free",
+   "gf_mpd_prog_info_free",
+   "gf_mpd_string_free",
+   "gf_mpd_period_free"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/media_tools/mpd.c",
+  "line": 2134,
+  "col": 9,
+  "proposed": [
+   "http_ifce_get@src/media_tools/dash_client.c"
+  ],
+  "applied": [
+   "http_ifce_get"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "http_ifce_get"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpd.c",
+  "line": 2141,
+  "col": 50,
+  "proposed": [
+   "http_ifce_cache_name@src/media_tools/dash_client.c"
+  ],
+  "applied": [
+   "http_ifce_cache_name"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "http_ifce_cache_name"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpd.c",
+  "line": 2255,
+  "col": 7,
+  "proposed": [
+   "http_ifce_get@src/media_tools/dash_client.c"
+  ],
+  "applied": [
+   "http_ifce_get"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "http_ifce_get"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpd.c",
+  "line": 2260,
+  "col": 14,
+  "proposed": [
+   "http_ifce_cache_name@src/media_tools/dash_client.c"
+  ],
+  "applied": [
+   "http_ifce_cache_name"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "http_ifce_cache_name"
+  ]
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 132,
+  "col": 2,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 233,
+  "col": 2,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 432,
+  "col": 4,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 468,
+  "col": 5,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c",
+   "m2tssplit_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tssplit_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 615,
+  "col": 6,
+  "proposed": [
+   "gf_m2ts_process_sdt",
+   "gf_m2ts_process_tdt_tot",
+   "gf_m2ts_process_mpeg4section"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_m2ts_process_sdt": "rewrite does not compile",
+   "gf_m2ts_process_tdt_tot": "rewrite does not compile",
+   "gf_m2ts_process_mpeg4section": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "es/devirt/scoped-gpac-24c0988-llm8xn/src/media_tools/mpegts.c.devirt.c:765:13: error: static declaration of 'gf_m2ts_process_sdt' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 621,
+  "col": 7,
+  "proposed": [
+   "gf_m2ts_process_pat",
+   "gf_m2ts_process_cat",
+   "gf_m2ts_process_nit",
+   "gf_m2ts_process_pmt",
+   "gf_m2ts_process_mpeg4section"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_m2ts_process_pat": "rewrite does not compile",
+   "gf_m2ts_process_cat": "rewrite does not compile",
+   "gf_m2ts_process_nit": "rewrite does not compile",
+   "gf_m2ts_process_pmt": "rewrite does not compile",
+   "gf_m2ts_process_mpeg4section": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "es/devirt/scoped-gpac-24c0988-llm8xn/src/media_tools/mpegts.c.devirt.c:765:13: error: static declaration of 'gf_m2ts_process_sdt' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 778,
+  "col": 21,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 857,
+  "col": 20,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 880,
+  "col": 21,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 958,
+  "col": 21,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1011,
+  "col": 20,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1146,
+  "col": 21,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c",
+   "m2tssplit_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tssplit_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1710,
+  "col": 21,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c",
+   "m2tssplit_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tssplit_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1713,
+  "col": 21,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c",
+   "m2tssplit_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tssplit_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1732,
+  "col": 21,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c",
+   "m2tssplit_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tssplit_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1802,
+  "col": 3,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c",
+   "m2tssplit_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tssplit_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1824,
+  "col": 21,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 1866,
+  "col": 20,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2013,
+  "col": 23,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2067,
+  "col": 23,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2097,
+  "col": 6,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2101,
+  "col": 14,
+  "proposed": [
+   "gf_m2ts_reframe_default",
+   "gf_m2ts_reframe_reset",
+   "gf_m2ts_reframe_id3_pes"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_m2ts_reframe_default": "rewrite does not compile",
+   "gf_m2ts_reframe_reset": "rewrite does not compile",
+   "gf_m2ts_reframe_id3_pes": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "es/devirt/scoped-gpac-24c0988-llm8xn/src/media_tools/mpegts.c.devirt.c:765:13: error: static declaration of 'gf_m2ts_process_sdt' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2351,
+  "col": 24,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c",
+   "m2tssplit_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tssplit_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2486,
+  "col": 3,
+  "proposed": [
+   "m2tssplit_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "m2tssplit_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/mpegts.c",
+  "line": 2600,
+  "col": 5,
+  "proposed": [
+   "on_m2ts_dump_event@applications/mp4box/filedump.c",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "on_m2ts_dump_event@applications/mp4box/filedump.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event@src/filters/dmx_m2ts.c": "export: 0 matching definitions",
+   "m2tsdmx_on_event_duration_probe@src/filters/dmx_m2ts.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/route_dmx.c",
+  "line": 414,
+  "col": 26,
+  "proposed": [
+   "routein_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "routein_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/route_dmx.c",
+  "line": 543,
+  "col": 26,
+  "proposed": [
+   "routein_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "routein_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/route_dmx.c",
+  "line": 571,
+  "col": 9,
+  "proposed": [
+   "routein_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "routein_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/route_dmx.c",
+  "line": 669,
+  "col": 3,
+  "proposed": [
+   "routein_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "routein_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/route_dmx.c",
+  "line": 1023,
+  "col": 3,
+  "proposed": [
+   "routein_on_event"
+  ],
+  "applied": [],
+  "dropped": {
+   "routein_on_event": "not visible at call site"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 669,
+  "col": 4,
+  "proposed": [
+   "gf_webvtt_flush_sample@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_flush_sample@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 691,
+  "col": 5,
+  "proposed": [
+   "gf_webvtt_flush_sample@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_flush_sample@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 732,
+  "col": 3,
+  "proposed": [
+   "gf_webvtt_flush_sample@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_flush_sample@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 852,
+  "col": 3,
+  "proposed": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_report@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 858,
+  "col": 3,
+  "proposed": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_report@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 865,
+  "col": 3,
+  "proposed": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_report@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 870,
+  "col": 3,
+  "proposed": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_report@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 877,
+  "col": 4,
+  "proposed": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_report@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 887,
+  "col": 4,
+  "proposed": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_report@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 900,
+  "col": 4,
+  "proposed": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_report@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 926,
+  "col": 3,
+  "proposed": [
+   "gf_webvtt_import_header@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_header@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 939,
+  "col": 5,
+  "proposed": [
+   "gf_webvtt_import_report@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_report@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 962,
+  "col": 6,
+  "proposed": [
+   "gf_webvtt_import_header@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_header@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 975,
+  "col": 5,
+  "proposed": [
+   "gf_webvtt_import_header@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_import_header@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 1089,
+  "col": 3,
+  "proposed": [
+   "gf_webvtt_flush_sample@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "gf_webvtt_flush_sample@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 1206,
+  "col": 7,
+  "proposed": [
+   "vttmx_write_cue@src/filters/write_vtt.c",
+   "gf_webvtt_dump_cue"
+  ],
+  "applied": [],
+  "dropped": {
+   "vttmx_write_cue@src/filters/write_vtt.c": "export: 0 matching definitions",
+   "gf_webvtt_dump_cue": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "es/devirt/scoped-gpac-24c0988-llm8xn/src/media_tools/webvtt.c.devirt.c:1415:13: error: static declaration of 'gf_webvtt_dump_cue' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 1232,
+  "col": 5,
+  "proposed": [
+   "vttmx_write_cue@src/filters/write_vtt.c",
+   "gf_webvtt_dump_cue"
+  ],
+  "applied": [],
+  "dropped": {
+   "vttmx_write_cue@src/filters/write_vtt.c": "export: 0 matching definitions",
+   "gf_webvtt_dump_cue": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "es/devirt/scoped-gpac-24c0988-llm8xn/src/media_tools/webvtt.c.devirt.c:1415:13: error: static declaration of 'gf_webvtt_dump_cue' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/media_tools/webvtt.c",
+  "line": 1405,
+  "col": 4,
+  "proposed": [
+   "vttmx_write_cue@src/filters/write_vtt.c",
+   "gf_webvtt_dump_cue"
+  ],
+  "applied": [],
+  "dropped": {
+   "vttmx_write_cue@src/filters/write_vtt.c": "export: 0 matching definitions",
+   "gf_webvtt_dump_cue": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "es/devirt/scoped-gpac-24c0988-llm8xn/src/media_tools/webvtt.c.devirt.c:1415:13: error: static declaration of 'gf_webvtt_dump_cue' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 266,
+  "col": 4,
+  "proposed": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4_mux_on_data@src/filters/mux_isom.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 293,
+  "col": 3,
+  "proposed": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4_mux_on_data@src/filters/mux_isom.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 354,
+  "col": 25,
+  "proposed": [
+   "BD_EndOfStream",
+   "BM_EndOfStream",
+   "lsr_end_of_stream",
+   "on_aom_av1_eos@src/media_tools/av_parsers.c",
+   "gsfdmx_not_enough_bytes@src/filters/dmx_gsf.c",
+   "mhas_buffer_too_small@src/filters/reframe_mhas.c"
+  ],
+  "applied": [
+   "on_aom_av1_eos"
+  ],
+  "dropped": {
+   "gsfdmx_not_enough_bytes@src/filters/dmx_gsf.c": "export: 0 matching definitions",
+   "mhas_buffer_too_small@src/filters/reframe_mhas.c": "export: 0 matching definitions",
+   "BD_EndOfStream": "not visible at call site",
+   "BM_EndOfStream": "not visible at call site",
+   "lsr_end_of_stream": "not visible at call site"
+  },
+  "status": "rewritten",
+  "exported": [
+   "on_aom_av1_eos"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 403,
+  "col": 3,
+  "proposed": [
+   "BD_EndOfStream",
+   "BM_EndOfStream",
+   "lsr_end_of_stream",
+   "on_aom_av1_eos@src/media_tools/av_parsers.c",
+   "gsfdmx_not_enough_bytes@src/filters/dmx_gsf.c",
+   "mhas_buffer_too_small@src/filters/reframe_mhas.c"
+  ],
+  "applied": [
+   "on_aom_av1_eos"
+  ],
+  "dropped": {
+   "gsfdmx_not_enough_bytes@src/filters/dmx_gsf.c": "export: 0 matching definitions",
+   "mhas_buffer_too_small@src/filters/reframe_mhas.c": "export: 0 matching definitions",
+   "BD_EndOfStream": "not visible at call site",
+   "BM_EndOfStream": "not visible at call site",
+   "lsr_end_of_stream": "not visible at call site"
+  },
+  "status": "rewritten",
+  "exported": [
+   "on_aom_av1_eos"
+  ]
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 714,
+  "col": 5,
+  "proposed": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4_mux_on_data@src/filters/mux_isom.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 995,
+  "col": 7,
+  "proposed": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4_mux_on_data@src/filters/mux_isom.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 997,
+  "col": 7,
+  "proposed": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4_mux_on_data@src/filters/mux_isom.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 1138,
+  "col": 3,
+  "proposed": [
+   "mp4_mux_on_data@src/filters/mux_isom.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "mp4_mux_on_data@src/filters/mux_isom.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/bitstream.c",
+  "line": 1684,
+  "col": 18,
+  "proposed": [
+   "regular_bs_log@src/filters/inspect.c",
+   "shifted_bs_log@src/filters/inspect.c",
+   "av1dmx_bs_log@src/filters/reframe_av1.c",
+   "naldmx_bs_log@src/filters/reframe_nalu.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "regular_bs_log@src/filters/inspect.c": "export: 0 matching definitions",
+   "shifted_bs_log@src/filters/inspect.c": "export: 0 matching definitions",
+   "av1dmx_bs_log@src/filters/reframe_av1.c": "export: 0 matching definitions",
+   "naldmx_bs_log@src/filters/reframe_nalu.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/color.c",
+  "line": 2290,
+  "col": 5,
+  "proposed": [
+   "load_line_grey",
+   "load_line_alpha_grey",
+   "load_line_grey_alpha",
+   "load_line_rgb_555",
+   "load_line_rgb_565",
+   "load_line_rgb_24",
+   "load_line_bgr_24",
+   "load_line_argb",
+   "load_line_bgra",
+   "load_line_rgb_32",
+   "load_line_xrgb",
+   "load_line_bgrx",
+   "load_line_rgbds",
+   "load_line_rgbd",
+   "load_line_yuyv",
+   "load_line_uyvy",
+   "load_line_yvyu",
+   "load_line_vyuy"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/utils/color.c",
+  "line": 2319,
+  "col": 4,
+  "proposed": [
+   "merge_row_rgb_555",
+   "copy_row_rgb_555",
+   "merge_row_rgb_565",
+   "copy_row_rgb_565",
+   "merge_row_rgb_24",
+   "copy_row_rgb_24",
+   "merge_row_bgr_24",
+   "copy_row_bgr_24",
+   "merge_row_bgrx",
+   "copy_row_bgrx",
+   "merge_row_argb",
+   "copy_row_argb",
+   "merge_row_bgra",
+   "copy_row_rgbd",
+   "merge_row_rgba",
+   "copy_row_rgbx",
+   "merge_row_rgbx"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/utils/color.c",
+  "line": 2323,
+  "col": 4,
+  "proposed": [
+   "merge_row_rgb_555",
+   "copy_row_rgb_555",
+   "merge_row_rgb_565",
+   "copy_row_rgb_565",
+   "merge_row_rgb_24",
+   "copy_row_rgb_24",
+   "merge_row_bgr_24",
+   "copy_row_bgr_24",
+   "merge_row_bgrx",
+   "copy_row_bgrx",
+   "merge_row_argb",
+   "copy_row_argb",
+   "merge_row_bgra",
+   "copy_row_rgbd",
+   "merge_row_rgba",
+   "copy_row_rgbx",
+   "merge_row_rgbx"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 1030,
+  "col": 33,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 1561,
+  "col": 4,
+  "proposed": [
+   "routein_local_cache_probe@src/filters/in_route.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "routein_local_cache_probe@src/filters/in_route.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 1897,
+  "col": 3,
+  "proposed": [
+   "wget_NetIO",
+   "httpout_sess_io@src/filters/out_http.c",
+   "httpout_in_io@src/filters/out_http.c",
+   "xml_http_on_data@src/jsmods/xhr.c",
+   "get_file_callback"
+  ],
+  "applied": [],
+  "dropped": {
+   "httpout_sess_io@src/filters/out_http.c": "export: 0 matching definitions",
+   "httpout_in_io@src/filters/out_http.c": "export: 0 matching definitions",
+   "xml_http_on_data@src/jsmods/xhr.c": "export: 0 matching definitions",
+   "get_file_callback": "not visible at call site",
+   "wget_NetIO": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "ld/worktrees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/downloader.c.devirt.c:5673:13: error: static declaration of 'wget_NetIO' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 1907,
+  "col": 3,
+  "proposed": [
+   "wget_NetIO",
+   "httpout_sess_io@src/filters/out_http.c",
+   "httpout_in_io@src/filters/out_http.c",
+   "xml_http_on_data@src/jsmods/xhr.c",
+   "get_file_callback"
+  ],
+  "applied": [],
+  "dropped": {
+   "httpout_sess_io@src/filters/out_http.c": "export: 0 matching definitions",
+   "httpout_in_io@src/filters/out_http.c": "export: 0 matching definitions",
+   "xml_http_on_data@src/jsmods/xhr.c": "export: 0 matching definitions",
+   "get_file_callback": "not visible at call site",
+   "wget_NetIO": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "ld/worktrees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/downloader.c.devirt.c:5673:13: error: static declaration of 'wget_NetIO' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 2296,
+  "col": 14,
+  "proposed": [
+   "routein_local_cache_probe@src/filters/in_route.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "routein_local_cache_probe@src/filters/in_route.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 2346,
+  "col": 5,
+  "proposed": [
+   "http_do_requests"
+  ],
+  "applied": [],
+  "dropped": {
+   "http_do_requests": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "ld/worktrees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/downloader.c.devirt.c:5673:13: error: static declaration of 'wget_NetIO' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 3072,
+  "col": 4,
+  "proposed": [
+   "http_do_requests"
+  ],
+  "applied": [],
+  "dropped": {
+   "http_do_requests": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "ld/worktrees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/downloader.c.devirt.c:5673:13: error: static declaration of 'wget_NetIO' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 3204,
+  "col": 4,
+  "proposed": [
+   "http_do_requests"
+  ],
+  "applied": [],
+  "dropped": {
+   "http_do_requests": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "ld/worktrees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/downloader.c.devirt.c:5673:13: error: static declaration of 'wget_NetIO' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 3222,
+  "col": 4,
+  "proposed": [
+   "http_do_requests"
+  ],
+  "applied": [],
+  "dropped": {
+   "http_do_requests": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "ld/worktrees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/downloader.c.devirt.c:5673:13: error: static declaration of 'wget_NetIO' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 3267,
+  "col": 4,
+  "proposed": [
+   "http_do_requests"
+  ],
+  "applied": [],
+  "dropped": {
+   "http_do_requests": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "ld/worktrees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/downloader.c.devirt.c:5673:13: error: static declaration of 'wget_NetIO' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/downloader.c",
+  "line": 3936,
+  "col": 3,
+  "proposed": [
+   "http_do_requests"
+  ],
+  "applied": [],
+  "dropped": {
+   "http_do_requests": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "ld/worktrees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/downloader.c.devirt.c:5673:13: error: static declaration of 'wget_NetIO' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/error.c",
+  "line": 140,
+  "col": 3,
+  "proposed": [
+   "progress_quiet@src/utils/os_divers.c"
+  ],
+  "applied": [
+   "progress_quiet"
+  ],
+  "dropped": {},
+  "status": "rewritten",
+  "exported": [
+   "progress_quiet"
+  ]
+ },
+ {
+  "file": "src/utils/error.c",
+  "line": 719,
+  "col": 2,
+  "proposed": [
+   "default_log_callback_color",
+   "default_log_callback",
+   "gpac_on_logs@applications/gpac/main.c",
+   "scene_coding_log"
+  ],
+  "applied": [
+   "default_log_callback_color",
+   "default_log_callback"
+  ],
+  "dropped": {
+   "gpac_on_logs@applications/gpac/main.c": "export: 0 matching definitions",
+   "scene_coding_log": "not visible at call site"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/utils/error.c",
+  "line": 730,
+  "col": 2,
+  "proposed": [
+   "default_log_callback_color",
+   "default_log_callback",
+   "gpac_on_logs@applications/gpac/main.c",
+   "scene_coding_log"
+  ],
+  "applied": [
+   "default_log_callback_color",
+   "default_log_callback"
+  ],
+  "dropped": {
+   "gpac_on_logs@applications/gpac/main.c": "export: 0 matching definitions",
+   "scene_coding_log": "not visible at call site"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/utils/module.c",
+  "line": 114,
+  "col": 7,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/utils/module.c",
+  "line": 367,
+  "col": 19,
+  "proposed": [
+   "QueryInterfaces@modules/validator/validator.c",
+   "QueryInterfaces@modules/ft_font/ft_font.c",
+   "QueryInterfaces@modules/alsa/alsa.c",
+   "QueryInterfaces@modules/jack/jack.c",
+   "QueryInterfaces@modules/sdl_out/sdl_out.c",
+   "QueryInterfaces@modules/pulseaudio/pulseaudio.c",
+   "QueryInterfaces@modules/x11_out/x11_out.c",
+   "QueryInterfaces@modules/directfb_out/directfb_out.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "QueryInterfaces@modules/validator/validator.c": "export: 0 matching definitions",
+   "QueryInterfaces@modules/ft_font/ft_font.c": "export: 0 matching definitions",
+   "QueryInterfaces@modules/alsa/alsa.c": "export: 0 matching definitions",
+   "QueryInterfaces@modules/jack/jack.c": "export: 0 matching definitions",
+   "QueryInterfaces@modules/sdl_out/sdl_out.c": "export: 0 matching definitions",
+   "QueryInterfaces@modules/pulseaudio/pulseaudio.c": "export: 0 matching definitions",
+   "QueryInterfaces@modules/x11_out/x11_out.c": "export: 0 matching definitions",
+   "QueryInterfaces@modules/directfb_out/directfb_out.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/module.c",
+  "line": 392,
+  "col": 28,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/utils/module.c",
+  "line": 393,
+  "col": 30,
+  "proposed": [
+   "LoadInterface@modules/validator/validator.c",
+   "LoadInterface@modules/ft_font/ft_font.c",
+   "LoadInterface@modules/alsa/alsa.c",
+   "LoadInterface@modules/jack/jack.c",
+   "LoadInterface@modules/sdl_out/sdl_out.c",
+   "LoadInterface@modules/pulseaudio/pulseaudio.c",
+   "LoadInterface@modules/x11_out/x11_out.c",
+   "LoadInterface@modules/directfb_out/directfb_out.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "LoadInterface@modules/validator/validator.c": "export: 0 matching definitions",
+   "LoadInterface@modules/ft_font/ft_font.c": "export: 0 matching definitions",
+   "LoadInterface@modules/alsa/alsa.c": "export: 0 matching definitions",
+   "LoadInterface@modules/jack/jack.c": "export: 0 matching definitions",
+   "LoadInterface@modules/sdl_out/sdl_out.c": "export: 0 matching definitions",
+   "LoadInterface@modules/pulseaudio/pulseaudio.c": "export: 0 matching definitions",
+   "LoadInterface@modules/x11_out/x11_out.c": "export: 0 matching definitions",
+   "LoadInterface@modules/directfb_out/directfb_out.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/module.c",
+  "line": 397,
+  "col": 3,
+  "proposed": [
+   "ShutdownInterface@modules/validator/validator.c",
+   "ShutdownInterface@modules/ft_font/ft_font.c",
+   "ShutdownInterface@modules/alsa/alsa.c",
+   "ShutdownInterface@modules/jack/jack.c",
+   "ShutdownInterface@modules/sdl_out/sdl_out.c",
+   "ShutdownInterface@modules/pulseaudio/pulseaudio.c",
+   "ShutdownInterface@modules/x11_out/x11_out.c",
+   "ShutdownInterface@modules/directfb_out/directfb_out.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "ShutdownInterface@modules/validator/validator.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/ft_font/ft_font.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/alsa/alsa.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/jack/jack.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/sdl_out/sdl_out.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/pulseaudio/pulseaudio.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/x11_out/x11_out.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/directfb_out/directfb_out.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/module.c",
+  "line": 443,
+  "col": 10,
+  "proposed": [],
+  "applied": [],
+  "dropped": {},
+  "status": "no targets"
+ },
+ {
+  "file": "src/utils/module.c",
+  "line": 517,
+  "col": 2,
+  "proposed": [
+   "ShutdownInterface@modules/validator/validator.c",
+   "ShutdownInterface@modules/ft_font/ft_font.c",
+   "ShutdownInterface@modules/alsa/alsa.c",
+   "ShutdownInterface@modules/jack/jack.c",
+   "ShutdownInterface@modules/sdl_out/sdl_out.c",
+   "ShutdownInterface@modules/pulseaudio/pulseaudio.c",
+   "ShutdownInterface@modules/x11_out/x11_out.c",
+   "ShutdownInterface@modules/directfb_out/directfb_out.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "ShutdownInterface@modules/validator/validator.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/ft_font/ft_font.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/alsa/alsa.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/jack/jack.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/sdl_out/sdl_out.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/pulseaudio/pulseaudio.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/x11_out/x11_out.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/directfb_out/directfb_out.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 890,
+  "col": 7,
+  "proposed": [
+   "enum_modules@src/utils/os_module.c",
+   "delete_dir",
+   "gather_cache_size",
+   "delete_cache_files",
+   "filelist_enum@src/filters/filelist.c",
+   "httpout_dir_enum@src/filters/out_http.c",
+   "httpout_file_enum@src/filters/out_http.c",
+   "js_enum_dir_fct@src/jsmods/core.c",
+   "cat_enumerate",
+   "wgt_enum_files@applications/mp4box/fileimport.c",
+   "wgt_enum_dir@applications/mp4box/fileimport.c",
+   "revert_cache_file@applications/gpac/main.c",
+   "jsinfo_enum@applications/gpac/main.c",
+   "jsinfo_dir_enum@applications/gpac/main.c"
+  ],
+  "applied": [],
+  "dropped": {},
+  "status": "too many targets"
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1086,
+  "col": 9,
+  "proposed": [
+   "gfio_blob_open",
+   "fio_open@applications/gpac/main.c"
+  ],
+  "applied": [
+   "gfio_blob_open"
+  ],
+  "dropped": {
+   "fio_open@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1093,
+  "col": 10,
+  "proposed": [
+   "gfio_blob_read",
+   "fio_read@applications/gpac/main.c"
+  ],
+  "applied": [
+   "gfio_blob_read"
+  ],
+  "dropped": {
+   "fio_read@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1101,
+  "col": 9,
+  "proposed": [
+   "fio_write@applications/gpac/main.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "fio_write@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1108,
+  "col": 27,
+  "proposed": [
+   "fio_printf@applications/gpac/main.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "fio_printf@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1122,
+  "col": 9,
+  "proposed": [
+   "fio_write@applications/gpac/main.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "fio_write@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1165,
+  "col": 9,
+  "proposed": [
+   "gfio_blob_eof",
+   "fio_eof@applications/gpac/main.c"
+  ],
+  "applied": [
+   "gfio_blob_eof"
+  ],
+  "dropped": {
+   "fio_eof@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1171,
+  "col": 2,
+  "proposed": [
+   "fio_write@applications/gpac/main.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "fio_write@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1180,
+  "col": 23,
+  "proposed": [
+   "gfio_blob_open",
+   "fio_open@applications/gpac/main.c"
+  ],
+  "applied": [
+   "gfio_blob_open"
+  ],
+  "dropped": {
+   "fio_open@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1217,
+  "col": 10,
+  "proposed": [
+   "gfio_blob_tell",
+   "fio_tell@applications/gpac/main.c"
+  ],
+  "applied": [
+   "gfio_blob_tell"
+  ],
+  "dropped": {
+   "fio_tell@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_file.c",
+  "line": 1246,
+  "col": 15,
+  "proposed": [
+   "gfio_blob_seek",
+   "fio_seek@applications/gpac/main.c"
+  ],
+  "applied": [
+   "gfio_blob_seek"
+  ],
+  "dropped": {
+   "fio_seek@applications/gpac/main.c": "export: 0 matching definitions"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_module.c",
+  "line": 44,
+  "col": 3,
+  "proposed": [
+   "ShutdownInterface@modules/validator/validator.c",
+   "ShutdownInterface@modules/ft_font/ft_font.c",
+   "ShutdownInterface@modules/alsa/alsa.c",
+   "ShutdownInterface@modules/jack/jack.c",
+   "ShutdownInterface@modules/sdl_out/sdl_out.c",
+   "ShutdownInterface@modules/pulseaudio/pulseaudio.c",
+   "ShutdownInterface@modules/x11_out/x11_out.c",
+   "ShutdownInterface@modules/directfb_out/directfb_out.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "ShutdownInterface@modules/validator/validator.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/ft_font/ft_font.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/alsa/alsa.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/jack/jack.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/sdl_out/sdl_out.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/pulseaudio/pulseaudio.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/x11_out/x11_out.c": "export: 0 matching definitions",
+   "ShutdownInterface@modules/directfb_out/directfb_out.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ },
+ {
+  "file": "src/utils/os_thread.c",
+  "line": 193,
+  "col": 8,
+  "proposed": [
+   "gf_dm_session_thread@src/utils/downloader.c",
+   "gf_fs_thread_proc@src/filter_core/filter_session.c",
+   "aout_th_proc"
+  ],
+  "applied": [
+   "gf_dm_session_thread"
+  ],
+  "dropped": {
+   "gf_fs_thread_proc@src/filter_core/filter_session.c": "export: 0 matching definitions",
+   "aout_th_proc": "not visible at call site"
+  },
+  "status": "rewritten",
+  "exported": [
+   "gf_dm_session_thread"
+  ]
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 258,
+  "col": 4,
+  "proposed": [
+   "on_dom_node_end@src/utils/xml_parser.c",
+   "svg_node_end@src/scene_manager/loader_svg.c",
+   "xmt_node_end@src/scene_manager/loader_xmt.c",
+   "cryptinfo_node_end@src/media_tools/crypt_tools.c",
+   "nhml_node_end@src/filters/dmx_nhml.c",
+   "xml_http_sax_end@src/jsmods/xhr.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "svg_node_end@src/scene_manager/loader_svg.c": "export: 0 matching definitions",
+   "xmt_node_end@src/scene_manager/loader_xmt.c": "export: 0 matching definitions",
+   "nhml_node_end@src/filters/dmx_nhml.c": "export: 0 matching definitions",
+   "xml_http_sax_end@src/jsmods/xhr.c": "export: 0 matching definitions",
+   "on_dom_node_end": "rewrite does not compile",
+   "cryptinfo_node_end": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "rees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/xml_parser.c.devirt.c:1573:13: error: static declaration of 'on_peek_node_start' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 261,
+  "col": 4,
+  "proposed": [
+   "on_dom_node_end@src/utils/xml_parser.c",
+   "svg_node_end@src/scene_manager/loader_svg.c",
+   "xmt_node_end@src/scene_manager/loader_xmt.c",
+   "cryptinfo_node_end@src/media_tools/crypt_tools.c",
+   "nhml_node_end@src/filters/dmx_nhml.c",
+   "xml_http_sax_end@src/jsmods/xhr.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "svg_node_end@src/scene_manager/loader_svg.c": "export: 0 matching definitions",
+   "xmt_node_end@src/scene_manager/loader_xmt.c": "export: 0 matching definitions",
+   "nhml_node_end@src/filters/dmx_nhml.c": "export: 0 matching definitions",
+   "xml_http_sax_end@src/jsmods/xhr.c": "export: 0 matching definitions",
+   "on_dom_node_end": "rewrite does not compile",
+   "cryptinfo_node_end": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "rees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/xml_parser.c.devirt.c:1573:13: error: static declaration of 'on_peek_node_start' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 301,
+  "col": 4,
+  "proposed": [
+   "on_dom_node_start@src/utils/xml_parser.c",
+   "svg_node_start@src/scene_manager/loader_svg.c",
+   "xmt_node_start@src/scene_manager/loader_xmt.c",
+   "cryptinfo_node_start@src/media_tools/crypt_tools.c",
+   "nhml_node_start@src/filters/dmx_nhml.c",
+   "xml_http_sax_start@src/jsmods/xhr.c",
+   "on_peek_node_start@src/utils/xml_parser.c",
+   "sax_node_start"
+  ],
+  "applied": [],
+  "dropped": {
+   "svg_node_start@src/scene_manager/loader_svg.c": "export: 0 matching definitions",
+   "xmt_node_start@src/scene_manager/loader_xmt.c": "export: 0 matching definitions",
+   "nhml_node_start@src/filters/dmx_nhml.c": "export: 0 matching definitions",
+   "xml_http_sax_start@src/jsmods/xhr.c": "export: 0 matching definitions",
+   "sax_node_start": "not visible at call site",
+   "on_dom_node_start": "rewrite does not compile",
+   "cryptinfo_node_start": "rewrite does not compile",
+   "on_peek_node_start": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "rees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/xml_parser.c.devirt.c:1573:13: error: static declaration of 'on_peek_node_start' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 304,
+  "col": 4,
+  "proposed": [
+   "on_dom_node_start@src/utils/xml_parser.c",
+   "svg_node_start@src/scene_manager/loader_svg.c",
+   "xmt_node_start@src/scene_manager/loader_xmt.c",
+   "cryptinfo_node_start@src/media_tools/crypt_tools.c",
+   "nhml_node_start@src/filters/dmx_nhml.c",
+   "xml_http_sax_start@src/jsmods/xhr.c",
+   "on_peek_node_start@src/utils/xml_parser.c",
+   "sax_node_start"
+  ],
+  "applied": [],
+  "dropped": {
+   "svg_node_start@src/scene_manager/loader_svg.c": "export: 0 matching definitions",
+   "xmt_node_start@src/scene_manager/loader_xmt.c": "export: 0 matching definitions",
+   "nhml_node_start@src/filters/dmx_nhml.c": "export: 0 matching definitions",
+   "xml_http_sax_start@src/jsmods/xhr.c": "export: 0 matching definitions",
+   "sax_node_start": "not visible at call site",
+   "on_dom_node_start": "rewrite does not compile",
+   "cryptinfo_node_start": "rewrite does not compile",
+   "on_peek_node_start": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "rees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/xml_parser.c.devirt.c:1573:13: error: static declaration of 'on_peek_node_start' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 559,
+  "col": 4,
+  "proposed": [
+   "on_dom_text_content@src/utils/xml_parser.c",
+   "svg_text_content@src/scene_manager/loader_svg.c",
+   "xmt_text_content@src/scene_manager/loader_xmt.c",
+   "cryptinfo_text@src/media_tools/crypt_tools.c",
+   "xml_http_sax_text@src/jsmods/xhr.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "svg_text_content@src/scene_manager/loader_svg.c": "export: 0 matching definitions",
+   "xmt_text_content@src/scene_manager/loader_xmt.c": "export: 0 matching definitions",
+   "xml_http_sax_text@src/jsmods/xhr.c": "export: 0 matching definitions",
+   "on_dom_text_content": "rewrite does not compile",
+   "cryptinfo_text": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "rees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/xml_parser.c.devirt.c:1573:13: error: static declaration of 'on_peek_node_start' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 563,
+  "col": 3,
+  "proposed": [
+   "on_dom_text_content@src/utils/xml_parser.c",
+   "svg_text_content@src/scene_manager/loader_svg.c",
+   "xmt_text_content@src/scene_manager/loader_xmt.c",
+   "cryptinfo_text@src/media_tools/crypt_tools.c",
+   "xml_http_sax_text@src/jsmods/xhr.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "svg_text_content@src/scene_manager/loader_svg.c": "export: 0 matching definitions",
+   "xmt_text_content@src/scene_manager/loader_xmt.c": "export: 0 matching definitions",
+   "xml_http_sax_text@src/jsmods/xhr.c": "export: 0 matching definitions",
+   "on_dom_text_content": "rewrite does not compile",
+   "cryptinfo_text": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "rees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/xml_parser.c.devirt.c:1573:13: error: static declaration of 'on_peek_node_start' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1181,
+  "col": 28,
+  "proposed": [
+   "svg_progress@src/scene_manager/loader_svg.c",
+   "xmt_progress@src/scene_manager/loader_xmt.c",
+   "dom_on_progress@src/utils/xml_parser.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "svg_progress@src/scene_manager/loader_svg.c": "export: 0 matching definitions",
+   "xmt_progress@src/scene_manager/loader_xmt.c": "export: 0 matching definitions",
+   "dom_on_progress": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "rees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/xml_parser.c.devirt.c:1573:13: error: static declaration of 'on_peek_node_start' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1190,
+  "col": 28,
+  "proposed": [
+   "svg_progress@src/scene_manager/loader_svg.c",
+   "xmt_progress@src/scene_manager/loader_xmt.c",
+   "dom_on_progress@src/utils/xml_parser.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "svg_progress@src/scene_manager/loader_svg.c": "export: 0 matching definitions",
+   "xmt_progress@src/scene_manager/loader_xmt.c": "export: 0 matching definitions",
+   "dom_on_progress": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "rees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/xml_parser.c.devirt.c:1573:13: error: static declaration of 'on_peek_node_start' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1244,
+  "col": 38,
+  "proposed": [
+   "svg_progress@src/scene_manager/loader_svg.c",
+   "xmt_progress@src/scene_manager/loader_xmt.c",
+   "dom_on_progress@src/utils/xml_parser.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "svg_progress@src/scene_manager/loader_svg.c": "export: 0 matching definitions",
+   "xmt_progress@src/scene_manager/loader_xmt.c": "export: 0 matching definitions",
+   "dom_on_progress": "rewrite does not compile"
+  },
+  "status": "compile error",
+  "error": "rees/devirt/scoped-gpac-24c0988-llm8xn/src/utils/xml_parser.c.devirt.c:1573:13: error: static declaration of 'on_peek_node_start' follows non-static declaration",
+  "exported": []
+ },
+ {
+  "file": "src/utils/xml_parser.c",
+  "line": 1809,
+  "col": 2,
+  "proposed": [
+   "ttxt_dom_progress@src/filters/load_text.c"
+  ],
+  "applied": [],
+  "dropped": {
+   "ttxt_dom_progress@src/filters/load_text.c": "export: 0 matching definitions"
+  },
+  "status": "no visible target",
+  "exported": []
+ }
+]

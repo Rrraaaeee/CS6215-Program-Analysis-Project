@@ -1,0 +1,4 @@
+capture 24.624341600
+pulse-default 18.297050719
+pulse-large 305.256995261
+clangsa 241.909797628

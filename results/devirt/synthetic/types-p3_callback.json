@@ -1,0 +1,25 @@
+{
+ "translation_units": 1,
+ "skipped": 0,
+ "functions": 6,
+ "address_taken": 2,
+ "sites": [
+  {
+   "file": "p3_callback.c",
+   "line": 12,
+   "col": 19,
+   "caller": "p3_fire",
+   "sig": "ptr(i32)",
+   "key": "%struct.handler#0",
+   "flta": [
+    "on_close@p3_callback.c",
+    "on_open@p3_callback.c"
+   ],
+   "field": [
+    "on_close@p3_callback.c",
+    "on_open@p3_callback.c"
+   ],
+   "field_fallback": true
+  }
+ ]
+}

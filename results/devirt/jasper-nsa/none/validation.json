@@ -1,0 +1,538 @@
+{
+ "timing_seconds": {
+  "default": 9.4,
+  "large": 167.1
+ },
+ "results": [
+  {
+   "id": 1,
+   "harness": "h_1.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": true,
+    "reports": [
+     {
+      "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+      "qualifier": "`image->cmprof_` could be null (from the call to `mif_decode()` on line 10) and is dereferenced in the call to `jas_iccprof_createfromcmprof()`.",
+      "ends_at": "jas_cm.c:1281"
+     },
+     {
+      "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+      "qualifier": "null (from the call to `mif_decode()` on line 10) is dereferenced in the call to `jas_iccprof_createfromcmprof()`.",
+      "ends_at": "jas_cm.c:1281"
+     }
+    ]
+   },
+   "status": "HARNESS(large)"
+  },
+  {
+   "id": 2,
+   "harness": "h_2.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 3,
+   "harness": "h_3.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": true,
+    "reports": [
+     {
+      "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+      "qualifier": "`data->numrows_` could be null (from the call to `jas_seq2d_create()` on line 11) and is dereferenced in the call to `jpc_tsfb_synthesize()`.",
+      "ends_at": "jas_seq.h:177"
+     },
+     {
+      "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+      "qualifier": "null (from the call to `jas_seq2d_create()` on line 11) is dereferenced in the call to `jpc_tsfb_synthesize()`.",
+      "ends_at": "jas_seq.h:177"
+     }
+    ]
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": true,
+    "reports": [
+     {
+      "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+      "qualifier": "`data->numrows_` could be null (from the call to `jas_seq2d_create()` on line 11) and is dereferenced in the call to `jpc_tsfb_synthesize()`.",
+      "ends_at": "jas_seq.h:177"
+     },
+     {
+      "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+      "qualifier": "null (from the call to `jas_seq2d_create()` on line 11) is dereferenced in the call to `jpc_tsfb_synthesize()`.",
+      "ends_at": "jas_seq.h:177"
+     }
+    ]
+   },
+   "status": "HARNESS(default)"
+  },
+  {
+   "id": 4,
+   "harness": "h_4.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": true,
+    "reports": [
+     {
+      "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+      "qualifier": "`image->cmpts_` could be null (from the call to `mif_decode()` on line 8) and is dereferenced in the call to `jp2_encode()`.",
+      "ends_at": "jas_image.h:368"
+     }
+    ]
+   },
+   "status": "HARNESS(large)"
+  },
+  {
+   "id": 5,
+   "harness": "h_5.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": true,
+    "reports": [
+     {
+      "bug_type": "NULLPTR_DEREFERENCE_LATENT",
+      "qualifier": "`image->cmpts_` could be null (from the call to `mif_decode()` on line 9) and is dereferenced.",
+      "ends_at": "jas_image.h:360"
+     }
+    ]
+   },
+   "status": "HARNESS(large)"
+  },
+  {
+   "id": 6,
+   "harness": "h_6.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 7,
+   "harness": "h_7.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 8,
+   "harness": "h_8.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 9,
+   "harness": "h_9.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 10,
+   "harness": "h_10.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 11,
+   "harness": "h_11.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 12,
+   "harness": "h_12.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 13,
+   "harness": "h_13.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": true,
+    "direct_lines": [
+     489
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": true,
+    "direct_lines": [
+     489
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "DIRECT"
+  },
+  {
+   "id": 14,
+   "harness": "h_14.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": true,
+    "direct_lines": [
+     214,
+     218,
+     224,
+     227
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": true,
+    "direct_lines": [
+     214
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "DIRECT"
+  },
+  {
+   "id": 15,
+   "harness": "h_15.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": true,
+    "direct_lines": [
+     743
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": true,
+    "direct_lines": [
+     743
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "DIRECT"
+  },
+  {
+   "id": 16,
+   "harness": "h_16.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": true,
+    "direct_lines": [
+     225
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": true,
+    "direct_lines": [
+     225
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "DIRECT"
+  },
+  {
+   "id": 17,
+   "harness": "h_17.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": true,
+    "direct_lines": [
+     186
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": true,
+    "direct_lines": [
+     186
+    ],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "DIRECT"
+  },
+  {
+   "id": 18,
+   "harness": "h_18.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": true,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 19,
+   "harness": null,
+   "skipped_reason": "jpg_dest_t and jpg_put_pixel_rows exist only inside jpg_dec.c, which includes <jpeglib.h> via jpg_jpeglib.h; that system header is not available, so any harness for this candidate fails the syntax check ('jpeglib.h' file not found). The written harness was removed.",
+   "captured": false,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "skipped"
+  },
+  {
+   "id": 20,
+   "harness": "h_20.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 21,
+   "harness": "h_21.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  },
+  {
+   "id": 22,
+   "harness": "h_22.c",
+   "skipped_reason": null,
+   "captured": true,
+   "lint": [],
+   "includes_c_file": false,
+   "default": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "large": {
+    "direct": false,
+    "direct_lines": [],
+    "confirmed": false,
+    "reports": []
+   },
+   "status": "unconfirmed"
+  }
+ ]
+}

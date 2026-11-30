@@ -1,0 +1,31 @@
+Created output folder: "/home/qingxuan/proj_cs6215/results/devirt/kallgraph/jasper/kg/20261127_010119"
+117250 jpc_tsfb.c:170
+52909116992  jpc_dec.c:390
+jpc_tsfb.c:134
+44443 jpc_cs.c:397
+38436 jp2_cod.c:485
+38365 jp2_cod.c:325
+37637 jp2_cod.c:211
+28497 jas_stream.c:819
+7871 jas_cm.c:551
+8828 jas_cm.c:735
+15485 jas_icc.c:877
+44654 jpc_cs.c:337
+44577 jpc_cs.c:411
+15958 jas_icc.c:426
+17056 jas_icc.c:889
+29623 jas_stream.c:685
+29421 jas_stream.c:626
+27509 jas_stream.c:466
+17159 jas_icc.c:905
+37821 jp2_cod.c:291
+19460 jas_image.c:396
+19248 jas_image.c:372
+44116 jpc_cs.c:280
+15044 jas_icc.c:339
+15828 jas_icc.c:402
+19337 jas_image.c:601
+29551 jas_stream.c:664
+28228 jas_stream.c:778
+44443 jpc_cs.c:397
+15485 jas_icc.c:877

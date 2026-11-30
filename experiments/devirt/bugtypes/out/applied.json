@@ -1,0 +1,167 @@
+[
+ {
+  "file": "b1_use_after_free.c",
+  "line": 14,
+  "col": 3,
+  "proposed": [
+   "blob_open@b4_uninitialised.c",
+   "borrow_release@b2_double_free.c",
+   "cached_get@b3_memory_leak.c",
+   "disk_open@b4_uninitialised.c",
+   "file_close@b1_use_after_free.c",
+   "mem_close@b1_use_after_free.c",
+   "own_release@b2_double_free.c",
+   "safe_index@b5_buffer_overrun.c",
+   "simple_get@b3_memory_leak.c",
+   "wide_index@b5_buffer_overrun.c"
+  ],
+  "applied": [
+   "file_close",
+   "mem_close"
+  ],
+  "dropped": {
+   "blob_open@b4_uninitialised.c": "static in another file",
+   "borrow_release@b2_double_free.c": "static in another file",
+   "cached_get@b3_memory_leak.c": "static in another file",
+   "disk_open@b4_uninitialised.c": "static in another file",
+   "own_release@b2_double_free.c": "static in another file",
+   "safe_index@b5_buffer_overrun.c": "static in another file",
+   "simple_get@b3_memory_leak.c": "static in another file",
+   "wide_index@b5_buffer_overrun.c": "static in another file"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "b2_double_free.c",
+  "line": 14,
+  "col": 3,
+  "proposed": [
+   "blob_open@b4_uninitialised.c",
+   "borrow_release@b2_double_free.c",
+   "cached_get@b3_memory_leak.c",
+   "disk_open@b4_uninitialised.c",
+   "file_close@b1_use_after_free.c",
+   "mem_close@b1_use_after_free.c",
+   "own_release@b2_double_free.c",
+   "safe_index@b5_buffer_overrun.c",
+   "simple_get@b3_memory_leak.c",
+   "wide_index@b5_buffer_overrun.c"
+  ],
+  "applied": [
+   "borrow_release",
+   "own_release"
+  ],
+  "dropped": {
+   "blob_open@b4_uninitialised.c": "static in another file",
+   "cached_get@b3_memory_leak.c": "static in another file",
+   "disk_open@b4_uninitialised.c": "static in another file",
+   "file_close@b1_use_after_free.c": "static in another file",
+   "mem_close@b1_use_after_free.c": "static in another file",
+   "safe_index@b5_buffer_overrun.c": "static in another file",
+   "simple_get@b3_memory_leak.c": "static in another file",
+   "wide_index@b5_buffer_overrun.c": "static in another file"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "b3_memory_leak.c",
+  "line": 12,
+  "col": 19,
+  "proposed": [
+   "blob_open@b4_uninitialised.c",
+   "borrow_release@b2_double_free.c",
+   "cached_get@b3_memory_leak.c",
+   "disk_open@b4_uninitialised.c",
+   "file_close@b1_use_after_free.c",
+   "mem_close@b1_use_after_free.c",
+   "own_release@b2_double_free.c",
+   "safe_index@b5_buffer_overrun.c",
+   "simple_get@b3_memory_leak.c",
+   "wide_index@b5_buffer_overrun.c"
+  ],
+  "applied": [
+   "cached_get",
+   "simple_get"
+  ],
+  "dropped": {
+   "blob_open@b4_uninitialised.c": "static in another file",
+   "borrow_release@b2_double_free.c": "static in another file",
+   "disk_open@b4_uninitialised.c": "static in another file",
+   "file_close@b1_use_after_free.c": "static in another file",
+   "mem_close@b1_use_after_free.c": "static in another file",
+   "own_release@b2_double_free.c": "static in another file",
+   "safe_index@b5_buffer_overrun.c": "static in another file",
+   "wide_index@b5_buffer_overrun.c": "static in another file"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "b4_uninitialised.c",
+  "line": 13,
+  "col": 19,
+  "proposed": [
+   "blob_open@b4_uninitialised.c",
+   "borrow_release@b2_double_free.c",
+   "cached_get@b3_memory_leak.c",
+   "disk_open@b4_uninitialised.c",
+   "file_close@b1_use_after_free.c",
+   "mem_close@b1_use_after_free.c",
+   "own_release@b2_double_free.c",
+   "safe_index@b5_buffer_overrun.c",
+   "simple_get@b3_memory_leak.c",
+   "wide_index@b5_buffer_overrun.c"
+  ],
+  "applied": [
+   "blob_open",
+   "disk_open"
+  ],
+  "dropped": {
+   "borrow_release@b2_double_free.c": "static in another file",
+   "cached_get@b3_memory_leak.c": "static in another file",
+   "file_close@b1_use_after_free.c": "static in another file",
+   "mem_close@b1_use_after_free.c": "static in another file",
+   "own_release@b2_double_free.c": "static in another file",
+   "safe_index@b5_buffer_overrun.c": "static in another file",
+   "simple_get@b3_memory_leak.c": "static in another file",
+   "wide_index@b5_buffer_overrun.c": "static in another file"
+  },
+  "status": "rewritten",
+  "exported": []
+ },
+ {
+  "file": "b5_buffer_overrun.c",
+  "line": 12,
+  "col": 11,
+  "proposed": [
+   "blob_open@b4_uninitialised.c",
+   "borrow_release@b2_double_free.c",
+   "cached_get@b3_memory_leak.c",
+   "disk_open@b4_uninitialised.c",
+   "file_close@b1_use_after_free.c",
+   "mem_close@b1_use_after_free.c",
+   "own_release@b2_double_free.c",
+   "safe_index@b5_buffer_overrun.c",
+   "simple_get@b3_memory_leak.c",
+   "wide_index@b5_buffer_overrun.c"
+  ],
+  "applied": [
+   "safe_index",
+   "wide_index"
+  ],
+  "dropped": {
+   "blob_open@b4_uninitialised.c": "static in another file",
+   "borrow_release@b2_double_free.c": "static in another file",
+   "cached_get@b3_memory_leak.c": "static in another file",
+   "disk_open@b4_uninitialised.c": "static in another file",
+   "file_close@b1_use_after_free.c": "static in another file",
+   "mem_close@b1_use_after_free.c": "static in another file",
+   "own_release@b2_double_free.c": "static in another file",
+   "simple_get@b3_memory_leak.c": "static in another file"
+  },
+  "status": "rewritten",
+  "exported": []
+ }
+]

@@ -1,0 +1,43 @@
+#0
+heapflow.c:24: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `box_parse()` on line 24 is not freed after the last access at line 24, column 77. 
+  22. }
+  23. /* V1: sink right after the parse, same caller (adjacent) */
+  24. int v1_adjacent(int count) { struct box *b = box_parse(SAIO, count); return b->offsets[0]; }
+                                                                                  ^
+  25. /* V2: box stored in a child list and fetched back in the same caller */
+  26. int v2_list_same_caller(int count) {
+
+#1
+heapflow.c:28: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `box_parse()` on line 27 is not freed after the last access at line 28, column 65. 
+  26. int v2_list_same_caller(int count) {
+  27.   struct list kids = {0}; list_add(&kids, box_parse(SAIO, count));
+  28.   struct box *b = list_get(&kids, 0); if (!b) return -1; return b->offsets[0];
+                                                                      ^
+  29. }
+  30. /* V3: parse and sink in separate functions that share the list through an object */
+
+#2
+heapflow.c:32: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `box_parse()` on line 32 is not freed after the last access at line 32, column 45. 
+  30. /* V3: parse and sink in separate functions that share the list through an object */
+  31. struct track { struct list kids; };
+  32. void v3_parse(struct track *t, int count) { list_add(&t->kids, box_parse(SAIO, count)); }
+                                                  ^
+  33. static int v3_merge(struct track *t) {
+  34.   for (int i = 0; i < t->kids.n; i++) { struct box *b = list_get(&t->kids, i);
+
+#3
+heapflow.c:38: error: Memory Leak(MEMORY_LEAK_C)
+  Memory dynamically allocated by `malloc`, indirectly via call to `v3_parse()` on line 38 is not freed after the last access at line 38, column 87. 
+  36.   return -1;
+  37. }
+  38. int v3_open_then_merge(int count) { struct track t = {0}; v3_parse(&t, count); return v3_merge(&t); }
+                                                                                            ^
+  39. /* V4: the sink is a separate API entry point; no analysed caller links parse and merge */
+  40. int v4_merge_api(struct track *t) { return v3_merge(t); }
+
+Found 4 issues
+  Issue Type(ISSUED_TYPE_ID): #
+  Memory Leak(MEMORY_LEAK_C): 4

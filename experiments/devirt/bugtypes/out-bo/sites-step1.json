@@ -1,0 +1,24 @@
+{
+ "translation_units": 1,
+ "skipped": 0,
+ "functions": 4,
+ "address_taken": 2,
+ "sites": [
+  {
+   "file": "b5_buffer_overrun.c",
+   "line": 12,
+   "col": 11,
+   "caller": "b5_use",
+   "sig": "i32(i32)",
+   "key": "%struct.ops#0",
+   "flta": [
+    "safe_index@b5_buffer_overrun.c",
+    "wide_index@b5_buffer_overrun.c"
+   ],
+   "field": [
+    "safe_index@b5_buffer_overrun.c",
+    "wide_index@b5_buffer_overrun.c"
+   ]
+  }
+ ]
+}
